@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { data } from '#/app/_internal/_data';
-import { compatible } from '#/lib/cemetery-check';
+import { cemeteryProductCategory } from '#/lib/cemetery-check';
 import type { CemeterySize } from '#/lib/cemetery-requirements';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 
@@ -73,57 +73,30 @@ function ProductGrid({
 }) {
   const { dimensions, presetId, referenceCategory } = size;
   const category = dimensions
-    ? dimensions.product === 'upright'
-      ? 'headstones'
-      : 'plaques'
+    ? cemeteryProductCategory(dimensions.product)
     : referenceCategory;
   if (!category) return null;
 
-  const options = data.products
-    .filter((product) => product.category === category)
-    .map((product) => {
-      const preset =
-        dimensions && compatible(dimensions.product, product.id)
-          ? presetId
-          : undefined;
-      const query = new URLSearchParams({ cemetery: cemeteryId });
-      if (preset) query.set('cemeterySize', preset);
-      return {
-        product,
-        preset,
-        href: `${getDesignerProductStepHref('select-size', product.id)}?${query}`,
-      };
-    })
-    .sort((a, b) => Number(!!b.preset) - Number(!!a.preset));
+  const query = new URLSearchParams({ cemetery: cemeteryId });
+  if (dimensions && presetId) query.set('cemeterySize', presetId);
+  const options = data.products.filter(
+    (product) => product.category === category,
+  );
 
   return (
     <>
-      <p className="day:text-neutral-600 mt-2 text-sm text-neutral-300">
-        {presetId
-          ? 'Highlighted designs open with the selected size or limits. Confirm the material and design with the cemetery.'
-          : 'For comparison only. Confirm the size and material with the cemetery before designing.'}
-      </p>
       <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {options.map(({ product, href, preset }) => (
+        {options.map((product) => (
           <li key={product.id}>
             <Link
-              href={href}
+              href={
+                getDesignerProductStepHref('select-size', product.id) +
+                '?' +
+                query
+              }
               prefetch={false}
-              className={`day:bg-[#fbf9f5] day:hover:border-[#9a742f] flex h-full flex-col rounded-lg border bg-white/5 p-3 transition-colors hover:border-[#ecd39b] focus-visible:outline-2 focus-visible:outline-offset-2 ${preset ? 'day:border-[#9a742f] border-[#ecd39b]' : 'day:border-[#dfd7ca] border-white/15'}`}
+              className="day:bg-[#fbf9f5] day:border-[#dfd7ca] day:hover:border-[#9a742f] flex h-full flex-col rounded-lg border border-white/15 bg-white/5 p-3 transition-colors hover:border-[#ecd39b] focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              <span
-                className={
-                  preset
-                    ? 'day:text-[#74551d] text-xs font-semibold text-[#ecd39b]'
-                    : 'day:text-neutral-600 text-xs text-neutral-300'
-                }
-              >
-                {preset
-                  ? size.rule === 'maximum'
-                    ? '✓ Size limits available'
-                    : '✓ Catalogue size'
-                  : 'Requires confirmation'}
-              </span>
               <Image
                 src={`/webp/products/${product.image}`}
                 alt=""
@@ -140,6 +113,43 @@ function ProductGrid({
           </li>
         ))}
       </ul>
+      {cemeteryId === 'pinnaroo-valley' && (
+        <section className="day:bg-[#f5f1e8] mt-5 flex flex-col gap-4 rounded-lg bg-white/5 p-4 sm:flex-row sm:items-center">
+          <a
+            href="https://www.youtube.com/watch?v=MtU2Q9SXIe0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch the Pinnaroo Valley plaque video on YouTube (opens in a new tab)"
+            className="group relative block aspect-video shrink-0 overflow-hidden rounded-md sm:w-56"
+          >
+            <Image
+              src="/pinnaroo-plaque-MtU2Q9SXIe0.jpg"
+              alt=""
+              fill
+              unoptimized
+              className="object-cover"
+            />
+            <span className="absolute inset-0 flex items-center justify-center bg-black/35 text-sm font-medium text-white group-hover:bg-black/50">
+              ▶ Watch video
+            </span>
+          </a>
+          <div>
+            <h4 className="font-serif text-xl">Our work at Pinnaroo Valley</h4>
+            <p className="my-2 text-sm">
+              Stainless steel plaque with vitreous enamel
+            </p>
+            <Link
+              href={
+                getDesignerProductStepHref('select-size', '32') + '?' + query
+              }
+              prefetch={false}
+              className="day:text-[#74551d] text-sm font-semibold text-[#ecd39b] hover:underline"
+            >
+              Personalize a Full Colour Plaque →
+            </Link>
+          </div>
+        </section>
+      )}
     </>
   );
 }

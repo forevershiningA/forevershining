@@ -52,7 +52,7 @@ export default function CemeteryList({
                 {location}
               </p>
               <CemeteryProducts cemeteryId={id} sizes={sizes} />
-              <p className="day:text-neutral-700 mt-3 mb-4 leading-relaxed text-neutral-300">
+              <p className="day:text-neutral-600 mb-4 text-sm leading-relaxed text-neutral-400">
                 {details}
               </p>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-3">

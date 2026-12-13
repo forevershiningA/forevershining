@@ -3,7 +3,7 @@ import {
   cemeteries,
   cemeteryRange,
   checkSelection,
-  products,
+  compatible,
 } from '../../lib/cemetery-check';
 import { useHeadstoneStore } from '../../lib/headstone-store';
 import {
@@ -40,7 +40,7 @@ it('uses unique cemetery links and resolves each published preset', () => {
       const d = size.dimensions;
       const result = checkSelection(
         { id: cemetery.id, preset: size.presetId },
-        products[d.product],
+        d.product === 'upright' ? '124' : '5',
         true,
         d.widthMm,
         d.heightMm,
@@ -52,9 +52,28 @@ it('uses unique cemetery links and resolves each published preset', () => {
   }
 });
 
-it('limits new presets to their material and section', () => {
+it('shares size presets across materials within the same memorial category', () => {
+  for (const id of ['5', '30', '32', '34', '52']) {
+    expect(compatible('bronze-plaque', id)).toBe(true);
+    expect(compatible('plaque', id)).toBe(true);
+    expect(compatible('upright', id)).toBe(false);
+  }
+  for (const id of ['1', '4', '22', '23', '124']) {
+    expect(compatible('upright', id)).toBe(true);
+    expect(compatible('bronze-plaque', id)).toBe(false);
+  }
+  for (const id of ['8', '9', '100', '2350', 'unknown']) {
+    expect(compatible('plaque', id)).toBe(false);
+    expect(compatible('upright', id)).toBe(false);
+  }
+});
+
+it('applies catalogue dimensions and section limits across materials', () => {
   const perth = { id: 'pinnaroo-valley', preset: 'large-bronze' };
-  expect(checkSelection(perth, '34', true, 560, 305, 0).limits).toBeUndefined();
+  expect(checkSelection(perth, '34', true, 300, 200, 0).fit).toMatchObject({
+    widthMm: 560,
+    heightMm: 305,
+  });
   expect(checkSelection(perth, '5', true, 560, 305, 0).status).toBe(
     'Matches catalogue size',
   );
@@ -115,7 +134,7 @@ it('distinguishes smaller catalogue variants from maximums', () => {
   expect(checkSelection(s, '5', true, 360, 280, 0).status).toBe(
     'Different from catalogue size',
   );
-  expect(checkSelection(s, '34', true, 380, 280, 0).fit).toBeUndefined();
+  expect(checkSelection(s, '34', true, 380, 280, 0).mismatch).toBe(false);
 });
 it('restores a saved selection, clears it for legacy projects and on reset', async () => {
   useHeadstoneStore.setState({ cemeterySelection: adult });

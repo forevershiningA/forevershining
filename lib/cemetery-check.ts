@@ -1,3 +1,4 @@
+import { data } from '../app/_internal/_data';
 import {
   cemeteryRegions,
   type CemeteryDimensions,
@@ -5,16 +6,23 @@ import {
 
 export type Selection = { id: string; preset?: string };
 export const cemeteries = cemeteryRegions.flatMap((r) => r.cemeteries);
-export const products = { upright: '124', plaque: '34', 'bronze-plaque': '5' };
+export function cemeteryProductCategory(
+  product: CemeteryDimensions['product'],
+) {
+  return product === 'upright' ? 'headstones' : 'plaques';
+}
+
 export function compatible(
   product: CemeteryDimensions['product'],
   id?: string | null,
   upright = true,
 ) {
-  return product === 'upright'
-    ? id === products.upright && upright
-    : id === products[product] ||
-        (product === 'plaque' && id === products['bronze-plaque']);
+  if (!id || (product === 'upright' && !upright)) return false;
+  // Published materials describe the source, not a restriction on sizing.
+  const category = cemeteryProductCategory(product);
+  return data.products.some(
+    (item) => item.id === id && item.category === category,
+  );
 }
 
 export function cemeteryRange(

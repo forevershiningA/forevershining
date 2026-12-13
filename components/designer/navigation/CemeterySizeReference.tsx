@@ -178,7 +178,7 @@ export default function CemeterySizeReference({
               : !variants.length
                 ? 'Reference only'
                 : !available.length
-                  ? 'Requires confirmation'
+                  ? 'Different memorial type'
                   : size
                     ? status
                     : ''}
