@@ -1,3 +1,4 @@
+import { cemeteryRegions, cemeteryRequirementsPath } from '#/lib/cemetery-requirements';
 import { MetadataRoute } from 'next';
 import { memorialTypePages } from '#/lib/memorial-product-pages';
 import {
@@ -21,7 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/memorials/cemetery-requirements`, changeFrequency: 'monthly', priority: 0.65 },
+    ...cemeteryRegions.map(({ id }) => ({
+      url: BASE_URL + cemeteryRequirementsPath + '/' + id,
+      changeFrequency: 'monthly' as const,
+      priority: 0.65,
+    })),
     { url: `${BASE_URL}/contact`, changeFrequency: 'monthly', priority: 0.5 },
     {
       url: `${BASE_URL}/memorials/gallery`,

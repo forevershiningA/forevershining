@@ -18,6 +18,7 @@ interface FixedPlaqueSizeControlProps {
   dimensionHeaderClass: string;
   dimensionLabelClass: string;
   rangeInputClass: string;
+  rangeBlockClass: string;
   rangeBoundsClass: string;
   compactSizeRangeProps: React.InputHTMLAttributes<HTMLInputElement>;
 }
@@ -36,6 +37,7 @@ export function FixedPlaqueSizeControl({
   dimensionHeaderClass,
   dimensionLabelClass,
   rangeInputClass,
+  rangeBlockClass,
   rangeBoundsClass,
   compactSizeRangeProps,
 }: FixedPlaqueSizeControlProps) {
@@ -124,7 +126,7 @@ export function FixedPlaqueSizeControl({
             </button>
           </div>
         </div>
-        <div className="relative">
+        <div className={rangeBlockClass}>
           <DesignerRangeInput
             type="range"
             min={1}

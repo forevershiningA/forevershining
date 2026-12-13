@@ -17,6 +17,8 @@ import { SizeTargetSelector } from '#/components/designer/navigation/SizeTargetS
 import { useSizeAdjustmentControls } from '#/components/designer/navigation/useSizeAdjustmentControls';
 import StandardSizePresets from '#/components/designer/navigation/StandardSizePresets';
 import CemeterySizeReference from '#/components/designer/navigation/CemeterySizeReference';
+import { cemeteryRange, compatible } from '#/lib/cemetery-check';
+import { useCemeteryCheck } from './CemeteryStatus';
 import type { CemeteryDimensions } from '#/lib/cemetery-requirements';
 
 type SelectSizePanelProps = {
@@ -198,15 +200,24 @@ export default function SelectSizePanel({
     }
   };
 
+  const { limits, maximum } = useCemeteryCheck();
+  const activeLimits = editingObject === 'headstone' ? limits : undefined;
+  const widthMmBounds = cemeteryRange(
+    activeLimits?.widthMm, maximum, minWidth, maxWidth,
+    useHeadstoneStore(s => s.minWidthMm), useHeadstoneStore(s => s.maxWidthMm),
+  );
+  const heightMmBounds = cemeteryRange(
+    activeLimits?.heightMm, maximum, minHeight, maxHeight,
+    useHeadstoneStore(s => s.minHeightMm), useHeadstoneStore(s => s.maxHeightMm),
+  );
+  const thicknessMmBounds = cemeteryRange(
+    activeLimits?.thicknessMm, maximum, minThickness, maxThickness,
+    useHeadstoneStore(s => s.minThicknessMm), useHeadstoneStore(s => s.maxThicknessMm),
+  );
   const canApplyCemeteryDimensions = ({ widthMm, heightMm, thicknessMm, product }: CemeteryDimensions) => {
     const state = useHeadstoneStore.getState();
     const productId = catalog?.product?.id;
-    const matchesProduct = product === 'upright'
-      ? productId === '124' && headstoneStyle === 'upright'
-      : product === 'bronze-plaque'
-        ? productId === '5'
-        : productId === '5' || productId === '34';
-
+    const matchesProduct = compatible(product, productId, headstoneStyle === 'upright');
     return !isLoading && editingObject === 'headstone' && matchesProduct &&
       widthMm >= Math.max(minWidth, state.minWidthMm) &&
       widthMm <= Math.min(maxWidth, state.maxWidthMm) &&
@@ -230,16 +241,16 @@ export default function SelectSizePanel({
   const dimensionHeaderClass =
     'flex min-h-8 items-center justify-between gap-2';
   const dimensionLabelClass =
-    'font-serif text-sm font-normal text-white day:text-[#1a1714]';
+    'font-sans text-sm font-medium antialiased text-white day:text-[#1a1714]';
   const controlButtonClass =
     'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f] day:shadow-sm';
   const numberInputBaseClass =
-    'h-8 w-18 rounded-lg border bg-white/[0.04] px-2 text-right font-sans text-sm font-semibold text-white transition-colors focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:bg-white day:text-[#1a1714] day:border-[#dfd7ca] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20 day:shadow-sm';
+    'h-8 w-18 rounded-lg border bg-white/[0.04] px-2 text-right font-sans text-sm font-semibold tabular-nums text-white transition-colors focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:bg-white day:text-[#1a1714] day:border-[#dfd7ca] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20 day:shadow-sm';
   const rangeInputClass =
-    'fs-range h-1.5 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--designer-focus)] [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#161412] [&::-moz-range-thumb]:bg-[#c49a45] [&::-moz-range-thumb]:shadow-md [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#161412] [&::-webkit-slider-thumb]:bg-[#c49a45] [&::-webkit-slider-thumb]:shadow-md day:[&::-webkit-slider-thumb]:border-white day:[&::-webkit-slider-thumb]:bg-[#9a742f] day:[&::-moz-range-thumb]:border-white day:[&::-moz-range-thumb]:bg-[#9a742f]';
-  const rangeBlockClass = 'relative mt-1.5 h-[28px]';
+    'fs-range block h-1.5 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--designer-focus)] [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#161412] [&::-moz-range-thumb]:bg-[#c49a45] [&::-moz-range-thumb]:shadow-md [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#161412] [&::-webkit-slider-thumb]:bg-[#c49a45] [&::-webkit-slider-thumb]:shadow-md day:[&::-webkit-slider-thumb]:border-white day:[&::-webkit-slider-thumb]:bg-[#9a742f] day:[&::-moz-range-thumb]:border-white day:[&::-moz-range-thumb]:bg-[#9a742f]';
+  const rangeBlockClass = 'relative mt-3';
   const rangeBoundsClass =
-    'mt-1 flex h-3.5 w-full justify-between font-sans text-[10px] font-medium tabular-nums text-white/50 day:text-[#786e61]';
+    'mt-3 flex w-full justify-between pb-1 font-sans text-xs leading-4 font-medium tabular-nums antialiased text-white/70 day:text-[#655c50]';
   // Which dimension controls exist for the current editing target. Width and
   // Height always exist; the third (depth) is Thickness or Length depending on
   // the target.
@@ -291,17 +302,11 @@ export default function SelectSizePanel({
 
       {!isSizeAdjustmentCompact &&
         !isPlaque &&
+        !activeLimits &&
         (catalog?.product?.type === 'headstone' || isFullMonument) &&
         (editingObject === 'headstone' || editingObject === 'base') && (
           <StandardSizePresets target={editingObject} />
         )}
-
-      {!isSizeAdjustmentCompact && (
-        <CemeterySizeReference
-          canApply={canApplyCemeteryDimensions}
-          apply={applyCemeteryDimensions}
-        />
-      )}
 
       {/* Fixed size slider for Full Colour Plaque (product 32) */}
       {catalog?.product?.id === '32' &&
@@ -321,6 +326,7 @@ export default function SelectSizePanel({
           dimensionCardClass={dimensionCardClass}
           dimensionHeaderClass={dimensionHeaderClass}
           dimensionLabelClass={dimensionLabelClass}
+          rangeBlockClass={rangeBlockClass}
           rangeInputClass={rangeInputClass}
           rangeBoundsClass={rangeBoundsClass}
           compactSizeRangeProps={compactSizeRangeProps}
@@ -360,6 +366,7 @@ export default function SelectSizePanel({
           <div className="divide-y divide-white/10 day:divide-[#eee7da]">
           <DimensionRangeCard
             label="Width"
+            cemeteryBounds={widthMmBounds}
             valueMm={currentWidthMm}
             minMm={minWidth}
             maxMm={maxWidth}
@@ -381,6 +388,7 @@ export default function SelectSizePanel({
           />
           <DimensionRangeCard
             label="Height"
+            cemeteryBounds={heightMmBounds}
             valueMm={currentHeightMm}
             minMm={minHeight}
             maxMm={maxHeight}
@@ -404,6 +412,7 @@ export default function SelectSizePanel({
       {editingObject === 'headstone' && !isPlaque && (
         <DimensionRangeCard
           label="Thickness"
+            cemeteryBounds={thicknessMmBounds}
           valueMm={currentHeadstoneThickness}
           minMm={minThickness}
           maxMm={maxThickness}
@@ -490,6 +499,12 @@ export default function SelectSizePanel({
         )}
           </div>
         </div>
+      )}
+      {!isSizeAdjustmentCompact && (
+        <CemeterySizeReference
+          canApply={canApplyCemeteryDimensions}
+          apply={applyCemeteryDimensions}
+        />
       )}
     </div>
   );

@@ -6,6 +6,7 @@ import { GlobalNav } from '#/ui/global-nav';
 import DesignsTreeNav from '#/components/designs/DesignsTreeNav';
 import DesignerSidebarResize from '#/components/app-shell/DesignerSidebarResize';
 import MobileSheetHandle from '#/components/designer/navigation/MobileSheetHandle';
+import CemeteryStatus from '#/components/designer/navigation/CemeteryStatus';
 import DesignerNav from '#/components/designer/navigation/DesignerNav';
 import AccountNav from '#/components/account/AccountNav';
 import {
@@ -430,6 +431,7 @@ function renderDesignerSidebar(
             )}
           </div>
         )}
+        {!isFixedSizeSheet && !isBottomSheetCollapsed && <CemeteryStatus />}
         <div
           className={clsx(
             'relative min-h-0 flex-1 overflow-hidden',

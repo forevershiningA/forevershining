@@ -1,6 +1,6 @@
 # Next-DYO (Design Your Own) Headstone Application
 
-**Last Updated:** 2026-12-11
+**Last Updated:** 2026-12-13
 
 **Status entry order:** Add new dated status entries immediately after the table of contents, before the existing status entries. Keep status entries in reverse chronological order (newest first); do not append them to the end of this file.
 **Tech Stack:** Next.js 15.5.26, React 19, Three.js, R3F (React Three Fiber), Zustand, TypeScript, Tailwind CSS, PostgreSQL (local PostgreSQL + remote home.pl PostgreSQL), Nodemailer + React Email (email system), Playwright (dev screenshots), **Vitest 4.1.8** (unit tests), **Playwright 1.59.1** (E2E tests)
@@ -174,8 +174,28 @@
 161. [December 7 Homepage Renders, Urn Designer, and Legacy Routes](#current-status-2026-12-07--homepage-renders-urn-designer-and-legacy-routes)
 162. [December 9 Design Catalog Studio Renders and Build](#current-status-2026-12-09--design-catalog-studio-renders-and-build)
 163. [December 11 Studio Render Cleanup and Homepage Updates](#current-status-2026-12-11--studio-render-cleanup-and-homepage-updates)
+164. [December 12 Optional Cemetery Selection and Size Controls](#current-status-2026-12-12--optional-cemetery-selection-and-size-controls)
+165. [December 13 Cemetery Country Pages and Product Selection](#current-status-2026-12-13--cemetery-country-pages-and-product-selection)
 
 ---
+
+## Current Status (2026-12-13) — Cemetery Country Pages and Product Selection
+
+- **Country pages.** The [guide entry point](app/memorials/cemetery-requirements/page.tsx) redirects to `/memorials/cemetery-requirements/usa`. The [country route](app/memorials/cemetery-requirements/[country]/page.tsx) supports `usa`, `canada` and `australia`, each with its own canonical URL and [sitemap entry](app/sitemap.ts). Unknown countries return 404.
+- **Search and size selection.** The [cemetery list](app/memorials/cemetery-requirements/[country]/CemeteryList.tsx) searches the current country by cemetery name, city, state or province. **Request a cemetery check** links to `/contact#cemetery-review`. Where several presets share a product type, a size selector updates one [product gallery](app/memorials/cemetery-requirements/[country]/CemeteryProducts.tsx).
+- **Personalize.** The gallery shows all five plaques or all five headstones from the [designer catalogue](app/_internal/_data.ts). Gold cards indicate an available catalogue size or maximum limits. Their links pass `cemetery` and `cemeterySize` to the product’s Select Size step. **Requires confirmation** links pass only `cemetery`. The designer checks [compatibility](lib/cemetery-check.ts) and product ranges before applying dimensions. Cemetery approval still requires a plot-specific review.
+- **Return to the guide.** [Select Size](components/designer/navigation/CemeterySizeReference.tsx) displays the cemetery location. **View requirements** opens a new tab at the cemetery and restores the selected preset when available, for example `/memorials/cemetery-requirements/australia?size=large-bronze#pinnaroo-valley`. [Guide links and cemetery data](lib/cemetery-requirements.ts)
+- **Designer appearance.** The [rotation controls](components/three/ThreeScene.tsx) use dark arrows on cream buttons in Day Mode. [Select Size](components/designer/navigation/GuidedDesktopHeader.tsx) shares the desktop serif heading style with Select Background.
+- **Verification.** Chromium checks covered all three country pages at 390 px, search and empty results, and the Pinnaroo Valley round trip with the 560 × 305 mm bronze plaque. All eight [cemetery tests](tests/unit/cemetery-check.test.ts) passed. ESLint reported no errors in the checked files. The rotation controls were not visually verified.
+
+## Current Status (2026-12-12) — Optional Cemetery Selection and Size Controls
+
+- **Optional by default.** New designs start with the full product range. **Set as default** marks a cemetery as saved in this browser. It no longer preselects it. Project snapshots store `cemeterySelection` separately. Loading an older snapshot or starting a new project clears the selection. Removing a cemetery leaves the current dimensions intact. [Browser preference](lib/use-default-cemetery.ts) · [Project snapshots](lib/project-serializer.ts) · [Reset](lib/headstone-store/reset-slice.ts)
+- **Guide coverage.** [Cemetery Requirements](app/memorials/cemetery-requirements/page.tsx) now lists 16 cemeteries across Australia, Canada and the USA, including Perth and Adelaide. Seven cemeteries offer 13 presets. Reference-only entries link to published requirements without offering automatic sizing. **Use this size** passes `cemetery` and `cemeterySize` to the compatible product’s size step. [Dimensions and official sources](lib/cemetery-requirements.ts)
+- **Select Size.** Sliders appear first. **Choose** or **Change** opens a searchable dialog for cemetery, city or country. Clicking the current variant opens that cemetery’s sizes directly. Users can choose a compatible variant, keep the cemetery without size limits, or design without a cemetery. Choosing a variant in the dialog checks the existing dimensions. **Fit to limits** reduces only oversized axes. **Undo** restores the preceding geometry and selection while that resize remains current. [Dialog](components/designer/navigation/CemeteryDialog.tsx) · [Panel actions](components/designer/navigation/CemeterySizeReference.tsx)
+- **Dimension checks.** Maximum rules cap the applicable product ranges in whole millimetres. Catalogue sizes show fixed dimensions. The panel displays live size status, and other designer steps retain the sidebar indicator. These checks cover dimensions only. Material, installation and plot approval still require review. [Range and compatibility logic](lib/cemetery-check.ts) · [Slider controls](components/designer/navigation/DimensionRangeCard.tsx) · [Status](components/designer/navigation/CemeteryStatus.tsx)
+- **Plot review.** The dialog opens rules and consultation in separate tabs. **Check my plot** passes the product, dimensions and available cemetery and variant details to the [contact form](app/contact/ContactForm.tsx) for editing before submission.
+- **Verification.** All eight [cemetery unit tests](tests/unit/cemetery-check.test.ts) passed. Isolated Chromium checks at 320 and 1280 px covered search, variant changes, resizing, Escape and removal. ESLint and source-only TypeScript checks passed. Full `pnpm type-check` remains blocked by stale generated Next.js route types. The complete 3D flow and production deployment remain unverified.
 
 ## Current Status (2026-12-11) — Studio Render Cleanup and Homepage Updates
 

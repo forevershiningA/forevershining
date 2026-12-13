@@ -84,6 +84,7 @@ export type SavedInscription = {
 export type DesignerSnapshot = {
   version: number;
   sourceDesignId?: string | null;
+  cemeterySelection?: import('./cemetery-check').Selection | null;
   productId: string | null;
   shapeUrl: string | null;
   borderName: string | null;

@@ -876,11 +876,11 @@ export default function ThreeScene() {
               {/* Left Arrow */}
               <button
                 onClick={rotateLeft}
-                className="absolute top-[45%] left-3 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-white/20 hover:shadow-xl hover:shadow-[#cfac6c]/50 md:top-1/2 md:left-8 md:flex md:h-12 md:w-12"
+                className="day:border-[#d8cfc2] day:bg-[#fbf9f5]/95 day:shadow-[#49392b]/12 day:hover:bg-white absolute top-[45%] left-3 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-white/20 hover:shadow-xl hover:shadow-[#cfac6c]/50 md:top-1/2 md:left-8 md:flex md:h-12 md:w-12"
                 aria-label="Rotate left"
               >
                 <svg
-                  className="h-5 w-5 text-white md:h-6 md:w-6"
+                  className="day:text-[#2a2118] h-5 w-5 text-white md:h-6 md:w-6"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -897,11 +897,11 @@ export default function ThreeScene() {
               {/* Right Arrow */}
               <button
                 onClick={rotateRight}
-                className="absolute top-[45%] right-3 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-white/20 hover:shadow-xl hover:shadow-[#cfac6c]/50 md:top-1/2 md:right-8 md:flex md:h-12 md:w-12"
+                className="day:border-[#d8cfc2] day:bg-[#fbf9f5]/95 day:shadow-[#49392b]/12 day:hover:bg-white absolute top-[45%] right-3 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-white/20 hover:shadow-xl hover:shadow-[#cfac6c]/50 md:top-1/2 md:right-8 md:flex md:h-12 md:w-12"
                 aria-label="Rotate right"
               >
                 <svg
-                  className="h-5 w-5 text-white md:h-6 md:w-6"
+                  className="day:text-[#2a2118] h-5 w-5 text-white md:h-6 md:w-6"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"

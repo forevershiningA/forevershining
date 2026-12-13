@@ -2,6 +2,7 @@ import DesignerRangeInput from '#/components/designer/ui/DesignerRangeInput';
 import React, { useId } from 'react';
 
 interface DimensionRangeCardProps {
+  cemeteryBounds?: { min: number; max: number } | null;
   label: string;
   valueMm: number;
   minMm: number;
@@ -31,6 +32,7 @@ interface DimensionRangeCardProps {
 }
 
 export function DimensionRangeCard({
+  cemeteryBounds,
   label,
   valueMm,
   minMm,
@@ -59,9 +61,47 @@ export function DimensionRangeCard({
   showInvalidState = true,
 }: DimensionRangeCardProps) {
   const inputId = useId();
+  const [draft, setDraft] = React.useState<string>();
+  if (cemeteryBounds === null) {
+    return (
+      <div className={cardClass}>
+        {label} · No compatible size for this product.
+      </div>
+    );
+  }
+  // Keep the full millimetre precision of the published ceiling, even in inches.
+  if (cemeteryBounds) {
+    minMm = cemeteryBounds.min;
+    maxMm = cemeteryBounds.max;
+    step = lengthUnit === 'in' ? 0.01 : 1;
+    numberStep = step;
+    numberMin = numberMax = undefined;
+    numberValueToMm = displayLengthToMm;
+    displayLength =
+      lengthUnit === 'in' ? (mm) => Number((mm / 25.4).toFixed(2)) : Math.round;
+    numberValue = displayLength;
+  }
   const displayValue = numberValue(valueMm);
   const displayMin = displayLength(minMm);
   const displayMax = displayLength(maxMm);
+  if (cemeteryBounds && minMm === maxMm) {
+    return (
+      <div className={cardClass}>
+        <div className={headerClass}>
+          <span className={labelClass}>{label}</span>
+          <span>
+            {displayMin} {lengthUnit} · Fixed size
+          </span>
+        </div>
+        {valueMm !== minMm && (
+          <p className="text-xs">
+            Current: {displayValue} {lengthUnit}. Apply the size in Cemetery
+            requirements.
+          </p>
+        )}
+      </div>
+    );
+  }
   const isOutOfBounds = valueMm < minMm || valueMm > maxMm;
   const numberInputClass = `${numberInputBaseClass} ${
     isOutOfBounds && showInvalidState
@@ -105,17 +145,31 @@ export function DimensionRangeCard({
             min={numberMin ?? displayMin}
             max={numberMax ?? displayMax}
             step={numberStep}
-            value={displayValue}
-            onChange={(event) =>
-              setValueMm(numberValueToMm(Number(event.target.value)))
-            }
+            value={cemeteryBounds ? (draft ?? displayValue) : displayValue}
+            onChange={(event) => {
+              if (cemeteryBounds) setDraft(event.target.value);
+              else setValueMm(numberValueToMm(Number(event.target.value)));
+            }}
+            onKeyDown={(event) => {
+              if (cemeteryBounds && event.key === 'Enter')
+                event.currentTarget.blur();
+            }}
             onBlur={
-              clampOnBlur
-                ? (event) =>
-                    setValueMm(
-                      clampValue(numberValueToMm(Number(event.target.value))),
-                    )
-                : undefined
+              cemeteryBounds
+                ? (event) => {
+                    if (draft !== undefined && event.target.value !== '') {
+                      setValueMm(
+                        clampValue(numberValueToMm(Number(event.target.value))),
+                      );
+                    }
+                    setDraft(undefined);
+                  }
+                : clampOnBlur
+                  ? (event) =>
+                      setValueMm(
+                        clampValue(numberValueToMm(Number(event.target.value))),
+                      )
+                  : undefined
             }
             disabled={disabled}
             className={numberInputClass}
@@ -141,7 +195,7 @@ export function DimensionRangeCard({
               />
             </svg>
           </button>
-          <span className="font-sans text-xs font-semibold text-white/60 day:text-[#6a6156]">
+          <span className="day:text-[#6a6156] font-sans text-xs font-semibold text-white/60">
             {lengthUnit}
           </span>
         </div>
@@ -154,7 +208,11 @@ export function DimensionRangeCard({
           step={step}
           value={displayValue}
           onChange={(event) =>
-            setValueMm(displayLengthToMm(Number(event.target.value)))
+            setValueMm(
+              cemeteryBounds
+                ? clampValue(displayLengthToMm(Number(event.target.value)))
+                : displayLengthToMm(Number(event.target.value)),
+            )
           }
           disabled={disabled}
           {...compactSizeRangeProps}

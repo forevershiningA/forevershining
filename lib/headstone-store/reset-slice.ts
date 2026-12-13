@@ -56,6 +56,7 @@ export const createResetSlice: StateCreator<
           baseLidFinish: 'black',
           currentProjectId: null,
           sourceDesignId: null,
+          cemeterySelection: null,
           currentProjectTitle: null,
           ...defaultVisibility,
         }),

@@ -26,6 +26,7 @@ export function captureDesignSnapshot(): DesignerSnapshot {
 
   return {
     version: SNAPSHOT_VERSION,
+    cemeterySelection: state.cemeterySelection ?? null,
     sourceDesignId: state.sourceDesignId,
     productId: state.productId ?? null,
     shapeUrl: state.shapeUrl ?? null,
@@ -87,6 +88,7 @@ export async function applyDesignSnapshot(snapshot: Partial<DesignerSnapshot>) {
   const hydratedInscriptions = hydrateInscriptions(snapshot.inscriptions ?? []);
 
   useHeadstoneStore.setState({
+    cemeterySelection: snapshot.cemeterySelection ?? null,
     sourceDesignId: snapshot.sourceDesignId ?? null,
     shapeUrl: snapshot.shapeUrl ?? null,
     borderName: snapshot.borderName ?? null,

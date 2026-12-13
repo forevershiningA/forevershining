@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { cemeteries } from '#/lib/cemetery-check';
+import { useEffect, useState } from 'react';
 import { CheckCircleIcon, PaperAirplaneIcon } from '@heroicons/react/24/outline';
 
 const MEMORIAL_TYPES = [
@@ -26,6 +27,28 @@ export default function ContactForm() {
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (window.location.hash !== '#cemetery-review') return;
+    const product = params.get('product');
+    const cemetery = cemeteries.find(c => c.id === params.get('cemetery'));
+    const size = cemetery?.sizes.find(s => s.presetId === params.get('preset'));
+    const values = ['width', 'height', 'depth'].map(key => params.get(key));
+    if (!values.slice(0, 2).every(v => v && /^\d{1,5}$/.test(v))) return;
+    const dimensions = values.filter(v => v && /^\d{1,5}$/.test(v)).join(' × ');
+    setFormData(previous => ({
+      ...previous,
+      memorialType: MEMORIAL_TYPES[product === '124' ? 0 : product === '5' ? 1 : product === '34' ? 2 : 7],
+      cemetery: previous.cemetery || (cemetery ? cemetery.name + ', ' + cemetery.location : ''),
+      message: previous.message || [
+        'Please check the requirements for my plot.',
+        size?.label,
+        'Current dimensions: ' + dimensions + ' mm',
+        'Plot / section: ',
+      ].filter(Boolean).join('\n'),
+    }));
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,

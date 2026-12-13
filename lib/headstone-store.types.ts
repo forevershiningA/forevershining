@@ -275,6 +275,7 @@ export type HeadstoneState = {
   updateImageSizeVariant: (id: string, sizeVariant: number) => void;
   updateImageRotation: (id: string, rotationZ: number) => void;
 
+  cemeterySelection?: import('./cemetery-check').Selection | null;
   productId: string | null;
   productConfigurationReadyId: string | null;
   productConfigurationFailedId: string | null;
