@@ -142,6 +142,17 @@ export default function MemorialPublicHeader({
               Gallery
             </Link>
             <Link
+              href="/memorials/cemetery-requirements"
+              aria-current={activeType === 'guide' ? 'page' : undefined}
+              className={`rounded-sm px-3 py-2 text-sm transition-colors ${
+                activeType === 'guide'
+                  ? 'day:bg-neutral-100 day:text-[#6f511c] bg-white/10 font-semibold text-[#cfac6c]'
+                  : 'day:hover:bg-neutral-100 hover:bg-white/10'
+              }`}
+            >
+              Cemeteries
+            </Link>
+            <Link
               href="/contact"
               aria-current={activeType === 'contact' ? 'page' : undefined}
               className={`rounded-sm px-3 py-2 text-sm transition-colors ${

@@ -42,6 +42,16 @@ export async function middleware(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
+  // Resolve the country before the App Router can render an empty redirect page.
+  if (pathname === '/memorials/cemetery-requirements') {
+    const saved = request.cookies.get('guide-country')?.value;
+    const country = saved === 'canada' || saved === 'australia' ? saved : 'usa';
+    const destination = request.nextUrl.clone();
+    destination.pathname = pathname + '/' + country;
+    const redirect = NextResponse.redirect(destination);
+    redirect.headers.set('Cache-Control', 'private, no-store');
+    return redirect;
+  }
   if (isHiddenDesignPath(pathname)) {
     return new NextResponse(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
   }

@@ -90,7 +90,8 @@ export default function CemeteryList({
               Cemetery Requirements<span className="sr-only"> in {title}</span>
             </h1>
             <p className="day:text-[#544c42] mt-2 text-[#ddd6ca] sm:text-lg">
-              Find memorial sizes and rules for your cemetery.
+              Check what your cemetery allows, choose a memorial that meets its
+              requirements, and personalize it in our 3D designer.
             </p>
             <nav
               aria-label="Countries"

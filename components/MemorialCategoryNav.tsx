@@ -11,6 +11,7 @@ export const MEMORIAL_LINKS = [
   { label: 'Urns', href: '/memorials/urns' },
   { label: 'Pet Memorials', href: '/memorials/pet-memorials' },
   { label: 'Gallery', href: '/memorials/gallery' },
+  { label: 'Cemeteries', href: '/memorials/cemetery-requirements' },
   { label: 'Contact', href: '/contact' },
   { label: 'My Account', href: '/my-account' },
 ] as const;
@@ -33,6 +34,8 @@ export default function MemorialCategoryNav({
             href={link.href}
             aria-current={
               pathname === link.href ||
+              (link.href === '/memorials/cemetery-requirements' &&
+                pathname?.startsWith(link.href + '/')) ||
               (link.href === '/my-account' && pathname?.startsWith('/my-account'))
                 ? 'page'
                 : undefined
