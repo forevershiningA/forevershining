@@ -54,7 +54,7 @@ export default function MemorialFlagshipCard({
         )}
       </Link>
       {priceDetails && (
-        <div className="pointer-events-none absolute inset-x-8 top-9 flex justify-center">
+        <div className="pointer-events-none absolute inset-x-6 top-3 flex justify-center sm:top-6">
           {priceDetails}
         </div>
       )}

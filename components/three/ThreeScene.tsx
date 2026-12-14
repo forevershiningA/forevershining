@@ -808,14 +808,9 @@ export default function ThreeScene() {
                 stencil: false,
                 depth: true,
               }}
-              onCreated={({ gl, scene }) => {
+              onCreated={({ gl }) => {
                 glRef.current = gl;
                 gl.localClippingEnabled = true;
-
-                // Set environment map intensity for the entire scene
-                if (scene.environment) {
-                  scene.environmentIntensity = 0.4;
-                }
 
                 // Handle WebGL context loss
                 contextLostHandler.current = (event: Event) => {

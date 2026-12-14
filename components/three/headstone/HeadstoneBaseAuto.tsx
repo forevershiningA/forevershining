@@ -11,6 +11,7 @@ import React, {
 } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
+import { useStudioGranite } from '../useStudioGranite';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { useHeadstoneStore, Line } from '#/lib/headstone-store';
 import HeadstoneInscription from './HeadstoneInscription';
@@ -600,7 +601,7 @@ const HeadstoneBaseAuto = forwardRef<THREE.Mesh, HeadstoneBaseAutoProps>(
       setBaseSwapping(baseSwapping);
     }, [baseSwapping, setBaseSwapping]);
 
-    const baseTexture = useTexture(visibleBaseTex);
+    const baseTexture = useStudioGranite(visibleBaseTex, useTexture(visibleBaseTex));
     const isStainlessSteelBase = requestedBaseTex.includes('ss-swatch');
     const stainlessBaseFinish: 'brushed' | 'polished' =
       requestedBaseTex.includes('high-polished-ss-swatch')

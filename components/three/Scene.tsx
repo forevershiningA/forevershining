@@ -8,6 +8,7 @@ import {
 } from '#/lib/studio-preview-attachments';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import HeadstoneAssembly from './headstone/HeadstoneAssembly';
+import StudioLighting from './StudioLighting';
 import SunRays from './SunRays';
 import AtmosphericSky from './AtmosphericSky';
 import { useHeadstoneStore } from '#/lib/headstone-store';
@@ -414,11 +415,11 @@ function OutbackTreeline() {
 // The cyclorama itself is rendered in the transparent canvas container so it
 // stays crisp behind the model. This mesh contributes only the live contact
 // shadow, letting the real studio floor texture remain visible underneath.
-function StudioScenery() {
+function StudioScenery({ scale }: { scale: number }) {
   return (
     <ContactShadows
       position={[0, 0.002, 0]}
-      scale={14}
+      scale={scale}
       blur={2.4}
       opacity={0.52}
       far={1.5}
@@ -953,7 +954,9 @@ export default function Scene({
         </group>
       </group>
 
-      {isStudio && <StudioScenery />}
+      {isStudio && (
+        <StudioScenery scale={isFullMonument || is2DMode ? 14 : Math.max(4, contactWidth * 2, contactDepth * 3)} />
+      )}
 
       {/* Sparkles / clouds / sky gradient — toggle visibility directly on the group */}
       <group visible={!is2DMode && !noScenery} onClick={handleSceneryClick}>
@@ -980,41 +983,45 @@ export default function Scene({
       </group>
       
       {/* --- LIGHTING — tinted per scenery variant --- */}
-      <ambientLight intensity={cfg.ambientIntensity} color={cfg.ambientColor} />
-      <hemisphereLight args={[cfg.hemiSky, cfg.hemiGround]} intensity={cfg.hemiIntensity} />
-      <spotLight 
-        color={cfg.sunColor}
-        intensity={cfg.sunIntensity}
-        angle={0.6}
-        penumbra={1}
-        position={[-10, 12, 12]}
-        castShadow
-        shadow-bias={-0.0001}
-        shadow-mapSize={isMobileViewport ? [512, 512] : [1024, 1024]}
-      />
-      {isMobileViewport && (
-        <directionalLight
-          color="#e8f1ff"
-          intensity={0.7}
-          position={[4, 5, 8]}
-        />
-      )}
-      {/* Rim light (Back Right) - Separates stone from background */}
-      {!isMobileViewport && (
-        <spotLight
-          color={cfg.rimColor}
-          intensity={cfg.rimIntensity}
-          position={[5, 5, -5]}
-          distance={30}
-        />
-      )}
+      {isStudio && !is2DMode ? <StudioLighting /> : (
+        <>
+          <ambientLight intensity={cfg.ambientIntensity} color={cfg.ambientColor} />
+          <hemisphereLight args={[cfg.hemiSky, cfg.hemiGround]} intensity={cfg.hemiIntensity} />
+          <spotLight
+            color={cfg.sunColor}
+            intensity={cfg.sunIntensity}
+            angle={0.6}
+            penumbra={1}
+            position={[-10, 12, 12]}
+            castShadow
+            shadow-bias={-0.0001}
+            shadow-mapSize={isMobileViewport ? [512, 512] : [1024, 1024]}
+          />
+          {isMobileViewport && (
+            <directionalLight
+              color="#e8f1ff"
+              intensity={0.7}
+              position={[4, 5, 8]}
+            />
+          )}
+          {/* Rim light (Back Right) - Separates stone from background */}
+          {!isMobileViewport && (
+            <spotLight
+              color={cfg.rimColor}
+              intensity={cfg.rimIntensity}
+              position={[5, 5, -5]}
+              distance={30}
+            />
+          )}
 
-      <Environment
-        files="/hdri/spring.hdr"
-        background={false}
-        resolution={isMobileViewport ? 128 : 512}
-        environmentIntensity={0.5}
-      />
+          <Environment
+            files="/hdri/spring.hdr"
+            background={false}
+            resolution={isMobileViewport ? 128 : 512}
+            environmentIntensity={0.5}
+          />
+        </>
+      )}
 
       <OrbitControls
         makeDefault

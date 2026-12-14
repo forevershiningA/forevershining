@@ -22,6 +22,7 @@ import {
   type StainlessFinish,
 } from '#/lib/stainless-texture';
 import { POLISHED_GRANITE_TINT } from '#/lib/granite-material';
+import { useStudioGranite } from '../useStudioGranite';
 import { applyPlanarCapProjection } from '#/lib/planar-cap-projection';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
 
@@ -673,7 +674,8 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
     });
 
     // 2. Clone Textures (FIX: Enable Mipmaps and correct Filtering)
-    const activeFace = blobFaceTexture ?? textures.face;
+    const activeFace = useStudioGranite(safeFaceTexture, blobFaceTexture ?? textures.face);
+    const activeSide = useStudioGranite(safeSideTexture, textures.side ?? textures.face);
     const [
       clonedFaceMap,
       clonedSideMap,
@@ -683,22 +685,12 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       backDetailMap,
     ] = useMemo(() => {
       const f = activeFace.clone();
-      const s =
-        'side' in textures
-          ? (
-              textures as { face: THREE.Texture; side: THREE.Texture }
-            ).side.clone()
-          : null;
+      const s = hasSideTexture ? activeSide.clone() : null;
       // The back is a cap (width × height), not part of the side perimeter.
       // It needs independent repeat values from the continuous side strip.
       const b = s?.clone() ?? null;
       const fd = activeFace.clone();
-      const sd =
-        'side' in textures
-          ? (
-              textures as { face: THREE.Texture; side: THREE.Texture }
-            ).side.clone()
-          : null;
+      const sd = hasSideTexture ? activeSide.clone() : null;
       const bd = sd?.clone() ?? null;
 
       [f, s, b, fd, sd, bd].forEach((t) => {
@@ -723,7 +715,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       });
 
       return [f, s, b, fd, sd, bd] as const;
-    }, [activeFace, 'side' in textures ? textures.side : null]);
+    }, [activeFace, activeSide, hasSideTexture]);
 
     // 2a. Dispose cloned textures on cleanup
     React.useEffect(() => {

@@ -1,4 +1,5 @@
 import { useHeadstoneStore } from '#/lib/headstone-store';
+import { extraLaserTemplates, fitLaserTemplate } from './laser-template-layouts';
 import type { HeadstoneState, Line } from '#/lib/headstone-store.types';
 import {
   getDefaultInscriptionFont,
@@ -44,7 +45,7 @@ const plaquePreviewPrefixes = {
 } as const;
 type PlaquePreviewPrefix = (typeof plaquePreviewPrefixes)[keyof typeof plaquePreviewPrefixes];
 
-type DesignTemplate = {
+export type DesignTemplate = {
   id: string;
   name: string;
   lines: Placement[];
@@ -1030,19 +1031,27 @@ function getPlaqueTemplates(productId?: string | null): DesignTemplate[] {
   });
 }
 
+const gildedTemplates: DesignTemplate[] = extraLaserTemplates.map(template => ({
+  ...template,
+  detail: template.id === 'eternal-roses' ? 'A pair of gilded roses' : template.detail,
+  lettering: { font: 'Garamond', ...template.lettering, color: '#d8b058' },
+  artwork: template.artwork?.map(item => ({ ...item, color: '#d8b058' })),
+}));
+
 export function getDesignTemplates(
   isPlaque: boolean,
   supportsPhotos: boolean,
   productId?: string | null,
+  shapeUrl?: string | null,
 ) {
   const laserPreviewPrefix = laserPreviewPrefixes[productId as keyof typeof laserPreviewPrefixes];
   const templates =
     productId === '4'
-      ? laserHeadstoneTemplates
+      ? [...laserHeadstoneTemplates, ...extraLaserTemplates].map(template => fitLaserTemplate(template, shapeUrl))
       : laserPreviewPrefix
         ? getLaserTemplates(laserPreviewPrefix)
     : productId === '124'
-      ? traditionalHeadstoneTemplates
+      ? [...traditionalHeadstoneTemplates, ...gildedTemplates].map(template => fitLaserTemplate(template, shapeUrl))
       : productId === '101'
         ? getTraditionalMonumentTemplates()
       : productId === STAINLESS_LIGHT_TRANSMITTING_PRODUCT_ID ||
@@ -1058,7 +1067,7 @@ export function getDesignTemplates(
   if (supportsPhotos) return templates;
 
   return templates
-    .filter(({ id }) => id !== 'photo-plaque')
+    .filter(({ id }) => !['photo-plaque','photo-tribute','portrait-doves','angel'].includes(id))
     .map((template) => ({
       ...template,
       photos: [],
@@ -1091,6 +1100,7 @@ export function getAvailableTemplatePhotoSlots(
   lines: Line[],
   catalog: HeadstoneState['catalog'],
   images: HeadstoneState['selectedImages'],
+  shapeUrl?: string | null,
 ) {
   if (!catalog?.product.additions?.some(({ type }) => type === 'image'))
     return [];
@@ -1102,6 +1112,7 @@ export function getAvailableTemplatePhotoSlots(
     catalog.product.type === 'plaque',
     true,
     catalog.product.id,
+    shapeUrl,
   ).find((item) => item.id === id);
   return (template?.photos ?? [])
     .map((point, index) => ({ point, index }))
@@ -1149,7 +1160,7 @@ export function applyDesignerTemplate(template: DesignTemplate) {
         traditionalHeadstoneTemplates.find(
           ({ id }) => id === templateLine(line.id)?.templateId,
         )?.sampleText?.[field],
-        laserHeadstoneTemplates.find(
+        [...laserHeadstoneTemplates, ...extraLaserTemplates].find(
           ({ id }) => id === templateLine(line.id)?.templateId,
         )?.sampleText?.[field],
         bronzePlaqueTemplates.find(

@@ -26,7 +26,7 @@ export default async function HomeSplash() {
         key={id}
         href={featuredHeadstoneShapeHref(studioProductId, id)}
         name={label}
-        src={`/visuals/home-headstone-shapes/${studioRender}`}
+        src={`/visuals/home-carousel/${studioRender}`}
         description={studioDescription}
         title={`Personalize ${label.replace('-Shaped', '-shaped')}`}
         actionVariant="outline"
@@ -44,7 +44,7 @@ export default async function HomeSplash() {
       href={getDesignerProductStepHref('select-shape', '5')}
       name="Bronze Plaque"
       description="Cast bronze plaques with polished natural bronze details, custom-coloured backgrounds and a protective lacquer finish."
-      src="/visuals/home-bronze-plaque.webp"
+      src="/visuals/home-carousel/bronze-plaque.webp"
       title="Design a Bronze Plaque"
       priceDetails={priceDetails('5')}
       actionVariant="outline"
@@ -59,7 +59,7 @@ export default async function HomeSplash() {
       href={getDesignerProductStepHref('select-shape', '34')}
       name="Traditional Engraved Plaque"
       description="Traditionally engraved plaques in a range of durable natural stones and colours, with a finish made to last."
-      src="/visuals/home-traditional-engraved-plaque.webp"
+      src="/visuals/home-carousel/engraved-plaque.webp"
       title="Design a Traditionally Engraved Plaque"
       priceDetails={priceDetails('34')}
       actionVariant="outline"
@@ -74,7 +74,7 @@ export default async function HomeSplash() {
       href={getDesignerProductStepHref('select-shape', '30')}
       name="Laser-Etched Black Granite Plaque"
       description="Precise laser engraving of intricate images, motifs, logos and photographs on granite surfaces."
-      src="/visuals/home-laser-etched-black-granite-plaque.webp"
+      src="/visuals/home-carousel/laser-plaque.webp"
       title="Personalize a Laser-etched Granite Plaque"
       priceDetails={priceDetails('30')}
       actionVariant="outline"
@@ -89,7 +89,7 @@ export default async function HomeSplash() {
       href={getDesignerProductStepHref('select-shape', '32')}
       name="Full-color Plaque"
       description="Full-colour porcelain plaques with kiln-fired designs, combining vibrant colours, durability and long-lasting quality."
-      src="/visuals/home-full-color-plaque-ocean.webp"
+      src="/visuals/home-carousel/colour-plaque.webp"
       title="Create a Full-colour Plaque"
       priceDetails={priceDetails('32')}
       actionVariant="outline"
@@ -102,7 +102,7 @@ export default async function HomeSplash() {
       href={getDesignerProductStepHref('select-shape', '2350')}
       name="Stainless Steel Inlaid Urn"
       description="Personalized stainless steel urns with full-colour porcelain inlays featuring intricate images, motifs and photographs."
-      src="/visuals/home-stainless-steel-urn-ocean-inscribed.webp"
+      src="/visuals/home-carousel/heart-urn.webp"
       title="Personalize a Stainless Steel Urn"
       priceDetails={priceDetails('2350')}
       actionVariant="outline"

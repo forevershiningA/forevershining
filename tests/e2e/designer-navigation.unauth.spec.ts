@@ -105,7 +105,7 @@ test('selected image editor keeps sizing, actions and image selection together',
 test('mobile motif editor groups size and rotation above the actions and motif list', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/traditional-engraved-headstone/select-template', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'One Person', exact: true }).click();
+  await page.getByRole('button', { name: 'Use template: One Person', exact: true }).click();
   await expect(page).toHaveURL(/\/design-menu$/, { timeout: 15_000 });
   await page.getByRole('button', { name: 'Open navigation' }).click();
   const design = page.getByRole('button', { name: /^\d+ Design$/ });

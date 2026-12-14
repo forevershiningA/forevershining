@@ -30,12 +30,12 @@ export default function HomeMemorialCarousel({ slides }: { slides: ReactElement[
         ))}
       </div>
       {total > 1 && (
-        <div className="pointer-events-none absolute inset-x-5 top-5 z-10 flex aspect-[4/3] items-center justify-between px-2">
+        <div className="pointer-events-none absolute inset-x-5 top-5 z-10 flex aspect-[4/3] items-center justify-between">
           <button
             type="button"
             onClick={() => setActive((index) => (index + total - 1) % total)}
             aria-label="Previous memorial"
-            className={controlClass}
+            className={controlClass + ' -translate-x-3'}
           >
             <ChevronLeftIcon className="size-5" aria-hidden="true" />
           </button>
@@ -43,13 +43,13 @@ export default function HomeMemorialCarousel({ slides }: { slides: ReactElement[
             type="button"
             onClick={() => setActive((index) => (index + 1) % total)}
             aria-label="Next memorial"
-            className={controlClass}
+            className={controlClass + ' translate-x-3'}
           >
             <ChevronRightIcon className="size-5" aria-hidden="true" />
           </button>
           <span
             role="status"
-            className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#171410] px-2.5 py-1 text-xs font-medium text-white tabular-nums"
+            className="absolute right-2 bottom-1 rounded-full bg-[#171410] px-2.5 py-1 text-xs font-medium text-white tabular-nums"
           >
             <span className="sr-only">Style {active + 1} of {total}</span>
             <span aria-hidden="true">{active + 1} / {total}</span>

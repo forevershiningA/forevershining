@@ -182,6 +182,18 @@
 
 ---
 
+## Current Status (2026-12-14) — Select Template Galleries and 3D Studio
+
+- **Next step.** The project owner will run `pnpm build` before the next batch. The production build is still pending. Resolve any build errors before extending the catalog.
+- **Shared gallery.** In [Select Template](components/designer/TemplateSelectionGallery.tsx), clicking anywhere on a card applies the layout and opens the configurator directly. Keep this single-click flow without a preview modal. **Start from scratch** replaces the blank card and asks for inline confirmation when the design contains work. Changing templates within an existing design retains edited inscription text. The gallery also links to the relevant category under `/designs/`.
+- **Completed products.** Laser Etched Black Granite Headstone (`4`) and Traditional Engraved Headstone (`124`) each have 12 layouts and 60 [studio thumbnails](public/images/template-previews/studio/). Filters cover one person, two people, photos, floral motifs and faith. The traditional collection uses gold and silver lettering. Sample portraits appear only in thumbnails. The configurator provides empty photo slots for the customer's own images.
+- **Shape handling.** [Layout fitting](lib/laser-template-layouts.ts) and [template application](lib/designer-templates.ts) share placement data for inscriptions, motifs and photo slots. Serpentine, Heart, Butterfly, Cross and Pentagon have dedicated renders. Other shapes use a labeled sample thumbnail and retain the selected shape in the configurator.
+- **Rendering.** The live configurator and [thumbnail renderer](components/designer/LaserTemplatePreview.tsx) share [studio lighting](components/three/StudioLighting.tsx) and [granite material handling](components/three/useStudioGranite.ts). The interactive capture scene is for development only. With the local dev server running, use `pnpm exec tsx scripts/capture-laser-gallery.ts` for laser renders. Set `TRADITIONAL=1` for traditional renders. A shape name such as `Cross` limits the run to one shape. Check framing and lettering after regeneration.
+- **Verification.** Inspected both sets of thumbnails. The three focused [Playwright scenarios](tests/e2e/designer-templates.unauth.spec.ts) passed, covering direct selection on mobile, photo placement, preservation of edited text and reset behavior. Focused TypeScript and ESLint checks passed. These checks cover a smaller scope than the production build.
+- **After the build.** Extend the gallery in batches to Laser Etched Mini Headstone, laser and traditional full monuments, both stainless steel headstones, plaques and finally urns. Match each product's geometry, material and photo support. Keep the existing shared gallery and test selection on desktop and mobile. Run a final production build after all batches.
+
+---
+
 ## Current Status (2026-12-14) — Select Size Cemetery Card and Product Switching
 
 - **Cemetery card.** [Select Size](components/designer/navigation/CemeterySizeReference.tsx) shows an optional cemetery below the dimension controls. Reference entries display published guidelines inline and explain that limits are not applied. For compatible presets, the card shows the selected size, whether the dimensions match and any available resize or undo action. Removing the cemetery keeps the current dimensions. **View requirements** opens the guide at the selected cemetery and variant. **Check my plot** passes the product, current dimensions and selection to the contact form.
