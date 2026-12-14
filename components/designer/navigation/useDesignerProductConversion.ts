@@ -35,13 +35,17 @@ export function useDesignerProductConversion({
 
   const close = () => setIsOpen(false);
 
-  const selectProduct = (selectedProductId: string) => {
+  const selectProduct = (
+    selectedProductId: string,
+    params?: URLSearchParams,
+  ) => {
     if (!selectedProductId) return;
     setIsOpen(false);
     const currentStep = isDesignerStepSlug(designerStepSlug)
       ? designerStepSlug
       : 'design-menu';
-    router.replace(getDesignerProductStepHref(currentStep, selectedProductId));
+    const href = getDesignerProductStepHref(currentStep, selectedProductId);
+    router.replace(params ? href + '?' + params.toString() : href);
   };
 
   return {

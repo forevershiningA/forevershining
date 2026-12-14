@@ -1,69 +1,325 @@
 'use client';
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import DefaultCemeteryButton from '#/components/DefaultCemeteryButton';
-import type { cemeteryRegions } from '#/lib/cemetery-requirements';
+import { matchesCemeteryQuery } from '#/lib/cemetery-check';
+import {
+  cemeteryRegions,
+  cemeteryRequirementsPath,
+  cemeteryReviewPath,
+} from '#/lib/cemetery-requirements';
 import CemeteryProducts from './CemeteryProducts';
 
+type Region = (typeof cemeteryRegions)[number];
+type Entry = Region['cemeteries'][number];
 const linkClass =
   'day:text-[#74551d] font-medium text-[#ecd39b] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4';
+const presets = (entry: Entry) =>
+  entry.sizes.filter((s) => s.dimensions && s.presetId).length;
 
 export default function CemeteryList({
-  cemeteries,
+  region,
+  title,
 }: {
-  cemeteries: (typeof cemeteryRegions)[number]['cemeteries'];
+  region: Region;
+  title: string;
 }) {
   const [query, setQuery] = useState('');
-  const words = query.toLowerCase().split(/[\s,]+/);
-  const matches = cemeteries.filter(({ name, location }) => {
-    const text = (name + ' ' + location).toLowerCase();
-    return words.every((word) => text.includes(word));
-  });
+  const [onlySizes, setOnlySizes] = useState(false);
+  const [active, setActive] = useState('');
+  const term = query.trim();
+  const match = (entry: Entry) =>
+    (!onlySizes || presets(entry) > 0) &&
+    matchesCemeteryQuery(term, entry.name, entry.location);
+  const entries = region.cemeteries.filter(match);
+  const other = term
+    ? cemeteryRegions
+        .filter((r) => r.id !== region.id)
+        .flatMap((r) =>
+          r.cemeteries.filter(match).map((entry) => ({ entry, country: r })),
+        )
+    : [];
+  const checkHref =
+    term && !entries.length && !other.length
+      ? '/contact?cemeteryName=' + encodeURIComponent(term) + '#cemetery-review'
+      : cemeteryReviewPath;
+  useEffect(() => {
+    try {
+      document.cookie =
+        'guide-country=' +
+        region.id +
+        '; Path=/memorials/cemetery-requirements; Max-Age=15552000; SameSite=Lax';
+    } catch {
+      // Country navigation also works when cookies are disabled.
+    }
+    const sync = () => {
+      const id = window.location.hash.slice(1);
+      if (!region.cemeteries.some((c) => c.id === id)) return;
+      setQuery('');
+      setOnlySizes(false);
+      setActive(id);
+      requestAnimationFrame(() =>
+        document.getElementById(id)?.scrollIntoView(),
+      );
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, [region]);
 
   return (
     <>
-      <div className="my-5 flex flex-wrap items-center gap-3">
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          aria-label="Search cemeteries"
-          placeholder="Search by cemetery, city, state or province"
-          className="day:bg-white day:border-[#d8cfc2] day:placeholder:text-neutral-600 w-full max-w-lg rounded-lg border border-white/25 bg-white/5 px-4 py-3 placeholder:text-neutral-400 focus-visible:outline-2 focus-visible:outline-[#ad8949]"
-        />
-        <span role="status" className="text-sm">
-          {matches.length === 0
-            ? 'No matching cemeteries'
-            : matches.length === 1
-              ? '1 cemetery'
-              : matches.length + ' cemeteries'}
-        </span>
-      </div>
-      <div className="grid gap-6">
-        {matches.map(
-          ({ id, name, location, sizes, details, source, sourceLabel }) => (
-            <article
-              id={id}
-              key={id}
-              className="day:border-[#e4ddd2] day:bg-white day:shadow-sm flex scroll-mt-8 flex-col rounded-sm border border-white/10 bg-[#171717] p-5 sm:p-6"
+      <section id={region.id} className="day:bg-[#eee9df] bg-[#171614]">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+          <div className="lg:w-[60%]">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-4 flex flex-wrap gap-2 text-xs sm:text-sm"
             >
-              <h3 className="font-serif text-xl">{name}</h3>
-              <p className="day:text-neutral-600 mt-1 text-sm text-neutral-400">
-                {location}
-              </p>
-              <CemeteryProducts cemeteryId={id} sizes={sizes} />
-              <p className="day:text-neutral-600 mb-4 text-sm leading-relaxed text-neutral-400">
-                {details}
-              </p>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                <a href={source} rel="nofollow" className={linkClass}>
-                  {sourceLabel}
-                </a>
-                <DefaultCemeteryButton cemeteryId={id} />
-              </div>
-            </article>
-          ),
+              <Link href="/" className={linkClass}>
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/memorials" className={linkClass}>
+                Memorials
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Cemetery Requirements</span>
+            </nav>
+            <h1 className="font-serif text-3xl tracking-tight sm:text-5xl">
+              Cemetery Requirements<span className="sr-only"> in {title}</span>
+            </h1>
+            <p className="day:text-[#544c42] mt-2 text-[#ddd6ca] sm:text-lg">
+              Find memorial sizes and rules for your cemetery.
+            </p>
+            <nav
+              aria-label="Countries"
+              className="mt-5 grid grid-cols-3 gap-2 sm:flex"
+            >
+              {cemeteryRegions.map(({ id, name }) => (
+                <Link
+                  key={id}
+                  href={cemeteryRequirementsPath + '/' + id}
+                  aria-current={region.id === id ? 'page' : undefined}
+                  className={
+                    'rounded-md border py-3 text-center text-sm font-medium sm:px-6 ' +
+                    (region.id === id
+                      ? 'day:border-[#74551d] day:bg-[#74551d] day:text-white border-[#ecd39b] bg-[#ecd39b] text-neutral-950'
+                      : 'day:border-[#b8ad9e] day:hover:bg-white border-white/35 hover:bg-white/10')
+                  }
+                >
+                  {id === 'usa' ? 'USA' : name}
+                </Link>
+              ))}
+            </nav>
+            <label className="relative mt-3 block max-w-xl">
+              <svg
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 left-4 size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="M15 15L22 22" />
+              </svg>
+              <input
+                id="cemetery-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search cemeteries"
+                placeholder={
+                  'Cemetery, city or ' +
+                  (region.id === 'canada' ? 'province' : 'state') +
+                  '…'
+                }
+                className="day:border-[#c9bead] day:bg-white day:placeholder:text-neutral-600 h-13 w-full rounded-lg border border-white/30 bg-neutral-900 pr-4 pl-12 shadow-sm placeholder:text-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2"
+              />
+            </label>
+          </div>
+        </div>
+      </section>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section aria-label="Cemetery results">
+          <div className="my-3 flex flex-wrap items-center justify-between gap-x-4 text-sm">
+            <p role="status">
+              {entries.length}{' '}
+              {entries.length === 1 ? 'cemetery' : 'cemeteries'} in{' '}
+              {region.id === 'usa' ? 'the United States' : region.name}
+              {other.length > 0 ? ' · ' + other.length + ' elsewhere' : ''}
+            </p>
+            <label className="flex min-h-11 cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                className="size-4 accent-[#886625]"
+                checked={onlySizes}
+                onChange={(e) => setOnlySizes(e.target.checked)}
+              />
+              Sizes available in designer
+            </label>
+          </div>
+          {entries.length === 0 && (
+            <div className="mb-4">
+              <p>No matches in {title} with these filters.</p>
+              <button
+                className={linkClass + ' min-h-11'}
+                onClick={() => {
+                  setQuery('');
+                  setOnlySizes(false);
+                }}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+          <div className="day:divide-[#e4ddd2] day:bg-white divide-y divide-white/15 rounded-lg bg-[#171717] shadow-sm">
+            {entries.map((entry) => {
+              const {
+                id,
+                name,
+                location,
+                sizes,
+                details,
+                source,
+                sourceLabel,
+              } = entry;
+              const count = presets(entry);
+              const open = active === id;
+              return (
+                <article key={id} id={id} className="scroll-mt-4">
+                  <h2>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={id + '-panel'}
+                      onClick={(e) => {
+                        setActive(open ? '' : id);
+                        const url = new URL(window.location.href);
+                        if (url.hash !== '#' + id || open)
+                          url.searchParams.delete('size');
+                        url.hash = open ? '' : id;
+                        window.history.replaceState(null, '', url);
+                        if (!open) {
+                          const button = e.currentTarget;
+                          requestAnimationFrame(() =>
+                            button.scrollIntoView({ block: 'nearest' }),
+                          );
+                        }
+                      }}
+                      className="day:hover:bg-[#fbf9f5] grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-4 text-left hover:bg-white/5 focus-visible:outline-2 sm:grid-cols-[1fr_auto_auto] sm:gap-x-8 sm:px-6"
+                    >
+                      <span>
+                        <span className="block font-serif text-xl sm:text-2xl">
+                          {name}
+                        </span>
+                        <span className="day:text-neutral-600 mt-1 block text-sm text-neutral-400">
+                          {location}
+                        </span>
+                      </span>
+                      <span
+                        className={
+                          'col-start-1 row-start-2 text-sm sm:col-start-2 sm:row-start-1 ' +
+                          (count
+                            ? 'day:text-[#74551d] font-medium text-[#ecd39b]'
+                            : 'day:text-neutral-600 text-neutral-400')
+                        }
+                      >
+                        {count
+                          ? count +
+                            (count === 1 ? ' size' : ' sizes') +
+                            ' in designer'
+                          : 'Published guidelines'}
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        className={
+                          'col-start-2 row-span-2 row-start-1 size-5 sm:col-start-3 sm:row-span-1 ' +
+                          (open ? 'rotate-180' : '')
+                        }
+                      >
+                        <path d="m4 7 6 6 6-6" />
+                      </svg>
+                    </button>
+                  </h2>
+                  <div
+                    id={id + '-panel'}
+                    hidden={!open}
+                    className="px-4 pb-5 sm:px-6"
+                  >
+                    <div className="day:bg-[#f7f4ee] flex flex-wrap items-center justify-between gap-3 rounded-md bg-white/5 p-4">
+                      <p className="max-w-3xl text-sm leading-relaxed">
+                        {details}
+                      </p>
+                      <DefaultCemeteryButton cemeteryId={id} />
+                    </div>
+                    <CemeteryProducts cemeteryId={id} sizes={sizes} />
+                    <a
+                      href={source}
+                      rel="nofollow noopener noreferrer"
+                      target="_blank"
+                      className={linkClass + ' inline-block py-2 text-sm'}
+                    >
+                      {sourceLabel} ↗
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          {other.length > 0 && (
+            <section className="mt-6">
+              <h2 className="font-serif text-2xl">
+                Matches in other countries
+              </h2>
+              {other.map(({ entry, country }) => (
+                <Link
+                  key={entry.id}
+                  href={
+                    cemeteryRequirementsPath + '/' + country.id + '#' + entry.id
+                  }
+                  className={linkClass + ' block py-3'}
+                >
+                  {entry.name} · {entry.location}, {country.name} →
+                </Link>
+              ))}
+            </section>
+          )}
+        </section>
+        {entries.length > 2 && (
+          <a
+            href="#cemetery-search"
+            className={linkClass + ' mt-3 inline-block py-3 text-sm'}
+          >
+            ↑ Back to search
+          </a>
         )}
+        <section
+          id="before-you-order"
+          className="day:bg-[#eee9df] mt-5 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-white/5 p-5 sm:p-8"
+        >
+          <div>
+            <h2 className="font-serif text-2xl">
+              Not sure what your cemetery allows?
+            </h2>
+            <p className="mt-2 text-sm">
+              Share the cemetery name and any plot details. We’ll help confirm
+              the rules before you order.
+            </p>
+          </div>
+          <Link
+            href={checkHref}
+            className="day:bg-[#74551d] day:text-white rounded-md bg-[#ecd39b] px-5 py-3 text-sm font-medium text-neutral-950 hover:underline"
+          >
+            Request a cemetery check →
+          </Link>
+        </section>
       </div>
     </>
   );

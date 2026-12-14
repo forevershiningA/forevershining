@@ -6,6 +6,19 @@ import {
 
 export type Selection = { id: string; preset?: string };
 export const cemeteries = cemeteryRegions.flatMap((r) => r.cemeteries);
+
+function normalizeSearchText(value: string) {
+  return value.toLowerCase().replaceAll('’', "'");
+}
+
+export function matchesCemeteryQuery(query: string, ...fields: string[]) {
+  const words = normalizeSearchText(query)
+    .split(/[\s,]+/)
+    .filter(Boolean);
+  if (!words.length) return true;
+  const text = normalizeSearchText(fields.join(' '));
+  return words.every((word) => text.includes(word));
+}
 export function cemeteryProductCategory(
   product: CemeteryDimensions['product'],
 ) {

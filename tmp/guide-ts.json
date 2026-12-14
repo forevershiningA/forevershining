@@ -1,0 +1,1 @@
+{"extends":"../tsconfig.json","compilerOptions":{"incremental":false},"exclude":["../.next*","../node_modules","../ml","../legacy","../docs","../archive","**/.backup"]}

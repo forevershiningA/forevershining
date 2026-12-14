@@ -4,6 +4,7 @@ import {
   cemeteryRange,
   checkSelection,
   compatible,
+  matchesCemeteryQuery,
 } from '../../lib/cemetery-check';
 import { useHeadstoneStore } from '../../lib/headstone-store';
 import {
@@ -145,4 +146,12 @@ it('restores a saved selection, clears it for legacy projects and on reset', asy
   expect(useHeadstoneStore.getState().cemeterySelection).toEqual(adult);
   await applyDesignSnapshot({ ...snapshot, cemeterySelection: undefined });
   expect(useHeadstoneStore.getState().cemeterySelection).toBeNull();
+});
+
+it('matches multi-word cemetery queries and curly apostrophes consistently', () => {
+  expect(matchesCemeteryQuery("queen's calgary", "Queen’s Park Cemetery", 'Calgary, Alberta')).toBe(true);
+  expect(matchesCemeteryQuery('madison forest', 'Forest Hill Cemetery', 'Madison, Wisconsin')).toBe(true);
+  expect(matchesCemeteryQuery('perth, wa', 'Pinnaroo Valley Memorial Park', 'Perth, Western Australia')).toBe(false);
+  expect(matchesCemeteryQuery('perth, australia', 'Pinnaroo Valley Memorial Park', 'Perth, Western Australia')).toBe(true);
+  expect(matchesCemeteryQuery('   ', 'Any Cemetery', 'Anywhere')).toBe(true);
 });

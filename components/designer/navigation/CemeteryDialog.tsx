@@ -1,12 +1,21 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Image from 'next/image';
+import { data } from '#/app/_internal/_data';
+import { useDesignerProductConversion } from './useDesignerProductConversion';
 import DefaultCemeteryButton from '#/components/DefaultCemeteryButton';
 import {
   cemeteryRegions,
   cemeteryGuideHref,
 } from '#/lib/cemetery-requirements';
-import { cemeteries, compatible, type Selection } from '#/lib/cemetery-check';
+import {
+  cemeteries,
+  cemeteryProductCategory,
+  compatible,
+  matchesCemeteryQuery,
+  type Selection,
+} from '#/lib/cemetery-check';
 import { useDefaultCemetery } from '#/lib/use-default-cemetery';
 
 const regions = cemeteryRegions.map((region) => ({
@@ -21,8 +30,21 @@ const link = 'text-[#ecd39b] day:text-[#74551d] underline underline-offset-2';
 const row =
   'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left hover:bg-neutral-500/10 focus-visible:outline-offset-[-2px]';
 
+export function cemeteryProducts(entry: (typeof cemeteries)[number]) {
+  const categories = new Set<string | undefined>(
+    entry.sizes.map((size) =>
+      size.dimensions
+        ? cemeteryProductCategory(size.dimensions.product)
+        : size.referenceCategory,
+    ),
+  );
+  return data.products.filter((item) => categories.has(item.category));
+}
+
 export default function CemeteryDialog({
   initialId,
+  showProducts = false,
+  appliedPreset,
   selection,
   product,
   upright,
@@ -31,6 +53,8 @@ export default function CemeteryDialog({
   onClose,
 }: {
   initialId?: string;
+  showProducts?: boolean;
+  appliedPreset?: string;
   selection?: Selection | null;
   product?: string;
   upright: boolean;
@@ -44,16 +68,17 @@ export default function CemeteryDialog({
   const [id, setId] = useState(initialId);
   const favorite = useDefaultCemetery();
   const current = cemeteries.find((c) => c.id === id);
-  const search = query.trim().toLowerCase().replaceAll('’', "'");
+  const [productsOpen, setProductsOpen] = useState(showProducts);
+  const { selectProduct } = useDesignerProductConversion({
+    productId: product ?? null,
+  });
+  const options = current ? cemeteryProducts(current) : [];
+  const search = query.trim();
   const results = regions
     .map((region) => ({
       ...region,
       cemeteries: region.cemeteries.filter((c) =>
-        [c.name, c.location, region.name, region.id]
-          .join(' ')
-          .toLowerCase()
-          .replaceAll('’', "'")
-          .includes(search),
+        matchesCemeteryQuery(query, c.name, c.location, region.name, region.id),
       ),
     }))
     .filter((region) => region.cemeteries.length);
@@ -68,7 +93,7 @@ export default function CemeteryDialog({
     dialog.current
       ?.querySelector<HTMLElement>('[data-initial-focus]')
       ?.focus({ preventScroll: true });
-  }, [id]);
+  }, [id, productsOpen]);
 
   function choose(value: Selection | null) {
     dialog.current?.close();
@@ -86,7 +111,9 @@ export default function CemeteryDialog({
       <div className="flex max-h-[85dvh] flex-col gap-3 p-4 sm:p-5">
         <div className="flex shrink-0 items-center justify-between gap-2">
           <h2 id={titleId} className="text-lg font-medium">
-            {current?.name ?? 'Choose a cemetery'}
+            {productsOpen
+              ? 'Change product'
+              : (current?.name ?? 'Choose a cemetery')}
           </h2>
           <button
             type="button"
@@ -97,7 +124,75 @@ export default function CemeteryDialog({
             ×
           </button>
         </div>
-        {current ? (
+        {current && productsOpen ? (
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-medium">
+                {current.name}
+                <span className="block text-xs font-normal">
+                  {current.location}
+                </span>
+              </p>
+              <button
+                type="button"
+                className={link + ' min-h-9 shrink-0 text-xs'}
+                data-initial-focus
+                onClick={() => setProductsOpen(false)}
+              >
+                Back to details
+              </button>
+            </div>
+            <p className="day:text-neutral-700 text-xs leading-relaxed text-neutral-300">
+              You’ll stay in Select Size. Product settings and dimensions may
+              change. Check the material and size for your plot.
+            </p>
+            <ul className="min-h-0 space-y-2 overflow-y-auto overscroll-contain">
+              {options.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    disabled={item.id === product}
+                    aria-current={item.id === product || undefined}
+                    className={
+                      row +
+                      ' border border-neutral-500/30 disabled:border-[#b68a40] disabled:bg-[#b68a40]/10'
+                    }
+                    onClick={() => {
+                      if (current.id !== selection?.id)
+                        onSelect({ id: current.id });
+                      dialog.current?.close();
+                      const query =
+                        current.id === selection?.id && appliedPreset
+                          ? new URLSearchParams({
+                              cemetery: current.id,
+                              cemeterySize: appliedPreset,
+                            })
+                          : undefined;
+                      selectProduct(item.id, query);
+                    }}
+                  >
+                    <Image
+                      src={'/webp/products/' + item.image}
+                      alt=""
+                      width={60}
+                      height={60}
+                      unoptimized
+                      className="size-12 shrink-0 rounded-md object-contain sm:size-16"
+                    />
+                    <span className="flex-1 font-medium">{item.name}</span>
+                    {item.id === product ? (
+                      <span className="day:text-[#74551d] text-xs text-[#ecd39b]">
+                        Current
+                      </span>
+                    ) : (
+                      <span aria-hidden="true">→</span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : current ? (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span>{current.location}</span>
@@ -109,6 +204,15 @@ export default function CemeteryDialog({
               >
                 Change cemetery
               </button>
+              {options.length > 0 && (
+                <button
+                  type="button"
+                  className={link + ' min-h-9'}
+                  onClick={() => setProductsOpen(true)}
+                >
+                  Change product
+                </button>
+              )}
             </div>
             <div className="min-h-0 space-y-3 overflow-y-auto overscroll-contain">
               <p className="text-xs">
@@ -227,27 +331,32 @@ export default function CemeteryDialog({
             </div>
           </>
         )}
-        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-500/30 pt-3 text-xs">
-          <button type="button" className={link} onClick={() => choose(null)}>
-            Design without a cemetery
-          </button>
-          <a
-            className={link}
-            target="_blank"
-            rel="noopener"
-            href={cemeteryGuideHref(current?.id, current?.id === selection?.id ? selection?.preset : undefined)}
-          >
-            Rules & sources ↗
-          </a>
-          <a
-            className={link}
-            target="_blank"
-            rel="noopener"
-            href={'/contact?' + params + '#cemetery-review'}
-          >
-            Check my plot ↗
-          </a>
-        </div>
+        {!productsOpen && (
+          <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-500/30 pt-3 text-xs">
+            <button type="button" className={link} onClick={() => choose(null)}>
+              Design without a cemetery
+            </button>
+            <a
+              className={link}
+              target="_blank"
+              rel="noopener"
+              href={cemeteryGuideHref(
+                current?.id,
+                current?.id === selection?.id ? selection?.preset : undefined,
+              )}
+            >
+              Rules & sources ↗
+            </a>
+            <a
+              className={link}
+              target="_blank"
+              rel="noopener"
+              href={'/contact?' + params + '#cemetery-review'}
+            >
+              Check my plot ↗
+            </a>
+          </div>
+        )}
       </div>
     </dialog>
   );

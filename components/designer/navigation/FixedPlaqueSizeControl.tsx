@@ -48,19 +48,37 @@ export function FixedPlaqueSizeControl({
   const matchedSizeIndex = sizes.findIndex(
     (size) => size.width === matchWidth && size.height === matchHeight,
   );
-  const selectedIndex = Math.max(
-    1,
-    matchedSizeIndex >= 0 ? matchedSizeIndex + 1 : 1,
-  );
-  const activeSize = sizes[selectedIndex - 1] ?? sizes[0];
-  const displayedWidth = isLandscape ? activeSize.height : activeSize.width;
-  const displayedHeight = isLandscape ? activeSize.width : activeSize.height;
+  const selectedIndex = matchedSizeIndex + 1;
 
   const applySize = (index: number) => {
     const size = sizes[Math.max(0, Math.min(maxSize - 1, index - 1))];
     setWidthMm(isLandscape ? size.height : size.width);
     setHeightMm(isLandscape ? size.width : size.height);
   };
+
+  // Never quote the first catalogue entry for a design with different dimensions.
+  if (matchedSizeIndex < 0) {
+    return (
+      <div className={dimensionCardClass}>
+        <label className={dimensionLabelClass}>
+          Choose a catalogue size
+          <select
+            className="mt-2 block min-h-10 w-full rounded-md border border-neutral-500/40 bg-neutral-900 px-2 day:bg-white"
+            value=""
+            onChange={(event) => applySize(Number(event.target.value))}
+          >
+            <option value="" disabled>{widthMm} × {heightMm} mm (unavailable)</option>
+            {sizes.map((size, index) => (
+              <option key={index} value={index + 1}>
+                {isLandscape ? size.height : size.width} × {isLandscape ? size.width : size.height} mm
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    );
+  }
+  const activeSize = sizes[matchedSizeIndex];
 
   return (
     <div className="space-y-4">
@@ -101,7 +119,7 @@ export function FixedPlaqueSizeControl({
               </svg>
             </button>
             <span className="min-w-[90px] text-center font-sans text-sm font-semibold tabular-nums text-white day:text-[#1a1714]">
-              {displayedWidth} × {displayedHeight} mm
+              {widthMm} × {heightMm} mm
             </span>
             <button
               type="button"

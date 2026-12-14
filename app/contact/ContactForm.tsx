@@ -15,6 +15,25 @@ const MEMORIAL_TYPES = [
   'Other / General Enquiry',
 ];
 
+const PRODUCT_TO_MEMORIAL_TYPE: Record<string, string> = {
+  '1': MEMORIAL_TYPES[0],
+  '4': MEMORIAL_TYPES[0],
+  '22': MEMORIAL_TYPES[0],
+  '23': MEMORIAL_TYPES[0],
+  '124': MEMORIAL_TYPES[0],
+  '5': MEMORIAL_TYPES[1],
+  '30': MEMORIAL_TYPES[2],
+  '32': MEMORIAL_TYPES[2],
+  '34': MEMORIAL_TYPES[2],
+  '52': MEMORIAL_TYPES[2],
+  '100': MEMORIAL_TYPES[3],
+  '101': MEMORIAL_TYPES[3],
+  '103': MEMORIAL_TYPES[3],
+  '8': MEMORIAL_TYPES[5],
+  '9': MEMORIAL_TYPES[5],
+  '135': MEMORIAL_TYPES[5],
+};
+
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
@@ -33,18 +52,27 @@ export default function ContactForm() {
     if (window.location.hash !== '#cemetery-review') return;
     const product = params.get('product');
     const cemetery = cemeteries.find(c => c.id === params.get('cemetery'));
+    const cemeteryName = params.get('cemeteryName')?.trim();
     const size = cemetery?.sizes.find(s => s.presetId === params.get('preset'));
     const values = ['width', 'height', 'depth'].map(key => params.get(key));
-    if (!values.slice(0, 2).every(v => v && /^\d{1,5}$/.test(v))) return;
-    const dimensions = values.filter(v => v && /^\d{1,5}$/.test(v)).join(' × ');
+    const hasDimensions = values.slice(0, 2).every(v => v && /^\d{1,5}$/.test(v));
+    const dimensions = hasDimensions
+      ? values.filter(v => v && /^\d{1,5}$/.test(v)).join(' × ')
+      : '';
+    const resolvedCemetery = cemetery
+      ? cemetery.name + ', ' + cemetery.location
+      : cemeteryName || '';
+
     setFormData(previous => ({
       ...previous,
-      memorialType: MEMORIAL_TYPES[product === '124' ? 0 : product === '5' ? 1 : product === '34' ? 2 : 7],
-      cemetery: previous.cemetery || (cemetery ? cemetery.name + ', ' + cemetery.location : ''),
+      memorialType: product
+        ? (PRODUCT_TO_MEMORIAL_TYPE[product] ?? MEMORIAL_TYPES[7])
+        : previous.memorialType,
+      cemetery: previous.cemetery || resolvedCemetery,
       message: previous.message || [
         'Please check the requirements for my plot.',
         size?.label,
-        'Current dimensions: ' + dimensions + ' mm',
+        dimensions ? 'Current dimensions: ' + dimensions + ' mm' : '',
         'Plot / section: ',
       ].filter(Boolean).join('\n'),
     }));
