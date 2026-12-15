@@ -356,6 +356,9 @@ export default function UrnEnamelInlay({ api, textureUrl, shapeUrl }: Props) {
         color: new THREE.Color(0.88, 0.88, 0.88),
         toneMapped: false,
         side: THREE.FrontSide,
+        // The steel face underneath provides occlusion. Writing the enamel's
+        // slope-dependent depth bias would hide transparent motifs at oblique angles.
+        depthWrite: false,
         polygonOffset: true,
         polygonOffsetFactor: -2,
         polygonOffsetUnits: -2,

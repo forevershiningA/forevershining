@@ -5,6 +5,16 @@ import * as THREE from 'three';
 // aligned with the material selector preview.
 export const POLISHED_GRANITE_TINT = 0xffffff;
 
+// Limit both the specular lobe and the clear coat. Dark granite should
+// retain its grain when a studio light is reflected towards the camera.
+export const POLISHED_GRANITE_FINISH = {
+  roughness: 0.32,
+  specularIntensity: 0.28,
+  envMapIntensity: 0.55,
+  clearcoat: 0.16,
+  clearcoatRoughness: 0.26,
+} as const;
+
 // One physical swatch size for every polished granite component. Keeping this
 // shared prevents a ledger, kerb or base from reading as a different stone.
 export const GRANITE_TILE_SIZE_M = 0.35;
@@ -18,11 +28,7 @@ type GraniteTextureOptions = {
 type PolishedGraniteMaterialOptions = {
   texture: THREE.Texture;
   color?: THREE.ColorRepresentation;
-  roughness?: number;
   metalness?: number;
-  envMapIntensity?: number;
-  clearcoat?: number;
-  clearcoatRoughness?: number;
   normalMap?: THREE.Texture | null;
   normalScale?: THREE.Vector2;
   bumpMap?: THREE.Texture | null;
@@ -45,11 +51,7 @@ export function configureGraniteTexture(
 export function createPolishedGraniteMaterial({
   texture,
   color = POLISHED_GRANITE_TINT,
-  roughness = 0.18,
   metalness = 0,
-  envMapIntensity = 1.1,
-  clearcoat = 1,
-  clearcoatRoughness = 0.08,
   normalMap,
   normalScale,
   bumpMap,
@@ -66,11 +68,8 @@ export function createPolishedGraniteMaterial({
   return new THREE.MeshPhysicalMaterial({
     map: texture,
     color,
-    roughness,
+    ...POLISHED_GRANITE_FINISH,
     metalness,
-    envMapIntensity,
-    clearcoat,
-    clearcoatRoughness,
     bumpMap: bumpMap ?? null,
     bumpScale: bumpScale ?? 1,
     roughnessMap: roughnessMap ?? null,

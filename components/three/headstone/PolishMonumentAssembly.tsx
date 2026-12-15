@@ -109,18 +109,12 @@ export default function PolishMonumentAssembly() {
     return {
       body: createPolishedGraniteMaterial({
         texture: bodyMap,
-        roughness: 0.22,
-        envMapIntensity: 1.35,
       }),
       upright: createPolishedGraniteMaterial({
         texture: uprightMap,
-        roughness: 0.16,
-        envMapIntensity: 1.65,
       }),
       black: createPolishedGraniteMaterial({
         texture: blackMap,
-        roughness: 0.12,
-        envMapIntensity: 1.9,
       }),
     };
   }, [blackTexture, bodyTexture, uprightTexture]);

@@ -275,6 +275,7 @@ export default function ShapeSwapper({
     catalog?.product.type === 'plaque' ||
     catalog?.product.type === 'bronze_plaque';
   const isBronzePlaque = productId === '5' || catalog?.product.id === '5';
+  const isGranitePlaque = productId === '30' || productId === '34';
   const isFullColourPlaque = catalog?.product.id === '32';
   const isUrn = catalog?.product.type === 'urn';
   const suppressInscriptionSelectionOutline =
@@ -806,6 +807,7 @@ export default function ShapeSwapper({
             }
             stretchFace={isFullColourPlaque}
             isFullColourPlaque={isFullColourPlaque}
+            isBronzePlaque={isBronzePlaque}
             isUrn={isUrn}
             isStainlessSteel={isStainlessSteel}
             showStainlessRim={showStainlessRim}
@@ -1126,6 +1128,7 @@ export default function ShapeSwapper({
             }
             anchor={resolvedHeadstoneMeshRef as React.RefObject<THREE.Object3D>}
             margin={1.2}
+            plaqueZoom={isBronzePlaque || isGranitePlaque ? 1.3 : 1}
             pad={0}
             duration={0.25}
             readyTimeoutMs={100}

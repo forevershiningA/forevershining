@@ -21,7 +21,7 @@ import {
   createStainlessTextureSet,
   type StainlessFinish,
 } from '#/lib/stainless-texture';
-import { POLISHED_GRANITE_TINT } from '#/lib/granite-material';
+import { POLISHED_GRANITE_FINISH, POLISHED_GRANITE_TINT } from '#/lib/granite-material';
 import { useStudioGranite } from '../useStudioGranite';
 import { applyPlanarCapProjection } from '#/lib/planar-cap-projection';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
@@ -211,6 +211,7 @@ type Props = {
   doubleSided?: boolean;
   showEdges?: boolean;
   isFullColourPlaque?: boolean;
+  isBronzePlaque?: boolean;
   isUrn?: boolean;
   isStainlessSteel?: boolean;
   showStainlessRim?: boolean;
@@ -605,6 +606,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       doubleSided = false,
       showEdges = false,
       isFullColourPlaque = false,
+      isBronzePlaque = false,
       isUrn = false,
       isStainlessSteel = false,
       showStainlessRim = false,
@@ -2333,6 +2335,17 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
         emissiveIntensity: isSlant ? 0.04 : 0.055,
         clearcoat: 1.0,
         clearcoatRoughness: isSlant ? 0.05 : 0.08,
+        ...(!isBronzePlaque && POLISHED_GRANITE_FINISH),
+        // The patinated bronze field is satin. Keep the raised border and
+        // lettering reflective without mirroring the studio panels in the face.
+        ...(isBronzePlaque && {
+          roughnessMap: null,
+          roughness: 0.65,
+          specularIntensity: 0.18,
+          envMapIntensity: 0.45,
+          clearcoat: 0.04,
+          clearcoatRoughness: 0.5,
+        }),
         polygonOffset: true,
         polygonOffsetFactor: 1,
         polygonOffsetUnits: 1,
@@ -2358,6 +2371,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
               : {}),
             clearcoat: 1.0,
             clearcoatRoughness: isSlant ? 0.05 : 0.08,
+            ...(!isBronzePlaque && POLISHED_GRANITE_FINISH),
             polygonOffset: true,
             polygonOffsetFactor: 1,
             polygonOffsetUnits: 1,
@@ -2370,6 +2384,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
             envMapIntensity: 0.85,
             clearcoat: 0.75,
             clearcoatRoughness: 0.16,
+            ...(!isBronzePlaque && POLISHED_GRANITE_FINISH),
             polygonOffset: true,
             polygonOffsetFactor: 1,
             polygonOffsetUnits: 1,
@@ -2388,6 +2403,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
             envMapIntensity: isSlant ? 1.7 : 0.9,
             clearcoat: 1.0,
             clearcoatRoughness: isSlant ? 0.05 : 0.08,
+            ...(!isBronzePlaque && POLISHED_GRANITE_FINISH),
             polygonOffset: true,
             polygonOffsetFactor: 1,
             polygonOffsetUnits: 1,
@@ -2405,6 +2421,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       headstoneStyle,
       rockNormalTexture,
       isFullColourPlaque,
+      isBronzePlaque,
       isUrn,
       isStainlessSteel,
       showStainlessRim,

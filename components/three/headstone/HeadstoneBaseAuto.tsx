@@ -311,9 +311,6 @@ function BaseMesh({
       // Match the headstone's calibrated granite colour multiplier so the
       // same swatch has the same baseline brightness on both parts.
       color: POLISHED_GRANITE_TINT,
-      envMapIntensity: 1.1,
-      roughness: 0.18,
-      clearcoatRoughness: 0.08,
       bumpMap: faceDetailTexture,
       // Match the upright face so the same granite grain produces the same
       // surface response on the base's front and back faces.
@@ -342,9 +339,6 @@ function BaseMesh({
         color: rockColor,
         normalMap: texShort,
         normalScale: new THREE.Vector2(2.0, 2.0),
-        envMapIntensity: 1.1,
-        roughness: 0.18,
-        clearcoatRoughness: 0.08,
       });
 
       const matLong = createPolishedGraniteMaterial({
@@ -352,9 +346,6 @@ function BaseMesh({
         color: rockColor,
         normalMap: texLong,
         normalScale: new THREE.Vector2(2.0, 2.0),
-        envMapIntensity: 1.1,
-        roughness: 0.18,
-        clearcoatRoughness: 0.08,
       });
 
       return [
@@ -375,8 +366,6 @@ function BaseMesh({
     verticalPolishedMaterial.bumpMap = sideDetailTexture;
     verticalPolishedMaterial.roughnessMap = sideDetailTexture;
     verticalPolishedMaterial.bumpScale = 0.005;
-    verticalPolishedMaterial.roughness = 0.18;
-    verticalPolishedMaterial.envMapIntensity = 1.1;
     verticalPolishedMaterial.emissive.set(0xffffff);
     verticalPolishedMaterial.emissiveMap = sideMaterialTexture;
     verticalPolishedMaterial.emissiveIntensity = 0.055;
@@ -386,7 +375,6 @@ function BaseMesh({
     topPolishedMaterial.bumpMap = topDetailTexture;
     topPolishedMaterial.roughnessMap = topDetailTexture;
     topPolishedMaterial.bumpScale = 0.003;
-    topPolishedMaterial.roughness = 0.18;
 
     const facePolishedMaterial = polishedMaterial.clone();
     facePolishedMaterial.bumpMap = faceDetailTexture;

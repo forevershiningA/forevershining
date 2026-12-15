@@ -15,6 +15,7 @@ type Props = {
   target: React.RefObject<THREE.Object3D>; // tablet/upright ONLY (no base/ground)
   anchor?: React.RefObject<THREE.Object3D>; // optional reference used to clamp camera target (pure headstone mesh)
   margin?: number; // >=1, extra room from exact fit
+  plaqueZoom?: number;
   duration?: number; // seconds for the move animation
   pad?: number; // extra distance in front (scene units)
   readyTimeoutMs?: number; // minimum settling wait for asynchronous scene commits
@@ -26,6 +27,7 @@ export default function AutoFit({
   target,
   anchor,
   margin = 0.5,
+  plaqueZoom = 1,
   duration = 0.25,
   pad = 0,
   readyTimeoutMs = 50,
@@ -176,6 +178,13 @@ export default function AutoFit({
         ? boxSize.y / 2 / Math.tan(vFov / 2) / 0.78 + boxSize.z / 2
         : 0;
     let dist = Math.max(fittedDistance, desktopHeadstoneDistance);
+    if (plaqueZoom > 1) {
+      // Leave space for the header, navigation and price controls.
+      const verticalFit = boxSize.y / (2 * Math.tan(vFov / 2) * 0.74);
+      const horizontalFit = boxSize.x / (2 * Math.tan(hFov / 2) * 0.88);
+      const safeDistance = Math.max(verticalFit, horizontalFit) + boxSize.z / 2;
+      dist = Math.min(dist, Math.max(dist / plaqueZoom, safeDistance));
+    }
 
     // The first fit deliberately starts en face. Later fits — after changing
     // either Headstone or Base dimensions — must not discard the angle the
@@ -255,8 +264,8 @@ export default function AutoFit({
     // retarget the in-flight animation, preventing a Width slider from making
     // the camera jump between independently fitted distances.
     if (!didFirst.current || duration <= 0) {
-      applyPose(toPos, toTgt, near, far);
       setControlDistanceLimits();
+      applyPose(toPos, toTgt, near, far);
     } else {
       const fromPos = camera.position.clone();
       const fromTarget = controls?.target.clone() ?? toTgt.clone();
@@ -272,6 +281,9 @@ export default function AutoFit({
         const eased = easeInOutCubic(progress);
         animationPosition.lerpVectors(fromPos, toPos, eased);
         animationTarget.lerpVectors(fromTarget, toTgt, eased);
+        // OrbitControls clamps the final pose to the old desktop distance
+        // when the viewport switches to portrait unless limits change first.
+        if (progress === 1) setControlDistanceLimits();
         applyPose(
           animationPosition,
           animationTarget,
@@ -285,7 +297,6 @@ export default function AutoFit({
         }
 
         animId.current = null;
-        setControlDistanceLimits();
       };
 
       animId.current = requestAnimationFrame(step);
@@ -314,6 +325,7 @@ export default function AutoFit({
     isMobileSheetCompact,
     designerStepSlug,
     productType,
+    plaqueZoom,
   ]);
 
   /** Compute a deterministic pose given current camera view direction. */

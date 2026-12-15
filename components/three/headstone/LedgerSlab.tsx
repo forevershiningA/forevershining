@@ -54,15 +54,9 @@ function createLedgerMaterials(
 
   const horizontal = createPolishedGraniteMaterial({
     texture: topTexture,
-    envMapIntensity: 2.4,
-    roughness: 0.15,
-    clearcoatRoughness: 0.1,
   });
   const side = createPolishedGraniteMaterial({
     texture: sideTexture,
-    envMapIntensity: 2.4,
-    roughness: 0.15,
-    clearcoatRoughness: 0.1,
   });
   side.emissive.set(0xffffff);
   side.emissiveMap = sideTexture;
@@ -70,9 +64,6 @@ function createLedgerMaterials(
 
   const face = createPolishedGraniteMaterial({
     texture: faceTexture,
-    envMapIntensity: 2.4,
-    roughness: 0.15,
-    clearcoatRoughness: 0.1,
   });
   face.emissive.set(0xffffff);
   face.emissiveMap = faceTexture;
