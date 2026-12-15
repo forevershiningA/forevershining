@@ -1,6 +1,6 @@
 # Next-DYO (Design Your Own) Headstone Application
 
-**Last Updated:** 2026-12-14
+**Last Updated:** 2026-12-15
 
 **Status entry order:** Add new dated status entries immediately after the table of contents, before the existing status entries. Keep status entries in reverse chronological order (newest first); do not append them to the end of this file.
 **Tech Stack:** Next.js 15.5.26, React 19, Three.js, R3F (React Three Fiber), Zustand, TypeScript, Tailwind CSS, PostgreSQL (local PostgreSQL + remote home.pl PostgreSQL), Nodemailer + React Email (email system), Playwright (dev screenshots), **Vitest 4.1.8** (unit tests), **Playwright 1.59.1** (E2E tests)
@@ -181,6 +181,20 @@
 168. [December 14 Select Size Cemetery Card and Product Switching](#current-status-2026-12-14--select-size-cemetery-card-and-product-switching)
 
 ---
+
+## Current Status (2026-12-15) — Homepage Carousel Catalogue Decorations
+
+Three homepage cards now use static 1080 × 810 WebP images in `public/visuals/home-carousel/`. The first two compositions use rendered 3D models from **Select Additions → Applications**. The cast bronze plaque uses PNGs from **Select Emblems**.
+
+| Card | Image | Catalogue decorations |
+| --- | --- | --- |
+| Personalize Serpentine-shaped Headstone | `serpentine-bronze.webp` | B2225 dove above the name and B2581D/B2581S roses beside the dedication |
+| Design a Traditionally Engraved Plaque | `engraved-plaque-bronze.webp` | B4131 bird with musical notes between B2581D/B2581S roses |
+| Design a Bronze Plaque | `bronze-plaque-doves.webp` | BR116L and BR116R Dove of Peace from `public/emblems/m/` |
+
+`lib/home-headstone-shapes.ts` selects the Serpentine image for shape 10. `app/_ui/HomeSplash.tsx` selects both plaque images. The new filenames avoid stale Next.js image cache entries. Card links still open Select Shape without preselecting the pictured decorations.
+
+Playwright checks on the local homepage confirmed the new images and existing link destinations at 1440 × 940 and 390 × 844. Screenshots were reviewed at both sizes. No production build was run for these image changes.
 
 ## Current Status (2026-12-14) — Select Template Galleries and 3D Studio
 
@@ -17963,6 +17977,6 @@ The local browser check confirmed a mirrored inlay contour and an even steel ban
 
 ---
 
-_End of STARTER.md - Last updated: 2026-10-25_
+_End of STARTER.md - Last updated: 2026-12-15_
 
 ---

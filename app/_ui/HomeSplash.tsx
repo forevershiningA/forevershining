@@ -44,7 +44,7 @@ export default async function HomeSplash() {
       href={getDesignerProductStepHref('select-shape', '5')}
       name="Bronze Plaque"
       description="Cast bronze plaques with polished natural bronze details, custom-coloured backgrounds and a protective lacquer finish."
-      src="/visuals/home-carousel/bronze-plaque.webp"
+      src="/visuals/home-carousel/bronze-plaque-doves.webp"
       title="Design a Bronze Plaque"
       priceDetails={priceDetails('5')}
       actionVariant="outline"
@@ -59,7 +59,7 @@ export default async function HomeSplash() {
       href={getDesignerProductStepHref('select-shape', '34')}
       name="Traditional Engraved Plaque"
       description="Traditionally engraved plaques in a range of durable natural stones and colours, with a finish made to last."
-      src="/visuals/home-carousel/engraved-plaque.webp"
+      src="/visuals/home-carousel/engraved-plaque-bronze.webp"
       title="Design a Traditionally Engraved Plaque"
       priceDetails={priceDetails('34')}
       actionVariant="outline"

@@ -15,7 +15,7 @@ export const featuredHeadstoneShapes = [
     id: '10',
     label: 'Serpentine-Shaped Headstone',
     image: 'serpentine.svg',
-    studioRender: 'serpentine.webp',
+    studioRender: 'serpentine-bronze.webp',
     studioProductId: '124',
     studioDescription:
       'Traditional Engraved Headstone - available in a range of durable natural stones and colours, with a finish made to last.',
