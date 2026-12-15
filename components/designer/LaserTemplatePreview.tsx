@@ -14,23 +14,28 @@ import StudioLighting from '#/components/three/StudioLighting';
 import { useStudioGranite } from '#/components/three/useStudioGranite';
 import type { DesignTemplate } from '#/lib/designer-templates';
 
-type Props = { template: DesignTemplate; shape: string };
+type Props = { mini?: boolean; template: DesignTemplate; shape: string };
 
 // The catalogue motifs are black line art on transparent or white backgrounds.
 function Etching({
   item,
+  width,
 }: {
+  width: number;
   item: NonNullable<DesignTemplate['artwork']>[number];
 }) {
   const map = useTexture(item.path);
-  const height = item.size * 0.6;
-  const width = Math.min((height * map.image.width) / map.image.height, 0.37);
+  const height = item.size * width;
+  const artWidth = Math.min(
+    (height * map.image.width) / map.image.height,
+    0.37,
+  );
   return (
     <mesh
-      position={[item.point[0] * 0.6, item.point[1] * 0.6, 0]}
+      position={[item.point[0] * width, item.point[1] * 0.6, 0]}
       scale-x={item.flipX ? -1 : 1}
     >
-      <planeGeometry args={[width, height]} />
+      <planeGeometry args={[artWidth, height]} />
       <shaderMaterial
         transparent
         depthWrite={false}
@@ -57,7 +62,8 @@ function Portrait({ index }: { index: number }) {
   );
 }
 
-function Sample({ template, shape }: Props) {
+function Sample({ template, shape, mini }: Props) {
+  const width = mini ? 0.4 : 0.6;
   const texture = useStudioGranite(granite, useTexture(granite));
   const base = useMemo(() => {
     const map = texture.clone();
@@ -74,7 +80,7 @@ function Sample({ template, shape }: Props) {
         depth={10}
         scale={0.01}
         targetHeight={0.6}
-        targetWidth={0.6}
+        targetWidth={width}
         faceTexture={granite}
         sideTexture={granite}
         preserveTop={!fixed}
@@ -88,8 +94,8 @@ function Sample({ template, shape }: Props) {
               {template.lines.map(([field, x, y, size]) => (
                 <Text
                   key={template.id + field}
-                  position={[x * 0.6, y * 0.6, 0]}
-                  fontSize={size * 0.6}
+                  position={[x * width, y * 0.6, 0]}
+                  fontSize={size * width}
                   font={
                     template.lettering?.fieldFonts?.[field] ===
                     'Lucida Calligraphy'
@@ -105,7 +111,7 @@ function Sample({ template, shape }: Props) {
                 </Text>
               ))}
               {template.artwork?.map((item, i) => (
-                <Etching item={item} key={item.path + i} />
+                <Etching width={width} item={item} key={item.path + i} />
               ))}
               {template.photos.map(([x, y], i) => (
                 <group
@@ -113,7 +119,7 @@ function Sample({ template, shape }: Props) {
                     (template.lines.find((l) => l[0] === 'name')?.[3] ?? 0.09) *
                     9
                   }
-                  position={[x * 0.6, y * 0.6, 0]}
+                  position={[x * width, y * 0.6, 0]}
                   key={i}
                 >
                   <mesh scale-x={0.83}>
@@ -128,7 +134,7 @@ function Sample({ template, shape }: Props) {
         )}
       </SvgHeadstone>
       <mesh position={[0, -0.05, 0]}>
-        <boxGeometry args={[0.76, 0.1, 0.26]} />
+        <boxGeometry args={[mini ? 0.56 : 0.76, 0.1, mini ? 0.2 : 0.26]} />
         <meshPhysicalMaterial
           map={base}
           roughness={0.18}

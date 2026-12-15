@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
-import { laserShapes } from '../lib/laser-template-layouts';
+import { laserShapes, miniShapes } from '../lib/laser-template-layouts';
 
 async function main() {
   const browser = await chromium.launch({
@@ -13,12 +13,15 @@ async function main() {
       viewport: { width: 1440, height: 940 },
     });
     page.setDefaultTimeout(60000);
+    const mini = process.env.MINI === '1';
     const traditional = process.env.TRADITIONAL === '1';
     await page.goto(
       (process.env.BASE_URL ?? 'http://localhost:3000') +
-        (traditional
-          ? '/traditional-engraved-headstone'
-          : '/laser-etched-black-granite-headstone') +
+        (mini
+          ? '/laser-etched-black-granite-mini-headstone'
+          : traditional
+            ? '/traditional-engraved-headstone'
+            : '/laser-etched-black-granite-headstone') +
         '/select-template?captureGallery' +
         (process.env.PORTRAITS_ONLY === '1' ? '&portraits' : ''),
       { waitUntil: 'domcontentloaded' },
@@ -26,13 +29,15 @@ async function main() {
     const scene = page.locator('[data-template-scene]');
     await scene.waitFor();
     const count = Number(await scene.getAttribute('data-count'));
-    for (const [file, name] of Object.entries(laserShapes)) {
+    for (const [file, name] of Object.entries(
+      mini ? miniShapes : laserShapes,
+    )) {
       if (process.argv.length > 2 && !process.argv.slice(2).includes(name))
         continue;
       const dir =
         'public/images/template-previews/studio/' +
-        (traditional ? 'traditional/' : '') +
-        name.toLowerCase();
+        (mini ? 'mini/' : traditional ? 'traditional/' : '') +
+        name.toLowerCase().replaceAll(' ', '-');
       await mkdir(dir, { recursive: true });
       await page.evaluate((file) => {
         const store = (
@@ -57,10 +62,16 @@ async function main() {
           throw new Error('Missing or repeated template ' + id);
         seen.add(id);
         await page.waitForTimeout(i === 0 ? 3600 : 950);
-        const png = await scene.screenshot();
-        const { channels } = await sharp(png).stats();
-        if (channels[0].min > 50)
-          throw new Error('Stone did not render for ' + id);
+        let png = await scene.screenshot();
+        for (
+          let attempt = 0;
+          (await sharp(png).stats()).channels[0].min > 50;
+          attempt++
+        ) {
+          if (attempt === 5) throw new Error('Stone did not render for ' + id);
+          await page.waitForTimeout(1000);
+          png = await scene.screenshot();
+        }
         await sharp(png)
           .webp({ quality: 93 })
           .toFile(dir + '/' + id + '.webp');

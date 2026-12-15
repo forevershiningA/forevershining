@@ -2,21 +2,24 @@ import { expect as baseExpect, test, type Page } from '@playwright/test';
 
 const expect = baseExpect.configure({ timeout: 15_000 });
 
-test('shows four YAG steel plaque renders and applies the dedication template', async ({
+test('shows twelve YAG steel plaque renders and applies the dedication template', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/yag-lasered-stainless-steel-plaque/select-template');
 
   const gallery = page.getByRole('main');
-  await expect(gallery.locator('article h2')).toHaveText([
+  await expect(gallery.locator('article:nth-child(-n+4) h2')).toHaveText([
     /Memorial Plaque/,
     /Dedication Plaque/,
     /Companion Plaque/,
     /Dove & Floral/,
   ]);
   const previews = gallery.locator('img[src*="yag-plaque-"]');
-  await expect(previews).toHaveCount(4);
+  await expect(previews).toHaveCount(12);
+  await expect(gallery.getByRole('button', { name: 'With photo' })).toHaveCount(
+    0,
+  );
   for (const preview of await previews.all()) {
     await preview.scrollIntoViewIfNeeded();
     await expect
@@ -136,7 +139,7 @@ test('applies a template, opens its photo slot and starts a blank design', async
 
 for (const [product, previewName] of [
   ['laser-etched-black-granite-headstone', /studio\/serpentine\//],
-  ['laser-etched-black-granite-mini-headstone', /laser-mini-/],
+  ['laser-etched-black-granite-mini-headstone', /studio\/mini\/serpentine\//],
   ['laser-etched-black-granite-full-monument', /laser-monument-/],
   ['traditional-engraved-full-monument', /traditional-monument-/],
   ['stainless-steel-light-transmitting-headstone', /light-transmitting-/],
@@ -152,9 +155,7 @@ for (const [product, previewName] of [
     const gallery = page.getByRole('main');
     const cards = gallery.locator('article');
     const isLaser = product.startsWith('laser-');
-    await expect(cards).toHaveCount(
-      product === 'laser-etched-black-granite-headstone' ? 12 : 5,
-    );
+    await expect(cards).toHaveCount(12);
     await expect(gallery.locator('article:nth-child(-n+5) h2')).toHaveText([
       /One Person/,
       /Two People/,
@@ -210,7 +211,7 @@ for (const [product, previewPrefix] of [
       page.getByRole('heading', { name: 'Select Template' }),
     ).toBeVisible();
     const gallery = page.getByRole('main');
-    await expect(gallery.locator('article h2')).toHaveText([
+    await expect(gallery.locator('article:nth-child(-n+5) h2')).toHaveText([
       /Memorial Plaque/,
       /Dedication Plaque/,
       /Photo Plaque/,
@@ -218,7 +219,7 @@ for (const [product, previewPrefix] of [
       /Dove & Floral/,
     ]);
     await expect(gallery.locator(`img[src*="${previewPrefix}"]`)).toHaveCount(
-      5,
+      12,
     );
     const photoPlaque = gallery.getByRole('button', {
       name: 'Use template: Photo Plaque',
@@ -295,3 +296,65 @@ test('traditional heart applies Portrait & Doves directly with one photo slot', 
   await expect(page.getByRole('button', { name: /Add Photo/ })).toHaveCount(1);
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
+
+test('mini gallery follows the selected shape and applies the portrait directly', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/laser-etched-black-granite-mini-headstone/select-shape');
+  await expect(page.getByText(/11 shapes available/i)).toBeVisible();
+  await page
+    .getByRole('button', { name: /Half Round/ })
+    .first()
+    .click();
+  const main = page.getByRole('main');
+  await expect(
+    main.locator('article img[src*="/studio/mini/half-round/"]'),
+  ).toHaveCount(12);
+  await main.getByRole('button', { name: 'With photo' }).click();
+  await expect(main.locator('article')).toHaveCount(4);
+  await main
+    .getByRole('button', { name: 'Use template: Guardian Angel' })
+    .click();
+  await expect(page).toHaveURL(/mini-headstone\/design-menu$/);
+  await expect(page.getByRole('button', { name: /Add Photo/ })).toHaveCount(1);
+});
+
+for (const [product, folder] of [
+  ['polish-traditional-full-monument', 'polish-monument'],
+  ['stainless-steel-vitreous-enamel-inlaid-urn', 'urn'],
+  ['laser-etched-pet-mini-headstone', 'pet-mini'],
+  ['laser-etched-pet-plaque', 'pet-plaque'],
+  ['laser-etched-pet-rock', 'pet-rock'],
+]) {
+  test(
+    product + ' applies a portrait without an intermediate dialog',
+    async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto('/' + product + '/select-template', {
+        waitUntil: 'domcontentloaded',
+      });
+      const main = page.getByRole('main');
+      await expect(
+        main.locator('article img[src*="/studio/' + folder + '/"]'),
+      ).toHaveCount(12);
+      await main.getByRole('button', { name: 'With photo' }).click();
+      const cards = main.locator('article');
+      await expect(cards).toHaveCount(4);
+      for (const img of await cards.locator('img').all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+          .toBeGreaterThan(0);
+      }
+      await main
+        .getByRole('button', { name: 'Use template: Guardian Angel' })
+        .click();
+      await expect(page).toHaveURL(new RegExp('/' + product + '/design-menu$'));
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /Add Photo/ })).toHaveCount(
+        1,
+      );
+    },
+  );
+}

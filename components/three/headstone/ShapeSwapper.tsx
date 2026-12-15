@@ -779,131 +779,7 @@ export default function ShapeSwapper({
   }, [visibleUrl, remapLayoutsBetweenBoxes, bboxVersion, loading, layoutRevision]);
 
   const renderUnscaledDesign = (api: HeadstoneAPI) => (
-    <>
-      {getDesignerStepSlug(pathname) === 'design-menu' && (
-        <TemplatePhotoSlots
-          headstone={api}
-          onSelect={(index) => {
-            const state = useHeadstoneStore.getState();
-            state.setTemplatePhotoSlot(index);
-            state.setSelectedImageId(null);
-            state.setActivePanel(null);
-            router.push(getDesignerProductStepHref('select-images', productId));
-          }}
-        />
-      )}
-      {headstoneInscriptions.map((line: Line, i: number) => {
-        const zBump = (headstoneInscriptions.length - 1 - i) * 0.00005;
-        return (
-          <ErrorBoundary key={line.id}>
-            <React.Suspense fallback={null}>
-              <HeadstoneInscription
-                ref={line.ref}
-                id={line.id}
-                headstone={api}
-                surface="headstone"
-                font={FONT_MAP[line.font] || '/fonts/ebgaramond.woff2'}
-                editable
-                selected={
-                  !suppressInscriptionSelectionOutline &&
-                  selectedInscriptionId === line.id
-                }
-                onSelectInscription={() => {
-                  setSelected(null);
-                  setSelectedMotifId(null);
-                  setSelectedAdditionId(null);
-                  setSelectedInscriptionId(line.id);
-                  if (getDesignerStepSlug(pathname) !== 'inscriptions') {
-                    router.push(
-                      getDesignerProductStepHref('inscriptions', productId),
-                    );
-                  }
-                  window.dispatchEvent(
-                    new CustomEvent('openFullscreenPanel', {
-                      detail: { panel: 'inscriptions' },
-                    }),
-                  );
-                }}
-                color={line.color}
-                lift={0.002}
-                xPos={line.xPos ?? 0}
-                yPos={line.yPos ?? 0}
-                coordinateSpace={line.coordinateSpace}
-                rotationDeg={line.rotationDeg}
-                height={line.sizeMm}
-                text={line.text}
-                textAlign={line.textAlign}
-                zBump={zBump}
-                layer={line.layer}
-              />
-            </React.Suspense>
-          </ErrorBoundary>
-        );
-      })}
-      {headstoneAdditionIds.map((additionId, i) => (
-        <ErrorBoundary key={`${additionId}-${i}`}>
-          <React.Suspense fallback={null}>
-            <AdditionModel
-              id={additionId}
-              headstone={api}
-              surface="headstone"
-              index={i}
-            />
-          </React.Suspense>
-        </ErrorBoundary>
-      ))}
-      {headstoneMotifs.map((motif, i) => (
-        <ErrorBoundary key={`${motif.id}-${i}`}>
-          <React.Suspense fallback={null}>
-            <MotifModel
-              id={motif.id}
-              svgPath={motif.svgPath}
-              color={motif.color}
-              headstone={api}
-              surface="headstone"
-              index={i}
-              layer={motifOffsets[motif.id]?.layer}
-            />
-          </React.Suspense>
-        </ErrorBoundary>
-      ))}
-      {headstoneImages.map((image, i) => (
-        <ErrorBoundary key={`${image.id}-${i}`}>
-          <React.Suspense fallback={null}>
-            <ImageModel
-              id={image.id}
-              imageUrl={image.imageUrl}
-              widthMm={image.widthMm}
-              heightMm={image.heightMm}
-              xPos={image.xPos}
-              yPos={image.yPos}
-              rotationZ={image.rotationZ}
-              typeId={image.typeId}
-              maskShape={image.maskShape}
-              headstone={api}
-              surface="headstone"
-              index={i}
-              coordinateSpace={image.coordinateSpace}
-              layer={image.layer}
-            />
-          </React.Suspense>
-        </ErrorBoundary>
-      ))}
-      {headstoneEmblems.map((emblem, i) => (
-        <ErrorBoundary key={`emblem-${emblem.id}-${i}`}>
-          <React.Suspense fallback={null}>
-            <EmblemModel
-              id={emblem.id}
-              emblemId={emblem.emblemId}
-              imageUrl={emblem.imageUrl}
-              headstone={api}
-              surface="headstone"
-              index={i}
-            />
-          </React.Suspense>
-        </ErrorBoundary>
-      ))}
-    </>
+    <TabletDesign api={api} suppressInscriptionSelectionOutline={suppressInscriptionSelectionOutline} />
   );
 
   return (
@@ -1291,4 +1167,195 @@ export default function ShapeSwapper({
       )}
     </>
   );
+}
+
+export function TabletDesign({api,suppressInscriptionSelectionOutline=false}:{api:HeadstoneAPI;suppressInscriptionSelectionOutline?:boolean}) {
+ const pathname=usePathname();
+ const router=useRouter();
+ const productId=useHeadstoneStore(s=>s.productId);
+  const selectedInscriptionId=useHeadstoneStore(s=>s.selectedInscriptionId);
+  const setSelected=useHeadstoneStore(s=>s.setSelected);
+  const setSelectedMotifId=useHeadstoneStore(s=>s.setSelectedMotifId);
+  const setSelectedAdditionId=useHeadstoneStore(s=>s.setSelectedAdditionId);
+  const setSelectedInscriptionId=useHeadstoneStore(s=>s.setSelectedInscriptionId);
+  const motifOffsets=useHeadstoneStore(s=>s.motifOffsets);
+  const inscriptions=useHeadstoneStore(s=>s.inscriptions);
+  const selectedAdditions=useHeadstoneStore(s=>s.selectedAdditions);
+  const additionOffsets=useHeadstoneStore(s=>s.additionOffsets);
+  const selectedMotifs=useHeadstoneStore(s=>s.selectedMotifs);
+  const selectedImages=useHeadstoneStore(s=>s.selectedImages);
+  const selectedEmblems=useHeadstoneStore(s=>s.selectedEmblems);
+  const emblemOffsets=useHeadstoneStore(s=>s.emblemOffsets);
+  const headstoneInscriptions = React.useMemo(
+    () =>
+      inscriptions.filter(
+        (line) => (line.target ?? 'headstone') === 'headstone',
+      ),
+    [inscriptions],
+  );
+
+  const headstoneAdditionIds = React.useMemo(
+    () =>
+      selectedAdditions.filter(
+        (additionId) =>
+          (additionOffsets[additionId]?.targetSurface ?? 'headstone') ===
+          'headstone',
+      ),
+    [selectedAdditions, additionOffsets],
+  );
+
+  const headstoneMotifs = React.useMemo(
+    () =>
+      selectedMotifs.filter(
+        (motif) =>
+          (motifOffsets[motif.id]?.target ?? 'headstone') === 'headstone',
+      ),
+    [selectedMotifs, motifOffsets],
+  );
+
+  const headstoneImages = React.useMemo(
+    () =>
+      selectedImages.filter(
+        (image) => (image.target ?? 'headstone') === 'headstone',
+      ),
+    [selectedImages],
+  );
+
+  const headstoneEmblems = React.useMemo(
+    () =>
+      selectedEmblems.filter(
+        (emblem) =>
+          (emblemOffsets[emblem.id]?.target ?? 'headstone') === 'headstone',
+      ),
+    [selectedEmblems, emblemOffsets],
+  );
+
+ return (
+    <>
+      {getDesignerStepSlug(pathname) === 'design-menu' && (
+        <TemplatePhotoSlots
+          headstone={api}
+          onSelect={(index) => {
+            const state = useHeadstoneStore.getState();
+            state.setTemplatePhotoSlot(index);
+            state.setSelectedImageId(null);
+            state.setActivePanel(null);
+            router.push(getDesignerProductStepHref('select-images', productId));
+          }}
+        />
+      )}
+      {headstoneInscriptions.map((line: Line, i: number) => {
+        const zBump = (headstoneInscriptions.length - 1 - i) * 0.00005;
+        return (
+          <ErrorBoundary key={line.id}>
+            <React.Suspense fallback={null}>
+              <HeadstoneInscription
+                ref={line.ref}
+                id={line.id}
+                headstone={api}
+                surface="headstone"
+                font={FONT_MAP[line.font] || '/fonts/ebgaramond.woff2'}
+                editable
+                selected={
+                  !suppressInscriptionSelectionOutline &&
+                  selectedInscriptionId === line.id
+                }
+                onSelectInscription={() => {
+                  setSelected(null);
+                  setSelectedMotifId(null);
+                  setSelectedAdditionId(null);
+                  setSelectedInscriptionId(line.id);
+                  if (getDesignerStepSlug(pathname) !== 'inscriptions') {
+                    router.push(
+                      getDesignerProductStepHref('inscriptions', productId),
+                    );
+                  }
+                  window.dispatchEvent(
+                    new CustomEvent('openFullscreenPanel', {
+                      detail: { panel: 'inscriptions' },
+                    }),
+                  );
+                }}
+                color={line.color}
+                lift={0.002}
+                xPos={line.xPos ?? 0}
+                yPos={line.yPos ?? 0}
+                coordinateSpace={line.coordinateSpace}
+                rotationDeg={line.rotationDeg}
+                height={line.sizeMm}
+                text={line.text}
+                textAlign={line.textAlign}
+                zBump={zBump}
+                layer={line.layer}
+              />
+            </React.Suspense>
+          </ErrorBoundary>
+        );
+      })}
+      {headstoneAdditionIds.map((additionId, i) => (
+        <ErrorBoundary key={`${additionId}-${i}`}>
+          <React.Suspense fallback={null}>
+            <AdditionModel
+              id={additionId}
+              headstone={api}
+              surface="headstone"
+              index={i}
+            />
+          </React.Suspense>
+        </ErrorBoundary>
+      ))}
+      {headstoneMotifs.map((motif, i) => (
+        <ErrorBoundary key={`${motif.id}-${i}`}>
+          <React.Suspense fallback={null}>
+            <MotifModel
+              id={motif.id}
+              svgPath={motif.svgPath}
+              color={motif.color}
+              headstone={api}
+              surface="headstone"
+              index={i}
+              layer={motifOffsets[motif.id]?.layer}
+            />
+          </React.Suspense>
+        </ErrorBoundary>
+      ))}
+      {headstoneImages.map((image, i) => (
+        <ErrorBoundary key={`${image.id}-${i}`}>
+          <React.Suspense fallback={null}>
+            <ImageModel
+              id={image.id}
+              imageUrl={image.imageUrl}
+              widthMm={image.widthMm}
+              heightMm={image.heightMm}
+              xPos={image.xPos}
+              yPos={image.yPos}
+              rotationZ={image.rotationZ}
+              typeId={image.typeId}
+              maskShape={image.maskShape}
+              headstone={api}
+              surface="headstone"
+              index={i}
+              coordinateSpace={image.coordinateSpace}
+              layer={image.layer}
+            />
+          </React.Suspense>
+        </ErrorBoundary>
+      ))}
+      {headstoneEmblems.map((emblem, i) => (
+        <ErrorBoundary key={`emblem-${emblem.id}-${i}`}>
+          <React.Suspense fallback={null}>
+            <EmblemModel
+              id={emblem.id}
+              emblemId={emblem.emblemId}
+              imageUrl={emblem.imageUrl}
+              headstone={api}
+              surface="headstone"
+              index={i}
+            />
+          </React.Suspense>
+        </ErrorBoundary>
+      ))}
+    </>
+  );
+
 }

@@ -8,11 +8,23 @@ export const laserShapes = {
   'military/pentagon.svg': 'Pentagon',
 } as const;
 
-export function laserShapeName(url?: string | null) {
+export const miniShapes = {
+  'serpentine.svg': 'Serpentine',
+  'square.svg': 'Square',
+  'half_round.svg': 'Half Round',
+  'gable.svg': 'Gable',
+  'curved_top.svg': 'Curved Top',
+  'cropped_peak.svg': 'Cropped Peak',
+  'curved_gable.svg': 'Curved Gable',
+  'curved_peak.svg': 'Curved Peak',
+  'left_wave.svg': 'Left Wave',
+  'peak.svg': 'Peak',
+  'right_wave.svg': 'Right Wave',
+};
+export function laserShapeName(url?: string | null, mini = false) {
+  const shapes: Record<string, string> = mini ? miniShapes : laserShapes;
   const shape = url?.replace('/shapes/headstones/', '') ?? 'serpentine.svg';
-  return Object.hasOwn(laserShapes, shape)
-    ? laserShapes[shape as keyof typeof laserShapes]
-    : undefined;
+  return Object.hasOwn(shapes, shape) ? shapes[shape] : undefined;
 }
 
 type Artwork = NonNullable<DesignTemplate['artwork']>;

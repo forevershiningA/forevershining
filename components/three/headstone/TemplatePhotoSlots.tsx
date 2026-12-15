@@ -43,7 +43,13 @@ export default function TemplatePhotoSlots({
         type="button"
         className="flex min-h-9 items-center gap-1.5 rounded-full border border-dashed border-[#cfac6c] bg-[#1d1a17] px-2.5 text-xs whitespace-nowrap text-[#f5f1e8] hover:bg-[#3a332c]"
         aria-label={`Add Photo ${index + 1}`}
-        onClick={() => onSelect(index)}
+        onPointerDown={(event) => event.stopPropagation()}
+        onPointerUp={(event) => event.stopPropagation()}
+        onClick={(event) => {
+          // Keep the canvas from selecting lettering behind the HTML button.
+          event.stopPropagation();
+          onSelect(index);
+        }}
       >
         <PhotoIcon className="size-4" aria-hidden="true" />
         Add Photo

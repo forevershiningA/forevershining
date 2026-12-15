@@ -1,5 +1,9 @@
+import { isPet, studioShape, studioProducts } from './studio-products';
 import { useHeadstoneStore } from '#/lib/headstone-store';
-import { extraLaserTemplates, fitLaserTemplate } from './laser-template-layouts';
+import {
+  extraLaserTemplates,
+  fitLaserTemplate,
+} from './laser-template-layouts';
 import type { HeadstoneState, Line } from '#/lib/headstone-store.types';
 import {
   getDefaultInscriptionFont,
@@ -33,9 +37,20 @@ const laserPreviewPrefixes = {
   '22': 'laser-mini',
   '100': 'laser-monument',
 } as const;
-type LaserPreviewPrefix = (typeof laserPreviewPrefixes)[keyof typeof laserPreviewPrefixes];
-type HeadstonePreview = 'one-person' | 'two-people' | 'family' | 'photo' | 'floral';
-type PlaquePreview = 'memorial' | 'dedication' | 'photo' | 'companion' | 'floral';
+type LaserPreviewPrefix =
+  (typeof laserPreviewPrefixes)[keyof typeof laserPreviewPrefixes];
+type HeadstonePreview =
+  | 'one-person'
+  | 'two-people'
+  | 'family'
+  | 'photo'
+  | 'floral';
+type PlaquePreview =
+  | 'memorial'
+  | 'dedication'
+  | 'photo'
+  | 'companion'
+  | 'floral';
 const plaquePreviewPrefixes = {
   '5': 'bronze',
   '30': 'granite-plaque',
@@ -43,7 +58,8 @@ const plaquePreviewPrefixes = {
   '34': 'traditional-plaque',
   '52': 'yag-plaque',
 } as const;
-type PlaquePreviewPrefix = (typeof plaquePreviewPrefixes)[keyof typeof plaquePreviewPrefixes];
+type PlaquePreviewPrefix =
+  (typeof plaquePreviewPrefixes)[keyof typeof plaquePreviewPrefixes];
 
 export type DesignTemplate = {
   id: string;
@@ -265,31 +281,36 @@ function getTraditionalMonumentTemplates(): DesignTemplate[] {
   });
 }
 
-function getStainlessTemplates(prefix: StainlessPreviewPrefix): DesignTemplate[] {
-  return traditionalHeadstoneTemplates.map((template) => {
-    const preview = headstonePreviewNames[template.id];
-    return {
-      ...template,
-      detail: template.detail
-        ?.replace(/Gilded classic/i, 'Brushed steel')
-        .replace(/gold filigree/i, 'cutout filigree')
-        .replace(/carved floral/i, 'cutout floral')
-        .replace(/gold roses/i, 'cutout roses'),
-      preview: preview ? `${prefix}-${preview}` : undefined,
-      lettering: {
-        font: 'Garamond Stencil',
-        color: stainlessTemplateColour,
-        fieldFonts: {
-          tribute: 'Lucida Calligraphy Stencil',
-          epitaph: 'Lucida Calligraphy Stencil',
+function getStainlessTemplates(
+  prefix: StainlessPreviewPrefix,
+): DesignTemplate[] {
+  return [...traditionalHeadstoneTemplates, ...extraLaserTemplates].map(
+    (template) => {
+      const preview = headstonePreviewNames[template.id];
+      return {
+        ...template,
+        detail: template.detail
+          ?.replace(/etched roses/i, 'cutout roses')
+          .replace(/Gilded classic/i, 'Brushed steel')
+          .replace(/gold filigree/i, 'cutout filigree')
+          .replace(/carved floral/i, 'cutout floral')
+          .replace(/gold roses/i, 'cutout roses'),
+        preview: preview ? `${prefix}-${preview}` : undefined,
+        lettering: {
+          font: 'Garamond Stencil',
+          color: stainlessTemplateColour,
+          fieldFonts: {
+            tribute: 'Lucida Calligraphy Stencil',
+            epitaph: 'Lucida Calligraphy Stencil',
+          },
         },
-      },
-      artwork: template.artwork?.map((motif) => ({
-        ...motif,
-        color: stainlessTemplateColour,
-      })),
-    };
-  });
+        artwork: template.artwork?.map((motif) => ({
+          ...motif,
+          color: stainlessTemplateColour,
+        })),
+      };
+    },
+  );
 }
 
 const traditionalHeadstoneTemplates: DesignTemplate[] = [
@@ -412,10 +433,7 @@ const traditionalHeadstoneTemplates: DesignTemplate[] = [
         color: '#f2f2f2',
       },
     ],
-    lettering: {
-      font: 'Garamond',
-      color: '#f2f2f2',
-    },
+    lettering: { font: 'Garamond', color: '#f2f2f2' },
     sampleText: {
       family: 'MORGAN',
       name: 'Alex Morgan',
@@ -598,9 +616,7 @@ const laserHeadstoneTemplates: DesignTemplate[] = [
     lettering: {
       font: 'Garamond',
       color: '#eeeeee',
-      fieldFonts: {
-        epitaph: 'Lucida Calligraphy',
-      },
+      fieldFonts: { epitaph: 'Lucida Calligraphy' },
     },
     sampleText: {
       family: 'MORGAN',
@@ -639,10 +655,7 @@ const laserHeadstoneTemplates: DesignTemplate[] = [
         color: '#e8e8e8',
       },
     ],
-    lettering: {
-      font: 'Garamond',
-      color: '#eeeeee',
-    },
+    lettering: { font: 'Garamond', color: '#eeeeee' },
     sampleText: {
       family: 'MORGAN',
       name: 'Alex Morgan',
@@ -718,14 +731,14 @@ const laserHeadstoneTemplates: DesignTemplate[] = [
       {
         path: '/shapes/motifs/hero-botanical-outline.svg',
         point: [-0.375, -0.02],
-        size: 0.40,
+        size: 0.4,
         color: '#e2e2e2',
         flipX: false,
       },
       {
         path: '/shapes/motifs/hero-botanical-outline.svg',
         point: [0.375, -0.02],
-        size: 0.40,
+        size: 0.4,
         color: '#e2e2e2',
         flipX: true,
       },
@@ -845,9 +858,7 @@ const bronzePlaqueTemplates: DesignTemplate[] = [
     lettering: {
       font: 'Garamond',
       color: '#d8b56c',
-      fieldFonts: {
-        message: 'Lucida Calligraphy',
-      },
+      fieldFonts: { message: 'Lucida Calligraphy' },
     },
     sampleText: {
       dedication: 'IN GRATEFUL DEDICATION TO',
@@ -886,9 +897,7 @@ const bronzePlaqueTemplates: DesignTemplate[] = [
     lettering: {
       font: 'Garamond',
       color: '#d8b56c',
-      fieldFonts: {
-        tribute: 'Lucida Calligraphy',
-      },
+      fieldFonts: { tribute: 'Lucida Calligraphy' },
     },
     sampleText: {
       tribute: 'In Loving Memory',
@@ -931,9 +940,7 @@ const bronzePlaqueTemplates: DesignTemplate[] = [
     lettering: {
       font: 'Garamond',
       color: '#d8b56c',
-      fieldFonts: {
-        epitaph: 'Lucida Calligraphy',
-      },
+      fieldFonts: { epitaph: 'Lucida Calligraphy' },
     },
     sampleText: {
       family: 'MORGAN',
@@ -973,9 +980,7 @@ const bronzePlaqueTemplates: DesignTemplate[] = [
     lettering: {
       font: 'Garamond',
       color: '#d8b56c',
-      fieldFonts: {
-        tribute: 'Lucida Calligraphy',
-      },
+      fieldFonts: { tribute: 'Lucida Calligraphy' },
     },
     sampleText: {
       tribute: 'In Loving Memory',
@@ -987,7 +992,8 @@ const bronzePlaqueTemplates: DesignTemplate[] = [
 
 function getPlaqueTemplates(productId?: string | null): DesignTemplate[] {
   if (productId === '5') return bronzePlaqueTemplates;
-  const prefix = plaquePreviewPrefixes[productId as keyof typeof plaquePreviewPrefixes];
+  const prefix =
+    plaquePreviewPrefixes[productId as keyof typeof plaquePreviewPrefixes];
   if (!prefix) return plaqueTemplates;
 
   return bronzePlaqueTemplates.map((template) => {
@@ -1000,7 +1006,8 @@ function getPlaqueTemplates(productId?: string | null): DesignTemplate[] {
         : prefix === 'colour-plaque'
           ? { text: '#302822', motif: '#862f46' }
           : prefix === 'traditional-plaque'
-            ? template.id === 'companion-plaque' || template.id === 'floral-plaque'
+            ? template.id === 'companion-plaque' ||
+              template.id === 'floral-plaque'
               ? { text: '#f2f2f2', motif: '#f2f2f2' }
               : { text: '#d8b058', motif: '#d8b058' }
             : prefix === 'yag-plaque'
@@ -1008,8 +1015,24 @@ function getPlaqueTemplates(productId?: string | null): DesignTemplate[] {
               : { text: '#d8b56c', motif: '#d8b56c' };
 
     const detail = template.detail
-      ?.replace(/bronze/gi, prefix === 'granite-plaque' ? 'laser-etched' : prefix === 'colour-plaque' ? 'full-colour' : prefix === 'traditional-plaque' ? 'gilded' : 'lasered')
-      .replace(/cast roses/gi, prefix === 'granite-plaque' ? 'etched roses' : prefix === 'colour-plaque' ? 'burgundy roses' : 'carved roses');
+      ?.replace(
+        /bronze/gi,
+        prefix === 'granite-plaque'
+          ? 'laser-etched'
+          : prefix === 'colour-plaque'
+            ? 'full-colour'
+            : prefix === 'traditional-plaque'
+              ? 'gilded'
+              : 'lasered',
+      )
+      .replace(
+        /cast roses/gi,
+        prefix === 'granite-plaque'
+          ? 'etched roses'
+          : prefix === 'colour-plaque'
+            ? 'burgundy roses'
+            : 'carved roses',
+      );
 
     const mapped: DesignTemplate = {
       ...template,
@@ -1017,26 +1040,255 @@ function getPlaqueTemplates(productId?: string | null): DesignTemplate[] {
       lettering: template.lettering
         ? { ...template.lettering, color: palette.text }
         : { font: 'Garamond', color: palette.text },
-      artwork: template.artwork?.map((motif) => ({ ...motif, color: palette.motif })),
+      artwork: template.artwork?.map((motif) => ({
+        ...motif,
+        color: palette.motif,
+      })),
     };
 
     if (prefix === 'yag-plaque') {
-      return preview === 'photo' ? mapped : { ...mapped, preview: `${prefix}-${preview}` };
+      return preview === 'photo'
+        ? mapped
+        : { ...mapped, preview: `${prefix}-${preview}` };
     }
 
-    return {
-      ...mapped,
-      preview: `${prefix}-${preview}`,
-    };
+    return { ...mapped, preview: `${prefix}-${preview}` };
   });
 }
 
-const gildedTemplates: DesignTemplate[] = extraLaserTemplates.map(template => ({
-  ...template,
-  detail: template.id === 'eternal-roses' ? 'A pair of gilded roses' : template.detail,
-  lettering: { font: 'Garamond', ...template.lettering, color: '#d8b058' },
-  artwork: template.artwork?.map(item => ({ ...item, color: '#d8b058' })),
-}));
+const gildedTemplates: DesignTemplate[] = extraLaserTemplates.map(
+  (template) => ({
+    ...template,
+    detail:
+      template.id === 'eternal-roses'
+        ? 'A pair of gilded roses'
+        : template.detail,
+    lettering: { font: 'Garamond', ...template.lettering, color: '#d8b058' },
+    artwork: template.artwork?.map((item) => ({ ...item, color: '#d8b058' })),
+  }),
+);
+
+function decorate(
+  template: DesignTemplate,
+  color: string,
+  ink = color,
+): DesignTemplate {
+  return {
+    ...template,
+    lettering: { font: 'Garamond', ...template.lettering, color },
+    artwork: template.artwork?.map((item) => ({ ...item, color: ink })),
+  };
+}
+
+const extraPlaques = (id: string) => {
+  const [text, ink] =
+    id === '32'
+      ? ['#302822', '#862f46']
+      : id === '52'
+        ? ['#1e1e1e']
+        : id === '5'
+          ? ['#d8b56c']
+          : id === '34'
+            ? ['#d8b058']
+            : ['#eeeeee'];
+  const choices = extraLaserTemplates.map((t) => decorate(t, text, ink));
+  if (id === '52') {
+    // No image addition on YAG. Keep the two engraved motifs without a portrait.
+    const lineLayout = choices[0].lines;
+    choices.push({
+      ...choices[0],
+      id: 'rose-border',
+      name: 'Rose Border',
+      lines: choices[0].lines.filter(([field]) => field !== 'epitaph'),
+      detail: 'A pair of roses below the inscription',
+      artwork: choices[0].artwork
+        ?.slice(0, 2)
+        .map((a) => ({ ...a, point: [a.point[0] * 1.3, -0.23] as Point })),
+    });
+    return choices.map((t) =>
+      !t.photos.length
+        ? t
+        : {
+            ...t,
+            id: t.id === 'angel' ? 'engraved-angel' : 'paired-doves',
+            name: t.id === 'angel' ? 'Guardian Angel' : 'Paired Doves',
+            detail: 'Engraved tribute',
+            lines: lineLayout,
+            photos: [],
+            artwork: t.artwork?.map((a) => ({
+              ...a,
+              point: [a.point[0], 0.26] as Point,
+            })),
+          },
+    );
+  }
+  return choices;
+};
+
+const petNames: Record<string, string> = {
+  'one-person': 'Paw Print',
+  'two-people': 'Together Always',
+  family: 'Two Companions',
+  'photo-tribute': 'Pet Portrait',
+  'floral-tribute': 'Dove & Flowers',
+};
+const petSamples = {
+  name: 'Charlie',
+  secondName: 'Bella',
+  family: 'Best Friends',
+  tribute: 'In Loving Memory',
+  dates: '2011 – 2024',
+  secondDates: '2013 – 2025',
+  epitaph: 'Forever in our hearts',
+};
+function petTemplate(t: DesignTemplate): DesignTemplate {
+  return {
+    ...t,
+    name: petNames[t.id] ?? t.name,
+    detail:
+      t.id === 'one-person'
+        ? 'A paw print above the name'
+        : t.id === 'family'
+          ? 'Two names and dates'
+          : t.id === 'two-people'
+            ? 'Side-by-side portraits'
+            : t.detail,
+    sampleText: petSamples,
+    artwork: t.artwork?.map((a) =>
+      a.path.includes('cross_')
+        ? { ...a, path: '/shapes/motifs/paw_001.svg' }
+        : a,
+    ),
+  };
+}
+
+// [horizontal scale, vertical scale, vertical offset] relative to the face.
+const studioFit: Record<string, [number, number, number]> = {
+  triangle: [0.52, 0.61, -0.13],
+  heart: [0.72, 0.62, 0.045],
+  pet_heart: [0.72, 0.62, 0.045],
+  pet_paw: [0.62, 0.45, -0.17],
+  pet_bone: [0.78, 0.57, 0],
+  cat_bowl: [0.64, 0.64, 0],
+  pet_bowl_outline: [0.64, 0.64, 0],
+  oval: [0.83, 0.84, 0],
+  oval_vertical: [0.83, 0.84, 0],
+  oval_horizontal: [0.83, 0.84, 0],
+  circle: [0.83, 0.84, 0],
+  gable: [0.94, 0.84, -0.055],
+  peak: [0.94, 0.84, -0.055],
+  curved_gable: [0.94, 0.84, -0.055],
+  half_round: [0.94, 0.84, -0.055],
+};
+function fitStudio(t: DesignTemplate, shape?: string): DesignTemplate {
+  if (!shape || !studioFit[shape]) return t;
+  const [sx, sy, offset] = studioFit[shape];
+  const pos = ([x, y]: Point): Point => [x * sx, y * sy + offset];
+  const scale = Math.min(sx, sy);
+  return {
+    ...t,
+    lines: t.lines.map(([k, x, y, size]) => [k, ...pos([x, y]), size * scale]),
+    photos: t.photos.map(pos),
+    motif: pos(t.motif),
+    artwork: t.artwork?.map((a) => ({
+      ...a,
+      point: pos(a.point),
+      size: a.size * scale,
+    })),
+  };
+}
+
+const laserLayouts = [...laserHeadstoneTemplates, ...extraLaserTemplates];
+
+// The Polish double monument has two 36%-wide tablets on either side of a recessed panel.
+// Preserve template field IDs so switching layouts keeps the customer's own inscriptions.
+function polishLayout(t: DesignTemplate): DesignTemplate {
+  const paired = t.lines.some(([key]) => key === 'secondName');
+  const left = -0.302,
+    right = 0.302;
+  if (paired) {
+    const lines: Placement[] = t.lines.map(([field]) => {
+      switch (field) {
+        case 'name':
+          return [field, left, -0.038, 0.085];
+        case 'dates':
+          return [field, left, -0.145, 0.048];
+        case 'secondName':
+          return [field, right, -0.038, 0.085];
+        case 'secondDates':
+          return [field, right, -0.145, 0.048];
+        case 'tribute':
+          return [field, left, 0.255, 0.047];
+        case 'epitaph':
+          return [field, right, 0.255, 0.047];
+        default:
+          return [field, left, 0.17, 0.09];
+      }
+    });
+    return {
+      ...t,
+      lines,
+      photos: t.photos.map((_, i) => [i ? right : left, 0.115]),
+      artwork: t.artwork?.map((a, i) => ({
+        ...a,
+        point: [i ? right : left, t.photos.length ? -0.245 : i ? 0.15 : -0.25],
+        size: Math.min(a.size, 0.11),
+      })),
+    };
+  }
+  return {
+    ...t,
+    lines: t.lines.map(([field, , y, size]) => [
+      field,
+      left,
+      y * 0.74,
+      size * 0.76,
+    ]),
+    photos: t.photos.map(([, y]) => [left, y * 0.74]),
+    artwork: t.artwork?.map((a) => ({
+      ...a,
+      point: [right + a.point[0] * 0.32, a.point[1] * 0.72],
+      size: a.size * 0.8,
+    })),
+  };
+}
+
+function productTemplates(
+  isPlaque: boolean,
+  id?: string | null,
+  shapeUrl?: string | null,
+): DesignTemplate[] {
+  switch (id) {
+    case '22':
+      return laserLayouts;
+    case '4':
+      return laserLayouts.map((t) => fitLaserTemplate(t, shapeUrl));
+    case '124':
+      return [...traditionalHeadstoneTemplates, ...gildedTemplates].map((t) =>
+        fitLaserTemplate(t, shapeUrl),
+      );
+    case '100':
+      return [...getLaserTemplates('laser-monument'), ...extraLaserTemplates];
+    case '103':
+      return [...getTraditionalMonumentTemplates(), ...gildedTemplates].map(
+        polishLayout,
+      );
+    case '101':
+      return [...getTraditionalMonumentTemplates(), ...gildedTemplates];
+    case STAINLESS_LIGHT_REFLECTIVE_PRODUCT_ID:
+      return getStainlessTemplates('light-reflective');
+    case STAINLESS_LIGHT_TRANSMITTING_PRODUCT_ID:
+      return getStainlessTemplates('light-transmitting');
+    case '2350':
+      return laserLayouts.map((t) => decorate(t, '#263947', '#714453'));
+  }
+  if (isPet(id)) return laserLayouts.map(petTemplate);
+  if (!isPlaque) return memorialTemplates;
+  return [
+    ...getPlaqueTemplates(id),
+    ...(id && studioProducts[id] ? extraPlaques(id) : []),
+  ];
+}
 
 export function getDesignTemplates(
   isPlaque: boolean,
@@ -1044,30 +1296,18 @@ export function getDesignTemplates(
   productId?: string | null,
   shapeUrl?: string | null,
 ) {
-  const laserPreviewPrefix = laserPreviewPrefixes[productId as keyof typeof laserPreviewPrefixes];
-  const templates =
-    productId === '4'
-      ? [...laserHeadstoneTemplates, ...extraLaserTemplates].map(template => fitLaserTemplate(template, shapeUrl))
-      : laserPreviewPrefix
-        ? getLaserTemplates(laserPreviewPrefix)
-    : productId === '124'
-      ? [...traditionalHeadstoneTemplates, ...gildedTemplates].map(template => fitLaserTemplate(template, shapeUrl))
-      : productId === '101'
-        ? getTraditionalMonumentTemplates()
-      : productId === STAINLESS_LIGHT_TRANSMITTING_PRODUCT_ID ||
-          productId === STAINLESS_LIGHT_REFLECTIVE_PRODUCT_ID
-        ? getStainlessTemplates(
-            productId === STAINLESS_LIGHT_REFLECTIVE_PRODUCT_ID
-              ? 'light-reflective'
-              : 'light-transmitting',
-          )
-        : isPlaque
-          ? getPlaqueTemplates(productId)
-          : memorialTemplates;
-  if (supportsPhotos) return templates;
+  const templates = productTemplates(isPlaque, productId, shapeUrl);
+  const shape = productId ? studioShape(productId, shapeUrl) : undefined;
+  const fitted = shape ? templates.map((t) => fitStudio(t, shape)) : templates;
+  if (supportsPhotos) return fitted;
 
-  return templates
-    .filter(({ id }) => !['photo-plaque','photo-tribute','portrait-doves','angel'].includes(id))
+  return fitted
+    .filter(
+      ({ id }) =>
+        !['photo-plaque', 'photo-tribute', 'portrait-doves', 'angel'].includes(
+          id,
+        ),
+    )
     .map((template) => ({
       ...template,
       photos: [],
@@ -1154,6 +1394,9 @@ export function applyDesignerTemplate(template: DesignTemplate) {
       !field ||
       ![
         fields[field],
+        ...(isPet(state.productId)
+          ? [(petSamples as Partial<Record<Field, string>>)[field]]
+          : []),
         traditionalTemplates.find(
           ({ id }) => id === templateLine(line.id)?.templateId,
         )?.sampleText?.[field],

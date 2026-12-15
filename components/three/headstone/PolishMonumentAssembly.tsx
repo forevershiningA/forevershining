@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { ThreeEvent } from '@react-three/fiber';
+import { TabletDesign } from './ShapeSwapper';
 import { useTexture } from '@react-three/drei';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
@@ -242,6 +243,12 @@ export default function PolishMonumentAssembly() {
       ))}
 
       <group ref={uprightRef} name={UPRIGHT_ASSEMBLY_NAME}>
+        <PolishDesignSurface
+          width={tabletWidth}
+          height={sidePanelHeight}
+          y={panelBottom + sidePanelHeight / 2}
+          z={panelZ + tabletDepth / 2}
+        />
         <StoneBox
           name="polish-upright-plinth"
           position={[0, lidTop + plinthHeight / 2, plinthZ]}
@@ -279,3 +286,21 @@ export default function PolishMonumentAssembly() {
   );
 }
 
+
+// A common editing plane for the two coplanar side tablets. The middle
+// tablet is recessed, so starter layouts leave its centre seam clear.
+function PolishDesignSurface({width,height,y,z}:{width:number;height:number;y:number;z:number}){
+ const group = useRef<THREE.Group>(null!);
+ const surface=useMemo(()=>{
+   const geometry=new THREE.PlaneGeometry(width,height);
+   geometry.computeBoundingBox();
+   const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({visible:false}));
+   return {current:mesh};
+ },[width,height]);
+ useEffect(()=>()=>{surface.current.geometry.dispose();surface.current.material.dispose()},[surface]);
+ const api=useMemo(()=>({group,mesh:surface,frontZ:0,unitsPerMeter:1,version:1,worldWidth:width,worldHeight:height}),[surface,width,height]);
+ return <group ref={group} position={[0,y,z]}>
+   <primitive object={surface.current} />
+   <TabletDesign api={api}/>
+ </group>
+}

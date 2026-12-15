@@ -5,39 +5,27 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import UnitCurrencySelects from './navigation/UnitCurrencySelects';
+import {
+  studioShape,
+  studioPath,
+  studioProducts,
+  isPet,
+} from '#/lib/studio-products';
 import { laserShapeName } from '#/lib/laser-template-layouts';
 import type { DesignTemplate } from '#/lib/designer-templates';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 import { clearLocalDesignDraft } from '#/lib/use-local-design-draft';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
-import { ArrowLeftIcon, PhotoIcon } from '@heroicons/react/24/outline';
+import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import Image from 'next/image';
 import {
   applyDesignerTemplate,
   getDesignTemplates,
-  previewTemplateLine,
-  templateMotifPath,
 } from '#/lib/designer-templates';
 
 const TEMPLATE_PREVIEW_BASE = '/images/template-previews';
 const getPreviewSrc = (name: string) => `${TEMPLATE_PREVIEW_BASE}/${name}.webp`;
-
-const urnTemplatePreviews: Record<string, string | undefined> = {
-  'one-person': 'urn-one-person',
-  'two-people': 'urn-two-people',
-  family: 'urn-family',
-};
-
-const photoPreviewColours: Record<string, string | undefined> = {
-  'bronze-photo': 'text-[#e2c998]',
-  'colour-plaque-photo': 'text-[#302822]',
-  'traditional-photo': 'text-[#d8b058]',
-  'traditional-monument-photo': 'text-[#d8b058]',
-  'traditional-plaque-photo': 'text-[#d8b058]',
-  'light-transmitting-photo': 'text-[#25394b]',
-  'light-reflective-photo': 'text-[#25394b]',
-};
 
 const galleryPaths: Record<string, string> = {
   '4': 'laser-etched-headstone',
@@ -76,101 +64,35 @@ function Artwork({
   template,
   productId,
   shapeName,
-  isPlaque,
+  shapeUrl,
 }: {
   template: DesignTemplate;
   productId: string;
   shapeName?: string;
-  isPlaque: boolean;
+  shapeUrl?: string | null;
 }) {
-  const preview =
-    template.preview ??
-    (productId === '2350' ? urnTemplatePreviews[template.id] : undefined);
-  if (productId === '4' || productId === '124')
-    return (
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#d7c6ae]">
-        <Image
-          alt=""
-          fill
-          unoptimized
-          className="object-cover"
-          src={getPreviewSrc(
-            (productId === '124' ? 'studio/traditional/' : 'studio/') +
-              (shapeName ?? 'Serpentine').toLowerCase() +
-              '/' +
-              template.id,
-          )}
-        />
-      </div>
-    );
+  const prefix =
+    productId === '22'
+      ? 'studio/mini/'
+      : productId === '124'
+        ? 'studio/traditional/'
+        : 'studio/';
+  const path = studioProducts[productId]
+    ? studioPath(productId, studioShape(productId, shapeUrl), template.id)
+    : prefix +
+      (shapeName ?? 'Serpentine').toLowerCase().replaceAll(' ', '-') +
+      '/' +
+      template.id;
   return (
-    <>
-      {' '}
-      {preview ? (
-        <div className="relative aspect-[16/11] overflow-hidden rounded-lg">
-          <Image
-            src={getPreviewSrc(preview)}
-            alt=""
-            fill
-            unoptimized
-            className="object-contain"
-          />
-          {(template.id === 'photo-plaque' ||
-            template.id === 'photo-tribute') && (
-            <PhotoIcon
-              aria-hidden="true"
-              className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-dashed border-current p-1 ${
-                template.id === 'photo-tribute'
-                  ? `${
-                      preview.includes('-monument-')
-                        ? 'top-[37%] size-[8%]'
-                        : 'top-[39%] size-[12%]'
-                    } ${photoPreviewColours[preview] ?? 'text-white/90'}`
-                  : `top-[44%] size-[14%] ${photoPreviewColours[preview] ?? 'text-white'}`
-              }`}
-            />
-          )}
-        </div>
-      ) : (
-        <div
-          aria-hidden="true"
-          className={`relative mx-auto overflow-hidden border border-white/15 bg-[#282522] text-[#e2c998] ${isPlaque ? 'aspect-[4/3] rounded' : 'aspect-[5/4] rounded-t-[22%]'}`}
-        >
-          {template.lines.map(([field, x, y, size]) => (
-            <span
-              key={field}
-              className="absolute -translate-x-1/2 -translate-y-1/2 font-serif whitespace-nowrap"
-              style={{
-                left: `${50 + 100 * x}%`,
-                top: `${50 - 100 * y}%`,
-                fontSize: `clamp(7px, ${size * 30}vw, ${size * 215}px)`,
-              }}
-            >
-              {previewTemplateLine(field)}
-            </span>
-          ))}
-          {template.photos.map(([x, y]) => (
-            <PhotoIcon
-              key={`${x},${y}`}
-              className="absolute size-[16%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-dashed border-current p-0.5"
-              style={{ left: `${50 + 100 * x}%`, top: `${50 - 100 * y}%` }}
-            />
-          ))}
-          <Image
-            src={templateMotifPath}
-            alt=""
-            width={16}
-            height={16}
-            unoptimized
-            className="absolute size-[13%] -translate-x-1/2 -translate-y-1/2 object-contain invert"
-            style={{
-              left: `${50 + 100 * template.motif[0]}%`,
-              top: `${50 - 100 * template.motif[1]}%`,
-            }}
-          />
-        </div>
-      )}
-    </>
+    <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#d7c6ae]">
+      <Image
+        alt=""
+        fill
+        unoptimized
+        className="object-cover"
+        src={getPreviewSrc(path)}
+      />
+    </div>
   );
 }
 
@@ -197,8 +119,19 @@ export default function TemplateSelectionGallery() {
   const [filter, setFilter] = useState('All');
   const [captureIndex, setCaptureIndex] = useState(0);
   const [confirmClear, setConfirmClear] = useState(false);
-  const studioGallery = productId === '4' || productId === '124';
-  const shapeName = studioGallery ? laserShapeName(shapeUrl) : undefined;
+  const studioGallery =
+    productId === '4' || productId === '124' || productId === '22';
+  const catalogShape = productId ? studioShape(productId, shapeUrl) : undefined;
+  const shapeName = studioGallery
+    ? laserShapeName(shapeUrl, productId === '22')
+    : catalogShape === 'pet_bowl_outline'
+      ? 'Dog Bowl'
+      : catalogShape
+          ?.replace(/^pet_/, '')
+          .replace('_outline', '')
+          .split('_')
+          .map((word) => word[0].toUpperCase() + word.slice(1))
+          .join(' ');
   const isPlaque = catalog?.product.type === 'plaque';
   const supportsPhotos = Boolean(
     catalog?.product.additions?.some(({ type }) => type === 'image'),
@@ -214,9 +147,13 @@ export default function TemplateSelectionGallery() {
     .find(Boolean);
   const designHref = getDesignerProductStepHref('design-menu', productId);
   const readyToEdit = !!catalog && !!productId && ready === productId;
-  const filtered = studioGallery
-    ? templates.filter(filters[filter])
-    : templates;
+  const availableFilters = Object.entries(filters).filter(([, matches]) =>
+    templates.some(matches),
+  );
+  const currentFilter = availableFilters.some(([name]) => name === filter)
+    ? filter
+    : 'All';
+  const filtered = templates.filter(filters[currentFilter]);
   const category = galleryPaths[productId ?? ''];
   // Local thumbnail generation only.
   if (
@@ -240,6 +177,7 @@ export default function TemplateSelectionGallery() {
           >
             <LaserTemplatePreview
               key={shapeUrl}
+              mini={productId === '22'}
               template={sample}
               shape={shapeUrl ?? '/shapes/headstones/serpentine.svg'}
             />
@@ -343,29 +281,31 @@ export default function TemplateSelectionGallery() {
           <p role="status">Loading templates…</p>
         ) : (
           <>
-            {studioGallery && (
+            {templates.length > 1 && (
               <div
                 role="group"
                 aria-label="Filter templates"
                 className="mb-4 flex flex-wrap gap-1.5"
               >
-                {Object.entries(filters)
-                  .filter(([, matches]) => templates.some(matches))
-                  .map(([name]) => (
-                    <button
-                      type="button"
-                      key={name}
-                      onClick={() => setFilter(name)}
-                      aria-pressed={filter === name}
-                      className="day:border-[#d3c7b5] day:aria-pressed:bg-[#79571f] day:aria-pressed:text-white min-h-9 rounded-full border border-white/25 px-3 text-xs font-medium aria-pressed:bg-[#ecd39b] aria-pressed:text-neutral-950 sm:text-sm"
-                    >
-                      {name}
-                      {name === 'All' ? ' (' + templates.length + ')' : ''}
-                    </button>
-                  ))}
+                {availableFilters.map(([name]) => (
+                  <button
+                    type="button"
+                    key={name}
+                    onClick={() => setFilter(name)}
+                    aria-pressed={currentFilter === name}
+                    className="day:border-[#d3c7b5] day:aria-pressed:bg-[#79571f] day:aria-pressed:text-white min-h-9 rounded-full border border-white/25 px-3 text-xs font-medium aria-pressed:bg-[#ecd39b] aria-pressed:text-neutral-950 sm:text-sm"
+                  >
+                    {isPet(productId) && name === 'One person'
+                      ? 'One pet'
+                      : isPet(productId) && name === 'Two people'
+                        ? 'Two pets'
+                        : name}
+                    {name === 'All' ? ' (' + templates.length + ')' : ''}
+                  </button>
+                ))}
               </div>
             )}
-            {studioGallery && !shapeName && (
+            {!shapeName && (
               <p className="mb-3 text-sm">
                 Cards show a sample shape. Your chosen shape will appear in the
                 designer.
@@ -387,7 +327,7 @@ export default function TemplateSelectionGallery() {
                       template={t}
                       productId={productId}
                       shapeName={shapeName}
-                      isPlaque={isPlaque}
+                      shapeUrl={shapeUrl}
                     />
 
                     {active === t.id && !isNewDesign && (
