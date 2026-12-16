@@ -35,7 +35,7 @@ own field if the interface asks for that:
 
 - Name: `memorial-designer-local`
 - Command: `C:\Program Files\nodejs\node.exe`
-- Argument: `C:\Users\polcr\documents\github\next-app-router-playground\scripts\designer-mcp.mjs`
+- Argument: `C:\Users\polcr\documents\github\forevershining\scripts\designer-mcp.mjs`
 - Environment: `DESIGNER_MCP_CDP_URL` = `http://127.0.0.1:9222`
 - Environment: `DESIGNER_MCP_DISABLE_UPLOADS` = `1`
 

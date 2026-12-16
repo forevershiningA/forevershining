@@ -12,7 +12,7 @@ Validated on the actual homepage in Chromium at desktop 1440 × 1000 and mobile 
 
 Run `node scripts/render-hero-garden.mjs --matched`. All selected inputs are saved in `assets/video-sources/hero-garden-v2/`: `configurator.mp4`, `product.png`, `garden-plate.webp`, and `design.json`. No server or database is needed to rebuild the final files from these inputs.
 
-To recapture the actual product/UI, start an isolated development server with `DESIGN_PREVIEW_CAPTURE=1` on port 3102 from the canonical Windows path (`C:\Users\polcr\Documents\GitHub\next-app-router-playground`), then run:
+To recapture the actual product/UI, start an isolated development server with `DESIGN_PREVIEW_CAPTURE=1` on port 3102 from the canonical Windows path (`C:\Users\polcr\Documents\GitHub\forevershining`), then run:
 
 ```sh
 node scripts/capture-hero-matched.mjs

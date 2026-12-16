@@ -78,7 +78,7 @@ MCP client that supports stdio commands and a working directory can launch:
 {
   "command": "node",
   "args": ["scripts/designer-mcp.mjs"],
-  "cwd": "C:/Users/polcr/documents/github/next-app-router-playground",
+  "cwd": "C:/Users/polcr/documents/github/forevershining",
   "env": {
     "DESIGNER_MCP_CDP_URL": "http://127.0.0.1:9222",
     "DESIGNER_MCP_LIVE_ORIGIN": "https://next-app-router-playground-7xriw1cp5-forevershiningas-projects.vercel.app",
