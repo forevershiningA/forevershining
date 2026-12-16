@@ -1,3 +1,5 @@
+'use client';
+
 /**
  * The Images step is rendered in the designer's canvas-revealing panel by
  * ImageSelector. Keeping a second mobile page here made its marketing-style

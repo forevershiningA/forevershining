@@ -662,7 +662,7 @@ export default function ThreeScene() {
     return () => media.removeEventListener('change', update);
   }, []);
 
-  // Cleanup WebGL context on unmount
+  // Only remove our listeners. Fiber releases the context after Drei disposes its render targets.
   useEffect(() => {
     return () => {
       if (glRef.current) {
@@ -680,21 +680,6 @@ export default function ThreeScene() {
             'webglcontextrestored',
             contextRestoredHandler.current,
           );
-        }
-
-        const ctx = gl.getContext?.();
-        const supportsLoseContext = ctx
-          ?.getSupportedExtensions?.()
-          ?.includes('WEBGL_lose_context');
-        if (supportsLoseContext) {
-          gl.dispose?.();
-          const loseContext = ctx?.getExtension('WEBGL_lose_context');
-          loseContext?.loseContext();
-        } else {
-          // Fallback cleanup without forcing context loss
-          gl.setAnimationLoop?.(null);
-          gl.renderLists?.dispose?.();
-          gl.forceContextLoss = undefined as any;
         }
       }
     };

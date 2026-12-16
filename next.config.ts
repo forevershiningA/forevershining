@@ -2,7 +2,6 @@ import type { NextConfig } from 'next';
 import createMDX from '@next/mdx';
 import { type CodeHikeConfig } from 'codehike/mdx';
 import { createRequire } from 'node:module';
-import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
 const sentryConfig = createRequire(`${process.cwd()}/next.config.ts`)(
   '@sentry/nextjs/config',
@@ -29,31 +28,28 @@ const sentryReleaseName =
   process.env.VERCEL_GIT_COMMIT_SHA ||
   process.env.GITHUB_SHA;
 
-const nextConfig = (phase: string) => ({
-  // Keep local development and asset generation separate from production output.
+const nextConfig = () => ({
+  // Next.js 16 isolates development in <distDir>/dev.
   distDir:
     process.env.DESIGNER_MCP_PILOT === '1'
       ? '.next-openbot-pilot'
       : process.env.DESIGN_PREVIEW_CAPTURE === '1'
         ? '.next-design-previews'
-        : phase === PHASE_DEVELOPMENT_SERVER
-          ? '.next-dev'
-          : '.next',
+        : '.next',
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
-  eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
   // Optimize production build
   reactStrictMode: true,
   poweredByHeader: false,
+  agentRules: false,
   experimental: {
+    agentUpgrade: false,
     cpus: 1,
     // Reduce peak Webpack memory on constrained build machines.
     webpackMemoryOptimizations: true,
     // Keep compilation in the main process on Vercel to avoid the combined
     // memory overhead of the Next.js coordinator and its Webpack worker.
     webpackBuildWorker: process.env.VERCEL !== '1',
-    // Re-enabled useCache as it's required by 'use cache' directives in code
-    useCache: true,
     // Optimize for faster builds
     optimizePackageImports: [
       '@react-three/drei',
@@ -258,8 +254,8 @@ const withMDX = createMDX({
   },
 });
 
-export default (phase: string) => withMDX(
-  withSentryConfig(nextConfig(phase), {
+export default () => withMDX(
+  withSentryConfig(nextConfig(), {
     org: 'forever-shining',
     project: 'forever-shining-nextjs',
     tunnelRoute: '/sentry-tunnel',

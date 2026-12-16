@@ -213,11 +213,24 @@ test('Bronze Plaque uses black shape outlines and previews in day mode', async (
   }
 });
 
+test('selecting a material updates the preview before opening Size', async ({ page }) => {
+  await page.goto('/traditional-engraved-headstone/select-material');
+  await expect(
+    page.getByRole('heading', { name: 'Select Material', exact: true }),
+  ).toBeVisible({ timeout: 45_000 });
+  const material = page.getByRole('button', { name: /African Red/i });
+  await material.click();
+  await expect(material.getByLabel('Selected material')).toBeVisible();
+  await page.getByRole('button', { name: 'Size', exact: true }).click();
+  await expect(page).toHaveURL(/\/traditional-engraved-headstone\/select-size$/);
+  await expect(page.getByTestId('designer-size-panel')).toBeVisible();
+});
+
 test('desktop Shape shortcut replaces the canvas with the gallery and opens templates', async ({
   page,
 }) => {
   const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(error.stack ?? error.message));
 
   await page.goto('/traditional-engraved-headstone/select-size');
   await expect(page.getByTestId('designer-size-panel')).toBeVisible();

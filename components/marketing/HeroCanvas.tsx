@@ -11,7 +11,7 @@ import {
   Text
 } from '@react-three/drei';
 import * as THREE from 'three';
-import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader';
+import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 
 type SvgPath = {
   toShapes: (isCCW: boolean) => THREE.Shape[];

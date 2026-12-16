@@ -9,10 +9,10 @@
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "jsxImportSource": "react",
     "types": ["react", "react-dom"],
     "incremental": true,
@@ -26,9 +26,11 @@
     "**/*.tsx",
     "**/*.d.ts",
     ".next/types/**/*.ts",
-    ".next-dev/types/**/*.ts",
     ".next-design-previews/types/**/*.ts",
-    ".next-openbot-pilot/types/**/*.ts"
+    ".next-openbot-pilot/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-design-previews/dev/types/**/*.ts",
+    ".next-openbot-pilot/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules", "ml", "legacy", "docs", "archive", "**/.backup"]
 }

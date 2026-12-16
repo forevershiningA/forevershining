@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import SelectSizePage from '#/app/select-size/page';
 import SelectTemplatePage from '#/app/select-template/page';
 import ShapeSelectionPage from '#/app/select-shape/page';
 import MaterialSelectionPage from '#/app/select-material/page';
@@ -63,7 +64,7 @@ export default async function ProductDesignerStepPage({
     case 'select-material':
       return <MaterialSelectionPage />;
     case 'select-size':
-      return null;
+      return <SelectSizePage />;
     case 'inscriptions':
       return <InscriptionsPage />;
     case 'select-images':

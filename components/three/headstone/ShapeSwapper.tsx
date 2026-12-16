@@ -4,7 +4,7 @@ import * as React from 'react';
 import * as THREE from 'three';
 import { useThree, useLoader } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
-import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader';
+import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 
 import AutoFit from '../AutoFit';
 import FullMonumentFit from '../FullMonumentFit';

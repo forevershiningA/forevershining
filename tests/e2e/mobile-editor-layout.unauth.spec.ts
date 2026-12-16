@@ -70,7 +70,9 @@ async function expectModelInPreview(
 test('phone editor expands, collapses and keeps controls accessible', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  const height = 844;
+  const expandedHeight = height * 0.6;
+  await page.setViewportSize({ width: 390, height });
   await page.addInitScript(() => localStorage.setItem('fs_ui_theme', 'day'));
   await page.goto('/traditional-engraved-headstone/inscriptions');
   const sheet = page.getByTestId('designer-mobile-sheet');
@@ -80,7 +82,7 @@ test('phone editor expands, collapses and keeps controls accessible', async ({
   await expect(handle).toBeVisible();
   await expect
     .poll(async () => (await sheet.boundingBox())?.height)
-    .toBeCloseTo(633, 0);
+    .toBeCloseTo(expandedHeight, 0);
   await expect(page.getByText(/Step 4 of/)).toHaveCount(0);
   await expect(
     page.getByRole('button', { name: 'Rotate left', exact: true }),
@@ -116,8 +118,8 @@ test('phone editor expands, collapses and keeps controls accessible', async ({
   await expect(handle).toHaveAttribute('aria-expanded', 'true');
   await expect
     .poll(async () => (await sheet.boundingBox())?.height)
-    .toBeCloseTo(633, 0);
-  await expectModelInPreview(page, 211);
+    .toBeCloseTo(expandedHeight, 0);
+  await expectModelInPreview(page, height - expandedHeight);
   await page.screenshot({ path: 'output/mobile-editor-expanded.png' });
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(

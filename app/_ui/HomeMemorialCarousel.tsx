@@ -21,7 +21,7 @@ export default function HomeMemorialCarousel({ slides }: { slides: ReactElement[
       <div className="grid">
         {slides.map((slide, index) => (
           <div
-            key={slide.key}
+            key={slide.key ?? index}
             className={`col-start-1 row-start-1 min-w-0 ${index === active ? '' : 'invisible'}`}
             inert={index !== active}
           >

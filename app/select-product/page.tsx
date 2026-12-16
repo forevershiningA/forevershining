@@ -1,5 +1,3 @@
-'use cache';
-
 import type { Metadata } from 'next';
 import { DOMParser } from '@xmldom/xmldom';
 import ProductSelectionGrid from './_ui/ProductSelectionGrid';
@@ -70,6 +68,8 @@ async function buildDescriptionMap(productIds: string[]) {
 
   return map;
 }
+
+export const revalidate = 900;
 
 export const metadata: Metadata = {
   title: 'Headstones, Plaques & Monuments – Choose a Product',

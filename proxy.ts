@@ -32,7 +32,7 @@ function isPublicSeoPath(pathname: string): boolean {
   return parts[0] === 'designs' && parts.length <= 4;
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const host = request.headers.get('host')?.split(':')[0]?.toLowerCase();
   if (host === 'www.forevershining.org') {
     const canonicalUrl = request.nextUrl.clone();
