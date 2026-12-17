@@ -1,11 +1,13 @@
 # Next-DYO (Design Your Own) Headstone Application
 
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-17
 
 **Status entry order:** Add new dated status entries immediately after the table of contents, before the existing status entries. Keep status entries in reverse chronological order (newest first); do not append them to the end of this file.
 **Tech Stack:** Next.js 16.5.2 (App Router, Webpack), React 19.2.9, Node.js 22.x, pnpm 9.6.0, Three.js, R3F (React Three Fiber), Zustand, TypeScript, Tailwind CSS, PostgreSQL (local PostgreSQL + remote home.pl PostgreSQL), Nodemailer + React Email (email system), Playwright (dev screenshots), **Vitest 4.1.8** (unit tests), **Playwright 1.59.1** (E2E tests)
 
 **Active backlog:** `docs/backlog/current.md`. Historical unchecked items below are context, not automatically current work.
+
+**Product imagery.** Use actual catalog artwork for decorative additions on Traditional Engraved Headstones (Select Additions) and emblems on Bronze Memorial Plaques (Select Emblems). Keep generated backgrounds free of invented ornaments. The Popular Memorial Styles images in `public/visuals/home-styles/` use B2650 Applicazione Fiore (`124.webp`) and a mirrored pair of `br182-gum-leaves-and-blossoms` emblems (`5.webp`).
 
 ---
 
@@ -179,12 +181,36 @@
 166. [December 14 Cemetery Guide Quick Menu, Expanded Coverage, and Units](#current-status-2026-12-14--cemetery-guide-quick-menu-expanded-coverage-and-units)
 167. [December 14 Cemetery Guide Redesign](#current-status-2026-12-14--cemetery-guide-redesign)
 168. [December 14 Select Size Cemetery Card and Product Switching](#current-status-2026-12-14--select-size-cemetery-card-and-product-switching)
+169. [December 16 Repository and Vercel Rename](#current-status-2026-12-16--forever-shining-repository-and-vercel-rename)
+170. [December 16 Next.js 16 Migration](#current-status-2026-12-16--nextjs-16-migration)
+171. [December 17 Next.js 16 Production Deployment](#current-status-2026-12-17--nextjs-16-production-deployment)
+172. [December 17 Product Cards and Cemetery Photos](#current-status-2026-12-17--product-cards-and-cemetery-photos)
+
+---
+
+## Current Status (2026-12-17) — Product Cards and Cemetery Photos
+
+These changes are local to `upgrade/nextjs-16` and remain uncommitted. The Next.js deployment documented below predates them.
+
+- **Product cards.** `getProductCardImage` in `lib/product-card-image.ts` supplies 4:3 studio visuals for the six Popular Memorial Styles cards, all 16 products on `/select-product`, and the featured cards on the five `/memorials/[type]` category pages. Product 30 reuses `/visuals/home-carousel/laser-plaque.webp`. The other 15 use `/visuals/home-styles/{id}.webp`. The original catalog assets remain available as fallbacks. Keep the Select Additions and Select Emblems artwork listed above when updating these visuals.
+- **Cemetery guide.** `CemeteryList.tsx` shows the selected country's image beside the search form at 4:3 on desktop and below it at 16:9 on smaller screens. Below the desktop breakpoint, entering a query hides the image and clearing the field restores it.
+- **USA and Canada.** The guide uses [Green-Wood Cemetery, Brooklyn](https://commons.wikimedia.org/wiki/File:Green-Wood_Cemetery_Graves_under_a_tree.jpg) by TCY and [Beechwood Cemetery, Ottawa](https://commons.wikimedia.org/wiki/File:Beechwood_Cemetery_in_Ottawa.jpg) by Suwannee.payne. Both cropped WebP images in `public/visuals/cemetery-requirements/` retain source links, author credits, crop notices and [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) links in their captions.
+- **Australia.** The selected image comes from the Pinnaroo Valley album in `app/_internal/home-gallery.json`. Use `/gallery/pinnaroo-002.webp` directly for the close-up of a laser-etched granite plaque at Pinnaroo Valley Memorial Park in Perth. The caption credits the Forever Shining gallery. The earlier Karrakatta image is unused.
+- **Local checks.** ESLint passed for the changed components and image helper. All 16 product images decoded successfully. Playwright checked the country pages at 390 px and 1440 px, including the final Pinnaroo image and caption at both widths. The product pages still need a browser review.
+
+---
+
+## Current Status (2026-12-17) — Next.js 16 Production Deployment
+
+- **Deployment.** Promoted the successful Vercel Preview of [commit `095893be4e`](https://github.com/forevershiningA/forevershining/commit/095893be4e) from `upgrade/nextjs-16`. The [production build](https://vercel.com/forevershiningas-projects/forevershining/7T4KR2xkTMT6M3CAbDF47qviVahN) took 17 minutes and reached Ready.
+- **Verification.** Vercel assigned [forevershining.org](https://forevershining.org/) to deployment `dpl_7T4KR2xkTMT6M3CAbDF47qviVahN`. The homepage returned HTTP 200 and its JavaScript reported `window.next.version` as `16.5.2`, up from `15.5.26`.
+- **Before the next deployment from `main`**, merge the upgrade or verify that `main` already includes it. Promoting the preview left `main` unchanged, so a deployment from that branch could restore Next.js 15.
 
 ---
 
 ## Current Status (2026-12-16) — Next.js 16 migration
 
-- **Scope.** Local branch `upgrade/nextjs-16`, commit `4d86d9f969`. The migration has not been pushed or deployed. The production deployment below predates this upgrade.
+- **Scope.** Local migration work on `upgrade/nextjs-16` at commit `4d86d9f969`. See the [December 17 production deployment](#current-status-2026-12-17--nextjs-16-production-deployment) for the released revision.
 - **Local setup.** The checkout is now `C:\Users\polcr\Documents\GitHub\forevershining`. Reinstalling dependencies repaired pnpm junctions that still pointed to the old directory. Node.js 22.22.3 and pnpm 9.6.0 were used for verification. See [Starting Development](#starting-development).
 - **Routing and caching.** `proxy.ts` replaces `middleware.ts`. The old `experimental.useCache` setting conflicted with API route runtime declarations. The product picker now uses `revalidate = 900` to retain its 15-minute refresh interval.
 - **Designer.** React Three Fiber now releases the WebGL context after the lighting render targets are disposed. Selecting a material updates the preview in place. Choose **Size** to continue.

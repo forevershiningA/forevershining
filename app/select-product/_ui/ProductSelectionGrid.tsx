@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { getProductCardImage } from '#/lib/product-card-image';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeftIcon,
@@ -421,6 +422,7 @@ export default function ProductSelectionGrid({
                   >
                     {group.products.map((product) => {
                       const priceRange = priceMap[product.id];
+                      const studioImage = getProductCardImage(product.id);
                       const summary = productSummaries[product.id];
                       const description =
                         summary?.description ??
@@ -457,10 +459,10 @@ export default function ProductSelectionGrid({
                               </span>
                             )}
                             <Image
-                              src={`/webp/products/${product.image}`}
+                              src={studioImage ?? `/webp/products/${product.image}`}
                               alt={displayName}
                               fill
-                              className="object-contain p-4 transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                              className={`${studioImage ? 'object-cover' : 'object-contain p-4'} transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
                               sizes="(min-width: 1360px) 25vw, (min-width: 1024px) 45vw, (min-width: 608px) 50vw, 100vw"
                             />
                           </div>

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import DefaultCemeteryButton from '#/components/DefaultCemeteryButton';
 import { matchesCemeteryQuery } from '#/lib/cemetery-check';
@@ -12,6 +13,31 @@ import CemeteryProducts from './CemeteryProducts';
 
 type Region = (typeof cemeteryRegions)[number];
 type Entry = Region['cemeteries'][number];
+type CemeteryPhoto = { cemeteryId: string; alt: string } & (
+  | { src: string }
+  | { file: string; author: string; license: string }
+);
+const photos: Record<string, CemeteryPhoto> = {
+  usa: {
+    cemeteryId: 'green-wood',
+    file: 'Green-Wood_Cemetery_Graves_under_a_tree.jpg',
+    author: 'TCY',
+    license: '3.0',
+    alt: 'Historic headstones under a broad tree canopy',
+  },
+  canada: {
+    cemeteryId: 'beechwood-ottawa',
+    file: 'Beechwood_Cemetery_in_Ottawa.jpg',
+    author: 'Suwannee.payne',
+    license: '3.0',
+    alt: 'A stone obelisk and headstones among trees in autumn',
+  },
+  australia: {
+    cemeteryId: 'pinnaroo-valley',
+    src: '/gallery/pinnaroo-002.webp',
+    alt: 'A black granite plaque with laser-etched portraits set into the lawn',
+  },
+};
 const linkClass =
   'day:text-[#74551d] font-medium text-[#ecd39b] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4';
 const presets = (entry: Entry) =>
@@ -28,6 +54,8 @@ export default function CemeteryList({
   const [onlySizes, setOnlySizes] = useState(false);
   const [active, setActive] = useState('');
   const term = query.trim();
+  const photo = photos[region.id];
+  const pictured = region.cemeteries.find((entry) => entry.id === photo?.cemeteryId);
   const match = (entry: Entry) =>
     (!onlySizes || presets(entry) > 0) &&
     matchesCemeteryQuery(term, entry.name, entry.location);
@@ -70,8 +98,8 @@ export default function CemeteryList({
   return (
     <>
       <section id={region.id} className="day:bg-[#eee9df] bg-[#171614]">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
-          <div className="lg:w-[60%]">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 py-5 sm:px-6 sm:py-8 lg:grid-cols-[3fr_2fr] lg:gap-10 lg:px-8">
+          <div className="peer/search">
             <nav
               aria-label="Breadcrumb"
               className="mb-4 flex flex-wrap gap-2 text-xs sm:text-sm"
@@ -140,6 +168,38 @@ export default function CemeteryList({
               />
             </label>
           </div>
+          {photo && pictured && (
+            <figure className="max-lg:peer-has-[input:not(:placeholder-shown)]/search:hidden">
+              <div className="day:border-[#d5c9b7] relative aspect-video overflow-hidden rounded-sm border border-white/10 lg:aspect-[4/3]">
+                <Image
+                  src={'src' in photo ? photo.src : `/visuals/cemetery-requirements/${pictured.id}.webp`}
+                  alt={photo.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1280px) 470px, (min-width: 1024px) 38vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="day:text-[#544c42] mt-2 text-sm text-[#ddd6ca]">
+                {pictured.name} · {pictured.location.split(',')[0]}, {region.name}
+                {'src' in photo ? (
+                  <span className="mt-1 block text-xs">Forever Shining gallery</span>
+                ) : (
+                  <span className="mt-1 block text-xs">
+                    Photo by{' '}
+                    <a className="underline underline-offset-2" href={`https://commons.wikimedia.org/wiki/File:${photo.file}`}>
+                      {photo.author}
+                    </a>
+                    {' · '}
+                    <a className="underline underline-offset-2" href={`https://creativecommons.org/licenses/by-sa/${photo.license}/`}>
+                      CC BY-SA {photo.license}
+                    </a>
+                    {' · Cropped'}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -47,11 +47,6 @@ export default function MemorialFlagshipCard({
           className={`transition-transform duration-700 hover:scale-105 ${imageFillsFrame ? 'object-cover' : 'object-contain p-4'}`}
           sizes="(max-width: 1024px) 100vw, 500px"
         />
-        {badge && (
-          <div className="day:border-[#d5c9b7] day:bg-white/90 day:text-[#70521c] absolute top-3 left-3 rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#e8cf94] uppercase backdrop-blur-xs">
-            {badge}
-          </div>
-        )}
       </Link>
       {priceDetails && (
         <div className="pointer-events-none absolute inset-x-6 top-3 flex justify-center sm:top-6">
@@ -61,6 +56,11 @@ export default function MemorialFlagshipCard({
 
       <div className="my-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
+          {badge && (
+            <p className="day:text-[#70521c] mb-1 text-[11px] font-semibold tracking-wide text-[#e8cf94] uppercase">
+              {badge}
+            </p>
+          )}
           <h2 className="day:text-[#1d1a17] font-serif text-lg font-medium text-white sm:text-xl">
             {title}
           </h2>

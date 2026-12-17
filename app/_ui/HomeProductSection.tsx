@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { getProductCardImage } from '#/lib/product-card-image';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { HOME_PRODUCT_OPTIONS } from '#/app/_internal/home-products';
@@ -81,24 +82,24 @@ export default async function HomeProductSection() {
                   className="day:border-[#e8e2d7] day:bg-[#f6f3ed] relative block aspect-[4/3] overflow-hidden border-b border-white/10 bg-[#0e0d0c] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#cfac6c]"
                 >
                   <Image
-                    src={product.image}
+                    src={getProductCardImage(product.id) ?? product.image}
                     alt={product.name}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
-                  {badge && (
-                    <span className="day:border-[#d5c9b7] day:bg-white/95 day:text-[#6f511c] absolute top-3 right-3 rounded-full border border-white/20 bg-black/75 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#e6cb8b] uppercase backdrop-blur-xs">
-                      {badge.label}
-                    </span>
-                  )}
                 </Link>
 
                 {/* Content */}
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex-1">
-                    <p className="day:text-[#8a651f] text-[11px] font-semibold tracking-wider text-[#cfac6c] uppercase">
+                    <p className="day:text-[#8a651f] flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-[#cfac6c] uppercase">
                       {product.category}
+                      {badge && (
+                        <span className="day:border-[#d5c9b7] day:text-[#6f511c] rounded-full border border-white/20 px-2 py-0.5 text-[10px] text-[#e6cb8b]">
+                          {badge.label}
+                        </span>
+                      )}
                     </p>
                     <h3 className="day:text-[#1d1a17] mt-1 font-serif text-xl font-normal text-white">
                       {product.name}
