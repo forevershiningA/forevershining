@@ -1,9 +1,9 @@
 # Next-DYO (Design Your Own) Headstone Application
 
-**Last Updated:** 2026-12-15
+**Last Updated:** 2026-12-16
 
 **Status entry order:** Add new dated status entries immediately after the table of contents, before the existing status entries. Keep status entries in reverse chronological order (newest first); do not append them to the end of this file.
-**Tech Stack:** Next.js 15.5.26, React 19, Three.js, R3F (React Three Fiber), Zustand, TypeScript, Tailwind CSS, PostgreSQL (local PostgreSQL + remote home.pl PostgreSQL), Nodemailer + React Email (email system), Playwright (dev screenshots), **Vitest 4.1.8** (unit tests), **Playwright 1.59.1** (E2E tests)
+**Tech Stack:** Next.js 16.5.2 (App Router, Webpack), React 19.2.9, Node.js 22.x, pnpm 9.6.0, Three.js, R3F (React Three Fiber), Zustand, TypeScript, Tailwind CSS, PostgreSQL (local PostgreSQL + remote home.pl PostgreSQL), Nodemailer + React Email (email system), Playwright (dev screenshots), **Vitest 4.1.8** (unit tests), **Playwright 1.59.1** (E2E tests)
 
 **Active backlog:** `docs/backlog/current.md`. Historical unchecked items below are context, not automatically current work.
 
@@ -179,6 +179,25 @@
 166. [December 14 Cemetery Guide Quick Menu, Expanded Coverage, and Units](#current-status-2026-12-14--cemetery-guide-quick-menu-expanded-coverage-and-units)
 167. [December 14 Cemetery Guide Redesign](#current-status-2026-12-14--cemetery-guide-redesign)
 168. [December 14 Select Size Cemetery Card and Product Switching](#current-status-2026-12-14--select-size-cemetery-card-and-product-switching)
+
+---
+
+## Current Status (2026-12-16) — Next.js 16 migration
+
+- **Scope.** Local branch `upgrade/nextjs-16`, commit `4d86d9f969`. The migration has not been pushed or deployed. The production deployment below predates this upgrade.
+- **Local setup.** The checkout is now `C:\Users\polcr\Documents\GitHub\forevershining`. Reinstalling dependencies repaired pnpm junctions that still pointed to the old directory. Node.js 22.22.3 and pnpm 9.6.0 were used for verification. See [Starting Development](#starting-development).
+- **Routing and caching.** `proxy.ts` replaces `middleware.ts`. The old `experimental.useCache` setting conflicted with API route runtime declarations. The product picker now uses `revalidate = 900` to retain its 15-minute refresh interval.
+- **Designer.** React Three Fiber now releases the WebGL context after the lighting render targets are disposed. Selecting a material updates the preview in place. Choose **Size** to continue.
+- **Local measurements.** One Webpack production build per version took 14 min 35 s on Next.js 15.5.26 and 13 min 35 s on 16.5.2. Peak combined working sets were 6.02 and 6.73 GiB respectively. The separate Turbopack build was stopped after private memory exceeded 18 GiB. Keep Webpack as the default.
+- **Verification.** Production build, type checking, lint and all 10 selected Chromium tests passed, including mobile editing, inscriptions, materials, templates and API access checks. Vitest passed 197 of 199 tests. Two existing checks in `tests/unit/structured-data-policy.test.ts` refer to a removed product route and a design page that contains `FAQPage` markup.
+
+---
+
+## Current Status (2026-12-16) — Forever Shining Repository and Vercel Rename
+
+- **GitHub.** The existing repository is now [forevershiningA/forevershining](https://github.com/forevershiningA/forevershining). Both fetch and push use the new `origin`. The `upstream` remote still points to Vercel’s original template.
+- **Production.** The existing Vercel project is now `forevershiningas-projects/forevershining`. Pushing [18de6f7081](https://github.com/forevershiningA/forevershining/commit/18de6f7081ad38e3f20b725fc6656fb92b0507d8) to `main` triggered an automatic production deployment. Vercel reported `READY`, and [forevershining.org](https://forevershining.org) served that deployment with HTTP 200.
+- **Local checkout.** The Windows directory rename completed later that day. The updated path and dependency repair are recorded above.
 
 ---
 
@@ -10066,8 +10085,8 @@ Continued batch screenshot generation for all 3,092 designs with canonical JSON.
 #### How to Resume
 
 ```bash
-# Start dev server (must use Turbopack to avoid middleware EvalError)
-npx next dev --turbopack --port 3001
+# Start the development server on the capture port
+pnpm dev --port 3001
 
 # Run batch (skips existing PNGs + blocklisted designs)
 node scripts/batch-screenshot.js --skip-existing --concurrency=1
@@ -10183,7 +10202,7 @@ node scripts/batch-screenshot.js --skip-existing
 - Completed 616/3,092 before stalling — continued in 2026-04-10 session
 - Rate: ~90 designs/hour
 - ⚠️ Process hung on problematic designs — fixed in 2026-04-10 with chunked browser relaunch + blocklist
-- Dev server (`npx next dev --turbopack --port 3001`) needs restart if it crashes under load
+- Dev server (`pnpm dev --port 3001`) needs restart if it crashes under load
 
 ### 📌 Next Steps
 
@@ -10617,17 +10636,9 @@ Playwright-based automation that loads each design into the 3D editor, anonymize
 - `lib/headstone-store.ts` — Added `window.__headstoneStore`
 - `package.json` — Added `playwright@1.59.1` and `@playwright/test@1.59.1` as devDependencies
 
-### ⚠️ Dev Server: Turbopack Required
+### Historical Edge Runtime workaround
 
-**`pnpm dev` (webpack) causes `EvalError` in Edge Runtime middleware.** Webpack uses `eval()` at line 348 of compiled middleware.js — disallowed in Edge Runtime.
-
-**Fix:** Always use Turbopack for local development:
-
-```bash
-npx next dev --turbopack
-```
-
-The `turbopack: { root: process.cwd() }` config already exists in `next.config.ts`. Turbopack compiles middleware without `eval()` and works correctly.
+An earlier Edge middleware error required Turbopack. The Next.js 16 migration supersedes that workaround. Follow [Starting Development](#starting-development).
 
 ### 📌 Next Steps (Completed in April 6 session — see above)
 
@@ -13065,7 +13076,7 @@ A Next.js-based 3D headstone designer allowing users to:
 
 ```
 next-dyo/
-├── app/                    # Next.js 15 App Router
+├── app/                    # Next.js 16 App Router
 │   ├── _internal/          # Internal data (fonts, products, inscriptions)
 │   ├── designs/            # Design gallery pages (SEO-optimized)
 │   │   ├── [productType]/  # Product pages with metadata
@@ -16250,7 +16261,7 @@ Custom DOM event (`window.dispatchEvent(new Event('session-changed'))`) fired on
 
 ### Middleware
 
-`middleware.ts` only protects `/api/account/*` and `/api/orders/*` with JWT verification. All page routes and `/my-account/*` are public — pages handle auth inline to show the gate UI rather than a hard redirect.
+`proxy.ts` only protects `/api/account/*` and `/api/orders/*` with JWT verification. All page routes and `/my-account/*` are public — pages handle auth inline to show the gate UI rather than a hard redirect.
 
 ### Core Auth Module (`lib/auth/session.ts`)
 
@@ -16258,7 +16269,7 @@ Custom DOM event (`window.dispatchEvent(new Event('session-changed'))`) fired on
 createSessionToken(payload); // Signs JWT
 setSessionCookie(res, token); // Sets httpOnly cookie
 clearSessionCookie(res); // Expires cookie
-verifySessionFromRequest(req); // For middleware/API routes (uses req.cookies)
+verifySessionFromRequest(req); // For proxy/API routes (uses req.cookies)
 getServerSession(); // For Server Components (uses next/headers cookies())
 ```
 
@@ -16553,7 +16564,7 @@ Playwright-based automation that loads each design into the 3D editor, anonymize
 **Requirements:**
 
 - `playwright` and `@playwright/test` in devDependencies
-- Dev server running: `npx next dev --turbopack` (NOT `pnpm dev` — see Turbopack note)
+- Start the development server with `pnpm dev`.
 - Chromium installed: `npx playwright install chromium`
 - Default dev server port: 3001 (configurable via `BASE_URL` env var)
 
@@ -16649,12 +16660,18 @@ Data stored in `data/hidden-designs.json` and `data/favorite-designs.json` (file
 
 ### Starting Development
 
+Use Node.js 22.x and pnpm 9.6.0 from the repository root. Keep the existing `.env.local` when reinstalling dependencies.
+
 ```bash
-npm install
-npx next dev --turbopack    # ⚠️ MUST use Turbopack (see below)
+node -v
+pnpm -v
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-**⚠️ Turbopack Required:** `pnpm dev` / `npm run dev` (webpack) causes `EvalError: Code generation from strings disallowed for this context` in Edge Runtime middleware. Webpack uses `eval()` in compiled middleware.js — disallowed in Edge Runtime. Always use `npx next dev --turbopack` for local development. The `turbopack` config already exists in `next.config.ts`.
+Open [localhost:3000](http://localhost:3000). After installation, `npm run dev` runs the same Webpack script. Next.js 16 isolates development files in `.next/dev`. Production output stays in `.next`.
+
+**After moving the checkout on Windows**, if Node reports `MODULE_NOT_FOUND` for `next/dist/bin/next`, stop the dev server and check the junction with `(Get-Item node_modules\next).Target` in PowerShell. If it points to the old directory, run `pnpm install --force --frozen-lockfile` and restart the server.
 
 ### Database Setup
 
@@ -16688,19 +16705,21 @@ npm run db:studio
 
 ### Build Notes
 
-- Build script: `NODE_OPTIONS='--max-old-space-size=4096' next build` — caps heap at 4 GB (Vercel container has 8 GB)
-- Webpack module parallelism defaults to **4 on Vercel** (`VERCEL=1`), following the October 23 compilation-stage OOM on the 4-core/8-GB builder (commit `a87abc4`). Local builds retain Webpack's default. A positive integer `WEBPACK_PARALLELISM` overrides either default. Keep filesystem caching, Sentry source maps and TypeScript checks enabled. The limit reduces concurrent module work; it does not cap total process/container memory, and a successful remote build is still required to confirm recovery.
-- October 23 verification: a local production build with `VERCEL=1` completed successfully (exit 0), including TypeScript, all 125 static pages and build tracing; compilation took 7.5 minutes. Log: `output/build-memory-check.log`. Targeted ESLint, Prettier and `git diff --check` passed. This ran on Windows/Node 24.16.0, outside the supported Node 22 range, and does not reproduce Vercel's 8-GB container limit. Existing `jose` Edge API warnings remain; remote deployment recovery is unverified.
-- `experimental.webpackBuildWorker: true` isolates compilation from later type checking; `experimental.webpackMemoryOptimizations: true` reduces Webpack peak memory. These were enabled after the 2026-10-17 Vercel OOM and still need confirmation in a successful remote build. Type checking remains enabled.
-- `ConditionalCanvas` dynamically imports `ThreeScene`/`CropCanvas` with `ssr: false` so static generation does not render the heavy 3D canvas on the server
-- **Do NOT set `config.cache = false`** — disabling webpack cache causes 30+ minute builds (Three.js/R3F must recompile from scratch every time)
+- `pnpm build` runs `next build --webpack` through `cross-env` with `NODE_OPTIONS=--max-old-space-size=5120`. This limits V8 old space per process. Total memory can be higher.
+- Local builds use the Webpack build worker and default parallelism. On Vercel, the worker and Webpack cache are disabled and parallelism defaults to 1. A positive integer `WEBPACK_PARALLELISM` overrides either default. Vercel source maps require `SENTRY_BUILD_SOURCEMAPS=1`.
+- Run type checking and lint separately. The production build skips TypeScript errors and Next.js 16 no longer runs ESLint during the build.
+- `ConditionalCanvas` loads the 3D canvas on the client.
+
 - **`outputFileTracingExcludes`** in `next.config.ts` excludes large static directories, including `public/screenshots/**/*` and `public/gallery/**/*`, from serverless function bundling while preserving their public URLs. The 2026-10-17 Vercel log reports a **250 MB uncompressed function limit**; verify the export-SVG function after deployment rather than relying on historical limit estimates.
 
 ### Building for Production
 
 ```bash
-npm run build
-npm start
+pnpm type-check
+pnpm lint
+pnpm test
+pnpm build
+pnpm start
 ```
 
 ### File Organization Rules
@@ -16877,7 +16896,7 @@ git log --oneline -10   # Recent commits
 - **R3F Docs**: https://docs.pmnd.rs/react-three-fiber
 - **Drei Helpers**: https://github.com/pmndrs/drei
 - **Zustand**: https://github.com/pmndrs/zustand
-- **Next.js 15**: https://nextjs.org/docs
+- [Next.js 16 documentation](https://nextjs.org/docs)
 
 ---
 
