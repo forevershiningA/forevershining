@@ -197,7 +197,7 @@ function productTypeJsonLd(
             name: product.displayName,
             category:
               productCategoryLabels[product.category] ?? product.category,
-            image: `${BASE_URL}/webp/products/${product.image}`,
+            image: `${BASE_URL}${getProductCardImage(product.id) ?? `/webp/products/${product.image}`}`,
             description: product.description,
             url: `${BASE_URL}${productDesignerUrl(product.id)}`,
           },
@@ -442,6 +442,7 @@ export default async function MemorialTypePage({ params }: PageProps) {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {page.products.map((product) => {
+            const studioImage = getProductCardImage(product.id);
             const badge = PRODUCT_BADGES[product.id];
             const priceSample = priceSamples[product.id];
 
@@ -457,10 +458,10 @@ export default async function MemorialTypePage({ params }: PageProps) {
                   className="day:border-[#e8e2d7] day:bg-[#f6f3ed] relative block aspect-[4/3] overflow-hidden border-b border-white/10 bg-[#0e0d0c] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#cfac6c]"
                 >
                   <Image
-                    src={`/webp/products/${product.image}`}
+                    src={studioImage ?? `/webp/products/${product.image}`}
                     alt={product.displayName}
                     fill
-                    className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105"
+                    className={`${studioImage ? 'object-cover' : 'object-contain p-4'} transition-transform duration-500 ease-out group-hover:scale-105`}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   {badge && (

@@ -169,8 +169,8 @@ export default function CemeteryList({
             </label>
           </div>
           {photo && pictured && (
-            <figure className="max-lg:peer-has-[input:not(:placeholder-shown)]/search:hidden">
-              <div className="day:border-[#d5c9b7] relative aspect-video overflow-hidden rounded-sm border border-white/10 lg:aspect-[4/3]">
+            <figure className="day:border-[#e2dad0] day:bg-white day:shadow-xl rounded-sm border border-white/12 bg-[#161513] p-3 shadow-2xl max-lg:peer-has-[input:not(:placeholder-shown)]/search:hidden lg:p-5">
+              <div className="day:border-[#ece5d9] day:bg-[#f6f3ed] relative aspect-video overflow-hidden rounded-sm border border-white/10 bg-[#0e0d0c] lg:aspect-[4/3]">
                 <Image
                   src={'src' in photo ? photo.src : `/visuals/cemetery-requirements/${pictured.id}.webp`}
                   alt={photo.alt}
@@ -180,8 +180,13 @@ export default function CemeteryList({
                   className="object-cover"
                 />
               </div>
-              <figcaption className="day:text-[#544c42] mt-2 text-sm text-[#ddd6ca]">
-                {pictured.name} · {pictured.location.split(',')[0]}, {region.name}
+              <figcaption className="day:text-[#6a6053] mt-4 text-xs text-white/60">
+                <span className="day:text-[#1d1a17] block font-serif text-lg font-medium text-white sm:text-xl">
+                  {pictured.name}
+                </span>
+                <span className="mt-1 block">
+                  {pictured.location}, {region.name}
+                </span>
                 {'src' in photo ? (
                   <span className="mt-1 block text-xs">Forever Shining gallery</span>
                 ) : (

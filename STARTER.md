@@ -1,6 +1,6 @@
 # Next-DYO (Design Your Own) Headstone Application
 
-**Last Updated:** 2026-12-17
+**Last Updated:** 2026-12-18
 
 **Status entry order:** Add new dated status entries immediately after the table of contents, before the existing status entries. Keep status entries in reverse chronological order (newest first); do not append them to the end of this file.
 **Tech Stack:** Next.js 16.5.2 (App Router, Webpack), React 19.2.9, Node.js 22.x, pnpm 9.6.0, Three.js, R3F (React Three Fiber), Zustand, TypeScript, Tailwind CSS, PostgreSQL (local PostgreSQL + remote home.pl PostgreSQL), Nodemailer + React Email (email system), Playwright (dev screenshots), **Vitest 4.1.8** (unit tests), **Playwright 1.59.1** (E2E tests)
@@ -185,6 +185,19 @@
 170. [December 16 Next.js 16 Migration](#current-status-2026-12-16--nextjs-16-migration)
 171. [December 17 Next.js 16 Production Deployment](#current-status-2026-12-17--nextjs-16-production-deployment)
 172. [December 17 Product Cards and Cemetery Photos](#current-status-2026-12-17--product-cards-and-cemetery-photos)
+173. [December 18 Memorial Categories, Contact and Cemetery Guides](#current-status-2026-12-18--memorial-categories-contact-and-cemetery-guides)
+
+---
+
+## Current Status (2026-12-18) — Memorial Categories, Contact and Cemetery Guides
+
+These changes are local, uncommitted and undeployed.
+
+- **Memorial categories.** All five `/memorials/[type]` pages now use `getProductCardImage` for “Choose a Style to Customize” and the corresponding JSON-LD images, with catalog fallbacks. The `full-monuments` configuration in `lib/memorial-product-pages.ts` lists only products 100 and 101. Product 103 remains in the underlying catalog.
+- **Contact.** `/contact` now offers mobile shortcuts to the office numbers and form, shorter copy, expandable FAQs and a workshop photo from the Australian site (`public/visuals/bibra-lake-workshop.webp`). The form defaults to “Not sure yet” and preserves the `#cemetery-review` prefill. Both the page and confirmation promise a reply within one business day.
+- **Attachments.** `POST /api/enquiries` accepts existing JSON requests and multipart submissions with one optional JPG, PNG or PDF up to 3 MB. The server checks size, MIME type and file signature. It stores the enquiry in PostgreSQL and sends the file by email only. With a file, the route waits for the email result. If delivery fails, the form asks the customer to email the file separately. Enquiries without files still send email in the background.
+- **Cemetery photos.** `CemeteryList.tsx` now matches the homepage card styling in both themes for the USA, Canada and Australia. Captions separate the cemetery name, full location and photo credit. Existing attribution links, responsive aspect ratios and search behaviour remain intact.
+- **Verification.** Checked all 16 render paths and category membership. Reviewed contact at 390 and 1440 px and all three cemetery guides at 390 and 1360 px in both themes. Tested the enquiry API with mocked database and email services and simulated attachment delivery failure in the browser. Live SMTP delivery remains unverified.
 
 ---
 

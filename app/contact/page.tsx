@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   EnvelopeIcon,
   PhoneIcon,
   MapPinIcon,
   ClockIcon,
-  ShieldCheckIcon,
+  PlusIcon,
   CheckCircleIcon,
   SparklesIcon,
   ChatBubbleLeftRightIcon,
@@ -31,7 +32,6 @@ export const metadata: Metadata = {
 const offices = [
   {
     region: 'United States & Canada',
-    badge: 'North American Hub',
     phone: '(+1) 647 388 0931',
     phoneHref: 'tel:+16473880931',
     email: 'admin@bronze-plaque.com',
@@ -40,7 +40,6 @@ const offices = [
   },
   {
     region: 'Australia & International',
-    badge: 'Head Office & Foundry',
     phone: '+61 8 6191 0396',
     phoneHref: 'tel:+61861910396',
     email: 'admin@forevershining.com.au',
@@ -49,46 +48,30 @@ const offices = [
   },
 ];
 
-const CONTACT_PILLARS = [
-  {
-    icon: ChatBubbleLeftRightIcon,
-    title: 'No-Pressure Consultation',
-    description: 'Compassionate advice tailored to your family',
-  },
-  {
-    icon: CheckCircleIcon,
-    title: '100% Cemetery Compliant',
-    description: 'Direct liaison with cemetery authorities',
-  },
-  {
-    icon: SparklesIcon,
-    title: 'Architectural 3D Proof',
-    description: 'Realistic render & unlimited text revisions',
-  },
-  {
-    icon: ShieldCheckIcon,
-    title: '24-Hour Response',
-    description: 'Prompt personal attention from our specialists',
-  },
+const benefits = [
+  { icon: ChatBubbleLeftRightIcon, title: 'No-obligation advice' },
+  { icon: CheckCircleIcon, title: 'Help with cemetery approval' },
+  { icon: SparklesIcon, title: 'Personalised 3D previews' },
+  { icon: ClockIcon, title: 'Reply within one business day' },
 ];
 
-const CONTACT_FAQS = [
-  {
-    q: 'Do you handle cemetery permit applications and approvals?',
-    a: 'Yes. Every cemetery has specific bylaws regarding allowable heights, widths, granite finishes, and inscription margins. We liaise directly with your cemetery administration, verify exact specifications, and provide certified dimensioned drawings for permit approval before manufacturing begins.',
-  },
-  {
-    q: 'Can I design and preview my memorial online before contacting you?',
-    a: 'Absolutely. Our interactive 3D studio lets you choose materials, shapes, inscriptions, motifs, and portraits with real-time pricing. If you save your design or request help, our team can open your exact project to assist with layout adjustments.',
-  },
-  {
-    q: 'What is the typical manufacturing and delivery timeframe?',
-    a: 'Cast bronze plaques typically take 4–6 weeks from final proof approval. Traditional and laser-etched granite headstones take approximately 6–10 weeks depending on custom stonework and cemetery foundation scheduling. We coordinate delivery directly to your designated cemetery or stonemason.',
-  },
-  {
-    q: 'What guarantees and durability standards do you provide?',
-    a: 'All Forever Shining memorials are engineered for permanent outdoor durability. Our cast bronze carries a 30-year guarantee against defect, and our premium absolute black granite will endure for generations without fading or deterioration.',
-  },
+const questions = [
+  [
+    'Can I get a quote without a finished design?',
+    'Yes. Tell us what you have in mind, even if you only know your budget or the type of memorial. We can suggest options and explain the costs.',
+  ],
+  [
+    'Can you check my cemetery’s requirements?',
+    'Yes. Share the cemetery name and location, plus the plot or section if you know it. We can check size and material restrictions and help with approval.',
+  ],
+  [
+    'Can I send you a photo of a memorial I like?',
+    'Yes. Attach a photo or sketch to your message and tell us what you like about it. You can also include a link to a saved design.',
+  ],
+  [
+    'How long will my memorial take to make?',
+    'After you approve the design, bronze plaques typically take 4–6 weeks and granite headstones 6–10 weeks. We can confirm delivery and installation timing for your cemetery.',
+  ],
 ];
 
 export default function ContactPage() {
@@ -110,12 +93,7 @@ export default function ContactPage() {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
         itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: baseUrl,
-          },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
           {
             '@type': 'ListItem',
             position: 2,
@@ -167,7 +145,7 @@ export default function ContactPage() {
         {/* 1. HERO HEADER                                                            */}
         {/* ========================================================================= */}
         <section className="day:border-[#e2dad0] day:bg-none day:bg-[#f1ede3] relative border-b border-white/10 bg-gradient-to-b from-[#171614] to-[#0f0e0c]">
-          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-9">
             <nav
               className="day:text-[#756c62] mb-6 flex items-center gap-2 text-sm text-[#8c8275]"
               aria-label="Breadcrumb"
@@ -178,7 +156,10 @@ export default function ContactPage() {
               >
                 Home
               </Link>
-              <span className="day:text-[#a89d8d] mx-2 text-[#635c52]" aria-hidden="true">
+              <span
+                className="day:text-[#a89d8d] mx-2 text-[#635c52]"
+                aria-hidden="true"
+              >
                 /
               </span>
               <span className="day:text-[#1d1a17] font-medium text-[#e4dbcd]">
@@ -186,200 +167,127 @@ export default function ContactPage() {
               </span>
             </nav>
 
-            <div className="max-w-4xl">
-              <span className="day:border-[#d0c2ad] day:bg-[#e8e0d1] day:text-[#74551d] mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#cfac6c]/40 bg-[#cfac6c]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#e6cb8b] uppercase">
-                <SparklesIcon className="size-3.5" />
-                Direct Family Support · Global Memorial Specialists
-              </span>
-
-              <h1 className="day:text-[#1d1a17] m-0 max-w-3xl p-0 font-serif text-3xl leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
-                Let’s talk about your memorial
-              </h1>
-
-              <p className="day:text-[#5c544a] mt-4 max-w-3xl text-base leading-relaxed text-[#c3bbb0] sm:text-lg sm:leading-8">
-                Whether you have a design in mind or need compassionate guidance
-                getting started, our team of memorial specialists will walk you
-                through dimensions, cemetery regulations, inscriptions, and
-                transparent pricing.
-              </p>
+            <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">
+              Let’s talk about your memorial
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
+              We can help you choose a design, check cemetery requirements and
+              prepare a personalised quote. You don’t need to have everything
+              decided before getting in touch.
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-3 lg:hidden">
+              <a
+                href="#offices"
+                className="flex items-center justify-center gap-2 rounded-sm border border-current py-3 text-sm font-medium"
+              >
+                <PhoneIcon className="size-4" />
+                Call us
+              </a>
+              <a
+                href="#cemetery-review"
+                className="day:bg-[#211d18] day:text-white rounded-sm bg-[#cfac6c] py-3 text-center text-sm font-medium text-black"
+              >
+                Send a message
+              </a>
             </div>
-
-            {/* 4 Pillars of Assurance */}
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-              {CONTACT_PILLARS.map((pillar) => {
-                const Icon = pillar.icon;
-                return (
-                  <div
-                    key={pillar.title}
-                    className="day:border-[#e4ddd2] day:bg-white/80 flex items-start gap-3 rounded-sm border border-white/10 bg-[#141311]/80 p-3.5 backdrop-blur-sm"
-                  >
-                    <div className="day:border-[#d0c2ad] day:bg-[#f1ece2] flex size-8 shrink-0 items-center justify-center rounded-sm border border-white/15 bg-white/5 text-[#cfac6c]">
-                      <Icon className="size-4" />
-                    </div>
-                    <div>
-                      <div className="day:text-[#1d1a17] text-xs font-semibold text-white">
-                        {pillar.title}
-                      </div>
-                      <div className="day:text-[#756c62] text-[11px] text-[#a89d8d]">
-                        {pillar.description}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <ul className="mt-6 flex flex-wrap gap-5 lg:justify-between">
+              {benefits.map(({ icon: Icon, title }) => (
+                <li
+                  key={title}
+                  className="hidden items-center gap-2 text-sm last:flex lg:flex"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="day:text-[#84601d] size-5 text-[#cfac6c]"
+                  />
+                  {title}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* ========================================================================= */}
-        {/* 2. MAIN CONTACT SECTION (FORM + OFFICE HUBS)                              */}
-        {/* ========================================================================= */}
-        <section
-          aria-label="Contact and consultation options"
-          className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
-        >
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left: Consultation Form */}
-            <div className="lg:col-span-7">
-              <div className="day:border-[#e4ddd2] day:bg-white day:shadow-sm rounded-sm border border-white/10 bg-[#141311] p-6 sm:p-8">
-                <div className="mb-6">
-                  <span className="day:text-[#8a651f] text-xs font-semibold tracking-wider text-[#cfac6c] uppercase">
-                    Personalized Guidance
-                  </span>
-                  <h2 id="cemetery-review" className="day:text-[#1d1a17] mt-1 scroll-mt-8 font-serif text-2xl font-normal text-white sm:text-3xl">
-                    Request a Consultation or Quote
-                  </h2>
-                  <p className="day:text-[#5c544a] mt-2 text-sm leading-relaxed text-[#c3bbb0]">
-                    Tell us what you have in mind. We will review your memorial
-                    details and reply with pricing, recommendations, and next
-                    steps.
-                  </p>
-                </div>
-
-                <ContactForm />
-              </div>
-            </div>
-
-            {/* Right: Studio Hubs & Advisory */}
-            <div className="flex flex-col gap-6 lg:col-span-5">
-              {/* Studio Hubs */}
+        <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:px-8 lg:py-12">
+          <section
+            id="cemetery-review"
+            className="day:bg-white day:border-[#e6dfd4] min-w-0 scroll-mt-24 rounded-sm border border-white/10 bg-white/5 p-5 sm:p-8"
+          >
+            <h2 className="font-serif text-3xl">How can we help?</h2>
+            <p className="mt-2 mb-6 leading-relaxed opacity-80">
+              A few words are enough. If you’ve already saved a design, include
+              its link or design ID.
+            </p>
+            <ContactForm />
+          </section>
+          <aside>
+            <Image
+              src="/visuals/bibra-lake-workshop.webp"
+              alt="A craftsperson working on a floral engraving in polished granite"
+              width={1100}
+              height={619}
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="w-full rounded-sm"
+            />
+            <h2 className="mt-5 font-serif text-3xl">Talk to our team</h2>
+            <p className="mt-2 leading-relaxed opacity-80">
+              Whether you’re choosing a first design or checking the wording of
+              an inscription, we can talk it through with you.
+            </p>
+            <div id="offices" className="scroll-mt-24">
               {offices.map((office) => (
-                <article
+                <section
                   key={office.region}
-                  className="day:border-[#e4ddd2] day:bg-white day:shadow-sm rounded-sm border border-white/10 bg-[#141311] p-6"
+                  className="day:border-[#dfd6c6] mt-5 border-t border-white/15 pt-5"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="day:border-[#d0c2ad] day:bg-[#e8e0d1] day:text-[#74551d] rounded-full border border-[#cfac6c]/40 bg-[#cfac6c]/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#e6cb8b] uppercase">
-                      {office.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="day:text-[#1d1a17] mt-3 font-serif text-xl font-normal text-white">
-                    {office.region}
-                  </h3>
-
-                  <div className="mt-5 space-y-3">
+                  <h3 className="font-serif text-2xl">{office.region}</h3>
+                  <address className="mt-2 space-y-2 text-sm not-italic">
                     <a
                       href={office.phoneHref}
-                      className="day:text-[#1d1a17] day:hover:text-[#8a651f] flex items-center gap-3 text-sm font-semibold text-white transition-colors hover:text-[#cfac6c]"
+                      className="flex min-h-11 items-center gap-3 text-xl font-semibold hover:underline"
                     >
-                      <div className="day:bg-[#f1ece2] flex size-7 shrink-0 items-center justify-center rounded-sm bg-white/10 text-[#cfac6c]">
-                        <PhoneIcon className="size-3.5" />
-                      </div>
-                      <span>{office.phone}</span>
+                      <PhoneIcon className="size-5" />
+                      {office.phone}
                     </a>
-
                     <a
-                      href={`mailto:${office.email}`}
-                      className="day:text-[#5c544a] day:hover:text-[#8a651f] flex items-center gap-3 text-sm text-[#c3bbb0] transition-colors hover:text-[#cfac6c]"
+                      href={'mailto:' + office.email}
+                      className="flex items-center gap-3 hover:underline"
                     >
-                      <div className="day:bg-[#f1ece2] flex size-7 shrink-0 items-center justify-center rounded-sm bg-white/10 text-[#cfac6c]">
-                        <EnvelopeIcon className="size-3.5" />
-                      </div>
-                      <span className="break-all">{office.email}</span>
+                      <EnvelopeIcon className="size-5 shrink-0" />
+                      {office.email}
                     </a>
-
-                    <div className="day:text-[#756c62] flex items-start gap-3 text-xs leading-relaxed text-[#a89d8d]">
-                      <div className="day:bg-[#f1ece2] flex size-7 shrink-0 items-center justify-center rounded-sm bg-white/10 text-[#cfac6c]">
-                        <MapPinIcon className="size-3.5" />
-                      </div>
-                      <div>
-                        {office.address.map((line) => (
-                          <div key={line}>{line}</div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="day:text-[#756c62] flex items-center gap-3 text-xs text-[#a89d8d]">
-                      <div className="day:bg-[#f1ece2] flex size-7 shrink-0 items-center justify-center rounded-sm bg-white/10 text-[#cfac6c]">
-                        <ClockIcon className="size-3.5" />
-                      </div>
-                      <span>{office.hours}</span>
-                    </div>
-                  </div>
-                </article>
-              ))}
-
-              {/* Already Started a Design Advisory */}
-              <div className="day:border-[#d0c2ad] day:bg-[#f4efe6] day:text-[#1d1a17] rounded-sm border border-[#cfac6c]/30 bg-[#cfac6c]/5 p-6">
-                <span className="day:text-[#8a651f] text-xs font-semibold tracking-wider text-[#cfac6c] uppercase">
-                  Already Designing Online?
-                </span>
-                <h3 className="day:text-[#1d1a17] mt-1 font-serif text-lg font-normal text-white">
-                  Have a design link or cemetery specs?
-                </h3>
-                <p className="day:text-[#5c544a] mt-2 text-xs leading-relaxed text-[#c3bbb0]">
-                  If you have already started a design in our 3D configurator,
-                  include your project link or design ID in your message. If your
-                  cemetery gave you an application form, send it through and we
-                  will verify all specifications for you.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Link
-                    href="/designs"
-                    className="day:border-[#bdb4a6] day:hover:border-[#8a651f] day:text-[#1d1a17] inline-flex items-center text-xs font-semibold text-[#cfac6c] underline transition-colors hover:text-white"
-                  >
-                    Browse Ready Designs →
-                  </Link>
-                  <Link
-                    href="/select-product"
-                    className="day:border-[#bdb4a6] day:hover:border-[#8a651f] day:text-[#1d1a17] inline-flex items-center text-xs font-semibold text-[#cfac6c] underline transition-colors hover:text-white"
-                  >
-                    Open 3D Studio →
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ========================================================================= */}
-          {/* 3. FREQUENTLY ASKED QUESTIONS                                             */}
-          {/* ========================================================================= */}
-          <div className="mt-16 pt-12 border-t border-white/10 day:border-[#e2dad0]">
-            <div className="max-w-3xl mb-8">
-              <span className="day:text-[#8a651f] text-xs font-semibold tracking-wider text-[#cfac6c] uppercase">
-                Common Questions
-              </span>
-              <h2 className="day:text-[#1d1a17] mt-1 font-serif text-2xl font-normal text-white sm:text-3xl">
-                Frequently Asked Consultation Questions
-              </h2>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              {CONTACT_FAQS.map((faq) => (
-                <div
-                  key={faq.q}
-                  className="day:border-[#e4ddd2] day:bg-white day:shadow-sm rounded-sm border border-white/10 bg-[#141311] p-6"
-                >
-                  <h3 className="day:text-[#1d1a17] font-serif text-lg font-normal text-white">
-                    {faq.q}
-                  </h3>
-                  <p className="day:text-[#5c544a] mt-3 text-xs leading-relaxed text-[#c3bbb0]">
-                    {faq.a}
-                  </p>
-                </div>
+                    <p className="flex items-center gap-3">
+                      <ClockIcon className="size-5 shrink-0" />
+                      {office.hours}
+                    </p>
+                    <p className="flex items-start gap-3">
+                      <MapPinIcon className="size-5 shrink-0" />
+                      {office.address.join(', ')}
+                    </p>
+                  </address>
+                </section>
               ))}
             </div>
+          </aside>
+        </div>
+        <section className="mx-auto max-w-4xl px-5 pt-4 pb-16">
+          <h2 className="mb-6 font-serif text-3xl">Before you get in touch</h2>
+          {questions.map(([question, answer]) => (
+            <details
+              key={question}
+              className="day:border-[#dfd6c6] group border-t border-white/15 last:border-b"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium">
+                {question}
+                <PlusIcon className="size-5 shrink-0 group-open:rotate-45" />
+              </summary>
+              <p className="max-w-2xl pb-5 leading-relaxed opacity-80">
+                {answer}
+              </p>
+            </details>
+          ))}
+          <div className="mt-7 flex flex-wrap gap-6 text-sm underline underline-offset-4">
+            <Link href="/designs">Browse designs</Link>
+            <Link href="/select-product">Open 3D Studio</Link>
           </div>
         </section>
       </main>

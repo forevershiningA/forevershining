@@ -102,6 +102,7 @@ export interface OrderEmailData extends BaseEmailData {
 
 export interface EnquiryEmailData extends BaseEmailData {
   type: 'enquiry';
+  attachment?: { filename: string; content: Buffer; contentType: string };
   designName: string;
   screenshotUrl?: string;
   message: string;

@@ -165,6 +165,7 @@ export const memorialTypePages: Record<MemorialTypeSlug, PageConfig> = {
     intro:
       'Plan complete Full Monuments with upright tablet, base, ledger, kerb and matching stone components.',
     categoryIds: ['monuments'],
+    productIds: ['100', '101'],
     tutorialTags: [
       'full_monument',
       'laser_etched_black_granite_full_monument_description',

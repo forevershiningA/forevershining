@@ -320,6 +320,10 @@ export async function sendEmail(data: EmailData): Promise<SendEmailResult> {
       ];
     }
 
+    if (data.type === 'enquiry' && data.attachment) {
+      mailOptions.attachments = [data.attachment];
+    }
+
     if (inlineScreenshot) {
       const existing = (mailOptions.attachments as unknown[] | undefined) ?? [];
       mailOptions.attachments = [
