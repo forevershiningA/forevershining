@@ -137,10 +137,13 @@ export async function saveProjectRecord(
   }
 
   // INSERT new project — try with jsonPath, fall back without if column missing
+  // Match the millisecond precision of the version passed to updateProjectAssetPaths.
+  // PostgreSQL's default now() can include microseconds lost in the JS round trip.
+  const updatedAt = new Date();
   try {
     const [created] = await database
       .insert(projects)
-      .values({ ...withJsonPath, pricingBreakdown })
+      .values({ ...withJsonPath, pricingBreakdown, updatedAt })
       .returning();
     return toSummary(created);
   } catch (err) {
@@ -150,7 +153,7 @@ export async function saveProjectRecord(
     );
     const [created] = await database
       .insert(projects)
-      .values({ ...baseValues, pricingBreakdown })
+      .values({ ...baseValues, pricingBreakdown, updatedAt })
       .returning();
     return toSummary(created, true);
   }

@@ -187,6 +187,8 @@ function generateAttachment(
         designName: sd.designName,
         screenshotDataUri: sd.screenshotUrl,
         quoteItems: sd.quoteItems,
+        subtotalCents: sd.subtotalCents,
+        taxCents: sd.taxCents,
         totalCents: sd.totalCents,
         currency: sd.currency,
         customerEmail: sd.recipientEmail,

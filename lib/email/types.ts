@@ -78,6 +78,8 @@ export interface SavedDesignEmailData extends BaseEmailData {
   type: 'saved-design';
   designId: string;
   designName: string;
+  subtotalCents?: number;
+  taxCents?: number;
   reviewUrl?: string;
   accessCode?: string;
   screenshotUrl?: string; // data URI or URL

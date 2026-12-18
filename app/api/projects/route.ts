@@ -15,7 +15,7 @@ import type {
 } from '#/lib/project-schemas';
 import { getServerSession } from '#/lib/auth/session';
 import { sendEmail } from '#/lib/email';
-import { detailedQuoteItems } from '#/lib/email/helpers';
+import { detailedQuoteItems, savedQuoteTotals } from '#/lib/email/helpers';
 import { uploadToStorage } from '#/lib/upload/proxy';
 
 export const runtime = 'nodejs';
@@ -209,6 +209,7 @@ export async function POST(request: NextRequest) {
     after(async () => {
       const result = await sendEmail({
         type: 'saved-design',
+        ...savedQuoteTotals(body.pricingBreakdown, summary.totalPriceCents),
         recipientEmail: session.email,
         recipientName: session.email, // name not in session; template extracts local-part before @
         countryCode: 'au',

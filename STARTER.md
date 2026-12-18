@@ -186,6 +186,19 @@
 171. [December 17 Next.js 16 Production Deployment](#current-status-2026-12-17--nextjs-16-production-deployment)
 172. [December 17 Product Cards and Cemetery Photos](#current-status-2026-12-17--product-cards-and-cemetery-photos)
 173. [December 18 Memorial Categories, Contact and Cemetery Guides](#current-status-2026-12-18--memorial-categories-contact-and-cemetery-guides)
+174. [December 18 Business Health and Designer Delivery](#current-status-2026-12-18--business-health-and-designer-delivery)
+
+---
+
+## Current Status (2026-12-18) — Business Health and Designer Delivery
+
+The changes are local and uncommitted. The browser checks exercised the deployed `forevershining.org` site. The proposed GitHub Actions schedule has not run. See the [runbook](docs/operations/business-health.md) and [follow-up test plan](docs/operations/business-health-plan.md).
+
+- **Public checks.** All 31 Playwright checks passed across desktop and emulated mobile Chromium. They cover the homepage, 16 catalogue cards, WebGL frames for all 16 products on mobile, personalisation, quote, sign-in for saving, contact validation and opening guest checkout. Six mobile captures exceeded the initial five-second warning threshold. The timings include capture overhead.
+- **Operations.** All 48 focused Vitest checks passed. The separate PostgreSQL and SMTP test registers a temporary customer, verifies login and saved project recovery, and captures welcome, quote, enquiry and password reset messages locally. Storage is in memory. Stripe session creation and supplier delivery are simulated.
+- **Fixes.** New projects now use millisecond timestamps so the background upload can replace the initial screenshot without overwriting a newer save. Saved and shared quote emails and PDFs now show subtotal and tax when the breakdown reconciles with the total.
+- **Designer delivery.** `pnpm health:designer` intercepts the live designer save and replays it against temporary PostgreSQL tables. The reviewed Traditional Engraved Headstone capture `FS-3D-a5d1b59da7dc` showed “ALEX MORGAN” and AUD 2,392.20 plus 239.22 tax, totalling AUD 2,631.42. SMTP accepted the personalised message. The recipient confirmed inbox delivery of the earlier static plaque test only. The temporary design has no public reopen link.
+- **Automation.** `.github/workflows/business-health.yml` defines homepage checks every 15 minutes, hourly catalogue checks, six-hour journeys and a full run at 03:07 UTC. External delivery remains manual. Start with a supervised full run and review the artifacts before relying on the schedule.
 
 ---
 

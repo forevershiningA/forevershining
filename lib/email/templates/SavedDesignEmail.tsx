@@ -94,6 +94,8 @@ export function SavedDesignEmail({
       {data.quoteItems.length > 0 && (
         <QuoteTable
           items={data.quoteItems}
+          subtotalCents={data.subtotalCents}
+          taxCents={data.taxCents}
           totalCents={data.totalCents}
           currency={data.currency}
           currencySymbol={config.currencySymbol}

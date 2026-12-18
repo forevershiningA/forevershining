@@ -5,7 +5,7 @@ import { eq } from 'drizzle-orm';
 import { getServerSession } from '#/lib/auth/session';
 import { sendEmail } from '#/lib/email';
 import { getCountryConfig } from '#/lib/email/config/countries';
-import { detailedQuoteItems } from '#/lib/email/helpers';
+import { detailedQuoteItems, savedQuoteTotals } from '#/lib/email/helpers';
 import type { SavedDesignEmailData } from '#/lib/email/types';
 import type { DesignerSnapshot } from '#/lib/project-schemas';
 import bcrypt from 'bcryptjs';
@@ -63,6 +63,7 @@ export async function POST(request: NextRequest) {
           const reviewUrl = `${baseUrl}/shared/${shareToken}`;
           const payload: SavedDesignEmailData = {
             type: 'saved-design',
+            ...savedQuoteTotals(project.pricingBreakdown ?? null, project.totalPriceCents),
             recipientEmail: recipient,
             recipientName: senderName ?? session.email,
             countryCode,

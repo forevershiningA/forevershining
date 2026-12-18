@@ -1,0 +1,131 @@
+name: Business health
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        options: [full, journey, hourly, smoke, operations]
+        default: full
+        required: true
+  schedule:
+    - cron: '22,37,52 * * * *'
+    - cron: '7 0-2,4-8,10-14,16-20,22-23 * * *'
+    - cron: '7 9,15,21 * * *'
+    - cron: '7 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: business-health-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  delivery:
+    if: >-
+      inputs.suite == 'full' || inputs.suite == 'operations' || inputs.suite == 'journey' ||
+      github.event.schedule == '7 3 * * *' || github.event.schedule == '7 9,15,21 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: health
+          POSTGRES_PASSWORD: disposable
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d health"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.6.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Initialise disposable PostgreSQL and check SMTP delivery
+        env:
+          HEALTH_DATABASE_URL: postgresql://postgres:disposable@127.0.0.1:${{ job.services.postgres.ports[5432] }}/health
+        run: |
+          DATABASE_URL="$HEALTH_DATABASE_URL" pnpm db:migrate
+          pnpm health:delivery --reporter=default --reporter=junit --outputFile.junit=test-results/delivery.xml
+      - name: Validate synthetic quote offline
+        run: pnpm health:inbox
+      - name: Capture the deployed designer and save to disposable PostgreSQL
+        if: inputs.suite == 'full' || github.event.schedule == '7 3 * * *'
+        env:
+          HEALTH_DATABASE_URL: postgresql://postgres:disposable@127.0.0.1:${{ job.services.postgres.ports[5432] }}/health
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm health:designer
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/delivery.xml
+            test-results/FS-3D-*/preview.jpg
+            test-results/FS-3D-*/local-quote.pdf
+          retention-days: 7
+
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.6.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: plan
+        env:
+          REQUESTED: ${{ inputs.suite }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          case "$SCHEDULE" in
+            '7 9,15,21 * * *') suite=journey ;;
+            '7 3 * * *') suite=full ;;
+            '7 0-2,4-8,10-14,16-20,22-23 * * *') suite=hourly ;;
+            '22,37,52 * * * *') suite=smoke ;;
+            *) suite="$REQUESTED" ;;
+          esac
+          echo "suite=$suite" >> "$GITHUB_OUTPUT"
+          echo "### Business health · $suite" >> "$GITHUB_STEP_SUMMARY"
+      - name: Isolated operations
+        if: steps.plan.outputs.suite == 'journey' || steps.plan.outputs.suite == 'full' || steps.plan.outputs.suite == 'operations'
+        run: pnpm health:operations --reporter=default --reporter=junit --outputFile.junit=test-results/operations.xml
+      - name: Install Chromium
+        if: ${{ !cancelled() && inputs.suite != 'operations' }}
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Public checks
+        if: ${{ !cancelled() && inputs.suite != 'operations' }}
+        env:
+          SUITE: ${{ steps.plan.outputs.suite }}
+        run: |
+          case "$SUITE" in
+            full) pnpm health:live ;;
+            hourly) pnpm health:live --grep '@smoke|@hourly' ;;
+            journey) pnpm health:live --grep '@smoke|@hourly|@journey' ;;
+            smoke) pnpm health:live --grep '@smoke' ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: health-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            playwright-report/health/
+            test-results/operations.xml
+          retention-days: 7
+      - name: Surface failures
+        if: failure()
+        run: echo "::error::Business health failed. Review the failing step and download the health report."

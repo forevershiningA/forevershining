@@ -7,6 +7,25 @@ import type { DesignQuote } from '#/lib/pricing-contract';
 import { buildPdfQuoteFromProject } from '#/lib/design-quote';
 import type { QuoteLineItem } from './types';
 
+export function savedQuoteTotals(
+  breakdown: PricingBreakdown | null | undefined,
+  totalCents: number | null | undefined,
+) {
+  const { subtotal, tax } = breakdown ?? {};
+  if (
+    typeof subtotal !== 'number' ||
+    typeof tax !== 'number' ||
+    !Number.isFinite(subtotal + tax) ||
+    subtotal < 0 ||
+    tax < 0 ||
+    totalCents == null ||
+    Math.round((subtotal + tax) * 100) !== totalCents
+  ) return {};
+  const subtotalCents = Math.round(subtotal * 100);
+  // Keep the displayed amounts additive when the estimate has fractional cents.
+  return { subtotalCents, taxCents: totalCents - subtotalCents };
+}
+
 export function appendDesignName(label: string, designName: string): string {
   return `${label.trimEnd()} ${designName}`.trim();
 }
