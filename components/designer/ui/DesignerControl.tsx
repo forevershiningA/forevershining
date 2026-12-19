@@ -73,7 +73,7 @@ export function DesignerOptionButton({
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--designer-focus)]',
         selected
           ? selectedClass
-          : 'border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white day:border-[#d6cebf] day:bg-white day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714] day:shadow-sm',
+          : 'day:border-[#d6cebf] day:bg-white day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714] day:shadow-sm border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white',
         className,
       )}
       {...props}

@@ -4,24 +4,10 @@
     "validDesigns": 584,
     "designsWithIssues": 2530,
     "designsFixed": 2530,
-    "materialBreakdown": {
-      "granite-sandblast": 3114
-    },
-    "priorityIssues": {
-      "critical": 2530,
-      "high": 0,
-      "medium": 0,
-      "low": 0
-    },
-    "issueTypes": {
-      "outside-safe-area": 2530
-    },
-    "fixTypes": {
-      "Cannot": 2038,
-      "Hit": 2275,
-      "Reduced": 255,
-      "Applied": 6
-    }
+    "materialBreakdown": { "granite-sandblast": 3114 },
+    "priorityIssues": { "critical": 2530, "high": 0, "medium": 0, "low": 0 },
+    "issueTypes": { "outside-safe-area": 2530 },
+    "fixTypes": { "Cannot": 2038, "Hit": 2275, "Reduced": 255, "Applied": 6 }
   },
   "criticalFailures": [
     {
@@ -12775,10 +12761,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.214Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -12881,10 +12864,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.215Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -12952,9 +12932,7 @@
               "warnings": [],
               "originalY": 0.2
             },
-            "changes": [
-              "Hit critical shrink limit (15% max)"
-            ],
+            "changes": ["Hit critical shrink limit (15% max)"],
             "attempts": 0
           }
         ],
@@ -12986,10 +12964,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.215Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13092,10 +13067,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.215Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13163,9 +13135,7 @@
               "warnings": [],
               "originalY": 0.2
             },
-            "changes": [
-              "Hit critical shrink limit (15% max)"
-            ],
+            "changes": ["Hit critical shrink limit (15% max)"],
             "attempts": 0
           }
         ],
@@ -13197,10 +13167,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13303,10 +13270,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13374,9 +13338,7 @@
               "warnings": [],
               "originalY": 0.2
             },
-            "changes": [
-              "Reduced font size 85% (priority: critical)"
-            ],
+            "changes": ["Reduced font size 85% (priority: critical)"],
             "attempts": 3
           }
         ],
@@ -13408,10 +13370,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13479,9 +13438,7 @@
               "warnings": [],
               "originalY": 0.2
             },
-            "changes": [
-              "Reduced font size 85% (priority: critical)"
-            ],
+            "changes": ["Reduced font size 85% (priority: critical)"],
             "attempts": 3
           }
         ],
@@ -13513,10 +13470,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13619,10 +13573,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13725,10 +13676,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13831,10 +13779,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -13937,10 +13882,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -14043,10 +13985,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -14149,10 +14088,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -14255,10 +14191,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -14361,10 +14294,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -14467,10 +14397,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -14573,10 +14500,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -14679,10 +14603,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     },
@@ -14785,10 +14706,7 @@
           "units": "mm",
           "validator": "v2.0.0",
           "timestamp": "2025-11-15T18:52:03.216Z",
-          "checks": {
-            "safeArea": "fail",
-            "materialConstraints": "pass"
-          }
+          "checks": { "safeArea": "fail", "materialConstraints": "pass" }
         }
       }
     }

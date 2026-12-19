@@ -24,7 +24,9 @@ export function EditDesignButton({ projectId }: { projectId: string }) {
         },
       };
       await applyDesignSnapshot(snapshot);
-      router.push(getDesignerProductStepHref('select-size', snapshot.productId));
+      router.push(
+        getDesignerProductStepHref('select-size', snapshot.productId),
+      );
     } catch {
       alert('Failed to load design. Please try again.');
       setLoading(false);

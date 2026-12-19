@@ -42,14 +42,24 @@ vi.mock('#/lib/project-serializer', () => ({
 }));
 vi.mock('#/lib/designer-preview-ready', () => ({
   areInscriptionGlyphsReady: () => mocks.ready,
-  getTraditionalHeadstoneReadiness: () => ({ supported: true, shapeReady: mocks.structuralReady, headstoneMaterialReady: mocks.structuralReady, baseReady: mocks.structuralReady }),
+  getTraditionalHeadstoneReadiness: () => ({
+    supported: true,
+    shapeReady: mocks.structuralReady,
+    headstoneMaterialReady: mocks.structuralReady,
+    baseReady: mocks.structuralReady,
+  }),
   areDesignerImagesReady: () => mocks.ready,
   areDesignerMotifsReady: () => mocks.ready,
   areDesignerAdditionsReady: () => mocks.ready,
   areDesignerEmblemsReady: () => mocks.ready,
 }));
 vi.mock('#/lib/designer-motif-layout', () => ({
-  assessHeadstoneMotifLayout: () => ({ scope:'unsupported-product', checkedMotifIds:[], uncheckedMotifIds:[], warnings:[] }),
+  assessHeadstoneMotifLayout: () => ({
+    scope: 'unsupported-product',
+    checkedMotifIds: [],
+    uncheckedMotifIds: [],
+    warnings: [],
+  }),
 }));
 vi.mock('#/lib/designer-screenshot', () => ({
   captureDesignerScreenshot: mocks.capture,

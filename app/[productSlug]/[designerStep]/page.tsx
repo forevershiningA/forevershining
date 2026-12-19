@@ -23,10 +23,7 @@ import {
 } from '#/lib/designer-route-state';
 
 type ProductDesignerStepPageProps = {
-  params: Promise<{
-    productSlug: string;
-    designerStep: string;
-  }>;
+  params: Promise<{ productSlug: string; designerStep: string }>;
 };
 
 export async function generateMetadata({

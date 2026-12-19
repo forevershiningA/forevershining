@@ -1,5 +1,9 @@
 import Link from 'next/link';
-import { ArrowRightIcon, PhoneIcon, EnvelopeIcon } from '@heroicons/react/24/outline';
+import {
+  ArrowRightIcon,
+  PhoneIcon,
+  EnvelopeIcon,
+} from '@heroicons/react/24/outline';
 import { homeFaqItems } from '#/app/_internal/home-content';
 
 export default function HomeFooterSections() {
@@ -23,7 +27,8 @@ export default function HomeFooterSections() {
               Questions About Designing a Memorial
             </h2>
             <p className="day:text-[#625a51] mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/70">
-              Clear answers about cemetery regulations, granite durability, saving your 3D draft, and ordering.
+              Clear answers about cemetery regulations, granite durability,
+              saving your 3D draft, and ordering.
             </p>
           </div>
 
@@ -61,7 +66,9 @@ export default function HomeFooterSections() {
             Speak with an Experienced Memorial Consultant
           </h2>
           <p className="day:text-[#625a51] mx-auto mt-3 max-w-2xl text-base text-white/70">
-            We provide compassionate assistance, help verify difficult cemetery bylaws, and prepare custom technical architectural proofs at no obligation.
+            We provide compassionate assistance, help verify difficult cemetery
+            bylaws, and prepare custom technical architectural proofs at no
+            obligation.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-6">
@@ -69,23 +76,42 @@ export default function HomeFooterSections() {
               href="tel:+16473880931"
               className="day:text-[#1d1a17] inline-flex min-h-10 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
             >
-              <PhoneIcon className="day:text-[#8a651f] size-4 text-[#cfac6c]" aria-hidden="true" />
+              <PhoneIcon
+                className="day:text-[#8a651f] size-4 text-[#cfac6c]"
+                aria-hidden="true"
+              />
               <span>North America: (+1) 647 388 0931</span>
             </a>
-            <span className="hidden text-white/30 day:text-[#b8ad9e] sm:inline" aria-hidden="true">·</span>
+            <span
+              className="day:text-[#b8ad9e] hidden text-white/30 sm:inline"
+              aria-hidden="true"
+            >
+              ·
+            </span>
             <a
               href="tel:+61861910396"
               className="day:text-[#1d1a17] inline-flex min-h-10 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
             >
-              <PhoneIcon className="day:text-[#8a651f] size-4 text-[#cfac6c]" aria-hidden="true" />
+              <PhoneIcon
+                className="day:text-[#8a651f] size-4 text-[#cfac6c]"
+                aria-hidden="true"
+              />
               <span>Australia &amp; UK: +61 8 6191 0396</span>
             </a>
-            <span className="hidden text-white/30 day:text-[#b8ad9e] sm:inline" aria-hidden="true">·</span>
+            <span
+              className="day:text-[#b8ad9e] hidden text-white/30 sm:inline"
+              aria-hidden="true"
+            >
+              ·
+            </span>
             <a
               href="mailto:admin@bronze-plaque.com"
               className="day:text-[#1d1a17] inline-flex min-h-10 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
             >
-              <EnvelopeIcon className="day:text-[#8a651f] size-4 text-[#cfac6c]" aria-hidden="true" />
+              <EnvelopeIcon
+                className="day:text-[#8a651f] size-4 text-[#cfac6c]"
+                aria-hidden="true"
+              />
               <span>admin@bronze-plaque.com</span>
             </a>
           </div>

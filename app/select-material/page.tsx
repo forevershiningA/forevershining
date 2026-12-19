@@ -6,14 +6,18 @@ import { mapMaterialRecord } from '#/lib/catalog-mappers';
 
 export const metadata: Metadata = {
   title: 'Granite & Marble for Headstones – Colors & Finishes',
-  description: 'Choose from premium granite and marble in various colors and finishes. Each stone selected for durability and lasting beauty.',
+  description:
+    'Choose from premium granite and marble in various colors and finishes. Each stone selected for durability and lasting beauty.',
 };
 
 export const dynamic = 'force-dynamic';
 
 export default async function Page() {
   try {
-    const rawMaterials = await catalog.materials.findMany({ where: { isActive: true }, limit: 200 });
+    const rawMaterials = await catalog.materials.findMany({
+      where: { isActive: true },
+      limit: 200,
+    });
     const seenMaterialNames = new Set<string>();
     const materials = rawMaterials
       .filter((material) => {

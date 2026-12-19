@@ -4,7 +4,12 @@ export type MaskMetrics = {
   naturalWidth: number;
   naturalHeight: number;
   bounds: { left: number; top: number; width: number; height: number };
-  normalizedBounds: { left: number; top: number; width: number; height: number };
+  normalizedBounds: {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  };
   aspect: number;
 };
 
@@ -16,7 +21,9 @@ export function fetchMaskMetrics(maskUrl: string): Promise<MaskMetrics> {
   }
 
   if (typeof window === 'undefined') {
-    return Promise.reject(new Error('Mask metrics can only be measured in the browser.'));
+    return Promise.reject(
+      new Error('Mask metrics can only be measured in the browser.'),
+    );
   }
 
   if (maskMetricsCache.has(maskUrl)) {

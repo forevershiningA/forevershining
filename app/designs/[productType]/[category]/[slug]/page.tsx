@@ -7,7 +7,9 @@ import { isDesignIndexable } from '#/lib/design-publication';
 import { isHiddenDesign } from '#/lib/design-hidden';
 import { getDesignPresentation } from '#/lib/design-presentation';
 import { getDesignStudioImages } from '#/lib/design-studio-images';
-import DesignImageGallery, { DesignImageSelection } from '#/components/designs/DesignImageGallery';
+import DesignImageGallery, {
+  DesignImageSelection,
+} from '#/components/designs/DesignImageGallery';
 import DesignCreatorCredit from '#/components/designs/DesignCreatorCredit';
 import StartSavedDesignButton from './StartSavedDesignButton';
 import DesignPageClient from './DesignPageClient';
@@ -78,11 +80,18 @@ function getSimplifiedProductType(productName: string): string {
   return productName;
 }
 
-function getEditorialTitle(design: { id: string; slug: string; productSlug: string }) {
+function getEditorialTitle(design: {
+  id: string;
+  slug: string;
+  productSlug: string;
+}) {
   if (design.id === '1721089090837') {
     return 'Vertical Rectangular Memorial Plaque with Bird and Flower Engraving';
   }
-  if (design.productSlug === 'traditional-headstone' && design.slug === 'curved-gable-may-heavens-eternal-happiness-be-thine') {
+  if (
+    design.productSlug === 'traditional-headstone' &&
+    design.slug === 'curved-gable-may-heavens-eternal-happiness-be-thine'
+  ) {
     return 'Curved Gable Granite Headstone with Cross and Flowers';
   }
 }
@@ -156,7 +165,10 @@ export async function generateMetadata({
   const design = getDesignFromSlug(slug, { productSlug, category });
 
   if (!design || isHiddenDesign(design.id)) {
-    return { title: 'Design Not Found', robots: { index: false, follow: true } };
+    return {
+      title: 'Design Not Found',
+      robots: { index: false, follow: true },
+    };
   }
 
   const product = getProductFromId(design.productId);
@@ -203,16 +215,20 @@ export async function generateMetadata({
       : null;
 
   const isVerticalBirdPlaque = design.id === '1721089090837';
-  const seoTitle = getEditorialTitle(design) ?? buildDesignSeoTitle({
-    shapeName: shapeDisplay,
-    categoryTitle,
-    simplifiedProduct,
-    productTypeDisplay,
-    phraseFromSlug,
-    motifList,
-  });
+  const seoTitle =
+    getEditorialTitle(design) ??
+    buildDesignSeoTitle({
+      shapeName: shapeDisplay,
+      categoryTitle,
+      simplifiedProduct,
+      productTypeDisplay,
+      phraseFromSlug,
+      motifList,
+    });
   const subject = [shapeDisplay, simplifiedProduct, productTypeDisplay]
-    .filter(Boolean).join(' ').toLowerCase();
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
   const artwork = motifList ? ` with ${motifList} artwork` : '';
   const description = isVerticalBirdPlaque
     ? 'Compare the bird and flower engraving on this vertical memorial plaque. Preview your own inscription in the design before requesting a proof.'
@@ -224,7 +240,8 @@ export async function generateMetadata({
   const currentPath = `/designs/${design.productSlug}/${design.category}/${canonicalSlug}`;
   const canonicalUrl = `${baseUrl}${currentPath}`;
   const studioImages = getDesignStudioImages(design.id);
-  const socialImage = studioImages?.social ?? `/screenshots/v2026-3d/${design.id}.png`;
+  const socialImage =
+    studioImages?.social ?? `/screenshots/v2026-3d/${design.id}.png`;
 
   return {
     title: seoTitle,
@@ -356,17 +373,20 @@ export default async function SavedDesignPage({
   const baseUrl = 'https://forevershining.org';
   const canonicalUrl = `${baseUrl}${canonicalPath}`;
   const studioImages = getDesignStudioImages(designId);
-  const previewScreenshotSrc = studioImages?.main ?? `/screenshots/v2026-3d/${designId}.png`;
+  const previewScreenshotSrc =
+    studioImages?.main ?? `/screenshots/v2026-3d/${designId}.png`;
 
   const editorialTitle = getEditorialTitle(design);
-  const formattedH1 = editorialTitle ?? buildDesignSeoTitle({
-    shapeName,
-    categoryTitle,
-    simplifiedProduct,
-    productTypeDisplay,
-    phraseFromSlug,
-    motifList,
-  });
+  const formattedH1 =
+    editorialTitle ??
+    buildDesignSeoTitle({
+      shapeName,
+      categoryTitle,
+      simplifiedProduct,
+      productTypeDisplay,
+      phraseFromSlug,
+      motifList,
+    });
   const shortDesignName =
     shapeName && phraseFromSlug
       ? `${shapeName} – ${phraseFromSlug}`
@@ -562,7 +582,7 @@ export default async function SavedDesignPage({
 
       <DesignsIndexMobileNavToggle />
       <aside
-        className="day:border-[#e2dad0] fixed left-0 top-0 z-10 hidden h-full flex-col border-r border-white/10 md:block"
+        className="day:border-[#e2dad0] fixed top-0 left-0 z-10 hidden h-full flex-col border-r border-white/10 md:block"
         style={{ width: '400px' }}
       >
         <ServerDesignsTreeNav maxDesignLinksPerCategory={0} />
@@ -598,7 +618,9 @@ export default async function SavedDesignPage({
               {categoryTitle} · {simplifiedProduct} {productTypeDisplay}
             </p>
 
-            <p className="mb-3 text-sm text-slate-600"><DesignCreatorCredit /></p>
+            <p className="mb-3 text-sm text-slate-600">
+              <DesignCreatorCredit />
+            </p>
             <p className="mb-6 max-w-2xl text-slate-600">{description}</p>
           </div>
         </div>

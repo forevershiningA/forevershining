@@ -63,7 +63,10 @@ export async function POST(request: NextRequest) {
           const reviewUrl = `${baseUrl}/shared/${shareToken}`;
           const payload: SavedDesignEmailData = {
             type: 'saved-design',
-            ...savedQuoteTotals(project.pricingBreakdown ?? null, project.totalPriceCents),
+            ...savedQuoteTotals(
+              project.pricingBreakdown ?? null,
+              project.totalPriceCents,
+            ),
             recipientEmail: recipient,
             recipientName: senderName ?? session.email,
             countryCode,

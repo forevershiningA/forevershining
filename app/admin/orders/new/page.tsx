@@ -3,7 +3,11 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { PlusIcon, TrashIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import {
+  PlusIcon,
+  TrashIcon,
+  MagnifyingGlassIcon,
+} from '@heroicons/react/24/outline';
 
 const FIELD_CLS =
   'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400';
@@ -63,7 +67,10 @@ function CustomerPicker({
   // Close on outside click
   useEffect(() => {
     function onDown(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setOpen(false);
       }
     }
@@ -74,7 +81,9 @@ function CustomerPicker({
   // Debounced search
   useEffect(() => {
     const t = setTimeout(async () => {
-      const res = await fetch(`/api/admin/customers/search?q=${encodeURIComponent(query)}`);
+      const res = await fetch(
+        `/api/admin/customers/search?q=${encodeURIComponent(query)}`,
+      );
       if (res.ok) {
         const data = (await res.json()) as CustomerResult[];
         setResults(data);
@@ -101,12 +110,12 @@ function CustomerPicker({
   return (
     <div ref={containerRef} className="relative">
       {value ? (
-        <div className="flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-gray-100">
+        <div className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100">
           <span className="flex-1 truncate">{selectedLabel || value}</span>
           <button
             type="button"
             onClick={clear}
-            className="text-gray-400 hover:text-red-500 dark:hover:text-red-400 text-xs shrink-0"
+            className="shrink-0 text-xs text-gray-400 hover:text-red-500 dark:hover:text-red-400"
           >
             ✕ Change
           </button>
@@ -114,24 +123,24 @@ function CustomerPicker({
       ) : (
         <>
           <div className="relative">
-            <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onFocus={() => query && setOpen(true)}
               placeholder="Search by name, email or company…"
-              className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 pl-9 pr-3 py-2 text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+              className="w-full rounded-lg border border-gray-300 bg-white py-2 pr-3 pl-9 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:placeholder-gray-500 dark:focus:border-blue-400"
             />
           </div>
           {open && results.length > 0 && (
-            <ul className="absolute z-10 mt-1 w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-lg text-sm max-h-56 overflow-auto">
+            <ul className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-gray-200 bg-white text-sm shadow-lg dark:border-gray-600 dark:bg-gray-800">
               {results.map((c) => (
                 <li key={c.id}>
                   <button
                     type="button"
                     onClick={() => select(c)}
-                    className="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-gray-900 dark:text-gray-100"
+                    className="w-full px-4 py-2.5 text-left text-gray-900 hover:bg-blue-50 dark:text-gray-100 dark:hover:bg-blue-900/30"
                   >
                     {customerLabel(c)}
                   </button>
@@ -140,9 +149,12 @@ function CustomerPicker({
             </ul>
           )}
           {open && results.length === 0 && query.length > 0 && (
-            <div className="absolute z-10 mt-1 w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-lg text-sm px-4 py-3 text-gray-500 dark:text-gray-400">
+            <div className="absolute z-10 mt-1 w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-500 shadow-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400">
               No customers found.{' '}
-              <Link href="/admin/customers/new" className="text-blue-600 dark:text-blue-400 hover:underline">
+              <Link
+                href="/admin/customers/new"
+                className="text-blue-600 hover:underline dark:text-blue-400"
+              >
                 Create one
               </Link>
             </div>
@@ -245,7 +257,7 @@ export default function NewOrderPage() {
   return (
     <div className="space-y-8 px-6 py-8 md:px-8">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 pb-6">
+      <div className="flex items-center justify-between border-b border-gray-200 pb-6 dark:border-gray-700">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
             Add Custom Order
@@ -256,7 +268,7 @@ export default function NewOrderPage() {
         </div>
         <Link
           href="/admin/orders"
-          className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+          className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
         >
           ← Back to Orders
         </Link>
@@ -265,7 +277,7 @@ export default function NewOrderPage() {
       <form onSubmit={handleSubmit} className="max-w-3xl space-y-8">
         {/* Order details */}
         <section>
-          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2">
+          <h2 className="mb-4 border-b border-gray-200 pb-2 text-base font-semibold text-gray-900 dark:border-gray-700 dark:text-gray-100">
             Order Details
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -273,13 +285,16 @@ export default function NewOrderPage() {
               <label className={LABEL_CLS}>
                 Customer <span className="text-red-500">*</span>
               </label>
-              <CustomerPicker value={customerEmail} onChange={setCustomerEmail} />
+              <CustomerPicker
+                value={customerEmail}
+                onChange={setCustomerEmail}
+              />
               {!customerEmail && (
                 <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                   Search by name, email, or company. Need to create one first?{' '}
                   <Link
                     href="/admin/customers/new"
-                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                    className="text-blue-600 hover:underline dark:text-blue-400"
                   >
                     New Customer
                   </Link>
@@ -368,24 +383,24 @@ export default function NewOrderPage() {
 
         {/* Line items */}
         <section>
-          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2">
+          <h2 className="mb-4 border-b border-gray-200 pb-2 text-base font-semibold text-gray-900 dark:border-gray-700 dark:text-gray-100">
             Line Items
           </h2>
 
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
             <table className="min-w-full text-sm">
-              <thead className="bg-gray-50 dark:bg-gray-700/50 text-xs text-gray-500 dark:text-gray-400 uppercase">
+              <thead className="bg-gray-50 text-xs text-gray-500 uppercase dark:bg-gray-700/50 dark:text-gray-400">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium tracking-wide">
                     Description
                   </th>
-                  <th className="px-4 py-3 text-left font-medium tracking-wide w-24">
+                  <th className="w-24 px-4 py-3 text-left font-medium tracking-wide">
                     Qty
                   </th>
-                  <th className="px-4 py-3 text-left font-medium tracking-wide w-36">
+                  <th className="w-36 px-4 py-3 text-left font-medium tracking-wide">
                     Unit Price
                   </th>
-                  <th className="px-4 py-3 text-right font-medium tracking-wide w-28">
+                  <th className="w-28 px-4 py-3 text-right font-medium tracking-wide">
                     Line Total
                   </th>
                   <th className="w-10" />
@@ -431,15 +446,15 @@ export default function NewOrderPage() {
                           className={FIELD_CLS}
                         />
                       </td>
-                      <td className="px-4 py-2 align-top text-right font-medium text-gray-700 dark:text-gray-300">
+                      <td className="px-4 py-2 text-right align-top font-medium text-gray-700 dark:text-gray-300">
                         {lineTotal > 0 ? formatMoney(lineTotal) : '—'}
                       </td>
-                      <td className="px-4 py-2 align-top text-center">
+                      <td className="px-4 py-2 text-center align-top">
                         {items.length > 1 && (
                           <button
                             type="button"
                             onClick={() => removeItem(index)}
-                            className="text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                            className="text-gray-400 transition-colors hover:text-red-500 dark:hover:text-red-400"
                             aria-label="Remove item"
                           >
                             <TrashIcon className="h-4 w-4" />
@@ -456,7 +471,7 @@ export default function NewOrderPage() {
           <button
             type="button"
             onClick={addItem}
-            className="mt-3 flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
+            className="mt-3 flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
           >
             <PlusIcon className="h-4 w-4" />
             Add item
@@ -475,7 +490,7 @@ export default function NewOrderPage() {
                   <dd>{formatMoney(taxCents)}</dd>
                 </div>
               )}
-              <div className="flex justify-between border-t border-gray-200 dark:border-gray-700 pt-1 font-semibold text-gray-900 dark:text-gray-100">
+              <div className="flex justify-between border-t border-gray-200 pt-1 font-semibold text-gray-900 dark:border-gray-700 dark:text-gray-100">
                 <dt>Total ({currency})</dt>
                 <dd>{formatMoney(totalCents)}</dd>
               </div>
@@ -484,7 +499,7 @@ export default function NewOrderPage() {
         </section>
 
         {error && (
-          <p className="rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-400">
+          <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-700 dark:bg-red-900/30 dark:text-red-400">
             {error}
           </p>
         )}
@@ -493,13 +508,13 @@ export default function NewOrderPage() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
           >
             {loading ? 'Creating…' : 'Create Order'}
           </button>
           <Link
             href="/admin/orders"
-            className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+            className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
           >
             Cancel
           </Link>

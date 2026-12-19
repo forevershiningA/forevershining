@@ -7,7 +7,9 @@ const dataPath = './app/_internal/_data.ts';
 const dataContent = fs.readFileSync(dataPath, 'utf8');
 
 // Extract additions array from the TypeScript file
-const additionsMatch = dataContent.match(/const additions: Addition\[\] = \[([\s\S]*?)\];/);
+const additionsMatch = dataContent.match(
+  /const additions: Addition\[\] = \[([\s\S]*?)\];/,
+);
 if (!additionsMatch) {
   console.error('Could not find additions array in _data.ts');
   process.exit(1);
@@ -15,7 +17,8 @@ if (!additionsMatch) {
 
 // Parse additions manually (simple regex-based parsing)
 const additionsText = additionsMatch[1];
-const additionRegex = /{\s*id:\s*'([^']+)',\s*(?:file:\s*"([^"]+)",\s*)?name:\s*'([^']+)',\s*image:\s*'([^']+)',\s*type:\s*'([^']+)',\s*category:\s*'([^']+)'\s*}/g;
+const additionRegex =
+  /{\s*id:\s*'([^']+)',\s*(?:file:\s*"([^"]+)",\s*)?name:\s*'([^']+)',\s*image:\s*'([^']+)',\s*type:\s*'([^']+)',\s*category:\s*'([^']+)'\s*}/g;
 
 const additions = [];
 let match;
@@ -26,7 +29,7 @@ while ((match = additionRegex.exec(additionsText)) !== null) {
     name: match[3],
     image: match[4],
     type: match[5],
-    category: match[6]
+    category: match[6],
   });
 }
 
@@ -42,42 +45,47 @@ async function generateThumbnail(addition) {
   // e.g., K0383 -> 383, B1134S -> 1134
   const dirMatch = addition.id.match(/\d+/);
   const dirNum = dirMatch ? parseInt(dirMatch[0], 10).toString() : addition.id;
-  
-  const sourceImagePath = path.join('public', 'additions', dirNum, addition.image);
-  
+
+  const sourceImagePath = path.join(
+    'public',
+    'additions',
+    dirNum,
+    addition.image,
+  );
+
   // Skip if source doesn't exist
   if (!fs.existsSync(sourceImagePath)) {
     console.log(`⚠️  Source not found: ${sourceImagePath}`);
     return { success: false, reason: 'source_not_found' };
   }
-  
+
   // Create thumbnail filename
   const ext = path.extname(addition.image);
   const baseName = path.basename(addition.image, ext);
   const thumbnailName = `${baseName}_thumb.jpg`; // Always use .jpg for thumbnails
   const thumbnailPath = path.join('public', 'additions', dirNum, thumbnailName);
-  
+
   // Delete existing thumbnail if forcing regeneration
   if (FORCE_REGENERATE && fs.existsSync(thumbnailPath)) {
     fs.unlinkSync(thumbnailPath);
   }
-  
+
   // Skip if thumbnail already exists (when not forcing)
   if (!FORCE_REGENERATE && fs.existsSync(thumbnailPath)) {
     console.log(`⏭️  Already exists: ${thumbnailPath}`);
     return { success: true, thumbnailName, skipped: true };
   }
-  
+
   try {
     // Generate thumbnail with WHITE background
     await sharp(sourceImagePath)
       .resize(THUMBNAIL_SIZE, THUMBNAIL_SIZE, {
         fit: 'contain',
-        background: { r: 255, g: 255, b: 255, alpha: 1 } // WHITE background
+        background: { r: 255, g: 255, b: 255, alpha: 1 }, // WHITE background
       })
       .jpeg({ quality: THUMBNAIL_QUALITY })
       .toFile(thumbnailPath);
-    
+
     console.log(`✓ Generated: ${thumbnailPath}`);
     return { success: true, thumbnailName };
   } catch (error) {
@@ -87,18 +95,15 @@ async function generateThumbnail(addition) {
 }
 
 async function processAllAdditions() {
-  console.log('\n🖼️  Generating thumbnails for additions with WHITE background...\n');
-  
-  const results = {
-    success: 0,
-    failed: 0,
-    skipped: 0,
-    alreadyExists: 0
-  };
-  
+  console.log(
+    '\n🖼️  Generating thumbnails for additions with WHITE background...\n',
+  );
+
+  const results = { success: 0, failed: 0, skipped: 0, alreadyExists: 0 };
+
   for (const addition of additions) {
     const result = await generateThumbnail(addition);
-    
+
     if (result.success) {
       if (result.skipped) {
         results.alreadyExists++;
@@ -111,7 +116,7 @@ async function processAllAdditions() {
       results.failed++;
     }
   }
-  
+
   console.log('\n📊 Summary:');
   console.log(`   ✓ Successfully generated: ${results.success}`);
   console.log(`   ⏭️  Already existed: ${results.alreadyExists}`);

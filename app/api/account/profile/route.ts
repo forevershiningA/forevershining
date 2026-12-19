@@ -8,7 +8,7 @@ import bcrypt from 'bcryptjs';
 export async function GET(request: NextRequest) {
   try {
     const session = await getServerSession();
-    
+
     if (!session?.accountId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -19,22 +19,15 @@ export async function GET(request: NextRequest) {
 
     const account = await db.query.accounts.findFirst({
       where: eq(accounts.id, session.accountId),
-      columns: {
-        email: true,
-        role: true,
-        status: true,
-      },
+      columns: { email: true, role: true, status: true },
     });
 
-    return NextResponse.json({
-      profile,
-      account,
-    });
+    return NextResponse.json({ profile, account });
   } catch (error) {
     console.error('Error fetching profile:', error);
     return NextResponse.json(
       { error: 'Failed to fetch profile' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -42,31 +35,24 @@ export async function GET(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   try {
     const session = await getServerSession();
-    
+
     if (!session?.accountId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const body = await request.json();
-    const {
-      firstName,
-      lastName,
-      phone,
-      email,
-      currentPassword,
-      newPassword,
-    } = body;
+    const { firstName, lastName, phone, email, currentPassword, newPassword } =
+      body;
 
     // Update profile
-    if (firstName !== undefined || lastName !== undefined || phone !== undefined) {
+    if (
+      firstName !== undefined ||
+      lastName !== undefined ||
+      phone !== undefined
+    ) {
       await db
         .update(profiles)
-        .set({
-          firstName,
-          lastName,
-          phone,
-          updatedAt: new Date(),
-        })
+        .set({ firstName, lastName, phone, updatedAt: new Date() })
         .where(eq(profiles.accountId, session.accountId));
     }
 
@@ -85,7 +71,7 @@ export async function PUT(request: NextRequest) {
         if (existingAccount) {
           return NextResponse.json(
             { error: 'Email already in use' },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -105,23 +91,26 @@ export async function PUT(request: NextRequest) {
       if (!account) {
         return NextResponse.json(
           { error: 'Account not found' },
-          { status: 404 }
+          { status: 404 },
         );
       }
 
       // Verify current password
-      const isValid = await bcrypt.compare(currentPassword, account.passwordHash);
-      
+      const isValid = await bcrypt.compare(
+        currentPassword,
+        account.passwordHash,
+      );
+
       if (!isValid) {
         return NextResponse.json(
           { error: 'Current password is incorrect' },
-          { status: 400 }
+          { status: 400 },
         );
       }
 
       // Hash and update new password
       const passwordHash = await bcrypt.hash(newPassword, 10);
-      
+
       await db
         .update(accounts)
         .set({ passwordHash, updatedAt: new Date() })
@@ -133,7 +122,7 @@ export async function PUT(request: NextRequest) {
     console.error('Error updating profile:', error);
     return NextResponse.json(
       { error: 'Failed to update profile' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

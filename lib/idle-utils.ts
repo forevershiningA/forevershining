@@ -1,7 +1,7 @@
 /**
  * Utilities for deferring heavy work to idle time
  * Improves INP and TBT on slower devices
- * 
+ *
  * Note: These utilities are meant for client-side use only
  */
 
@@ -10,7 +10,7 @@
  */
 export function requestIdleCallback(
   callback: IdleRequestCallback,
-  options?: IdleRequestOptions
+  options?: IdleRequestOptions,
 ): number {
   if ('requestIdleCallback' in globalThis) {
     return (globalThis as any).requestIdleCallback(callback, options);
@@ -43,7 +43,7 @@ export function cancelIdleCallback(id: number): void {
  */
 export function runWhenIdle<T>(
   fn: () => T | Promise<T>,
-  timeout = 2000
+  timeout = 2000,
 ): Promise<T> {
   return new Promise((resolve, reject) => {
     requestIdleCallback(
@@ -55,7 +55,7 @@ export function runWhenIdle<T>(
           reject(error);
         }
       },
-      { timeout }
+      { timeout },
     );
   });
 }
@@ -69,7 +69,7 @@ export function runWhenIdle<T>(
 export function runWhenVisible(
   element: Element | null,
   callback: () => void,
-  options?: IntersectionObserverInit
+  options?: IntersectionObserverInit,
 ): () => void {
   if (!element || typeof IntersectionObserver === 'undefined') {
     // If no intersection observer support, run immediately
@@ -86,10 +86,7 @@ export function runWhenVisible(
         }
       });
     },
-    {
-      threshold: 0.01,
-      ...options,
-    }
+    { threshold: 0.01, ...options },
   );
 
   observer.observe(element);
@@ -103,7 +100,7 @@ export function runWhenVisible(
 export function runWhenVisibleAndIdle(
   element: Element | null,
   fn: () => void | Promise<void>,
-  idleTimeout = 2000
+  idleTimeout = 2000,
 ): () => void {
   let cleanup: (() => void) | null = null;
 

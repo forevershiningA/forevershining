@@ -8,11 +8,7 @@ import {
   getDesignerProductBySlug,
 } from '#/lib/designer-product-routes';
 
-type ProductSelectShapePageProps = {
-  params: Promise<{
-    productSlug: string;
-  }>;
-};
+type ProductSelectShapePageProps = { params: Promise<{ productSlug: string }> };
 
 export async function generateMetadata({
   params,

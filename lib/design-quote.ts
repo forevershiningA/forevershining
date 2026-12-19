@@ -4,11 +4,7 @@ import { data } from '#/app/_internal/_data';
 import { getAdditionPricing } from '#/lib/addition-pricing';
 import { getMaterialNameFromUrl } from '#/lib/material-utils';
 
-export type PDFQuoteItem = {
-  label: string;
-  quantity: number;
-  amount: number;
-};
+export type PDFQuoteItem = { label: string; quantity: number; amount: number };
 
 export type PDFQuote = {
   authority: QuoteAuthority;
@@ -62,7 +58,13 @@ type MinimalProject = {
     selectedMotifs?: Array<{ id: string; svgPath?: string; color?: string }>;
     motifOffsets?: Record<string, { heightMm?: number }>;
     selectedImages?: Array<{ id: string }>;
-    inscriptions?: Array<{ id?: string; text?: string; font?: string; sizeMm?: number; color?: string }>;
+    inscriptions?: Array<{
+      id?: string;
+      text?: string;
+      font?: string;
+      sizeMm?: number;
+      color?: string;
+    }>;
   } | null;
 };
 
@@ -71,16 +73,23 @@ const numberOrUndefined = (value: unknown): number | undefined =>
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
 const toAssetPath = (path?: string) =>
-  path ? (path.startsWith('/') || path.startsWith('data:') ? path : `/${path}`) : undefined;
-const isStainlessSteelHeadstoneProduct = (productId: string | null | undefined) =>
-  productId === '1' || productId === '23';
+  path
+    ? path.startsWith('/') || path.startsWith('data:')
+      ? path
+      : `/${path}`
+    : undefined;
+const isStainlessSteelHeadstoneProduct = (
+  productId: string | null | undefined,
+) => productId === '1' || productId === '23';
 
 export function buildPdfQuoteFromProject(
   project: MinimalProject,
   quote?: DesignQuote,
 ): PDFQuote {
   const breakdown = quote?.breakdown ?? project.pricingBreakdown ?? {};
-  const legacyBreakdown = breakdown as PricingBreakdown & { imagePriceTotal?: number };
+  const legacyBreakdown = breakdown as PricingBreakdown & {
+    imagePriceTotal?: number;
+  };
   const totalCents = quote?.totalCents ?? project.totalPriceCents;
   const totalFromProject = numberOrUndefined(totalCents)
     ? round2((totalCents as number) / 100)
@@ -90,11 +99,14 @@ export function buildPdfQuoteFromProject(
   const motifsCount = project.designState?.selectedMotifs?.length ?? 0;
   const imageCount = project.designState?.selectedImages?.length ?? 0;
   const inscriptionCount =
-    project.designState?.inscriptions?.filter((line) => line.text?.trim()).length ?? 0;
+    project.designState?.inscriptions?.filter((line) => line.text?.trim())
+      .length ?? 0;
 
-  const additionsPrice = numberOrUndefined(breakdown.additionsPrice) ?? additionsCount * 75;
+  const additionsPrice =
+    numberOrUndefined(breakdown.additionsPrice) ?? additionsCount * 75;
   let motifsPrice = numberOrUndefined(breakdown.motifsPrice) ?? 0;
-  const inscriptionPrice = numberOrUndefined(breakdown.inscriptionPrice) ?? inscriptionCount * 50;
+  const inscriptionPrice =
+    numberOrUndefined(breakdown.inscriptionPrice) ?? inscriptionCount * 50;
   const imagePrice =
     numberOrUndefined(breakdown.imagePrice) ??
     numberOrUndefined(legacyBreakdown.imagePriceTotal) ??
@@ -126,23 +138,25 @@ export function buildPdfQuoteFromProject(
       additionsPrice +
       inscriptionPrice +
       imagePrice;
-    const recoveredMotifPrice = round2(Math.max(0, fallbackSubtotalFromTotal - knownWithoutMotifs));
+    const recoveredMotifPrice = round2(
+      Math.max(0, fallbackSubtotalFromTotal - knownWithoutMotifs),
+    );
     motifsPrice = recoveredMotifPrice;
   }
 
   const derivedSubtotal =
     explicitSubtotal ??
     fallbackSubtotalFromTotal ??
-      round2(
-        basePrice +
-          ledgerPrice +
-          kerbsetPrice +
-          borderPrice +
-          additionsPrice +
-          motifsPrice +
-          inscriptionPrice +
-          imagePrice,
-      );
+    round2(
+      basePrice +
+        ledgerPrice +
+        kerbsetPrice +
+        borderPrice +
+        additionsPrice +
+        motifsPrice +
+        inscriptionPrice +
+        imagePrice,
+    );
 
   const headstonePrice =
     explicitHeadstonePrice ??
@@ -177,7 +191,8 @@ export function buildPdfQuoteFromProject(
     explicitTotal !== undefined ? round2(explicitTotal - subtotal) : undefined;
   const fallbackTax = round2(subtotal * 0.1);
   const tax = round2(
-    explicitTax !== undefined && !(explicitTax === 0 && explicitTotal === explicitSubtotal)
+    explicitTax !== undefined &&
+      !(explicitTax === 0 && explicitTotal === explicitSubtotal)
       ? explicitTax
       : derivedTaxFromTotal !== undefined && derivedTaxFromTotal > 0
         ? derivedTaxFromTotal
@@ -187,56 +202,98 @@ export function buildPdfQuoteFromProject(
 
   const items: PDFQuoteItem[] = [
     { label: 'Headstone', quantity: 1, amount: headstonePrice },
-    ...(project.designState?.showBase ? [{ label: 'Base', quantity: 1, amount: basePrice }] : []),
-    ...(project.designState?.showLedger ? [{ label: 'Ledger Slab', quantity: 1, amount: ledgerPrice }] : []),
-    ...(project.designState?.showKerbset ? [{ label: 'Kerbset Border', quantity: 1, amount: kerbsetPrice }] : []),
-    ...(borderPrice > 0 ? [{ label: 'Stainless Steel Border', quantity: 1, amount: borderPrice }] : []),
-    ...(additionsCount > 0 ? [{ label: 'Additions', quantity: additionsCount, amount: additionsPrice }] : []),
-    ...(motifsCount > 0 ? [{ label: 'Motifs', quantity: motifsCount, amount: motifsPrice }] : []),
-    ...(inscriptionCount > 0
-      ? [{ label: 'Inscriptions', quantity: inscriptionCount, amount: inscriptionPrice }]
+    ...(project.designState?.showBase
+      ? [{ label: 'Base', quantity: 1, amount: basePrice }]
       : []),
-    ...(imageCount > 0 ? [{ label: 'Images', quantity: imageCount, amount: imagePrice }] : []),
+    ...(project.designState?.showLedger
+      ? [{ label: 'Ledger Slab', quantity: 1, amount: ledgerPrice }]
+      : []),
+    ...(project.designState?.showKerbset
+      ? [{ label: 'Kerbset Border', quantity: 1, amount: kerbsetPrice }]
+      : []),
+    ...(borderPrice > 0
+      ? [{ label: 'Stainless Steel Border', quantity: 1, amount: borderPrice }]
+      : []),
+    ...(additionsCount > 0
+      ? [
+          {
+            label: 'Additions',
+            quantity: additionsCount,
+            amount: additionsPrice,
+          },
+        ]
+      : []),
+    ...(motifsCount > 0
+      ? [{ label: 'Motifs', quantity: motifsCount, amount: motifsPrice }]
+      : []),
+    ...(inscriptionCount > 0
+      ? [
+          {
+            label: 'Inscriptions',
+            quantity: inscriptionCount,
+            amount: inscriptionPrice,
+          },
+        ]
+      : []),
+    ...(imageCount > 0
+      ? [{ label: 'Images', quantity: imageCount, amount: imagePrice }]
+      : []),
   ];
 
-  const additions = (project.designState?.selectedAdditions ?? []).map((addId) => {
-    const parts = addId.split('_');
-    const baseId =
-      parts.length > 1 && !Number.isNaN(Number(parts[parts.length - 1]))
-        ? parts.slice(0, -1).join('_')
-        : addId;
-    const addition = data.additions.find((entry) => entry.id === baseId);
-    const dirName = addition?.file?.split('/')?.[0] || '';
-    const thumbnail =
-      dirName && addition?.image ? `/additions/${dirName}/${addition.image}` : undefined;
-    const variant = project.designState?.additionOffsets?.[addId]?.sizeVariant ?? 1;
-    const pricing = getAdditionPricing(addId, variant);
-    return {
-      id: addId,
-      productId: baseId,
-      name: addition?.name || baseId || 'Addition',
-      type: addition?.type || 'application',
-      variant,
-      thumbnail,
-      amount: pricing.price,
-    };
-  });
+  const additions = (project.designState?.selectedAdditions ?? []).map(
+    (addId) => {
+      const parts = addId.split('_');
+      const baseId =
+        parts.length > 1 && !Number.isNaN(Number(parts[parts.length - 1]))
+          ? parts.slice(0, -1).join('_')
+          : addId;
+      const addition = data.additions.find((entry) => entry.id === baseId);
+      const dirName = addition?.file?.split('/')?.[0] || '';
+      const thumbnail =
+        dirName && addition?.image
+          ? `/additions/${dirName}/${addition.image}`
+          : undefined;
+      const variant =
+        project.designState?.additionOffsets?.[addId]?.sizeVariant ?? 1;
+      const pricing = getAdditionPricing(addId, variant);
+      return {
+        id: addId,
+        productId: baseId,
+        name: addition?.name || baseId || 'Addition',
+        type: addition?.type || 'application',
+        variant,
+        thumbnail,
+        amount: pricing.price,
+      };
+    },
+  );
 
   const motifs = (project.designState?.selectedMotifs ?? []).map((motif) => {
     const cleanName =
-      motif.svgPath?.split('/').pop()?.replace('.svg', '').replace(/[_-]/g, ' ') ||
-      motif.id;
-    const isStainlessSteelMotif = isStainlessSteelHeadstoneProduct(project.designState?.productId);
-    const stainlessSteelMaterialName = getMaterialNameFromUrl(project.designState?.headstoneMaterialUrl);
+      motif.svgPath
+        ?.split('/')
+        .pop()
+        ?.replace('.svg', '')
+        .replace(/[_-]/g, ' ') || motif.id;
+    const isStainlessSteelMotif = isStainlessSteelHeadstoneProduct(
+      project.designState?.productId,
+    );
+    const stainlessSteelMaterialName = getMaterialNameFromUrl(
+      project.designState?.headstoneMaterialUrl,
+    );
     const colorName = isStainlessSteelMotif
       ? stainlessSteelMaterialName === 'Not selected'
         ? 'Stainless Steel'
         : stainlessSteelMaterialName
       : motif.color
-        ? data.colors.find((entry) => entry.hex === motif.color)?.name || motif.color
+        ? data.colors.find((entry) => entry.hex === motif.color)?.name ||
+          motif.color
         : 'Black';
-    const detailLabel: 'Color' | 'Material' = isStainlessSteelMotif ? 'Material' : 'Color';
-    const heightMm = project.designState?.motifOffsets?.[motif.id]?.heightMm ?? 100;
+    const detailLabel: 'Color' | 'Material' = isStainlessSteelMotif
+      ? 'Material'
+      : 'Color';
+    const heightMm =
+      project.designState?.motifOffsets?.[motif.id]?.heightMm ?? 100;
     return {
       id: motif.id,
       productId: motif.id,
@@ -253,7 +310,8 @@ export function buildPdfQuoteFromProject(
     .filter((line) => line.text?.trim())
     .map((line, index, all) => {
       const colorName = line.color
-        ? data.colors.find((entry) => entry.hex === line.color)?.name || line.color
+        ? data.colors.find((entry) => entry.hex === line.color)?.name ||
+          line.color
         : 'Black';
       const amount = all.length > 0 ? round2(inscriptionPrice / all.length) : 0;
       return {

@@ -26,7 +26,11 @@ type BorderSelectorProps = {
   isPlaque?: boolean;
 };
 
-export default function BorderSelector({ borders, disableInternalScroll = false, isPlaque = true }: BorderSelectorProps) {
+export default function BorderSelector({
+  borders,
+  disableInternalScroll = false,
+  isPlaque = true,
+}: BorderSelectorProps) {
   const setBorderName = useHeadstoneStore((s) => s.setBorderName);
   const currentBorderName = useHeadstoneStore((s) => s.borderName);
   const showInsetContour = useHeadstoneStore((s) => s.showInsetContour);
@@ -35,7 +39,8 @@ export default function BorderSelector({ borders, disableInternalScroll = false,
   const shapeUrl = useHeadstoneStore((s) => s.shapeUrl);
 
   const borderOptions = React.useMemo(() => {
-    const baseOptions = borders && borders.length > 0 ? borders : FALLBACK_BORDERS;
+    const baseOptions =
+      borders && borders.length > 0 ? borders : FALLBACK_BORDERS;
     const isNonRectangularBronze =
       productId === '5' &&
       Boolean(shapeUrl?.includes('oval_') || shapeUrl?.includes('circle'));
@@ -44,15 +49,25 @@ export default function BorderSelector({ borders, disableInternalScroll = false,
       return baseOptions;
     }
 
-    return baseOptions.filter((border) => border.id === '0' || border.displayName === 'Solid' || border.name === 'Border 4');
+    return baseOptions.filter(
+      (border) =>
+        border.id === '0' ||
+        border.displayName === 'Solid' ||
+        border.name === 'Border 4',
+    );
   }, [borders, productId, shapeUrl]);
 
   React.useEffect(() => {
-    if (!currentBorderName || borderOptions.some((border) => border.name === currentBorderName)) {
+    if (
+      !currentBorderName ||
+      borderOptions.some((border) => border.name === currentBorderName)
+    ) {
       return;
     }
 
-    const solidBorder = borderOptions.find((border) => border.displayName === 'Solid' || border.name === 'Border 4');
+    const solidBorder = borderOptions.find(
+      (border) => border.displayName === 'Solid' || border.name === 'Border 4',
+    );
     if (solidBorder) {
       setBorderName(solidBorder.name);
     }
@@ -100,7 +115,7 @@ export default function BorderSelector({ borders, disableInternalScroll = false,
             <button
               type="button"
               onClick={() => setShowInsetContour(!showInsetContour)}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:outline-none ${
                 showInsetContour ? 'bg-white' : 'bg-white/20'
               }`}
             >
@@ -121,22 +136,29 @@ export default function BorderSelector({ borders, disableInternalScroll = false,
   // Plaque bronze border grid
   return (
     <div className="space-y-3">
-      <div className={`grid grid-cols-3 gap-2 pl-1 pr-2 py-1 ${disableInternalScroll ? '' : 'overflow-y-auto custom-scrollbar'}`}>
+      <div
+        className={`grid grid-cols-3 gap-2 py-1 pr-2 pl-1 ${disableInternalScroll ? '' : 'custom-scrollbar overflow-y-auto'}`}
+      >
         {borderOptions.map((border) => {
-          const isSelected = currentBorderName === border.name || 
-                           (border.id === '0' && !currentBorderName);
+          const isSelected =
+            currentBorderName === border.name ||
+            (border.id === '0' && !currentBorderName);
           const baseCardClasses = isSelected
             ? `ring-2 ring-offset-2 ring-offset-[#0f0a07] day:ring-offset-[#f4f1eb]`
             : 'day:border-[#ddd2c2] day:hover:border-[#b58b31]/60 border border-white/10 hover:border-[#D7B356]/40';
           const svgPath = getBorderAsset(border);
-          
+
           return (
             <button
               key={border.id}
               type="button"
               onClick={() => handleBorderSelect(border)}
               className={`day:bg-[#fbf9f5] day:hover:bg-[#f1eadf] relative overflow-hidden rounded-xl bg-[#0f0a07] transition-all duration-150 hover:bg-[#1a110b] focus-visible:outline-none ${baseCardClasses} cursor-pointer`}
-              style={isSelected ? { '--tw-ring-color': accentHex } as React.CSSProperties : undefined}
+              style={
+                isSelected
+                  ? ({ '--tw-ring-color': accentHex } as React.CSSProperties)
+                  : undefined
+              }
               title={border.name}
             >
               {/* Border Preview */}
@@ -173,24 +195,40 @@ export default function BorderSelector({ borders, disableInternalScroll = false,
                     />
                   </>
                 ) : (
-                  <div className="day:text-[#756856] w-full h-full flex items-center justify-center text-sm text-slate-200/60">
+                  <div className="day:text-[#756856] flex h-full w-full items-center justify-center text-sm text-slate-200/60">
                     None
                   </div>
                 )}
                 {isSelected && (
-                  <div className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full" style={{ backgroundColor: accentHex }}>
-                    <svg className="h-2.5 w-2.5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                  <div
+                    className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full"
+                    style={{ backgroundColor: accentHex }}
+                  >
+                    <svg
+                      className="h-2.5 w-2.5 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={3}
+                        d="M5 13l4 4L19 7"
+                      />
                     </svg>
                   </div>
                 )}
               </div>
 
               {/* Border Name */}
-              <div className="day:bg-[#f4f1eb] p-2 h-12 flex items-center justify-center bg-[#0f0a07]/80 rounded-b-xl">
-                <div className={`text-xs text-center line-clamp-2 ${
-                  isSelected ? 'font-semibold' : 'day:text-[#4d4233] text-slate-200'
-                }`}
+              <div className="day:bg-[#f4f1eb] flex h-12 items-center justify-center rounded-b-xl bg-[#0f0a07]/80 p-2">
+                <div
+                  className={`line-clamp-2 text-center text-xs ${
+                    isSelected
+                      ? 'font-semibold'
+                      : 'day:text-[#4d4233] text-slate-200'
+                  }`}
                   style={isSelected ? { color: accentHex } : undefined}
                 >
                   {border.displayName || border.name}

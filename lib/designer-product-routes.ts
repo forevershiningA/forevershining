@@ -29,16 +29,13 @@ const PRODUCT_META_DESCRIPTIONS: Record<string, string> = {
 const DESIGNER_STEP_META: Partial<
   Record<
     DesignerStepSlug,
-    {
-      title: string;
-      description: string;
-      keywords: string[];
-    }
+    { title: string; description: string; keywords: string[] }
   >
 > = {
   'select-shape': {
     title: 'Shape Designer',
-    description: 'Choose the shape and profile for your custom memorial design.',
+    description:
+      'Choose the shape and profile for your custom memorial design.',
     keywords: ['memorial shape', 'headstone shape', 'plaque shape'],
   },
   'select-template': {
@@ -48,12 +45,14 @@ const DESIGNER_STEP_META: Partial<
   },
   'select-border': {
     title: 'Border Designer',
-    description: 'Choose a border style for your custom memorial plaque design.',
+    description:
+      'Choose a border style for your custom memorial plaque design.',
     keywords: ['memorial border', 'bronze plaque border', 'plaque frame'],
   },
   'select-material': {
     title: 'Material Designer',
-    description: 'Choose the stone, metal, colour or background finish for your memorial.',
+    description:
+      'Choose the stone, metal, colour or background finish for your memorial.',
     keywords: ['memorial material', 'granite colours', 'memorial finish'],
   },
   'select-size': {
@@ -68,7 +67,8 @@ const DESIGNER_STEP_META: Partial<
   },
   'select-images': {
     title: 'Image Designer',
-    description: 'Add and position a portrait or image on your custom memorial.',
+    description:
+      'Add and position a portrait or image on your custom memorial.',
     keywords: ['memorial photo', 'ceramic portrait', 'headstone image'],
   },
   'select-additions': {
@@ -78,12 +78,14 @@ const DESIGNER_STEP_META: Partial<
   },
   'select-emblems': {
     title: 'Emblem Designer',
-    description: 'Choose cast emblems and symbols for your custom bronze memorial plaque.',
+    description:
+      'Choose cast emblems and symbols for your custom bronze memorial plaque.',
     keywords: ['bronze plaque emblem', 'memorial emblem', 'cast emblem'],
   },
   'select-motifs': {
     title: 'Motif Designer',
-    description: 'Choose religious, floral and decorative motifs for your memorial.',
+    description:
+      'Choose religious, floral and decorative motifs for your memorial.',
     keywords: ['memorial motif', 'headstone symbol', 'plaque motif'],
   },
   'check-price': {
@@ -93,8 +95,13 @@ const DESIGNER_STEP_META: Partial<
   },
   'design-menu': {
     title: 'Design Menu',
-    description: 'Review and continue editing each section of your memorial design.',
-    keywords: ['memorial designer', 'custom memorial design', 'online headstone designer'],
+    description:
+      'Review and continue editing each section of your memorial design.',
+    keywords: [
+      'memorial designer',
+      'custom memorial design',
+      'online headstone designer',
+    ],
   },
 };
 
@@ -116,7 +123,9 @@ export function getDesignerProductById(productId: string | null | undefined) {
   return data.products.find((product) => product.id === productId);
 }
 
-export function getDesignerProductBySlug(productSlug: string | null | undefined) {
+export function getDesignerProductBySlug(
+  productSlug: string | null | undefined,
+) {
   if (!productSlug) return undefined;
   return data.products.find(
     (product) => getDesignerProductSlug(product.id) === productSlug,
@@ -140,20 +149,21 @@ export function buildDesignerStepMetadata(
   stepSlug: DesignerStepSlug,
 ): Metadata {
   const product = getDesignerProductById(productId);
-  const step = DESIGNER_STEP_META[stepSlug] ?? DESIGNER_STEP_META['design-menu'];
+  const step =
+    DESIGNER_STEP_META[stepSlug] ?? DESIGNER_STEP_META['design-menu'];
 
   if (!product || !step) {
     return {
       title: { absolute: 'Memorial Designer | Forever Shining' },
-      description:
-        'Design a custom memorial online with Forever Shining.',
+      description: 'Design a custom memorial online with Forever Shining.',
     };
   }
 
   const title = `${product.name} ${step.title} | Forever Shining`;
   const description =
     stepSlug === 'select-shape'
-      ? PRODUCT_META_DESCRIPTIONS[product.id] ?? `${step.description} Tailored for ${product.name}.`
+      ? (PRODUCT_META_DESCRIPTIONS[product.id] ??
+        `${step.description} Tailored for ${product.name}.`)
       : `${step.description} Tailored for ${product.name}.`;
   const slug = getDesignerProductSlug(product.id);
   const productKeywords = [
@@ -166,11 +176,7 @@ export function buildDesignerStepMetadata(
     title: { absolute: title },
     description,
     keywords: [...productKeywords, ...step.keywords],
-    alternates: slug
-      ? {
-          canonical: `/${slug}/${stepSlug}`,
-        }
-      : undefined,
+    alternates: slug ? { canonical: `/${slug}/${stepSlug}` } : undefined,
     openGraph: {
       title,
       description,
@@ -183,7 +189,10 @@ export function buildSelectShapeMetadata(productId: string): Metadata {
   return buildDesignerStepMetadata(productId, 'select-shape');
 }
 
-export function getDesignerTemplateHref(productId: string | null, newDesign = false) {
+export function getDesignerTemplateHref(
+  productId: string | null,
+  newDesign = false,
+) {
   const href = getDesignerProductStepHref('select-template', productId);
   return newDesign ? `${href}?new=1` : href;
 }

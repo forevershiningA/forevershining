@@ -8,16 +8,18 @@ const { Client } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
-const NEON_URL = 'postgresql://neondb_owner:npg_4cngLG7qeuwQ@ep-aged-night-aibddvtz-pooler.c-4.us-east-1.aws.neon.tech/neondb?sslmode=require';
+const NEON_URL =
+  'postgresql://neondb_owner:npg_4cngLG7qeuwQ@ep-aged-night-aibddvtz-pooler.c-4.us-east-1.aws.neon.tech/neondb?sslmode=require';
 
 async function test() {
   // Find latest backup
   const exportDir = path.join(__dirname, '..', 'database-exports');
-  const files = fs.readdirSync(exportDir)
-    .filter(f => f.endsWith('.sql') && !f.includes('cleaned'))
+  const files = fs
+    .readdirSync(exportDir)
+    .filter((f) => f.endsWith('.sql') && !f.includes('cleaned'))
     .sort()
     .reverse();
-  
+
   if (files.length === 0) {
     console.error('No backup files found!');
     process.exit(1);
@@ -33,7 +35,7 @@ async function test() {
   // Connect
   const client = new Client({
     connectionString: NEON_URL,
-    ssl: { rejectUnauthorized: false }
+    ssl: { rejectUnauthorized: false },
   });
 
   try {
@@ -48,7 +50,6 @@ async function test() {
     // Verify
     const result = await client.query('SELECT COUNT(*) FROM motifs');
     console.log(`Motifs count: ${result.rows[0].count}`);
-
   } catch (error) {
     console.error('❌ Error:', error.message);
     console.error('\nFirst 200 chars of error:');

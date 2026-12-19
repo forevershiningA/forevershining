@@ -1,6 +1,4 @@
-export type FontLike = {
-  image: string;
-};
+export type FontLike = { image: string };
 
 export function getBrowserFontUrl(font: FontLike) {
   return `/fonts/${font.image}`;

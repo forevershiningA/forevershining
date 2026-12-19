@@ -107,107 +107,39 @@
       "Traditional Engraved Headstone",
       "Traditional Engraved Plaque"
     ],
-    "languages": [
-      "English"
-    ],
+    "languages": ["English"],
     "styles": [
       "Bronze",
       "Laser Etched Black Granite",
       "Stainless Steel",
       "Traditional Engraved Granite"
     ],
-    "types": [
-      "Headstone",
-      "Mini Headstone",
-      "Pet Plaque",
-      "Plaque",
-      "Urn"
-    ]
+    "types": ["Headstone", "Mini Headstone", "Pet Plaque", "Plaque", "Urn"]
   },
   "topCombinations": {
     "byShape": [
-      {
-        "shape": "Serpentine",
-        "count": 499
-      },
-      {
-        "shape": "Square",
-        "count": 105
-      },
-      {
-        "shape": "Curved Top",
-        "count": 86
-      },
-      {
-        "shape": "Headstone 27",
-        "count": 58
-      },
-      {
-        "shape": "Left Wave",
-        "count": 51
-      },
-      {
-        "shape": "Curved Gable",
-        "count": 40
-      },
-      {
-        "shape": "Right Wave",
-        "count": 30
-      },
-      {
-        "shape": "Cropped Peak",
-        "count": 25
-      },
-      {
-        "shape": "Curved Peak",
-        "count": 17
-      },
-      {
-        "shape": "Half Round",
-        "count": 14
-      }
+      { "shape": "Serpentine", "count": 499 },
+      { "shape": "Square", "count": 105 },
+      { "shape": "Curved Top", "count": 86 },
+      { "shape": "Headstone 27", "count": 58 },
+      { "shape": "Left Wave", "count": 51 },
+      { "shape": "Curved Gable", "count": 40 },
+      { "shape": "Right Wave", "count": 30 },
+      { "shape": "Cropped Peak", "count": 25 },
+      { "shape": "Curved Peak", "count": 17 },
+      { "shape": "Half Round", "count": 14 }
     ],
     "byMotif": [
-      {
-        "motif": "Religious",
-        "count": 292
-      },
-      {
-        "motif": "Flowers",
-        "count": 160
-      },
-      {
-        "motif": "Hearts",
-        "count": 80
-      },
-      {
-        "motif": "Birds",
-        "count": 76
-      },
-      {
-        "motif": "Islander",
-        "count": 71
-      },
-      {
-        "motif": "Borders",
-        "count": 53
-      },
-      {
-        "motif": "Flourishes",
-        "count": 39
-      },
-      {
-        "motif": "Corners",
-        "count": 31
-      },
-      {
-        "motif": "Plants & Trees",
-        "count": 28
-      },
-      {
-        "motif": "Music & Dance",
-        "count": 28
-      }
+      { "motif": "Religious", "count": 292 },
+      { "motif": "Flowers", "count": 160 },
+      { "motif": "Hearts", "count": 80 },
+      { "motif": "Birds", "count": 76 },
+      { "motif": "Islander", "count": 71 },
+      { "motif": "Borders", "count": 53 },
+      { "motif": "Flourishes", "count": 39 },
+      { "motif": "Corners", "count": 31 },
+      { "motif": "Plants & Trees", "count": 28 },
+      { "motif": "Music & Dance", "count": 28 }
     ]
   }
 }

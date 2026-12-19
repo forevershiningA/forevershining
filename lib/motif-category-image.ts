@@ -43,9 +43,13 @@ export function getMotifCategoryImage({
     const motifSrcLeaf = normalizeCategoryKey(lastPathSegment(motif.src));
 
     return (
-      (normalizedSrc && (normalizedSrc === motifSrc || normalizedSrcLeaf === motifSrcLeaf)) ||
-      (normalizedName && (normalizedName === motifName || normalizedName === motifSrcLeaf)) ||
-      (normalizedCategory && (normalizedCategory === motifName || normalizedCategory === motifSrcLeaf))
+      (normalizedSrc &&
+        (normalizedSrc === motifSrc || normalizedSrcLeaf === motifSrcLeaf)) ||
+      (normalizedName &&
+        (normalizedName === motifName || normalizedName === motifSrcLeaf)) ||
+      (normalizedCategory &&
+        (normalizedCategory === motifName ||
+          normalizedCategory === motifSrcLeaf))
     );
   });
 

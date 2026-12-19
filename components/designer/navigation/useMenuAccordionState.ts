@@ -37,7 +37,11 @@ export function useMenuAccordionState(
   useEffect(() => {
     const onOpenGroup = (event: Event) => {
       const groupIndex = (event as CustomEvent<number>).detail;
-      if (typeof groupIndex === 'number' && groupIndex >= 0 && groupIndex < menuGroups.length) {
+      if (
+        typeof groupIndex === 'number' &&
+        groupIndex >= 0 &&
+        groupIndex < menuGroups.length
+      ) {
         setOpenGroup(groupIndex);
       }
     };

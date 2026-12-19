@@ -1,7 +1,12 @@
 // lib/seo-templates.ts
 // SEO templates and data for programmatic SEO
 
-export type TemplateType = 'dedication' | 'memorial' | 'achievement' | 'tribute' | 'honor';
+export type TemplateType =
+  | 'dedication'
+  | 'memorial'
+  | 'achievement'
+  | 'tribute'
+  | 'honor';
 
 export type UseCase = {
   slug: string;
@@ -16,12 +21,15 @@ export type DedicationTemplate = {
   venueSlug: string;
   inscription: string;
   inscriptionSlug: string;
-  category: 'education' | 'military' | 'civic' | 'sports' | 'arts' | 'religious' | 'corporate';
-  metadata: {
-    title: string;
-    description: string;
-    keywords: string[];
-  };
+  category:
+    | 'education'
+    | 'military'
+    | 'civic'
+    | 'sports'
+    | 'arts'
+    | 'religious'
+    | 'corporate';
+  metadata: { title: string; description: string; keywords: string[] };
 };
 
 export type MemorialTemplate = {
@@ -34,11 +42,7 @@ export type MemorialTemplate = {
   epitaphSlug: string;
   shape?: string;
   material?: string;
-  metadata: {
-    title: string;
-    description: string;
-    keywords: string[];
-  };
+  metadata: { title: string; description: string; keywords: string[] };
 };
 
 // Bronze Plaque Dedication Templates
@@ -51,9 +55,17 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     inscriptionSlug: 'knowledge-is-the-seed-of-progress',
     category: 'education',
     metadata: {
-      title: 'Bronze Plaque Dedication for The Science Hall - Knowledge is the Seed of Progress',
-      description: 'Design a custom bronze dedication plaque for The Science Hall with the inscription "Knowledge is the seed of progress." Professional engraving with US delivery options.',
-      keywords: ['bronze plaque', 'science hall dedication', 'educational plaque', 'bronze dedication', 'knowledge inscription'],
+      title:
+        'Bronze Plaque Dedication for The Science Hall - Knowledge is the Seed of Progress',
+      description:
+        'Design a custom bronze dedication plaque for The Science Hall with the inscription "Knowledge is the seed of progress." Professional engraving with US delivery options.',
+      keywords: [
+        'bronze plaque',
+        'science hall dedication',
+        'educational plaque',
+        'bronze dedication',
+        'knowledge inscription',
+      ],
     },
   },
   {
@@ -64,9 +76,17 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     inscriptionSlug: 'in-loving-memory-of-those-who-served',
     category: 'military',
     metadata: {
-      title: 'Bronze Memorial Garden Plaque - In Loving Memory of Those Who Served',
-      description: 'Create a dignified bronze plaque for your memorial garden honoring those who served. Custom engraving with military-grade quality.',
-      keywords: ['memorial garden plaque', 'military memorial', 'bronze memorial', 'those who served', 'veteran memorial'],
+      title:
+        'Bronze Memorial Garden Plaque - In Loving Memory of Those Who Served',
+      description:
+        'Create a dignified bronze plaque for your memorial garden honoring those who served. Custom engraving with military-grade quality.',
+      keywords: [
+        'memorial garden plaque',
+        'military memorial',
+        'bronze memorial',
+        'those who served',
+        'veteran memorial',
+      ],
     },
   },
   {
@@ -78,8 +98,15 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     category: 'civic',
     metadata: {
       title: 'Community Center Bronze Dedication Plaque - Built with Pride',
-      description: 'Design a bronze dedication plaque for your community center. Honor builders and donors with professional engraving.',
-      keywords: ['community center plaque', 'civic dedication', 'bronze plaque', 'community pride', 'building dedication'],
+      description:
+        'Design a bronze dedication plaque for your community center. Honor builders and donors with professional engraving.',
+      keywords: [
+        'community center plaque',
+        'civic dedication',
+        'bronze plaque',
+        'community pride',
+        'building dedication',
+      ],
     },
   },
   {
@@ -90,9 +117,17 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     inscriptionSlug: 'gateway-to-wisdom-and-discovery',
     category: 'education',
     metadata: {
-      title: 'University Library Bronze Plaque - Gateway to Wisdom and Discovery',
-      description: 'Custom bronze dedication plaque for university libraries. Elegant design with premium engraving quality.',
-      keywords: ['university library plaque', 'library dedication', 'bronze plaque', 'academic dedication', 'wisdom inscription'],
+      title:
+        'University Library Bronze Plaque - Gateway to Wisdom and Discovery',
+      description:
+        'Custom bronze dedication plaque for university libraries. Elegant design with premium engraving quality.',
+      keywords: [
+        'university library plaque',
+        'library dedication',
+        'bronze plaque',
+        'academic dedication',
+        'wisdom inscription',
+      ],
     },
   },
   {
@@ -103,9 +138,17 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     inscriptionSlug: 'where-champions-are-made',
     category: 'sports',
     metadata: {
-      title: 'Athletic Field Bronze Dedication Plaque - Where Champions Are Made',
-      description: 'Design a bronze plaque for sports facilities. Celebrate athletic excellence with weather-resistant bronze.',
-      keywords: ['athletic field plaque', 'sports dedication', 'bronze plaque', 'champions inscription', 'stadium plaque'],
+      title:
+        'Athletic Field Bronze Dedication Plaque - Where Champions Are Made',
+      description:
+        'Design a bronze plaque for sports facilities. Celebrate athletic excellence with weather-resistant bronze.',
+      keywords: [
+        'athletic field plaque',
+        'sports dedication',
+        'bronze plaque',
+        'champions inscription',
+        'stadium plaque',
+      ],
     },
   },
   {
@@ -117,8 +160,15 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     category: 'arts',
     metadata: {
       title: 'Art Gallery Bronze Dedication Plaque - Celebrating Creativity',
-      description: 'Custom bronze plaque for art galleries and museums. Honor donors and artists with elegant engraving.',
-      keywords: ['art gallery plaque', 'museum dedication', 'bronze plaque', 'creativity inscription', 'art dedication'],
+      description:
+        'Custom bronze plaque for art galleries and museums. Honor donors and artists with elegant engraving.',
+      keywords: [
+        'art gallery plaque',
+        'museum dedication',
+        'bronze plaque',
+        'creativity inscription',
+        'art dedication',
+      ],
     },
   },
   {
@@ -130,8 +180,15 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     category: 'religious',
     metadata: {
       title: 'Chapel Bronze Dedication Plaque - Sanctuary of Peace',
-      description: 'Design a bronze dedication plaque for chapels and places of worship. Reverent inscriptions with quality craftsmanship.',
-      keywords: ['chapel plaque', 'religious dedication', 'bronze plaque', 'sanctuary inscription', 'worship dedication'],
+      description:
+        'Design a bronze dedication plaque for chapels and places of worship. Reverent inscriptions with quality craftsmanship.',
+      keywords: [
+        'chapel plaque',
+        'religious dedication',
+        'bronze plaque',
+        'sanctuary inscription',
+        'worship dedication',
+      ],
     },
   },
   {
@@ -143,8 +200,15 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     category: 'civic',
     metadata: {
       title: 'Hospital Wing Bronze Plaque - Dedicated to Healing and Hope',
-      description: 'Custom bronze dedication plaque for hospitals and healthcare facilities. Honor donors and medical staff.',
-      keywords: ['hospital plaque', 'medical dedication', 'bronze plaque', 'healing inscription', 'healthcare dedication'],
+      description:
+        'Custom bronze dedication plaque for hospitals and healthcare facilities. Honor donors and medical staff.',
+      keywords: [
+        'hospital plaque',
+        'medical dedication',
+        'bronze plaque',
+        'healing inscription',
+        'healthcare dedication',
+      ],
     },
   },
   {
@@ -155,9 +219,17 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     inscriptionSlug: 'excellence-through-innovation',
     category: 'corporate',
     metadata: {
-      title: 'Corporate Headquarters Bronze Plaque - Excellence Through Innovation',
-      description: 'Professional bronze dedication plaque for corporate buildings. Premium quality for business environments.',
-      keywords: ['corporate plaque', 'business dedication', 'bronze plaque', 'innovation inscription', 'headquarters plaque'],
+      title:
+        'Corporate Headquarters Bronze Plaque - Excellence Through Innovation',
+      description:
+        'Professional bronze dedication plaque for corporate buildings. Premium quality for business environments.',
+      keywords: [
+        'corporate plaque',
+        'business dedication',
+        'bronze plaque',
+        'innovation inscription',
+        'headquarters plaque',
+      ],
     },
   },
   {
@@ -168,9 +240,17 @@ export const bronzePlaqueDedications: DedicationTemplate[] = [
     inscriptionSlug: 'honoring-courage-sacrifice-and-service',
     category: 'military',
     metadata: {
-      title: 'Veterans Memorial Park Bronze Plaque - Honoring Courage and Service',
-      description: 'Design a bronze memorial plaque for veterans parks. Durable, weather-resistant tribute to military service.',
-      keywords: ['veterans memorial', 'military plaque', 'bronze memorial', 'courage inscription', 'veteran tribute'],
+      title:
+        'Veterans Memorial Park Bronze Plaque - Honoring Courage and Service',
+      description:
+        'Design a bronze memorial plaque for veterans parks. Durable, weather-resistant tribute to military service.',
+      keywords: [
+        'veterans memorial',
+        'military plaque',
+        'bronze memorial',
+        'courage inscription',
+        'veteran tribute',
+      ],
     },
   },
 ];
@@ -189,8 +269,15 @@ export const memorialHeadstoneTemplates: MemorialTemplate[] = [
     material: 'imperial-red',
     metadata: {
       title: 'Memorial Headstone - Forever in Our Hearts',
-      description: 'Design a beautiful memorial headstone with the inscription "Forever in our hearts". Customize in Imperial Red granite with Serpentine shape.',
-      keywords: ['memorial headstone', 'forever in our hearts', 'imperial red granite', 'serpentine headstone', 'memorial inscription'],
+      description:
+        'Design a beautiful memorial headstone with the inscription "Forever in our hearts". Customize in Imperial Red granite with Serpentine shape.',
+      keywords: [
+        'memorial headstone',
+        'forever in our hearts',
+        'imperial red granite',
+        'serpentine headstone',
+        'memorial inscription',
+      ],
     },
   },
   {
@@ -205,8 +292,15 @@ export const memorialHeadstoneTemplates: MemorialTemplate[] = [
     material: 'blue-pearl',
     metadata: {
       title: 'Memorial Headstone - A Life Well Lived',
-      description: 'Create a memorial headstone with "A life well lived" inscription. Blue Pearl granite with curved top design.',
-      keywords: ['memorial headstone', 'life well lived', 'blue pearl granite', 'curved top headstone', 'memorial stone'],
+      description:
+        'Create a memorial headstone with "A life well lived" inscription. Blue Pearl granite with curved top design.',
+      keywords: [
+        'memorial headstone',
+        'life well lived',
+        'blue pearl granite',
+        'curved top headstone',
+        'memorial stone',
+      ],
     },
   },
   {
@@ -221,8 +315,15 @@ export const memorialHeadstoneTemplates: MemorialTemplate[] = [
     material: 'emerald-pearl',
     metadata: {
       title: 'Memorial Headstone - Beloved Father and Grandfather',
-      description: 'Design a memorial headstone honoring a beloved father and grandfather. Emerald Pearl granite with Peak shape.',
-      keywords: ['memorial headstone', 'father memorial', 'grandfather memorial', 'emerald pearl', 'peak headstone'],
+      description:
+        'Design a memorial headstone honoring a beloved father and grandfather. Emerald Pearl granite with Peak shape.',
+      keywords: [
+        'memorial headstone',
+        'father memorial',
+        'grandfather memorial',
+        'emerald pearl',
+        'peak headstone',
+      ],
     },
   },
   {
@@ -237,8 +338,15 @@ export const memorialHeadstoneTemplates: MemorialTemplate[] = [
     material: 'african-black',
     metadata: {
       title: 'Memorial Headstone - Gone But Never Forgotten',
-      description: 'Create a memorial headstone with "Gone but never forgotten" inscription. African Black granite with Gothic arch design.',
-      keywords: ['memorial headstone', 'never forgotten', 'african black granite', 'gothic headstone', 'memorial tribute'],
+      description:
+        'Create a memorial headstone with "Gone but never forgotten" inscription. African Black granite with Gothic arch design.',
+      keywords: [
+        'memorial headstone',
+        'never forgotten',
+        'african black granite',
+        'gothic headstone',
+        'memorial tribute',
+      ],
     },
   },
   {
@@ -253,8 +361,15 @@ export const memorialHeadstoneTemplates: MemorialTemplate[] = [
     material: 'balmoral-red',
     metadata: {
       title: 'Memorial Headstone - In Loving Memory',
-      description: 'Design a memorial headstone with classic "In loving memory" inscription. Balmoral Red granite with Serpentine shape.',
-      keywords: ['memorial headstone', 'in loving memory', 'balmoral red granite', 'serpentine memorial', 'granite headstone'],
+      description:
+        'Design a memorial headstone with classic "In loving memory" inscription. Balmoral Red granite with Serpentine shape.',
+      keywords: [
+        'memorial headstone',
+        'in loving memory',
+        'balmoral red granite',
+        'serpentine memorial',
+        'granite headstone',
+      ],
     },
   },
 ];
@@ -276,7 +391,8 @@ export const productSEOData: Record<string, ProductSEO> = {
   'bronze-plaque': {
     slug: 'bronze-plaque',
     metaTitle: 'Bronze Plaque - Custom Dedication & Memorial Plaques | DYO',
-    metaDescription: 'Design custom bronze plaques for dedications, memorials and honors in the USA. Professional engraving, premium bronze and delivery options confirmed by quote.',
+    metaDescription:
+      'Design custom bronze plaques for dedications, memorials and honors in the USA. Professional engraving, premium bronze and delivery options confirmed by quote.',
     keywords: [
       'bronze plaque',
       'custom bronze plaque',
@@ -294,36 +410,52 @@ export const productSEOData: Record<string, ProductSEO> = {
       {
         slug: 'building-dedications',
         name: 'Building Dedications',
-        keywords: ['building dedication', 'cornerstone plaque', 'foundation plaque'],
-        description: 'Honor building openings, renovations, and dedications with custom bronze plaques.',
+        keywords: [
+          'building dedication',
+          'cornerstone plaque',
+          'foundation plaque',
+        ],
+        description:
+          'Honor building openings, renovations, and dedications with custom bronze plaques.',
       },
       {
         slug: 'memorial-gardens',
         name: 'Memorial Gardens',
         keywords: ['memorial garden', 'remembrance garden', 'memorial park'],
-        description: 'Create lasting tributes in memorial gardens and parks with weather-resistant bronze.',
+        description:
+          'Create lasting tributes in memorial gardens and parks with weather-resistant bronze.',
       },
       {
         slug: 'donor-recognition',
         name: 'Donor Recognition',
         keywords: ['donor plaque', 'donor wall', 'recognition plaque'],
-        description: 'Recognize donors and benefactors with elegant bronze plaques.',
+        description:
+          'Recognize donors and benefactors with elegant bronze plaques.',
       },
       {
         slug: 'sports-facilities',
         name: 'Sports Facilities',
         keywords: ['athletic dedication', 'sports plaque', 'stadium plaque'],
-        description: 'Commemorate sports facilities, fields, and achievements with durable bronze.',
+        description:
+          'Commemorate sports facilities, fields, and achievements with durable bronze.',
       },
     ],
     h1: 'Custom Bronze Plaques - Design Your Dedication or Memorial',
     h2: 'Professional Bronze Plaque Design & Engraving',
-    featuredKeywords: ['bronze', 'dedication', 'memorial', 'custom engraving', 'professional'],
+    featuredKeywords: [
+      'bronze',
+      'dedication',
+      'memorial',
+      'custom engraving',
+      'professional',
+    ],
   },
   'laser-etched-black-granite-headstone': {
     slug: 'laser-etched-black-granite-headstone',
-    metaTitle: 'Laser-Etched Black Granite Headstone - Custom Memorial Design | DYO',
-    metaDescription: 'Design a laser-etched black granite headstone online in the USA. Customize shapes, sizes, inscriptions and photo-quality artwork with a live preview.',
+    metaTitle:
+      'Laser-Etched Black Granite Headstone - Custom Memorial Design | DYO',
+    metaDescription:
+      'Design a laser-etched black granite headstone online in the USA. Customize shapes, sizes, inscriptions and photo-quality artwork with a live preview.',
     keywords: [
       'laser etched headstone',
       'black granite headstone',
@@ -341,30 +473,51 @@ export const productSEOData: Record<string, ProductSEO> = {
       {
         slug: 'photo-memorials',
         name: 'Photo Memorials',
-        keywords: ['photo headstone', 'portrait headstone', 'laser etched photo'],
-        description: 'Preserve memories with photographic-quality laser etching on black granite.',
+        keywords: [
+          'photo headstone',
+          'portrait headstone',
+          'laser etched photo',
+        ],
+        description:
+          'Preserve memories with photographic-quality laser etching on black granite.',
       },
       {
         slug: 'family-memorials',
         name: 'Family Memorials',
-        keywords: ['family headstone', 'family memorial', 'companion headstone'],
-        description: 'Design companion headstones for family members with matching designs.',
+        keywords: [
+          'family headstone',
+          'family memorial',
+          'companion headstone',
+        ],
+        description:
+          'Design companion headstones for family members with matching designs.',
       },
       {
         slug: 'custom-designs',
         name: 'Custom Designs',
-        keywords: ['custom headstone', 'unique memorial', 'personalized headstone'],
-        description: 'Create truly unique memorials with unlimited laser etching possibilities.',
+        keywords: [
+          'custom headstone',
+          'unique memorial',
+          'personalized headstone',
+        ],
+        description:
+          'Create truly unique memorials with unlimited laser etching possibilities.',
       },
     ],
     h1: 'Laser-Etched Black Granite Headstone - Custom Memorial Design',
     h2: 'Photographic Quality Laser Etching on Premium Black Granite',
-    featuredKeywords: ['laser-etched', 'black granite', 'photo quality', 'custom memorial'],
+    featuredKeywords: [
+      'laser-etched',
+      'black granite',
+      'photo quality',
+      'custom memorial',
+    ],
   },
   'traditional-engraved-headstone': {
     slug: 'traditional-engraved-headstone',
     metaTitle: 'Traditional Engraved Headstone - Classic Memorial Design | DYO',
-    metaDescription: 'Design a traditional hand-engraved headstone. Classic carved appearance, multiple granite colors, timeless elegance. Custom shapes and inscriptions.',
+    metaDescription:
+      'Design a traditional hand-engraved headstone. Classic carved appearance, multiple granite colors, timeless elegance. Custom shapes and inscriptions.',
     keywords: [
       'traditional headstone',
       'engraved headstone',
@@ -382,14 +535,24 @@ export const productSEOData: Record<string, ProductSEO> = {
       {
         slug: 'classic-memorials',
         name: 'Classic Memorials',
-        keywords: ['classic headstone', 'traditional memorial', 'timeless design'],
-        description: 'Timeless traditional designs that honor heritage and tradition.',
+        keywords: [
+          'classic headstone',
+          'traditional memorial',
+          'timeless design',
+        ],
+        description:
+          'Timeless traditional designs that honor heritage and tradition.',
       },
       {
         slug: 'religious-memorials',
         name: 'Religious Memorials',
-        keywords: ['religious headstone', 'christian memorial', 'faith memorial'],
-        description: 'Traditional engravings with religious symbols and inscriptions.',
+        keywords: [
+          'religious headstone',
+          'christian memorial',
+          'faith memorial',
+        ],
+        description:
+          'Traditional engravings with religious symbols and inscriptions.',
       },
     ],
     h1: 'Traditional Engraved Headstone - Classic Memorial Design',
@@ -414,20 +577,48 @@ export const materialSEOData: Record<string, MaterialSEO> = {
   'imperial-red': {
     slug: 'imperial-red',
     name: 'Imperial Red',
-    metaTitle: 'Imperial Red Granite Headstone - Premium Red Granite Memorial | DYO',
-    metaDescription: 'Design a headstone in Imperial Red granite. Rich red color, exceptional durability, available in all shapes and sizes. Custom engraving.',
-    keywords: ['imperial red granite', 'red granite headstone', 'red memorial stone', 'imperial red memorial'],
-    properties: ['Rich red color', 'Fine grain texture', 'Excellent durability', 'Weather resistant'],
-    bestFor: ['Traditional memorials', 'Outdoor installations', 'Long-lasting tributes'],
+    metaTitle:
+      'Imperial Red Granite Headstone - Premium Red Granite Memorial | DYO',
+    metaDescription:
+      'Design a headstone in Imperial Red granite. Rich red color, exceptional durability, available in all shapes and sizes. Custom engraving.',
+    keywords: [
+      'imperial red granite',
+      'red granite headstone',
+      'red memorial stone',
+      'imperial red memorial',
+    ],
+    properties: [
+      'Rich red color',
+      'Fine grain texture',
+      'Excellent durability',
+      'Weather resistant',
+    ],
+    bestFor: [
+      'Traditional memorials',
+      'Outdoor installations',
+      'Long-lasting tributes',
+    ],
     h1: 'Imperial Red Granite Headstone Material',
   },
   'blue-pearl': {
     slug: 'blue-pearl',
     name: 'Blue Pearl',
-    metaTitle: 'Blue Pearl Granite Headstone - Elegant Blue Granite Memorial | DYO',
-    metaDescription: 'Create a Blue Pearl granite headstone. Distinctive blue shimmer, premium Norwegian granite, all shapes available. Custom design.',
-    keywords: ['blue pearl granite', 'blue granite headstone', 'blue memorial stone', 'norwegian granite'],
-    properties: ['Blue shimmer effect', 'Norwegian origin', 'Premium quality', 'Unique appearance'],
+    metaTitle:
+      'Blue Pearl Granite Headstone - Elegant Blue Granite Memorial | DYO',
+    metaDescription:
+      'Create a Blue Pearl granite headstone. Distinctive blue shimmer, premium Norwegian granite, all shapes available. Custom design.',
+    keywords: [
+      'blue pearl granite',
+      'blue granite headstone',
+      'blue memorial stone',
+      'norwegian granite',
+    ],
+    properties: [
+      'Blue shimmer effect',
+      'Norwegian origin',
+      'Premium quality',
+      'Unique appearance',
+    ],
     bestFor: ['Distinguished memorials', 'Modern designs', 'Elegant tributes'],
     h1: 'Blue Pearl Granite Headstone Material',
   },
@@ -435,19 +626,46 @@ export const materialSEOData: Record<string, MaterialSEO> = {
     slug: 'emerald-pearl',
     name: 'Emerald Pearl',
     metaTitle: 'Emerald Pearl Granite Headstone - Green Granite Memorial | DYO',
-    metaDescription: 'Design an Emerald Pearl granite headstone. Rich green color with pearl effect, Norwegian quality, custom shapes and sizes.',
-    keywords: ['emerald pearl granite', 'green granite headstone', 'green memorial stone', 'pearl granite'],
-    properties: ['Green pearl effect', 'Norwegian granite', 'Distinctive color', 'High quality'],
-    bestFor: ['Nature-inspired memorials', 'Unique designs', 'Premium tributes'],
+    metaDescription:
+      'Design an Emerald Pearl granite headstone. Rich green color with pearl effect, Norwegian quality, custom shapes and sizes.',
+    keywords: [
+      'emerald pearl granite',
+      'green granite headstone',
+      'green memorial stone',
+      'pearl granite',
+    ],
+    properties: [
+      'Green pearl effect',
+      'Norwegian granite',
+      'Distinctive color',
+      'High quality',
+    ],
+    bestFor: [
+      'Nature-inspired memorials',
+      'Unique designs',
+      'Premium tributes',
+    ],
     h1: 'Emerald Pearl Granite Headstone Material',
   },
   'african-black': {
     slug: 'african-black',
     name: 'African Black',
-    metaTitle: 'African Black Granite Headstone - Premium Black Granite Memorial | DYO',
-    metaDescription: 'Create an African Black granite headstone. Deep black color, ideal for laser etching, all shapes. Professional engraving.',
-    keywords: ['african black granite', 'black granite headstone', 'black memorial stone', 'laser etching granite'],
-    properties: ['Deep black color', 'Perfect for laser etching', 'Dense grain', 'Premium quality'],
+    metaTitle:
+      'African Black Granite Headstone - Premium Black Granite Memorial | DYO',
+    metaDescription:
+      'Create an African Black granite headstone. Deep black color, ideal for laser etching, all shapes. Professional engraving.',
+    keywords: [
+      'african black granite',
+      'black granite headstone',
+      'black memorial stone',
+      'laser etching granite',
+    ],
+    properties: [
+      'Deep black color',
+      'Perfect for laser etching',
+      'Dense grain',
+      'Premium quality',
+    ],
     bestFor: ['Laser-etched photos', 'Modern memorials', 'Photo headstones'],
     h1: 'African Black Granite Headstone Material',
   },
@@ -466,42 +684,66 @@ export type ShapeSEO = {
 };
 
 export const shapeSEOData: Record<string, ShapeSEO> = {
-  'serpentine': {
+  serpentine: {
     slug: 'serpentine',
     name: 'Serpentine',
     metaTitle: 'Serpentine Headstone Shape - Classic Memorial Design | DYO',
-    metaDescription: 'Design a serpentine-shaped headstone. Classic curved top design, available in all materials and sizes. Timeless elegance.',
-    keywords: ['serpentine headstone', 'curved top headstone', 'classic headstone shape', 'serpentine memorial'],
+    metaDescription:
+      'Design a serpentine-shaped headstone. Classic curved top design, available in all materials and sizes. Timeless elegance.',
+    keywords: [
+      'serpentine headstone',
+      'curved top headstone',
+      'classic headstone shape',
+      'serpentine memorial',
+    ],
     style: 'Classic',
     bestFor: ['Traditional memorials', 'Timeless designs', 'Classic elegance'],
     h1: 'Serpentine Headstone Shape',
   },
-  'peak': {
+  peak: {
     slug: 'peak',
     name: 'Peak',
     metaTitle: 'Peak Headstone Shape - Pointed Memorial Design | DYO',
-    metaDescription: 'Create a peak-shaped headstone. Distinctive pointed top, all materials, custom sizes. Professional design.',
-    keywords: ['peak headstone', 'pointed headstone', 'peak memorial', 'pointed top headstone'],
+    metaDescription:
+      'Create a peak-shaped headstone. Distinctive pointed top, all materials, custom sizes. Professional design.',
+    keywords: [
+      'peak headstone',
+      'pointed headstone',
+      'peak memorial',
+      'pointed top headstone',
+    ],
     style: 'Distinctive',
     bestFor: ['Distinguished memorials', 'Modern designs', 'Statement pieces'],
     h1: 'Peak Headstone Shape',
   },
-  'gothic': {
+  gothic: {
     slug: 'gothic',
     name: 'Gothic',
     metaTitle: 'Gothic Headstone Shape - Gothic Arch Memorial Design | DYO',
-    metaDescription: 'Design a Gothic arch headstone. Traditional Gothic style, all granite colors, custom inscriptions. Classic design.',
-    keywords: ['gothic headstone', 'gothic arch memorial', 'gothic arch headstone', 'traditional gothic'],
+    metaDescription:
+      'Design a Gothic arch headstone. Traditional Gothic style, all granite colors, custom inscriptions. Classic design.',
+    keywords: [
+      'gothic headstone',
+      'gothic arch memorial',
+      'gothic arch headstone',
+      'traditional gothic',
+    ],
     style: 'Traditional',
     bestFor: ['Religious memorials', 'Traditional designs', 'Historic style'],
     h1: 'Gothic Headstone Shape',
   },
-  'square': {
+  square: {
     slug: 'square',
     name: 'Square',
     metaTitle: 'Square Headstone Shape - Modern Memorial Design | DYO',
-    metaDescription: 'Create a square headstone. Clean modern lines, all materials, custom sizes. Contemporary elegance.',
-    keywords: ['square headstone', 'modern headstone', 'square memorial', 'contemporary headstone'],
+    metaDescription:
+      'Create a square headstone. Clean modern lines, all materials, custom sizes. Contemporary elegance.',
+    keywords: [
+      'square headstone',
+      'modern headstone',
+      'square memorial',
+      'contemporary headstone',
+    ],
     style: 'Modern',
     bestFor: ['Modern memorials', 'Clean designs', 'Contemporary style'],
     h1: 'Square Headstone Shape',
@@ -509,7 +751,10 @@ export const shapeSEOData: Record<string, ShapeSEO> = {
 };
 
 // Helper functions
-export function generateProductMetadata(productSlug: string, params?: any): ProductSEO {
+export function generateProductMetadata(
+  productSlug: string,
+  params?: any,
+): ProductSEO {
   const baseData = productSEOData[productSlug];
   if (!baseData) {
     return productSEOData['bronze-plaque']; // fallback
@@ -533,15 +778,26 @@ export function generateShapeMetadata(shapeSlug: string): ShapeSEO {
   return baseData;
 }
 
-export function getDedicationTemplate(venueSlug: string, inscriptionSlug: string): DedicationTemplate | null {
-  return bronzePlaqueDedications.find(
-    t => t.venueSlug === venueSlug && t.inscriptionSlug === inscriptionSlug
-  ) || null;
+export function getDedicationTemplate(
+  venueSlug: string,
+  inscriptionSlug: string,
+): DedicationTemplate | null {
+  return (
+    bronzePlaqueDedications.find(
+      (t) => t.venueSlug === venueSlug && t.inscriptionSlug === inscriptionSlug,
+    ) || null
+  );
 }
 
-export function getMemorialTemplate(params: { nameSlug?: string; epitaphSlug?: string }): MemorialTemplate | null {
-  return memorialHeadstoneTemplates.find(
-    t => (params.nameSlug ? t.nameSlug === params.nameSlug : true) &&
-         (params.epitaphSlug ? t.epitaphSlug === params.epitaphSlug : true)
-  ) || null;
+export function getMemorialTemplate(params: {
+  nameSlug?: string;
+  epitaphSlug?: string;
+}): MemorialTemplate | null {
+  return (
+    memorialHeadstoneTemplates.find(
+      (t) =>
+        (params.nameSlug ? t.nameSlug === params.nameSlug : true) &&
+        (params.epitaphSlug ? t.epitaphSlug === params.epitaphSlug : true),
+    ) || null
+  );
 }

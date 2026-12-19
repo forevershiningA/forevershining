@@ -17,7 +17,9 @@ const MINIMAL_DESIGN_STATE = {
 };
 
 test.describe('POST /api/projects — save design', () => {
-  test('saves a new design and returns project summary', async ({ request }) => {
+  test('saves a new design and returns project summary', async ({
+    request,
+  }) => {
     const res = await request.post('/api/projects', {
       data: {
         title: 'API Test Design',
@@ -52,7 +54,9 @@ test.describe('POST /api/projects — save design', () => {
     expect(body.message).toContain('designState');
   });
 
-  test('uses "Untitled Design" as default title when title is omitted', async ({ request }) => {
+  test('uses "Untitled Design" as default title when title is omitted', async ({
+    request,
+  }) => {
     const res = await request.post('/api/projects', {
       data: { designState: MINIMAL_DESIGN_STATE },
     });
@@ -85,7 +89,9 @@ test.describe('GET /api/projects — list designs', () => {
 });
 
 test.describe('DELETE /api/projects — delete design', () => {
-  test('deletes a project that belongs to the current user', async ({ request }) => {
+  test('deletes a project that belongs to the current user', async ({
+    request,
+  }) => {
     // Create a project to delete
     const createRes = await request.post('/api/projects', {
       data: { title: 'To Be Deleted', designState: MINIMAL_DESIGN_STATE },
@@ -98,7 +104,9 @@ test.describe('DELETE /api/projects — delete design', () => {
     // Verify it's gone from the list
     const listRes = await request.get('/api/projects');
     const { projects } = await listRes.json();
-    expect(projects.find((p: { id: string }) => p.id === project.id)).toBeUndefined();
+    expect(
+      projects.find((p: { id: string }) => p.id === project.id),
+    ).toBeUndefined();
   });
 
   test('returns 400 when project ID is missing', async ({ request }) => {

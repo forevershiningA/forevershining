@@ -100,7 +100,13 @@ function captureRendererFrame(
   captureCamera.aspect = width / height;
   captureCamera.zoom = 1;
   const tangent = Math.tan(THREE.MathUtils.degToRad(captureCamera.fov) / 2);
-  const distance = Math.max(size.y / (2 * tangent), size.x / (2 * tangent * captureCamera.aspect)) * 1.5 + size.z / 2;
+  const distance =
+    Math.max(
+      size.y / (2 * tangent),
+      size.x / (2 * tangent * captureCamera.aspect),
+    ) *
+      1.5 +
+    size.z / 2;
   if (!Number.isFinite(distance) || distance <= 0)
     throw new BlankDesignerPreviewError();
   captureCamera.position.set(center.x, center.y, center.z + distance);

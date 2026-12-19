@@ -15,5 +15,8 @@ export function getDesignStudioImages(id: string) {
 }
 
 export function getDesignThumbnail(id: string) {
-  return getDesignStudioImages(id)?.thumbnail ?? `/screenshots/v2026-3d/${id}_small.png`;
+  return (
+    getDesignStudioImages(id)?.thumbnail ??
+    `/screenshots/v2026-3d/${id}_small.png`
+  );
 }

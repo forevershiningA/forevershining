@@ -2,7 +2,7 @@
 
 /**
  * Export Local PostgreSQL Database
- * 
+ *
  * This script will:
  * 1. Connect to your local PostgreSQL database
  * 2. Export all data (schema + data)
@@ -17,9 +17,15 @@ const path = require('path');
 async function exportDatabase() {
   console.log('📦 Exporting Local PostgreSQL Database...\n');
 
-  const timestamp = new Date().toISOString().replace(/[:.]/g, '-').split('T')[0];
+  const timestamp = new Date()
+    .toISOString()
+    .replace(/[:.]/g, '-')
+    .split('T')[0];
   const exportDir = path.join(__dirname, '..', 'database-exports');
-  const exportFile = path.join(exportDir, `headstonesdesigner-export-${timestamp}.sql`);
+  const exportFile = path.join(
+    exportDir,
+    `headstonesdesigner-export-${timestamp}.sql`,
+  );
 
   // Create exports directory if it doesn't exist
   if (!fs.existsSync(exportDir)) {
@@ -33,7 +39,7 @@ async function exportDatabase() {
     port: '5432',
     user: 'postgres',
     password: 'postgres',
-    database: 'headstonesdesigner'
+    database: 'headstonesdesigner',
   };
 
   console.log('🔍 Database configuration:');
@@ -70,7 +76,7 @@ async function exportDatabase() {
       }
 
       console.log('✅ Export completed successfully!\n');
-      
+
       // Check file size
       const stats = fs.statSync(exportFile);
       const fileSizeKB = (stats.size / 1024).toFixed(2);
@@ -88,7 +94,11 @@ async function exportDatabase() {
       console.log('2. Run this command:\n');
       console.log('   psql "YOUR_NEON_POSTGRES_URL" < ' + exportFile + '\n');
       console.log('   Example:');
-      console.log('   psql "postgres://user:pass@ep-xxx.neon.tech/neondb?sslmode=require" < ' + exportFile + '\n');
+      console.log(
+        '   psql "postgres://user:pass@ep-xxx.neon.tech/neondb?sslmode=require" < ' +
+          exportFile +
+          '\n',
+      );
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       console.log('Option 2: Using npm script\n');
       console.log('1. Add your Neon POSTGRES_URL to .env.local temporarily');
@@ -97,14 +107,14 @@ async function exportDatabase() {
       console.log('Option 3: Using the import script\n');
       console.log('   node scripts/import-to-neon.js\n');
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-      
+
       resolve();
     });
   });
 }
 
 // Run export
-exportDatabase().catch(error => {
+exportDatabase().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });

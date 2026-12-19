@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
     if (!projectId) {
       return NextResponse.json(
         { error: 'Project ID is required' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -31,17 +31,11 @@ export async function POST(request: NextRequest) {
     });
 
     if (!project) {
-      return NextResponse.json(
-        { error: 'Project not found' },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: 'Project not found' }, { status: 404 });
     }
 
     if (project.accountId !== session.accountId && session.role !== 'admin') {
-      return NextResponse.json(
-        { error: 'Project not found' },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: 'Project not found' }, { status: 404 });
     }
 
     // Generate unique share token
@@ -62,12 +56,7 @@ export async function POST(request: NextRequest) {
     // Create shared design record
     await db
       .insert(sharedDesigns)
-      .values({
-        projectId,
-        shareToken,
-        accessCodeHash,
-        expiresAt,
-      });
+      .values({ projectId, shareToken, accessCodeHash, expiresAt });
 
     // Generate shareable URL
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || request.nextUrl.origin;
@@ -84,7 +73,7 @@ export async function POST(request: NextRequest) {
     console.error('Error creating share link:', error);
     return NextResponse.json(
       { error: 'Failed to create share link' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

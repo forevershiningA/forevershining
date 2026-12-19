@@ -97,14 +97,8 @@ const languagesXml = readFileSync(join(srcDir, 'languages24.xml'), 'utf-8');
 const countriesJson = parseCountries(countriesXml);
 const languagesJson = parseLanguages(languagesXml);
 
-writeFileSync(
-  join(outDir, 'countries24.json'),
-  JSON.stringify(countriesJson),
-);
-writeFileSync(
-  join(outDir, 'languages24.json'),
-  JSON.stringify(languagesJson),
-);
+writeFileSync(join(outDir, 'countries24.json'), JSON.stringify(countriesJson));
+writeFileSync(join(outDir, 'languages24.json'), JSON.stringify(languagesJson));
 
 console.log(
   `wrote countries24.json (${countriesJson.length} countries, ${

@@ -8,7 +8,10 @@ interface MobileNavToggleProps {
   desktopSidebar?: boolean;
 }
 
-export default function MobileNavToggle({ children, desktopSidebar = false }: MobileNavToggleProps) {
+export default function MobileNavToggle({
+  children,
+  desktopSidebar = false,
+}: MobileNavToggleProps) {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
 
@@ -17,22 +20,22 @@ export default function MobileNavToggle({ children, desktopSidebar = false }: Mo
       {/* Mobile Hamburger Button - Fixed position with highest z-index */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="md:hidden fixed top-4 left-4 z-[9999] bg-slate-900 text-white p-3 rounded-lg shadow-lg hover:bg-slate-800 transition-colors"
+        className="fixed top-4 left-4 z-[9999] rounded-lg bg-slate-900 p-3 text-white shadow-lg transition-colors hover:bg-slate-800 md:hidden"
         aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
         aria-expanded={isOpen}
         aria-controls={desktopSidebar || isOpen ? panelId : undefined}
       >
         {isOpen ? (
-          <XMarkIcon className="w-6 h-6" />
+          <XMarkIcon className="h-6 w-6" />
         ) : (
-          <Bars3Icon className="w-6 h-6" />
+          <Bars3Icon className="h-6 w-6" />
         )}
       </button>
 
       {/* Mobile Navigation Overlay */}
       {isOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-black/50 z-[9990]"
+          className="fixed inset-0 z-[9990] bg-black/50 md:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}

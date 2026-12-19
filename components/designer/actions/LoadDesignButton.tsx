@@ -19,10 +19,17 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid';
-import { getAllSavedDesigns, type SavedDesignMetadata } from '#/lib/saved-designs-data';
+import {
+  getAllSavedDesigns,
+  type SavedDesignMetadata,
+} from '#/lib/saved-designs-data';
 import { isHiddenDesign } from '#/lib/design-hidden';
 import { loadDesignById } from '#/components/projects/DefaultDesignLoader';
-import { loadMLData, getMLCategories, type MLDesignEntry } from '#/lib/ml-search-service';
+import {
+  loadMLData,
+  getMLCategories,
+  type MLDesignEntry,
+} from '#/lib/ml-search-service';
 import { useHiddenDesigns } from '#/lib/useHiddenDesigns';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { useTheme } from '#/components/theme/ThemeProvider';
@@ -139,10 +146,7 @@ function buildCategoryTree(designs: SavedDesignMetadata[]): CategoryTree {
     const categorySlug = design.category || 'uncategorized';
 
     if (!acc[categorySlug]) {
-      acc[categorySlug] = {
-        categoryLabel: toLabel(categorySlug),
-        designs: [],
-      };
+      acc[categorySlug] = { categoryLabel: toLabel(categorySlug), designs: [] };
     }
 
     acc[categorySlug].designs.push({
@@ -155,7 +159,9 @@ function buildCategoryTree(designs: SavedDesignMetadata[]): CategoryTree {
 }
 
 /** Sort category entries by CATEGORY_ORDER then alphabetically */
-function sortCategoryEntries(entries: [string, CategoryTree[string]][]): [string, CategoryTree[string]][] {
+function sortCategoryEntries(
+  entries: [string, CategoryTree[string]][],
+): [string, CategoryTree[string]][] {
   return entries.sort(([a], [b]) => {
     const ai = CATEGORY_ORDER.indexOf(a);
     const bi = CATEGORY_ORDER.indexOf(b);
@@ -166,7 +172,10 @@ function sortCategoryEntries(entries: [string, CategoryTree[string]][]): [string
   });
 }
 
-export default function LoadDesignButton({ label = 'Load Design', variant = 'floating' }: LoadDesignButtonProps) {
+export default function LoadDesignButton({
+  label = 'Load Design',
+  variant = 'floating',
+}: LoadDesignButtonProps) {
   const { theme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
@@ -182,15 +191,22 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
   const [mlStyle, setMlStyle] = useState('');
   const [mlMotif, setMlMotif] = useState('');
   const [mlIndex, setMlIndex] = useState<Map<string, MLDesignEntry>>(new Map());
-  const [mlCategories, setMlCategories] = useState<{ types: string[]; styles: string[]; motifs: string[] }>({ types: [], styles: [], motifs: [] });
+  const [mlCategories, setMlCategories] = useState<{
+    types: string[];
+    styles: string[];
+    motifs: string[];
+  }>({ types: [], styles: [], motifs: [] });
 
-  const { isLocalhost, hiddenIds, hideDesign, favoriteIds, toggleFavorite } = useHiddenDesigns();
+  const { isLocalhost, hiddenIds, hideDesign, favoriteIds, toggleFavorite } =
+    useHiddenDesigns();
 
   // Get current product from store for filtering in the designer canvas.
   const productId = useHeadstoneStore((s) => s.productId);
 
   const allDesigns = useMemo(() => {
-    const designs = getAllSavedDesigns().filter((design) => !isHiddenDesign(design.id));
+    const designs = getAllSavedDesigns().filter(
+      (design) => !isHiddenDesign(design.id),
+    );
     if (hiddenIds.size === 0) return designs;
     return designs.filter((d) => !hiddenIds.has(d.id));
   }, [hiddenIds]);
@@ -210,9 +226,12 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
     const productSlug = pathname.split('/').filter(Boolean)[1];
     if (!productSlug || productSlug === 'guide') return null;
 
-    return allDesigns.some((design) => design.productSlug === productSlug) ? productSlug : null;
+    return allDesigns.some((design) => design.productSlug === productSlug)
+      ? productSlug
+      : null;
   }, [allDesigns, pathname]);
-  const isDesignGalleryRoute = pathname === '/designs' || pathname?.startsWith('/designs/');
+  const isDesignGalleryRoute =
+    pathname === '/designs' || pathname?.startsWith('/designs/');
 
   const filteredDesigns = useMemo(() => {
     let result = allDesigns;
@@ -233,7 +252,9 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
         return (
           design.slug.toLowerCase().includes(needle) ||
           design.title.toLowerCase().includes(needle) ||
-          buildDesignTitle(design.shapeName, design.slug).toLowerCase().includes(needle) ||
+          buildDesignTitle(design.shapeName, design.slug)
+            .toLowerCase()
+            .includes(needle) ||
           design.productName.toLowerCase().includes(needle) ||
           design.category.toLowerCase().includes(needle) ||
           design.id.includes(needle) ||
@@ -255,10 +276,27 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
     }
 
     return result;
-  }, [allDesigns, search, mlType, mlStyle, mlMotif, mlIndex, hasMLFilters, routeProductSlug, isDesignGalleryRoute, productId]);
+  }, [
+    allDesigns,
+    search,
+    mlType,
+    mlStyle,
+    mlMotif,
+    mlIndex,
+    hasMLFilters,
+    routeProductSlug,
+    isDesignGalleryRoute,
+    productId,
+  ]);
 
-  const tree = useMemo(() => buildCategoryTree(filteredDesigns), [filteredDesigns]);
-  const categoryEntries = useMemo(() => sortCategoryEntries(Object.entries(tree)), [tree]);
+  const tree = useMemo(
+    () => buildCategoryTree(filteredDesigns),
+    [filteredDesigns],
+  );
+  const categoryEntries = useMemo(
+    () => sortCategoryEntries(Object.entries(tree)),
+    [tree],
+  );
   const totalCount = filteredDesigns.length;
 
   const favoriteDesigns = useMemo(() => {
@@ -276,7 +314,13 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
         displayTitle: buildDesignTitle(d.shapeName, d.slug),
         metadata: d,
       }));
-  }, [allDesigns, favoriteIds, routeProductSlug, isDesignGalleryRoute, productId]);
+  }, [
+    allDesigns,
+    favoriteIds,
+    routeProductSlug,
+    isDesignGalleryRoute,
+    productId,
+  ]);
 
   // Auto-expand Popular when it has designs
   useEffect(() => {
@@ -376,19 +420,27 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
     content: useGalleryModalStyle
       ? 'min-h-0 flex-1 overflow-y-auto px-6 py-4 md:px-7'
       : 'min-h-0 flex-1 overflow-y-auto px-6 py-4 md:px-7',
-    emptyText: useGalleryModalStyle ? 'text-sm text-stone-600' : 'text-sm text-white/70',
+    emptyText: useGalleryModalStyle
+      ? 'text-sm text-stone-600'
+      : 'text-sm text-white/70',
     categoryPanel: useGalleryModalStyle
       ? 'rounded-lg border border-stone-200 bg-white shadow-sm'
       : 'rounded-lg border border-white/10 bg-white/[0.03]',
     categoryHeader: useGalleryModalStyle
       ? 'flex w-full items-center gap-2 px-4 py-3 text-left text-stone-950 cursor-pointer'
       : 'flex w-full items-center gap-2 px-4 py-3 text-left text-white cursor-pointer',
-    categoryChevronOpen: useGalleryModalStyle ? 'h-4 w-4 text-[#8a6b1f]' : 'h-4 w-4 text-[#d4af37]/70',
-    categoryChevronClosed: useGalleryModalStyle ? 'h-4 w-4 text-stone-500' : 'h-4 w-4 text-white/50',
+    categoryChevronOpen: useGalleryModalStyle
+      ? 'h-4 w-4 text-[#8a6b1f]'
+      : 'h-4 w-4 text-[#d4af37]/70',
+    categoryChevronClosed: useGalleryModalStyle
+      ? 'h-4 w-4 text-stone-500'
+      : 'h-4 w-4 text-white/50',
     countPill: useGalleryModalStyle
       ? 'rounded-full border border-stone-200 bg-[#f7f5f0] px-2 py-0.5 text-xs text-stone-600'
       : 'rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 text-xs text-white/70',
-    expandedPanel: useGalleryModalStyle ? 'border-t border-stone-100 p-4' : 'border-t border-white/10 p-4',
+    expandedPanel: useGalleryModalStyle
+      ? 'border-t border-stone-100 p-4'
+      : 'border-t border-white/10 p-4',
     card: useGalleryModalStyle
       ? 'group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-white transition-all duration-300 hover:border-[#d8c487] hover:shadow-lg'
       : 'group relative flex flex-col overflow-hidden rounded-lg border border-white/[0.08] bg-black/25 transition-all duration-300 hover:border-[#d4af37]/30 hover:shadow-lg hover:shadow-black/40',
@@ -396,8 +448,12 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
       ? 'relative aspect-[4/3] w-full overflow-hidden bg-[radial-gradient(circle_at_50%_28%,#ffffff_0%,#f4f0e7_52%,#e6e0d3_100%)]'
       : 'relative aspect-[4/3] w-full overflow-hidden bg-[#cccccc]',
     cardFooter: useGalleryModalStyle ? 'px-3 py-2 bg-white' : 'px-3 py-2',
-    cardTitle: useGalleryModalStyle ? 'block truncate text-xs font-medium text-stone-900' : 'block truncate text-xs font-medium text-white/90',
-    cardDate: useGalleryModalStyle ? 'mt-0.5 block text-[10px] text-stone-500' : 'mt-0.5 block text-[10px] text-white/35',
+    cardTitle: useGalleryModalStyle
+      ? 'block truncate text-xs font-medium text-stone-900'
+      : 'block truncate text-xs font-medium text-white/90',
+    cardDate: useGalleryModalStyle
+      ? 'mt-0.5 block text-[10px] text-stone-500'
+      : 'mt-0.5 block text-[10px] text-white/35',
     hoverAction: useGalleryModalStyle
       ? 'pointer-events-auto rounded-full border border-stone-950 bg-stone-950 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-lg transition hover:border-[#8a6b1f] hover:bg-[#8a6b1f] disabled:opacity-50 cursor-pointer'
       : 'pointer-events-auto rounded-full border-2 border-[#d4af37] bg-black px-4 py-2 text-xs font-semibold tracking-wide text-white shadow-lg backdrop-blur-sm transition hover:bg-[#d4af37]/25 disabled:opacity-50 cursor-pointer',
@@ -417,13 +473,18 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
             <div className={modalClasses.header}>
               <div>
                 <h2 className={modalClasses.title}>Load Design</h2>
-                <p className={`mt-1 text-sm leading-relaxed ${modalClasses.bodyText}`}>
+                <p
+                  className={`mt-1 text-sm leading-relaxed ${modalClasses.bodyText}`}
+                >
                   {totalCount.toLocaleString()} designs available
-                  {(routeProductSlug || (!isDesignGalleryRoute && productId)) && !search.trim() && !hasMLFilters && filteredDesigns.length > 0 && (
-                    <span className={`ml-1 ${modalClasses.accentText}`}>
-                      · {filteredDesigns[0].productName}
-                    </span>
-                  )}
+                  {(routeProductSlug || (!isDesignGalleryRoute && productId)) &&
+                    !search.trim() &&
+                    !hasMLFilters &&
+                    filteredDesigns.length > 0 && (
+                      <span className={`ml-1 ${modalClasses.accentText}`}>
+                        · {filteredDesigns[0].productName}
+                      </span>
+                    )}
                 </p>
               </div>
               <button
@@ -439,7 +500,9 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
             <div className={modalClasses.searchWrap}>
               <div className="relative flex items-center gap-2">
                 <div className="relative flex-1">
-                  <MagnifyingGlassIcon className={`pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${modalClasses.searchIcon}`} />
+                  <MagnifyingGlassIcon
+                    className={`pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 ${modalClasses.searchIcon}`}
+                  />
                   <input
                     type="text"
                     value={search}
@@ -463,14 +526,42 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
 
               {/* ML Filter dropdowns */}
               {showFilters && (
-                <div className={useGalleryModalStyle ? 'mt-3 space-y-3 rounded-lg border border-stone-200 bg-[#fbfaf7] p-4' : 'mt-3 space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4'}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <SparklesIcon className={useGalleryModalStyle ? 'h-3.5 w-3.5 text-[#8a6b1f]' : 'h-3.5 w-3.5 text-[#f3d48f]'} />
-                    <span className={useGalleryModalStyle ? 'text-xs text-[#8a6b1f] uppercase tracking-wider font-medium' : 'text-xs text-[#f3d48f]/80 uppercase tracking-wider font-medium'}>ML Category Filters</span>
+                <div
+                  className={
+                    useGalleryModalStyle
+                      ? 'mt-3 space-y-3 rounded-lg border border-stone-200 bg-[#fbfaf7] p-4'
+                      : 'mt-3 space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4'
+                  }
+                >
+                  <div className="mb-2 flex items-center gap-2">
+                    <SparklesIcon
+                      className={
+                        useGalleryModalStyle
+                          ? 'h-3.5 w-3.5 text-[#8a6b1f]'
+                          : 'h-3.5 w-3.5 text-[#f3d48f]'
+                      }
+                    />
+                    <span
+                      className={
+                        useGalleryModalStyle
+                          ? 'text-xs font-medium tracking-wider text-[#8a6b1f] uppercase'
+                          : 'text-xs font-medium tracking-wider text-[#f3d48f]/80 uppercase'
+                      }
+                    >
+                      ML Category Filters
+                    </span>
                     {hasMLFilters && (
                       <button
-                        onClick={() => { setMlType(''); setMlStyle(''); setMlMotif(''); }}
-                        className={useGalleryModalStyle ? 'ml-auto text-xs text-stone-500 hover:text-stone-950 underline underline-offset-2' : 'ml-auto text-xs text-white/50 hover:text-white/80 underline underline-offset-2'}
+                        onClick={() => {
+                          setMlType('');
+                          setMlStyle('');
+                          setMlMotif('');
+                        }}
+                        className={
+                          useGalleryModalStyle
+                            ? 'ml-auto text-xs text-stone-500 underline underline-offset-2 hover:text-stone-950'
+                            : 'ml-auto text-xs text-white/50 underline underline-offset-2 hover:text-white/80'
+                        }
                       >
                         Clear
                       </button>
@@ -480,37 +571,49 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
                     <select
                       value={mlType}
                       onChange={(e) => setMlType(e.target.value)}
-                      className={useGalleryModalStyle
-                        ? `rounded-lg border px-2 py-2 text-xs focus:border-[#9b7a24] focus:outline-none ${mlType ? 'border-[#9b7a24] bg-white text-[#8a6b1f]' : 'border-stone-300 bg-white text-stone-700'}`
-                        : `rounded-lg border px-2 py-2 text-xs focus:border-[#d4af37]/60 focus:outline-none [&>option]:bg-neutral-900 [&>option]:text-white ${mlType ? 'border-[#d4af37]/50 bg-[#d4af37]/10 text-[#f3d48f]' : 'border-white/15 bg-black/40 text-white'}`}
+                      className={
+                        useGalleryModalStyle
+                          ? `rounded-lg border px-2 py-2 text-xs focus:border-[#9b7a24] focus:outline-none ${mlType ? 'border-[#9b7a24] bg-white text-[#8a6b1f]' : 'border-stone-300 bg-white text-stone-700'}`
+                          : `rounded-lg border px-2 py-2 text-xs focus:border-[#d4af37]/60 focus:outline-none [&>option]:bg-neutral-900 [&>option]:text-white ${mlType ? 'border-[#d4af37]/50 bg-[#d4af37]/10 text-[#f3d48f]' : 'border-white/15 bg-black/40 text-white'}`
+                      }
                     >
                       <option value="">All Types</option>
                       {mlCategories.types.map((t) => (
-                        <option key={t} value={t}>{t}</option>
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
                       ))}
                     </select>
                     <select
                       value={mlStyle}
                       onChange={(e) => setMlStyle(e.target.value)}
-                      className={useGalleryModalStyle
-                        ? `rounded-lg border px-2 py-2 text-xs focus:border-[#9b7a24] focus:outline-none ${mlStyle ? 'border-[#9b7a24] bg-white text-[#8a6b1f]' : 'border-stone-300 bg-white text-stone-700'}`
-                        : `rounded-lg border px-2 py-2 text-xs focus:border-[#d4af37]/60 focus:outline-none [&>option]:bg-neutral-900 [&>option]:text-white ${mlStyle ? 'border-[#d4af37]/50 bg-[#d4af37]/10 text-[#f3d48f]' : 'border-white/15 bg-black/40 text-white'}`}
+                      className={
+                        useGalleryModalStyle
+                          ? `rounded-lg border px-2 py-2 text-xs focus:border-[#9b7a24] focus:outline-none ${mlStyle ? 'border-[#9b7a24] bg-white text-[#8a6b1f]' : 'border-stone-300 bg-white text-stone-700'}`
+                          : `rounded-lg border px-2 py-2 text-xs focus:border-[#d4af37]/60 focus:outline-none [&>option]:bg-neutral-900 [&>option]:text-white ${mlStyle ? 'border-[#d4af37]/50 bg-[#d4af37]/10 text-[#f3d48f]' : 'border-white/15 bg-black/40 text-white'}`
+                      }
                     >
                       <option value="">All Styles</option>
                       {mlCategories.styles.map((s) => (
-                        <option key={s} value={s}>{s}</option>
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
                       ))}
                     </select>
                     <select
                       value={mlMotif}
                       onChange={(e) => setMlMotif(e.target.value)}
-                      className={useGalleryModalStyle
-                        ? `rounded-lg border px-2 py-2 text-xs focus:border-[#9b7a24] focus:outline-none ${mlMotif ? 'border-[#9b7a24] bg-white text-[#8a6b1f]' : 'border-stone-300 bg-white text-stone-700'}`
-                        : `rounded-lg border px-2 py-2 text-xs focus:border-[#d4af37]/60 focus:outline-none [&>option]:bg-neutral-900 [&>option]:text-white ${mlMotif ? 'border-[#d4af37]/50 bg-[#d4af37]/10 text-[#f3d48f]' : 'border-white/15 bg-black/40 text-white'}`}
+                      className={
+                        useGalleryModalStyle
+                          ? `rounded-lg border px-2 py-2 text-xs focus:border-[#9b7a24] focus:outline-none ${mlMotif ? 'border-[#9b7a24] bg-white text-[#8a6b1f]' : 'border-stone-300 bg-white text-stone-700'}`
+                          : `rounded-lg border px-2 py-2 text-xs focus:border-[#d4af37]/60 focus:outline-none [&>option]:bg-neutral-900 [&>option]:text-white ${mlMotif ? 'border-[#d4af37]/50 bg-[#d4af37]/10 text-[#f3d48f]' : 'border-white/15 bg-black/40 text-white'}`
+                      }
                     >
                       <option value="">All Motifs</option>
                       {mlCategories.motifs.map((m) => (
-                        <option key={m} value={m}>{m}</option>
+                        <option key={m} value={m}>
+                          {m}
+                        </option>
                       ))}
                     </select>
                   </div>
@@ -519,56 +622,122 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
             </div>
 
             <div className={modalClasses.content}>
-              {error ? <p className={useGalleryModalStyle ? 'mb-3 text-sm text-red-700' : 'mb-3 text-sm text-red-300'}>{error}</p> : null}
+              {error ? (
+                <p
+                  className={
+                    useGalleryModalStyle
+                      ? 'mb-3 text-sm text-red-700'
+                      : 'mb-3 text-sm text-red-300'
+                  }
+                >
+                  {error}
+                </p>
+              ) : null}
 
               {/* Popular / Favorites drawer */}
               {favoriteDesigns.length > 0 && !search.trim() && (
-                <div className={useGalleryModalStyle ? 'mb-3 rounded-lg border border-[#d8c487] bg-white shadow-sm' : 'mb-3 rounded-2xl border border-[#d4af37]/30 bg-[#d4af37]/5'}>
+                <div
+                  className={
+                    useGalleryModalStyle
+                      ? 'mb-3 rounded-lg border border-[#d8c487] bg-white shadow-sm'
+                      : 'mb-3 rounded-2xl border border-[#d4af37]/30 bg-[#d4af37]/5'
+                  }
+                >
                   <button
                     onClick={() => toggleNode('popular')}
-                    className={useGalleryModalStyle ? 'flex w-full items-center gap-2 px-4 py-3 text-left text-[#8a6b1f] cursor-pointer' : 'flex w-full items-center gap-2 px-4 py-3 text-left text-[#f3d48f] cursor-pointer'}
+                    className={
+                      useGalleryModalStyle
+                        ? 'flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-left text-[#8a6b1f]'
+                        : 'flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-left text-[#f3d48f]'
+                    }
                   >
                     {expandedNodes.has('popular') ? (
-                      <ChevronDownIcon className={useGalleryModalStyle ? 'h-4 w-4 text-[#8a6b1f]' : 'h-4 w-4 text-[#d4af37]/70'} />
+                      <ChevronDownIcon
+                        className={
+                          useGalleryModalStyle
+                            ? 'h-4 w-4 text-[#8a6b1f]'
+                            : 'h-4 w-4 text-[#d4af37]/70'
+                        }
+                      />
                     ) : (
-                      <ChevronRightIcon className={useGalleryModalStyle ? 'h-4 w-4 text-[#8a6b1f]' : 'h-4 w-4 text-[#d4af37]/70'} />
+                      <ChevronRightIcon
+                        className={
+                          useGalleryModalStyle
+                            ? 'h-4 w-4 text-[#8a6b1f]'
+                            : 'h-4 w-4 text-[#d4af37]/70'
+                        }
+                      />
                     )}
-                    <StarIconSolid className={useGalleryModalStyle ? 'h-4 w-4 text-[#8a6b1f]' : 'h-4 w-4 text-[#d4af37]'} />
+                    <StarIconSolid
+                      className={
+                        useGalleryModalStyle
+                          ? 'h-4 w-4 text-[#8a6b1f]'
+                          : 'h-4 w-4 text-[#d4af37]'
+                      }
+                    />
                     <span className="flex-1 text-sm font-medium">Popular</span>
-                    <span className={useGalleryModalStyle ? 'rounded-full border border-stone-200 bg-[#f7f5f0] px-2 py-0.5 text-xs text-stone-600' : 'rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-2 py-0.5 text-xs text-[#f3d48f]/80'}>
+                    <span
+                      className={
+                        useGalleryModalStyle
+                          ? 'rounded-full border border-stone-200 bg-[#f7f5f0] px-2 py-0.5 text-xs text-stone-600'
+                          : 'rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-2 py-0.5 text-xs text-[#f3d48f]/80'
+                      }
+                    >
                       {favoriteDesigns.length}
                     </span>
                   </button>
                   {expandedNodes.has('popular') && (
-                    <div className={useGalleryModalStyle ? 'border-t border-stone-100 p-4' : 'border-t border-[#d4af37]/20 p-4'}>
+                    <div
+                      className={
+                        useGalleryModalStyle
+                          ? 'border-t border-stone-100 p-4'
+                          : 'border-t border-[#d4af37]/20 p-4'
+                      }
+                    >
                       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         {favoriteDesigns.map((design) => {
                           const ts = Number(design.id);
-                          const dateLabel = ts && ts >= 1e12
-                            ? new Date(ts).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })
-                            : '';
+                          const dateLabel =
+                            ts && ts >= 1e12
+                              ? new Date(ts).toLocaleDateString('en-AU', {
+                                  day: 'numeric',
+                                  month: 'short',
+                                  year: 'numeric',
+                                })
+                              : '';
                           return (
-                            <div
-                              key={design.id}
-                              className={modalClasses.card}
-                            >
+                            <div key={design.id} className={modalClasses.card}>
                               {/* Thumbnail */}
                               <div className={modalClasses.thumb}>
                                 {design.metadata.preview ? (
                                   <img
-                                    src={getPopupPreviewSrc(design.id, design.metadata.preview)}
+                                    src={getPopupPreviewSrc(
+                                      design.id,
+                                      design.metadata.preview,
+                                    )}
                                     alt={design.displayTitle}
                                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                                     loading="lazy"
                                     onError={(e) => {
                                       const img = e.currentTarget;
-                                      const stage = parseInt(img.dataset.fallbackStage || '0', 10);
+                                      const stage = parseInt(
+                                        img.dataset.fallbackStage || '0',
+                                        10,
+                                      );
                                       if (stage === 0) {
                                         img.dataset.fallbackStage = '1';
-                                        const legacySmall = getLegacySmallSrc(design.metadata.preview);
-                                        if (legacySmall) { img.src = legacySmall; return; }
+                                        const legacySmall = getLegacySmallSrc(
+                                          design.metadata.preview,
+                                        );
+                                        if (legacySmall) {
+                                          img.src = legacySmall;
+                                          return;
+                                        }
                                       }
-                                      if (stage <= 1 && design.metadata.preview) {
+                                      if (
+                                        stage <= 1 &&
+                                        design.metadata.preview
+                                      ) {
                                         img.dataset.fallbackStage = '2';
                                         img.src = design.metadata.preview;
                                         return;
@@ -595,10 +764,13 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
 
                                 {/* Localhost: favorite + open-in-new-tab (top-right) */}
                                 {isLocalhost && (
-                                  <div className="absolute right-1 top-1 flex gap-1 rounded-lg bg-black/70 p-0.5 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                                  <div className="absolute top-1 right-1 flex gap-1 rounded-lg bg-black/70 p-0.5 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
                                     <span
                                       role="button"
-                                      onClick={(e) => { e.stopPropagation(); toggleFavorite(design.id); }}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        toggleFavorite(design.id);
+                                      }}
                                       className="rounded p-1 text-[#d4af37] transition"
                                     >
                                       <StarIconSolid className="h-3.5 w-3.5" />
@@ -640,12 +812,15 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
               )}
 
               {categoryEntries.length === 0 ? (
-                <p className={modalClasses.emptyText}>No matching designs found.</p>
+                <p className={modalClasses.emptyText}>
+                  No matching designs found.
+                </p>
               ) : (
                 <div className="space-y-3">
                   {categoryEntries.map(([categorySlug, categoryNode]) => {
                     const catKey = `cat:${categorySlug}`;
-                    const isCatExpanded = expandedNodes.has(catKey) || !!search.trim();
+                    const isCatExpanded =
+                      expandedNodes.has(catKey) || !!search.trim();
                     const designs = [...categoryNode.designs].sort((a, b) =>
                       a.displayTitle.localeCompare(b.displayTitle),
                     );
@@ -654,22 +829,35 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
                     const formatDate = (id: string) => {
                       const ts = Number(id);
                       if (!ts || ts < 1e12) return '';
-                      return new Date(ts).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+                      return new Date(ts).toLocaleDateString('en-AU', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      });
                     };
 
                     return (
-                      <div key={categorySlug} className={modalClasses.categoryPanel}>
+                      <div
+                        key={categorySlug}
+                        className={modalClasses.categoryPanel}
+                      >
                         {/* Category header */}
                         <button
                           onClick={() => toggleNode(catKey)}
                           className={modalClasses.categoryHeader}
                         >
                           {isCatExpanded ? (
-                            <ChevronDownIcon className={modalClasses.categoryChevronOpen} />
+                            <ChevronDownIcon
+                              className={modalClasses.categoryChevronOpen}
+                            />
                           ) : (
-                            <ChevronRightIcon className={modalClasses.categoryChevronClosed} />
+                            <ChevronRightIcon
+                              className={modalClasses.categoryChevronClosed}
+                            />
                           )}
-                          <span className="flex-1 text-sm font-medium">{categoryNode.categoryLabel}</span>
+                          <span className="flex-1 text-sm font-medium">
+                            {categoryNode.categoryLabel}
+                          </span>
                           <span className={modalClasses.countPill}>
                             {designs.length}
                           </span>
@@ -688,19 +876,34 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
                                   <div className={modalClasses.thumb}>
                                     {design.metadata.preview ? (
                                       <img
-                                        src={getPopupPreviewSrc(design.id, design.metadata.preview)}
+                                        src={getPopupPreviewSrc(
+                                          design.id,
+                                          design.metadata.preview,
+                                        )}
                                         alt={design.displayTitle}
                                         className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                                         loading="lazy"
                                         onError={(e) => {
                                           const img = e.currentTarget;
-                                          const stage = parseInt(img.dataset.fallbackStage || '0', 10);
+                                          const stage = parseInt(
+                                            img.dataset.fallbackStage || '0',
+                                            10,
+                                          );
                                           if (stage === 0) {
                                             img.dataset.fallbackStage = '1';
-                                            const legacySmall = getLegacySmallSrc(design.metadata.preview);
-                                            if (legacySmall) { img.src = legacySmall; return; }
+                                            const legacySmall =
+                                              getLegacySmallSrc(
+                                                design.metadata.preview,
+                                              );
+                                            if (legacySmall) {
+                                              img.src = legacySmall;
+                                              return;
+                                            }
                                           }
-                                          if (stage <= 1 && design.metadata.preview) {
+                                          if (
+                                            stage <= 1 &&
+                                            design.metadata.preview
+                                          ) {
                                             img.dataset.fallbackStage = '2';
                                             img.src = design.metadata.preview;
                                             return;
@@ -717,7 +920,9 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
                                     {/* Hover: "Open Design" button */}
                                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
                                       <button
-                                        onClick={() => handleLoadDesign(design.id)}
+                                        onClick={() =>
+                                          handleLoadDesign(design.id)
+                                        }
                                         disabled={loading}
                                         className={modalClasses.hoverAction}
                                       >
@@ -727,13 +932,20 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
 
                                     {/* Localhost: favorite + open-in-new-tab (top-right) */}
                                     {isLocalhost && (
-                                      <div className="absolute right-1 top-1 flex gap-1 rounded-lg bg-black/70 p-0.5 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                                      <div className="absolute top-1 right-1 flex gap-1 rounded-lg bg-black/70 p-0.5 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
                                         <span
                                           role="button"
-                                          onClick={(e) => { e.stopPropagation(); toggleFavorite(design.id); }}
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            toggleFavorite(design.id);
+                                          }}
                                           className={`rounded p-1 transition ${favoriteIds.has(design.id) ? 'text-[#d4af37]' : 'text-white/50 hover:text-[#d4af37]/70'}`}
                                         >
-                                          {favoriteIds.has(design.id) ? <StarIconSolid className="h-3.5 w-3.5" /> : <StarIcon className="h-3.5 w-3.5" />}
+                                          {favoriteIds.has(design.id) ? (
+                                            <StarIconSolid className="h-3.5 w-3.5" />
+                                          ) : (
+                                            <StarIcon className="h-3.5 w-3.5" />
+                                          )}
                                         </span>
                                         {design.metadata.preview && (
                                           <a
@@ -755,7 +967,10 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
                                       <div className="absolute bottom-1 left-1 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                                         <span
                                           role="button"
-                                          onClick={(e) => { e.stopPropagation(); hideDesign(design.id); }}
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            hideDesign(design.id);
+                                          }}
                                           title="Hide this design"
                                           className="flex rounded-md bg-black/70 p-1 text-white/40 backdrop-blur-sm transition hover:text-red-400"
                                         >
@@ -809,22 +1024,29 @@ export default function LoadDesignButton({ label = 'Load Design', variant = 'flo
   return (
     <>
       {/* Full-screen loading overlay — shown while design is loading after modal closes */}
-      {loading && !isOpen && createPortal(
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 backdrop-blur-sm">
-          <div className="flex flex-col items-center gap-4">
-            <div className="h-16 w-16 animate-spin rounded-full border-[6px] border-white/30 border-t-white" />
-            <div className="font-mono text-lg text-white">Loading design…</div>
-          </div>
-        </div>,
-        document.body,
-      )}
+      {loading &&
+        !isOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+            <div className="flex flex-col items-center gap-4">
+              <div className="h-16 w-16 animate-spin rounded-full border-[6px] border-white/30 border-t-white" />
+              <div className="font-mono text-lg text-white">
+                Loading design…
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
       <button
         onClick={openModal}
         disabled={loading}
         className={buttonClassName}
         aria-label={buttonLabel}
       >
-        <DocumentArrowDownIcon className={`h-5 w-5 ${loading ? 'animate-bounce' : ''}`} aria-hidden="true" />
+        <DocumentArrowDownIcon
+          className={`h-5 w-5 ${loading ? 'animate-bounce' : ''}`}
+          aria-hidden="true"
+        />
         <span>{buttonLabel}</span>
       </button>
       {modalContent}

@@ -555,9 +555,8 @@ export default function ThreeScene() {
   const studioBackdropPath =
     STUDIO_BACKDROP_PATHS[solidBgColor] ??
     '/visuals/designer-studio-cyclorama-warm-stone.webp';
-  const isDarkBackdrop = hideScenery && (
-    solidBgColor === '#2c2c2c' || solidBgColor === '#0d1b2a'
-  );
+  const isDarkBackdrop =
+    hideScenery && (solidBgColor === '#2c2c2c' || solidBgColor === '#0d1b2a');
   const loadingTextClass = isDarkBackdrop ? 'text-white' : 'text-black';
   const loadingSpinnerClass = isDarkBackdrop
     ? 'border-white/30 border-t-white'
@@ -727,8 +726,12 @@ export default function ThreeScene() {
     <>
       {showLoader && !isMaterialStep && (
         <div className="absolute inset-0 z-50 grid place-items-center bg-transparent">
-          <div className={`flex flex-col items-center gap-4 ${loadingTextClass}`}>
-            <div className={`h-16 w-16 animate-spin rounded-full border-[6px] ${loadingSpinnerClass}`} />
+          <div
+            className={`flex flex-col items-center gap-4 ${loadingTextClass}`}
+          >
+            <div
+              className={`h-16 w-16 animate-spin rounded-full border-[6px] ${loadingSpinnerClass}`}
+            />
             <div className="font-mono text-sm opacity-90">
               Loading Headstone…
             </div>
@@ -761,7 +764,9 @@ export default function ThreeScene() {
               aria-live="polite"
               aria-label="Loading material preview"
             >
-              <div className={`flex items-center gap-3 rounded-full border px-4 py-3 text-sm font-medium shadow-xl backdrop-blur-md ${loadingTextClass} ${isDarkBackdrop ? 'border-white/15 bg-black/65' : 'border-black/15 bg-white/80'}`}>
+              <div
+                className={`flex items-center gap-3 rounded-full border px-4 py-3 text-sm font-medium shadow-xl backdrop-blur-md ${loadingTextClass} ${isDarkBackdrop ? 'border-white/15 bg-black/65' : 'border-black/15 bg-white/80'}`}
+              >
                 <span
                   className={`h-5 w-5 animate-spin rounded-full border-2 ${loadingSpinnerClass}`}
                   aria-hidden="true"

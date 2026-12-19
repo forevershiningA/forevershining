@@ -55,11 +55,13 @@ export default function EpitaphLibrary({
           setIsOpen(false);
           setPendingText(null);
         }}
-        className="m-auto w-[calc(100%_-_2rem)] max-w-lg overflow-hidden rounded-xl border border-white/15 bg-[#161412] p-0 text-white shadow-xl backdrop:bg-black/60 day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714]"
+        className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] m-auto w-[calc(100%_-_2rem)] max-w-lg overflow-hidden rounded-xl border border-white/15 bg-[#161412] p-0 text-white shadow-xl backdrop:bg-black/60"
       >
         <div className="flex max-h-[85dvh] flex-col gap-3 p-4 sm:p-5">
           <div className="flex shrink-0 items-center justify-between gap-3">
-            <h2 id={titleId} className="font-serif text-lg">Browse epitaphs</h2>
+            <h2 id={titleId} className="font-serif text-lg">
+              Browse epitaphs
+            </h2>
             <DesignerOptionButton
               selected={false}
               aria-label="Close epitaph library"
@@ -96,18 +98,18 @@ export default function EpitaphLibrary({
             {category.texts.map((text) => (
               <li
                 key={text}
-                className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 day:border-[#dfd7ca] day:bg-white day:shadow-sm"
+                className="day:border-[#dfd7ca] day:bg-white day:shadow-sm rounded-xl border border-white/10 bg-white/[0.04] p-3.5"
               >
-                <p className="font-serif text-sm leading-relaxed text-white day:text-[#1a1714]">
+                <p className="day:text-[#1a1714] font-serif text-sm leading-relaxed text-white">
                   {text}
                 </p>
                 {pendingText === text ? (
                   <div
                     role="group"
                     aria-label="Insert epitaph"
-                    className="mt-2.5 space-y-2 border-t border-white/10 pt-2.5 day:border-[#dfd7ca]"
+                    className="day:border-[#dfd7ca] mt-2.5 space-y-2 border-t border-white/10 pt-2.5"
                   >
-                    <p className="font-sans text-xs text-stone-300 day:text-[#6a6156]">
+                    <p className="day:text-[#6a6156] font-sans text-xs text-stone-300">
                       Your text field already contains text.
                     </p>
                     <div className="flex flex-wrap gap-2">

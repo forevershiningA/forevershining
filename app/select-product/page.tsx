@@ -73,7 +73,8 @@ export const revalidate = 900;
 
 export const metadata: Metadata = {
   title: 'Headstones, Plaques & Monuments – Choose a Product',
-  description: 'Select from our range of memorial products including headstones, plaques, urns and full monuments. Each product crafted with care and precision.',
+  description:
+    'Select from our range of memorial products including headstones, plaques, urns and full monuments. Each product crafted with care and precision.',
 };
 
 export default async function Page() {

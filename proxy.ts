@@ -53,7 +53,10 @@ export async function proxy(request: NextRequest) {
     return redirect;
   }
   if (isHiddenDesignPath(pathname)) {
-    return new NextResponse(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
+    return new NextResponse(null, {
+      status: 404,
+      headers: { 'X-Robots-Tag': 'noindex' },
+    });
   }
   const isProtected = PROTECTED_API.some((r) => pathname.startsWith(r));
   const isBlocked = BLOCKED_PATHS.test(pathname);

@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { australiaContact, northAmericaContact } from '#/lib/public-office-contacts';
+import {
+  australiaContact,
+  northAmericaContact,
+} from '#/lib/public-office-contacts';
 
 export default function HomeFooter() {
   return (

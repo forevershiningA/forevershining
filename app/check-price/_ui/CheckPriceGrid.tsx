@@ -343,7 +343,6 @@ export default function CheckPriceGrid({
     });
   }, [selectedImages, imagePricingData]);
 
-
   // Emblem pricing: $109 flat per emblem (from emblems.xml product id 200)
   const EMBLEM_UNIT_PRICE = 109;
   const emblemItems = useMemo(() => {

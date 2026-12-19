@@ -18,13 +18,18 @@ export async function ensureDirectoryExists(dirPath: string): Promise<void> {
   }
 }
 
-async function ensureValidScreenshotBuffer(screenshot: Buffer): Promise<Buffer> {
+async function ensureValidScreenshotBuffer(
+  screenshot: Buffer,
+): Promise<Buffer> {
   if (screenshot.length > 0) {
     try {
       await sharp(screenshot).metadata();
       return screenshot;
     } catch (error) {
-      console.warn('Invalid screenshot buffer received, using placeholder image:', error);
+      console.warn(
+        'Invalid screenshot buffer received, using placeholder image:',
+        error,
+      );
     }
   }
 
@@ -46,18 +51,18 @@ export async function saveDesignFiles(
   jsonData: object,
   xmlData: string,
   htmlData: string,
-  p3dData: Buffer
+  p3dData: Buffer,
 ): Promise<DesignFiles> {
   const screenshotBuffer = await ensureValidScreenshotBuffer(screenshot);
   const basePath = path.join(process.cwd(), 'public', 'saved-designs');
-  
+
   // Get current year and month
   const now = new Date();
   const year = now.getFullYear().toString();
   const month = (now.getMonth() + 1).toString().padStart(2, '0');
   const datePath = path.join(year, month);
   const dateUrlPath = `${year}/${month}`;
-  
+
   // Create subdirectories with year/month structure
   const screenshotsPath = path.join(basePath, 'screenshots', datePath);
   const thumbnailsPath = path.join(basePath, 'thumbnails', datePath);
@@ -87,10 +92,7 @@ export async function saveDesignFiles(
   let thumbnail: Buffer;
   try {
     thumbnail = await sharp(screenshotBuffer)
-      .resize(300, 200, {
-        fit: 'inside',
-        withoutEnlargement: true
-      })
+      .resize(300, 200, { fit: 'inside', withoutEnlargement: true })
       .png({ quality: 80 })
       .toBuffer();
   } catch (error) {
@@ -127,32 +129,29 @@ export function designToXML(design: any): string {
   xml += `  <price>${design.price || 0}</price>\n`;
   xml += `  <quote>${escapeXML(design.quote || '')}</quote>\n`;
   xml += `  <createdAt>${design.createdAt}</createdAt>\n`;
-  
+
   if (design.screenshot) {
     xml += `  <screenshot>${escapeXML(design.screenshot)}</screenshot>\n`;
   }
-  
+
   if (design.thumbnail) {
     xml += `  <thumbnail>${escapeXML(design.thumbnail)}</thumbnail>\n`;
   }
-  
+
   if (design.data) {
     xml += '  <data>\n';
     xml += `    <json><![CDATA[${JSON.stringify(design.data)}]]></json>\n`;
     xml += '  </data>\n';
   }
-  
+
   xml += '</design>\n';
   return xml;
 }
 
 export function designToP3D(design: any): Buffer {
   // P3D is a binary format - create a simple binary representation
-  const data = {
-    version: 1,
-    design: design
-  };
-  
+  const data = { version: 1, design: design };
+
   const jsonString = JSON.stringify(data);
   return Buffer.from(jsonString, 'utf-8');
 }
@@ -160,33 +159,38 @@ export function designToP3D(design: any): Buffer {
 export function generatePriceQuoteHTML(design: any): string {
   const totalPrice = design.price || 0;
   const designData = design.data || {};
-  
+
   // Extract product information
   const productId = designData.productId || 'Unknown';
   const productName = design.name || 'Custom Design';
   const widthMm = designData.widthMm || 0;
   const heightMm = designData.heightMm || 0;
-  const materialUrl = designData.materialUrl || designData.headstoneMaterialUrl || '';
+  const materialUrl =
+    designData.materialUrl || designData.headstoneMaterialUrl || '';
   const shapeUrl = designData.shapeUrl || '';
-  
+
   // Extract material and shape names from URLs
   const materialMatch = materialUrl.match(/\/([^\/]+)\.(webp|jpg|png)$/);
-  const materialName = materialMatch ? materialMatch[1].replace(/-/g, ' ') : 'Unknown Material';
+  const materialName = materialMatch
+    ? materialMatch[1].replace(/-/g, ' ')
+    : 'Unknown Material';
   const shapeMatch = shapeUrl.match(/\/([^\/]+)\.svg$/);
-  const shapeName = shapeMatch ? shapeMatch[1].replace(/_/g, ' ').replace(/-/g, ' ') : 'Unknown Shape';
-  
+  const shapeName = shapeMatch
+    ? shapeMatch[1].replace(/_/g, ' ').replace(/-/g, ' ')
+    : 'Unknown Shape';
+
   // Convert mm to inches
   const widthInches = (widthMm / 25.4).toFixed(0);
   const heightInches = (heightMm / 25.4).toFixed(0);
-  
+
   // Get inscriptions, motifs, and images
   const inscriptions = designData.inscriptions || [];
   const motifs = designData.selectedMotifs || [];
   const images = designData.selectedImages || [];
-  
+
   // Build table rows
   let tableRows = '';
-  
+
   // Main product row
   tableRows += `
     <tr>
@@ -204,14 +208,14 @@ export function generatePriceQuoteHTML(design: any): string {
       <td><span class="table-header-for-mobile">Item Total</span>$${totalPrice.toFixed(2)}</td>
     </tr>
   `;
-  
+
   // Add motifs
   motifs.forEach((motif: any) => {
     const motifPath = motif.svgPath || '';
     const motifMatch = motifPath.match(/\/([^\/]+)\.svg$/);
     const motifFile = motifMatch ? motifMatch[1] : 'Unknown';
     const motifColor = motif.color || '#ffffff';
-    
+
     tableRows += `
       <tr>
         <td>
@@ -228,7 +232,7 @@ export function generatePriceQuoteHTML(design: any): string {
       </tr>
     `;
   });
-  
+
   // Add images
   images.forEach((image: any) => {
     const imageType = image.typeName || 'Photo';
@@ -236,7 +240,7 @@ export function generatePriceQuoteHTML(design: any): string {
     const imageHeight = image.heightMm || 0;
     const imageWidthInches = (imageWidth / 25.4).toFixed(1);
     const imageHeightInches = (imageHeight / 25.4).toFixed(1);
-    
+
     tableRows += `
       <tr>
         <td>
@@ -252,7 +256,7 @@ export function generatePriceQuoteHTML(design: any): string {
       </tr>
     `;
   });
-  
+
   // Add inscriptions
   inscriptions.forEach((inscription: any) => {
     const text = inscription.text || '';
@@ -260,7 +264,7 @@ export function generatePriceQuoteHTML(design: any): string {
     const sizeMm = inscription.sizeMm || 0;
     const sizeInches = (sizeMm / 25.4).toFixed(1);
     const color = inscription.color || '#ffffff';
-    
+
     if (text) {
       tableRows += `
         <tr>
@@ -279,7 +283,7 @@ export function generatePriceQuoteHTML(design: any): string {
       `;
     }
   });
-  
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

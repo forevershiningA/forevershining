@@ -6,7 +6,11 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 const controlClass =
   'pointer-events-auto grid size-11 place-items-center rounded-full border border-white/60 bg-[#171410] text-white shadow-md hover:bg-[#342e26] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cfac6c]';
 
-export default function HomeMemorialCarousel({ slides }: { slides: ReactElement[] }) {
+export default function HomeMemorialCarousel({
+  slides,
+}: {
+  slides: ReactElement[];
+}) {
   const [active, setActive] = useState(0);
   const total = slides.length;
 
@@ -51,8 +55,12 @@ export default function HomeMemorialCarousel({ slides }: { slides: ReactElement[
             role="status"
             className="absolute right-2 bottom-1 rounded-full bg-[#171410] px-2.5 py-1 text-xs font-medium text-white tabular-nums"
           >
-            <span className="sr-only">Style {active + 1} of {total}</span>
-            <span aria-hidden="true">{active + 1} / {total}</span>
+            <span className="sr-only">
+              Style {active + 1} of {total}
+            </span>
+            <span aria-hidden="true">
+              {active + 1} / {total}
+            </span>
           </span>
         </div>
       )}

@@ -46,7 +46,10 @@ type OutlineGroup = THREE.Group & {
   userData: {
     outlineGeometry?: THREE.BufferGeometry;
     outlineMaterial?: THREE.LineBasicMaterial;
-    outlineLines?: THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>;
+    outlineLines?: THREE.LineSegments<
+      THREE.BufferGeometry,
+      THREE.LineBasicMaterial
+    >;
     outlinePositions?: Float32Array;
   };
 };
@@ -93,7 +96,9 @@ function createOutlineGroup(
  * Bounding-box outline with viewfinder corners that rotates with the target object.
  * Uses small mesh arms instead of WebGL line width so thickness is stable and centered.
  */
-export default function RotatingBoxOutline<T extends THREE.Object3D = THREE.Object3D>({
+export default function RotatingBoxOutline<
+  T extends THREE.Object3D = THREE.Object3D,
+>({
   targetRef,
   visible: requestedVisible = true,
   color = 'white',
@@ -129,21 +134,24 @@ export default function RotatingBoxOutline<T extends THREE.Object3D = THREE.Obje
     cameraDir,
     cornerTemp,
     endpointTemp,
-  } = React.useMemo(() => ({
-    localBox: new THREE.Box3(),
-    childBox: new THREE.Box3(),
-    inverseMatrix: new THREE.Matrix4(),
-    relativeMatrix: new THREE.Matrix4(),
-    localCenter: new THREE.Vector3(),
-    localSize: new THREE.Vector3(),
-    worldCenter: new THREE.Vector3(),
-    axisXVec: new THREE.Vector3(),
-    axisYVec: new THREE.Vector3(),
-    axisZVec: new THREE.Vector3(),
-    cameraDir: new THREE.Vector3(),
-    cornerTemp: new THREE.Vector3(),
-    endpointTemp: new THREE.Vector3(),
-  }), []);
+  } = React.useMemo(
+    () => ({
+      localBox: new THREE.Box3(),
+      childBox: new THREE.Box3(),
+      inverseMatrix: new THREE.Matrix4(),
+      relativeMatrix: new THREE.Matrix4(),
+      localCenter: new THREE.Vector3(),
+      localSize: new THREE.Vector3(),
+      worldCenter: new THREE.Vector3(),
+      axisXVec: new THREE.Vector3(),
+      axisYVec: new THREE.Vector3(),
+      axisZVec: new THREE.Vector3(),
+      cameraDir: new THREE.Vector3(),
+      cornerTemp: new THREE.Vector3(),
+      endpointTemp: new THREE.Vector3(),
+    }),
+    [],
+  );
   const clippingPlaneRef = React.useRef(new THREE.Plane());
   const animationStartRef = React.useRef<number | null>(null);
   const animationProgressRef = React.useRef(animateOnShow ? 0 : 1);
@@ -236,7 +244,8 @@ export default function RotatingBoxOutline<T extends THREE.Object3D = THREE.Obje
     prevVisibleRef.current = true;
 
     const rawAnimProgress = animateOnShow ? animationProgressRef.current : 1;
-    const easedProgress = rawAnimProgress >= 1 ? 1 : 1 - Math.pow(1 - rawAnimProgress, 3);
+    const easedProgress =
+      rawAnimProgress >= 1 ? 1 : 1 - Math.pow(1 - rawAnimProgress, 3);
     const horizontalScale = animateOnShow
       ? Math.min(1, easedProgress * 1.35)
       : 1;
@@ -260,14 +269,20 @@ export default function RotatingBoxOutline<T extends THREE.Object3D = THREE.Obje
     localBox.makeEmpty();
 
     obj.traverse((child) => {
-      if (!(child instanceof THREE.Mesh) || !child.geometry || child.parent === helper) {
+      if (
+        !(child instanceof THREE.Mesh) ||
+        !child.geometry ||
+        child.parent === helper
+      ) {
         return;
       }
 
       const parentName = child.parent?.name || '';
       const childName = child.name || '';
-      const isAddition = parentName.startsWith('addition-') || childName.startsWith('addition-');
-      const isText = child.geometry.type === 'TextGeometry' ||
+      const isAddition =
+        parentName.startsWith('addition-') || childName.startsWith('addition-');
+      const isText =
+        child.geometry.type === 'TextGeometry' ||
         childName.includes('text') ||
         parentName.includes('text') ||
         child.userData?.isText;
@@ -315,7 +330,8 @@ export default function RotatingBoxOutline<T extends THREE.Object3D = THREE.Obje
 
     const padXLocal = axisXLength !== 0 ? pad / axisXLength : pad;
     const padYLocal = axisYLength !== 0 ? pad / axisYLength : pad;
-    const padZLocal = axisZLength !== 0 ? depthPadding / axisZLength : depthPadding;
+    const padZLocal =
+      axisZLength !== 0 ? depthPadding / axisZLength : depthPadding;
 
     const halfWidthLocal = localSize.x / 2 + padXLocal;
     const halfHeightLocal = localSize.y / 2 + padYLocal;
@@ -324,8 +340,10 @@ export default function RotatingBoxOutline<T extends THREE.Object3D = THREE.Obje
     const lenXLocal = halfWidthLocal * 2 * lineLength;
     const lenYLocal = halfHeightLocal * 2 * lineLength;
 
-    const bottomLiftLocal = axisYLength !== 0 ? bottomLift / axisYLength : bottomLift;
-    const frontExtensionLocal = axisZLength !== 0 ? frontExtension / axisZLength : frontExtension;
+    const bottomLiftLocal =
+      axisYLength !== 0 ? bottomLift / axisYLength : bottomLift;
+    const frontExtensionLocal =
+      axisZLength !== 0 ? frontExtension / axisZLength : frontExtension;
 
     worldCenter.copy(localCenter).applyMatrix4(obj.matrixWorld);
 
@@ -338,16 +356,16 @@ export default function RotatingBoxOutline<T extends THREE.Object3D = THREE.Obje
     }
 
     if (frontFacingOnly && material) {
-      clippingPlaneRef.current.setFromNormalAndCoplanarPoint(cameraDir, worldCenter);
+      clippingPlaneRef.current.setFromNormalAndCoplanarPoint(
+        cameraDir,
+        worldCenter,
+      );
       clippingPlaneRef.current.constant += depthPadding;
       material.clippingPlanes = [clippingPlaneRef.current];
     }
 
     let meshIndex = 0;
-    const setArm = (
-      startLocal: THREE.Vector3,
-      endLocal: THREE.Vector3,
-    ) => {
+    const setArm = (startLocal: THREE.Vector3, endLocal: THREE.Vector3) => {
       const offset = meshIndex++ * 6;
       if (offset + 5 >= positions.length) return;
 
@@ -399,7 +417,9 @@ export default function RotatingBoxOutline<T extends THREE.Object3D = THREE.Obje
     });
 
     geometry.setDrawRange(0, meshIndex * 2);
-    const positionAttribute = geometry.getAttribute('position') as THREE.BufferAttribute;
+    const positionAttribute = geometry.getAttribute(
+      'position',
+    ) as THREE.BufferAttribute;
     positionAttribute.needsUpdate = true;
 
     helper.visible = meshIndex > 0;

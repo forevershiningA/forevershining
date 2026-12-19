@@ -1,7 +1,10 @@
 'use client';
 
 import { useHeadstoneStore } from './headstone-store';
-import { applyDesignSnapshot, captureDesignSnapshot } from './project-serializer';
+import {
+  applyDesignSnapshot,
+  captureDesignSnapshot,
+} from './project-serializer';
 import type { DesignerSnapshot } from './project-schemas';
 import { calculateEstimatedDesignPricing } from './estimated-design-pricing';
 import { DEFAULT_TEX, TEX_BASE, type Line } from './headstone-store.types';
@@ -1684,31 +1687,66 @@ export const designerAgentBridge = {
     return getDesignerProductStepHref('inscriptions', productId);
   },
   renderedInscriptionPositions() {
-    const scene = (window as Window & { __r3fScene?: import('three').Object3D }).__r3fScene;
-    const lines = new Map(captureDesignSnapshot().inscriptions.filter((line) => (!line.target || line.target === 'headstone') && !line.coordinateSpace).map((line) => [line.id, line]));
+    const scene = (window as Window & { __r3fScene?: import('three').Object3D })
+      .__r3fScene;
+    const lines = new Map(
+      captureDesignSnapshot()
+        .inscriptions.filter(
+          (line) =>
+            (!line.target || line.target === 'headstone') &&
+            !line.coordinateSpace,
+        )
+        .map((line) => [line.id, line]),
+    );
     const positions: Record<string, { xPos: number; yPos: number }> = {};
     scene?.traverse((object) => {
       const id = object.userData.inscriptionId as string | undefined;
-      if (id && lines.has(id) && object.parent) positions[id] = { xPos: object.parent.position.x, yPos: object.parent.position.y };
+      if (id && lines.has(id) && object.parent)
+        positions[id] = {
+          xPos: object.parent.position.x,
+          yPos: object.parent.position.y,
+        };
     });
     return positions;
   },
   legacyCenteredInscriptionPositions() {
-    const scene = (window as Window & { __r3fScene?: import('three').Object3D }).__r3fScene;
+    const scene = (window as Window & { __r3fScene?: import('three').Object3D })
+      .__r3fScene;
     let stone: import('three').Mesh | undefined;
     scene?.traverse((object) => {
-      if (!stone && object.name === 'headstone' && (object as import('three').Mesh).geometry) stone = object as import('three').Mesh;
+      if (
+        !stone &&
+        object.name === 'headstone' &&
+        (object as import('three').Mesh).geometry
+      )
+        stone = object as import('three').Mesh;
     });
     stone?.geometry?.computeBoundingBox();
     const box = stone?.geometry?.boundingBox;
     if (!box) return null;
     const centerX = (box.min.x + box.max.x) / 2;
     const centerY = (box.min.y + box.max.y) / 2;
-    return Object.fromEntries(captureDesignSnapshot().inscriptions.filter((line) => (!line.target || line.target === 'headstone') && !line.coordinateSpace).map((line) => [line.id, {xPos:centerX + line.xPos, yPos:centerY + line.yPos}]));
+    return Object.fromEntries(
+      captureDesignSnapshot()
+        .inscriptions.filter(
+          (line) =>
+            (!line.target || line.target === 'headstone') &&
+            !line.coordinateSpace,
+        )
+        .map((line) => [
+          line.id,
+          { xPos: centerX + line.xPos, yPos: centerY + line.yPos },
+        ]),
+    );
   },
-  async restoreLocalSnapshot(snapshot: DesignerSnapshot, expectedSnapshot: string) {
-    if (process.env.NODE_ENV === 'production') return { error: 'LOCAL_ONLY' as const };
-    if (JSON.stringify(captureDesignSnapshot()) !== expectedSnapshot) return { error: 'REVISION_CONFLICT' as const };
+  async restoreLocalSnapshot(
+    snapshot: DesignerSnapshot,
+    expectedSnapshot: string,
+  ) {
+    if (process.env.NODE_ENV === 'production')
+      return { error: 'LOCAL_ONLY' as const };
+    if (JSON.stringify(captureDesignSnapshot()) !== expectedSnapshot)
+      return { error: 'REVISION_CONFLICT' as const };
     await applyDesignSnapshot(snapshot);
     return { data: this.read() };
   },
@@ -1780,21 +1818,23 @@ export const designerAgentBridge = {
     )
       return { error: 'SURFACE_UNAVAILABLE' as const };
     if (target) state.setSelected(target);
-    const id = useHeadstoneStore.getState().addInscriptionLine({
-      text,
-      font: patch?.font,
-      sizeMm: patch?.sizeMm,
-      color: patch?.color,
-      xPos: patch?.xPos,
-      yPos: patch?.yPos,
-      rotationDeg: patch?.rotationDeg,
-      textAlign: patch?.textAlign,
-      coordinateSpace:
-        patch?.coordinateSpace ??
-        (target === 'base' || target === 'headstone' || !target
-          ? 'mm-center'
-          : undefined),
-    });
+    const id = useHeadstoneStore
+      .getState()
+      .addInscriptionLine({
+        text,
+        font: patch?.font,
+        sizeMm: patch?.sizeMm,
+        color: patch?.color,
+        xPos: patch?.xPos,
+        yPos: patch?.yPos,
+        rotationDeg: patch?.rotationDeg,
+        textAlign: patch?.textAlign,
+        coordinateSpace:
+          patch?.coordinateSpace ??
+          (target === 'base' || target === 'headstone' || !target
+            ? 'mm-center'
+            : undefined),
+      });
     return { id, data: this.read() };
   },
   addInscriptions(
@@ -1824,21 +1864,23 @@ export const designerAgentBridge = {
       )
         return { error: 'SURFACE_UNAVAILABLE' as const, ids };
       if (target) state.setSelected(target);
-      const id = useHeadstoneStore.getState().addInscriptionLine({
-        text: item.text,
-        font: item.font,
-        sizeMm: item.sizeMm,
-        color: item.color,
-        xPos: item.xPos,
-        yPos: item.yPos,
-        rotationDeg: item.rotationDeg,
-        textAlign: item.textAlign,
-        coordinateSpace:
-          item.coordinateSpace ??
-          (target === 'base' || target === 'headstone' || !target
-            ? 'mm-center'
-            : undefined),
-      });
+      const id = useHeadstoneStore
+        .getState()
+        .addInscriptionLine({
+          text: item.text,
+          font: item.font,
+          sizeMm: item.sizeMm,
+          color: item.color,
+          xPos: item.xPos,
+          yPos: item.yPos,
+          rotationDeg: item.rotationDeg,
+          textAlign: item.textAlign,
+          coordinateSpace:
+            item.coordinateSpace ??
+            (target === 'base' || target === 'headstone' || !target
+              ? 'mm-center'
+              : undefined),
+        });
       ids.push(id);
     }
     return { ids, data: this.read() };
@@ -1886,7 +1928,11 @@ export const designerAgentBridge = {
     if (JSON.stringify(prepared.snapshot) !== expectedSnapshot) {
       return { error: 'REVISION_CONFLICT' as const };
     }
-    return { screenshot: prepared.screenshot, structuralReadiness: prepared.structuralReadiness, motifLayout: prepared.motifLayout };
+    return {
+      screenshot: prepared.screenshot,
+      structuralReadiness: prepared.structuralReadiness,
+      motifLayout: prepared.motifLayout,
+    };
   },
 };
 

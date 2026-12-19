@@ -100,7 +100,8 @@ export async function generateMetadata({
   const title = 'Headstone & Grave Marker Designs | Forever Shining USA';
   const description = `Browse ${totalDesigns.toLocaleString()} custom headstone, grave marker and memorial plaque designs for US families. Personalize inscriptions, motifs and photos online with live 3D preview.`;
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://forevershining.org';
+  const baseUrl =
+    process.env.NEXT_PUBLIC_BASE_URL || 'https://forevershining.org';
   const canonicalUrl = `${baseUrl}/designs`;
   const previewImage = '/webp/products/APP_ID_4-big.webp';
 
@@ -134,12 +135,7 @@ export async function generateMetadata({
         'x-default': `${baseUrl}/designs`,
       },
     },
-    robots: hasSearchQuery
-      ? {
-          index: false,
-          follow: true,
-        }
-      : undefined,
+    robots: hasSearchQuery ? { index: false, follow: true } : undefined,
   };
 }
 
@@ -151,11 +147,15 @@ export default async function DesignsPage({
   const { q } = await searchParams;
   if (typeof q === 'string' && q.trim()) {
     const query = q.trim();
-    const { getPublicCreatorPublications } = await import('#/lib/creator-publications');
-    const creatorResults = await getPublicCreatorPublications({ query }).catch((error: unknown) => {
-      console.error('Could not search Creator publications', error);
-      return [];
-    });
+    const { getPublicCreatorPublications } = await import(
+      '#/lib/creator-publications'
+    );
+    const creatorResults = await getPublicCreatorPublications({ query }).catch(
+      (error: unknown) => {
+        console.error('Could not search Creator publications', error);
+        return [];
+      },
+    );
     const designs = getSeoReadyDesigns();
     const results = designs
       .filter((design) => matchesDesignSearch(design, query))
@@ -177,7 +177,7 @@ export default async function DesignsPage({
         </a>
         <DesignsIndexMobileNavToggle />
         <aside
-          className="day:border-[#e2dad0] fixed left-0 top-0 z-10 hidden h-full flex-col border-r border-white/10 md:block"
+          className="day:border-[#e2dad0] fixed top-0 left-0 z-10 hidden h-full flex-col border-r border-white/10 md:block"
           style={{ width: '400px' }}
         >
           <ServerDesignsTreeNav maxDesignLinksPerCategory={0} />
@@ -187,18 +187,30 @@ export default async function DesignsPage({
           id="main-content"
           className="day:bg-[#f7f5f0] day:text-stone-950 min-h-screen bg-[#0d0c0b] text-white md:ml-[400px]"
         >
-          <div className="container mx-auto max-w-7xl px-4 pb-14 pt-14 md:px-8 md:py-12">
+          <div className="container mx-auto max-w-7xl px-4 pt-14 pb-14 md:px-8 md:py-12">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 md:mb-8">
-              <nav className="flex flex-wrap items-center gap-2 text-sm text-[#756c62]" aria-label="Breadcrumb">
-                <Link href="/" className="day:hover:text-stone-950 font-light tracking-wide transition-colors hover:text-[#cfac6c]">
+              <nav
+                className="flex flex-wrap items-center gap-2 text-sm text-[#756c62]"
+                aria-label="Breadcrumb"
+              >
+                <Link
+                  href="/"
+                  className="day:hover:text-stone-950 font-light tracking-wide transition-colors hover:text-[#cfac6c]"
+                >
                   Home
                 </Link>
                 <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
-                <Link href="/designs" className="day:hover:text-stone-950 font-light tracking-wide transition-colors hover:text-[#cfac6c]">
+                <Link
+                  href="/designs"
+                  className="day:hover:text-stone-950 font-light tracking-wide transition-colors hover:text-[#cfac6c]"
+                >
                   Memorial Designs
                 </Link>
                 <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
-                <span aria-current="page" className="day:text-stone-950 font-medium tracking-wide text-[#c0b39f]">
+                <span
+                  aria-current="page"
+                  className="day:text-stone-950 font-medium tracking-wide text-[#c0b39f]"
+                >
                   Search
                 </span>
               </nav>
@@ -206,14 +218,16 @@ export default async function DesignsPage({
             </div>
 
             <header className="mb-8 max-w-4xl">
-              <p className="day:text-[#9b7a24] mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#cfac6c]">
+              <p className="day:text-[#9b7a24] mb-3 text-xs font-semibold tracking-[0.22em] text-[#cfac6c] uppercase">
                 Search memorial designs
               </p>
               <h1 className="day:text-stone-950 mb-5 font-serif text-3xl font-light tracking-tight text-white sm:text-4xl md:text-5xl">
-                Custom Headstone &amp; Memorial Design Results for &quot;{query}&quot;
+                Custom Headstone &amp; Memorial Design Results for &quot;{query}
+                &quot;
               </h1>
-              <p className="day:text-stone-700 max-w-3xl text-base font-light leading-relaxed text-[#c3bbb0] md:text-lg">
-                Browse matching memorial templates and designs published by creators.
+              <p className="day:text-stone-700 max-w-3xl text-base leading-relaxed font-light text-[#c3bbb0] md:text-lg">
+                Browse matching memorial templates and designs published by
+                creators.
               </p>
               <p className="day:text-stone-600 mt-4 text-sm font-light text-white/60">
                 {totalResults.toLocaleString()} matching designs shown
@@ -225,13 +239,17 @@ export default async function DesignsPage({
                 <h2 id="design-search-heading" className="sr-only">
                   Search memorial designs
                 </h2>
-                <form action="/designs" method="get" className="flex flex-col gap-3 sm:flex-row">
+                <form
+                  action="/designs"
+                  method="get"
+                  className="flex flex-col gap-3 sm:flex-row"
+                >
                   <label htmlFor="design-search" className="sr-only">
                     Search by product, theme, motif or style
                   </label>
                   <div className="relative flex-1">
                     <MagnifyingGlassIcon
-                      className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500"
+                      className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-stone-500"
                       aria-hidden="true"
                     />
                     <input
@@ -240,12 +258,12 @@ export default async function DesignsPage({
                       type="search"
                       defaultValue={query}
                       placeholder="Search by flower, religious, photo, veteran, heart..."
-                      className="h-12 w-full rounded-lg border border-stone-300 bg-[#fbfaf7] pl-12 pr-4 text-base text-stone-950 outline-none transition-colors placeholder:text-stone-500 focus:border-[#9b7a24] focus:bg-white"
+                      className="h-12 w-full rounded-lg border border-stone-300 bg-[#fbfaf7] pr-4 pl-12 text-base text-stone-950 transition-colors outline-none placeholder:text-stone-500 focus:border-[#9b7a24] focus:bg-white"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex h-12 items-center justify-center rounded-lg border border-stone-950 bg-stone-950 px-6 text-sm font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-[#8a6b1f] hover:bg-[#8a6b1f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-950"
+                    className="inline-flex h-12 items-center justify-center rounded-lg border border-stone-950 bg-stone-950 px-6 text-sm font-medium tracking-[0.16em] text-white uppercase transition-colors hover:border-[#8a6b1f] hover:bg-[#8a6b1f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-950"
                   >
                     Search
                   </button>
@@ -255,10 +273,12 @@ export default async function DesignsPage({
 
             {totalResults === 0 ? (
               <div className="rounded-lg border border-stone-200 bg-white p-8">
-                <p className="text-lg font-light text-stone-700">No designs matched this search.</p>
+                <p className="text-lg font-light text-stone-700">
+                  No designs matched this search.
+                </p>
                 <Link
                   href="/designs"
-                  className="mt-5 inline-flex rounded-lg border border-stone-950 bg-stone-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.14em] text-white transition-colors hover:border-[#8a6b1f] hover:bg-[#8a6b1f]"
+                  className="mt-5 inline-flex rounded-lg border border-stone-950 bg-stone-950 px-5 py-3 text-sm font-medium tracking-[0.14em] text-white uppercase transition-colors hover:border-[#8a6b1f] hover:bg-[#8a6b1f]"
                 >
                   Browse all designs
                 </Link>
@@ -274,20 +294,40 @@ export default async function DesignsPage({
                       key={`creator-${publication.id}`}
                       className="overflow-hidden rounded-lg border border-stone-200 bg-white transition-shadow hover:border-[#d8c487] hover:shadow-lg"
                     >
-                      <Link href={getCreatorPublicationHref(publication)} className="group block">
-                        <CreatorPublicationArtwork preview={publication.preview} />
+                      <Link
+                        href={getCreatorPublicationHref(publication)}
+                        className="group block"
+                      >
+                        <CreatorPublicationArtwork
+                          preview={publication.preview}
+                        />
                         <div className="px-6 pt-6 pb-3">
-                          <p className="mb-2 text-xs font-medium text-[#8a6b1f]">{publication.creatorName}</p>
-                          <h3 className="font-serif text-xl text-stone-950 group-hover:text-[#8a6b1f]">{publication.title}</h3>
+                          <p className="mb-2 text-xs font-medium text-[#8a6b1f]">
+                            {publication.creatorName}
+                          </p>
+                          <h3 className="font-serif text-xl text-stone-950 group-hover:text-[#8a6b1f]">
+                            {publication.title}
+                          </h3>
                         </div>
                       </Link>
-                      {publication.location.productSlug !== 'creator-designs' && (
+                      {publication.location.productSlug !==
+                        'creator-designs' && (
                         <div className="flex flex-wrap items-center gap-2 px-6 pb-6 text-sm text-stone-700">
-                          <Link href={`/designs/${publication.location.productSlug}`} className="underline underline-offset-4">
-                            {getProductSeoInfo(publication.location.productSlug).shortName}
+                          <Link
+                            href={`/designs/${publication.location.productSlug}`}
+                            className="underline underline-offset-4"
+                          >
+                            {
+                              getProductSeoInfo(
+                                publication.location.productSlug,
+                              ).shortName
+                            }
                           </Link>
                           <span aria-hidden="true">›</span>
-                          <Link href={`/designs/${publication.location.productSlug}/${publication.location.category}`} className="underline underline-offset-4">
+                          <Link
+                            href={`/designs/${publication.location.productSlug}/${publication.location.category}`}
+                            className="underline underline-offset-4"
+                          >
                             {getCategoryTitle(publication.location.category)}
                           </Link>
                         </div>
@@ -314,16 +354,20 @@ export default async function DesignsPage({
                           />
                         </div>
                         <div className="p-6">
-                          <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-[#8a6b1f]">
+                          <p className="mb-2 text-xs font-medium tracking-[0.16em] text-[#8a6b1f] uppercase">
                             {product.shortName}
                           </p>
                           <h3 className="mb-2 font-serif text-xl font-light text-stone-950 transition-colors group-hover:text-[#8a6b1f]">
                             {design.title}
                           </h3>
-                          <p className="text-sm font-light leading-relaxed text-stone-600">
-                            {categoryTitle} template with {design.inscriptionCount} inscription{' '}
+                          <p className="text-sm leading-relaxed font-light text-stone-600">
+                            {categoryTitle} template with{' '}
+                            {design.inscriptionCount} inscription{' '}
                             {design.inscriptionCount === 1 ? 'area' : 'areas'}
-                            {design.motifNames.length > 0 ? ` and motifs including ${design.motifNames.slice(0, 3).join(', ')}` : ''}.
+                            {design.motifNames.length > 0
+                              ? ` and motifs including ${design.motifNames.slice(0, 3).join(', ')}`
+                              : ''}
+                            .
                           </p>
                         </div>
                       </Link>
@@ -344,7 +388,8 @@ export default async function DesignsPage({
   const designs = getSeoReadyDesigns();
   const productGroups = groupDesignsByProduct(designs);
   const topCategories = groupDesignsByCategory(designs).slice(0, 12);
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://forevershining.org';
+  const baseUrl =
+    process.env.NEXT_PUBLIC_BASE_URL || 'https://forevershining.org';
   const quickSearches = [
     'flowers',
     'religious',
@@ -404,12 +449,7 @@ export default async function DesignsPage({
         '@type': 'BreadcrumbList',
         '@id': `${baseUrl}/designs#breadcrumb`,
         itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: baseUrl,
-          },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
           {
             '@type': 'ListItem',
             position: 2,
@@ -424,10 +464,7 @@ export default async function DesignsPage({
         mainEntity: faqItems.map((item) => ({
           '@type': 'Question',
           name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
         })),
       },
     ],
@@ -437,7 +474,9 @@ export default async function DesignsPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
       />
       <a
         href="#main-content"
@@ -447,7 +486,7 @@ export default async function DesignsPage({
       </a>
       <DesignsIndexMobileNavToggle />
       <aside
-        className="day:border-[#e2dad0] fixed left-0 top-0 z-10 hidden h-full flex-col border-r border-white/10 md:block"
+        className="day:border-[#e2dad0] fixed top-0 left-0 z-10 hidden h-full flex-col border-r border-white/10 md:block"
         style={{ width: '400px' }}
       >
         <ServerDesignsTreeNav maxDesignLinksPerCategory={0} />
@@ -460,12 +499,24 @@ export default async function DesignsPage({
         <div className="container mx-auto max-w-7xl px-4 pt-14 pb-16 md:px-8 md:py-12">
           {/* Breadcrumb & Theme Toggle */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <nav className="flex flex-wrap items-center gap-2 text-sm text-[#756c62]" aria-label="Breadcrumb">
-              <Link href="/" className="day:hover:text-[#1d1a17] transition-colors hover:text-[#cfac6c]">
+            <nav
+              className="flex flex-wrap items-center gap-2 text-sm text-[#756c62]"
+              aria-label="Breadcrumb"
+            >
+              <Link
+                href="/"
+                className="day:hover:text-[#1d1a17] transition-colors hover:text-[#cfac6c]"
+              >
                 Home
               </Link>
-              <ChevronRightIcon className="h-3.5 w-3.5 text-[#a89d8d]" aria-hidden="true" />
-              <span aria-current="page" className="day:text-[#1d1a17] font-medium text-[#c0b39f]">
+              <ChevronRightIcon
+                className="h-3.5 w-3.5 text-[#a89d8d]"
+                aria-hidden="true"
+              />
+              <span
+                aria-current="page"
+                className="day:text-[#1d1a17] font-medium text-[#c0b39f]"
+              >
                 Memorial Designs
               </span>
             </nav>
@@ -476,7 +527,10 @@ export default async function DesignsPage({
           <header className="mb-10 max-w-4xl">
             <div className="flex flex-col items-start gap-6 md:gap-7">
               <span className="day:border-[#d0c2ad] day:bg-[#e8e0d1] day:text-[#74551d] inline-flex items-center gap-1.5 rounded-full border border-[#cfac6c]/40 bg-[#cfac6c]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#e6cb8b] uppercase">
-                <SparklesIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                <SparklesIcon
+                  className="size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
                 Curated 3D Design Collections
               </span>
 
@@ -486,34 +540,50 @@ export default async function DesignsPage({
             </div>
 
             <p className="day:text-[#5c544a] mt-4 max-w-3xl text-base leading-relaxed text-[#c3bbb0] sm:text-lg">
-              Browse {designs.length.toLocaleString()} custom memorial designs across {productGroups.length} curated
-              collections. Each template can be personalized online with inscriptions, motifs, photos and an instant 3D preview.
+              Browse {designs.length.toLocaleString()} custom memorial designs
+              across {productGroups.length} curated collections. Each template
+              can be personalized online with inscriptions, motifs, photos and
+              an instant 3D preview.
             </p>
 
-            <p className="mt-4 text-sm text-[#c3bbb0] day:text-[#5c544a]"><DesignCreatorCredit /></p>
+            <p className="day:text-[#5c544a] mt-4 text-sm text-[#c3bbb0]">
+              <DesignCreatorCredit />
+            </p>
 
             {/* 4 Pillars of Assurance */}
             <div className="day:border-[#dcd3c4] mt-8 grid w-full grid-cols-2 gap-3.5 border-t border-white/10 pt-5 sm:grid-cols-4">
               <div className="flex items-center gap-2">
-                <ShieldCheckIcon className="day:text-[#8a651f] size-5 shrink-0 text-[#cfac6c]" aria-hidden="true" />
+                <ShieldCheckIcon
+                  className="day:text-[#8a651f] size-5 shrink-0 text-[#cfac6c]"
+                  aria-hidden="true"
+                />
                 <span className="day:text-[#38332d] text-xs font-medium text-white/90">
                   30-Year Guarantee
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <ClipboardDocumentCheckIcon className="day:text-[#8a651f] size-5 shrink-0 text-[#cfac6c]" aria-hidden="true" />
+                <ClipboardDocumentCheckIcon
+                  className="day:text-[#8a651f] size-5 shrink-0 text-[#cfac6c]"
+                  aria-hidden="true"
+                />
                 <span className="day:text-[#38332d] text-xs font-medium text-white/90">
                   Cemetery Approval
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <CubeIcon className="day:text-[#8a651f] size-5 shrink-0 text-[#cfac6c]" aria-hidden="true" />
+                <CubeIcon
+                  className="day:text-[#8a651f] size-5 shrink-0 text-[#cfac6c]"
+                  aria-hidden="true"
+                />
                 <span className="day:text-[#38332d] text-xs font-medium text-white/90">
                   Full 3D Real-time
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircleIcon className="day:text-[#8a651f] size-5 shrink-0 text-[#cfac6c]" aria-hidden="true" />
+                <CheckCircleIcon
+                  className="day:text-[#8a651f] size-5 shrink-0 text-[#cfac6c]"
+                  aria-hidden="true"
+                />
                 <span className="day:text-[#38332d] text-xs font-medium text-white/90">
                   Architectural Proof
                 </span>
@@ -527,13 +597,17 @@ export default async function DesignsPage({
               <h2 id="design-search-heading" className="sr-only">
                 Search memorial designs
               </h2>
-              <form action="/designs" method="get" className="flex flex-col gap-3 sm:flex-row">
+              <form
+                action="/designs"
+                method="get"
+                className="flex flex-col gap-3 sm:flex-row"
+              >
                 <label htmlFor="design-search" className="sr-only">
                   Search by product, theme, motif or style
                 </label>
                 <div className="relative flex-1">
                   <MagnifyingGlassIcon
-                    className="day:text-stone-400 pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/50"
+                    className="day:text-stone-400 pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-white/50"
                     aria-hidden="true"
                   />
                   <input
@@ -541,12 +615,12 @@ export default async function DesignsPage({
                     name="q"
                     type="search"
                     placeholder="Search by flower, religious, photo, veteran, heart..."
-                    className="day:border-[#dcd3c4] day:bg-[#fbf9f5] day:text-[#1d1a17] day:placeholder:text-stone-400 day:focus:border-[#8a651f] h-12 w-full rounded-sm border border-white/15 bg-white/5 pl-12 pr-4 text-sm text-white outline-none transition-colors placeholder:text-white/40 focus:border-[#cfac6c]"
+                    className="day:border-[#dcd3c4] day:bg-[#fbf9f5] day:text-[#1d1a17] day:placeholder:text-stone-400 day:focus:border-[#8a651f] h-12 w-full rounded-sm border border-white/15 bg-white/5 pr-4 pl-12 text-sm text-white transition-colors outline-none placeholder:text-white/40 focus:border-[#cfac6c]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] inline-flex h-12 items-center justify-center rounded-sm bg-[#cfac6c] px-6 text-xs font-semibold uppercase tracking-wider text-[#14120e] transition-colors hover:bg-[#e0c48c]"
+                  className="day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] inline-flex h-12 items-center justify-center rounded-sm bg-[#cfac6c] px-6 text-xs font-semibold tracking-wider text-[#14120e] uppercase transition-colors hover:bg-[#e0c48c]"
                 >
                   Search
                 </button>
@@ -571,11 +645,15 @@ export default async function DesignsPage({
               <span className="day:text-[#8a651f] text-xs font-semibold tracking-widest text-[#cfac6c] uppercase">
                 Available Product Collections
               </span>
-              <h2 id="design-products-heading" className="day:text-[#1d1a17] mt-1 font-serif text-2xl font-normal text-white sm:text-3xl">
+              <h2
+                id="design-products-heading"
+                className="day:text-[#1d1a17] mt-1 font-serif text-2xl font-normal text-white sm:text-3xl"
+              >
                 Browse by Product
               </h2>
               <p className="day:text-[#625a51] mt-2 text-sm text-white/70">
-                Start with the memorial type, then choose a theme and individual layout.
+                Start with the memorial type, then choose a theme and individual
+                layout.
               </p>
             </div>
 
@@ -631,14 +709,19 @@ export default async function DesignsPage({
                         <div className="mb-3 flex items-baseline justify-between gap-2">
                           {priceSample ? (
                             <div>
-                              <span className="day:text-[#756c62] block text-[11px] uppercase tracking-wider text-white/50">
+                              <span className="day:text-[#756c62] block text-[11px] tracking-wider text-white/50 uppercase">
                                 Starting from
                               </span>
                               <span className="day:text-[#1d1a17] text-xl font-semibold text-white">
                                 {formatSamplePrice(priceSample)}
                               </span>
                               <span className="day:text-[#756c62] ml-1.5 text-xs text-white/50">
-                                ({formatSampleDimensions(priceSample.width, priceSample.height)})
+                                (
+                                {formatSampleDimensions(
+                                  priceSample.width,
+                                  priceSample.height,
+                                )}
+                                )
                               </span>
                             </div>
                           ) : (
@@ -656,7 +739,10 @@ export default async function DesignsPage({
                           className="day:border-[#1d1a17] day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] day:hover:text-white day:group-hover:bg-[#342e26] day:group-hover:text-white inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-sm border border-[#cfac6c]/60 bg-transparent px-4 py-2.5 text-sm font-semibold text-[#f0d89f] transition-all group-hover:bg-[#cfac6c] group-hover:text-[#14120f]"
                         >
                           <span>Browse {categories.length} Categories</span>
-                          <ArrowRightIcon className="size-4" aria-hidden="true" />
+                          <ArrowRightIcon
+                            className="size-4"
+                            aria-hidden="true"
+                          />
                         </Link>
                       </div>
                     </div>
@@ -667,39 +753,59 @@ export default async function DesignsPage({
           </section>
 
           {/* Creator Invitation */}
-          <section aria-labelledby="design-creator-invitation" className="mb-14 flex flex-col gap-4 border-y border-[#cfac6c]/30 py-5 day:border-[#dcd3c4] xl:flex-row xl:items-center xl:justify-between xl:gap-6">
+          <section
+            aria-labelledby="design-creator-invitation"
+            className="day:border-[#dcd3c4] mb-14 flex flex-col gap-4 border-y border-[#cfac6c]/30 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6"
+          >
             <div>
-              <h2 id="design-creator-invitation" className="font-serif text-2xl text-white day:text-[#1d1a17]">
+              <h2
+                id="design-creator-invitation"
+                className="day:text-[#1d1a17] font-serif text-2xl text-white"
+              >
                 Design memorials in your own style
               </h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#c3bbb0] day:text-[#5c544a]">
-                Bring your language, lettering and local traditions to life in 3D. Create a profile to introduce yourself and your work.
+              <p className="day:text-[#5c544a] mt-2 max-w-xl text-sm leading-relaxed text-[#c3bbb0]">
+                Bring your language, lettering and local traditions to life in
+                3D. Create a profile to introduce yourself and your work.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-3">
-              <Link href="/my-account/creator" className="inline-flex min-h-11 items-center rounded-sm bg-[#cfac6c] px-4 text-sm font-semibold text-[#14120e] transition-colors hover:bg-[#e0c48c] day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26]">
+              <Link
+                href="/my-account/creator"
+                className="day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] inline-flex min-h-11 items-center rounded-sm bg-[#cfac6c] px-4 text-sm font-semibold text-[#14120e] transition-colors hover:bg-[#e0c48c]"
+              >
                 Set up your creator profile
               </Link>
-              <Link href="/select-product" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
+              <Link
+                href="/select-product"
+                className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+              >
                 Open 3D designer
               </Link>
             </div>
           </section>
 
           {/* Popular Memorial Themes */}
-          <section aria-labelledby="design-categories-heading" className="mb-14">
+          <section
+            aria-labelledby="design-categories-heading"
+            className="mb-14"
+          >
             <div className="mb-6">
               <span className="day:text-[#8a651f] text-xs font-semibold tracking-widest text-[#cfac6c] uppercase">
                 Curated Themes
               </span>
-              <h2 id="design-categories-heading" className="day:text-[#1d1a17] mt-1 font-serif text-2xl font-normal text-white sm:text-3xl">
+              <h2
+                id="design-categories-heading"
+                className="day:text-[#1d1a17] mt-1 font-serif text-2xl font-normal text-white sm:text-3xl"
+              >
                 Popular Memorial Themes
               </h2>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {topCategories.map(([category, categoryDesigns]) => {
-                const [productSlug, linkedDesigns] = groupDesignsByProduct(categoryDesigns)[0];
+                const [productSlug, linkedDesigns] =
+                  groupDesignsByProduct(categoryDesigns)[0];
                 return (
                   <Link
                     key={category}
@@ -711,14 +817,19 @@ export default async function DesignsPage({
                         {getCategoryTitle(category)}
                       </h3>
                       <p className="day:text-[#625a51] mt-2 text-xs text-white/60">
-                        {linkedDesigns.length.toLocaleString()} {getProductSeoInfo(productSlug).shortName.toLowerCase()} designs
+                        {linkedDesigns.length.toLocaleString()}{' '}
+                        {getProductSeoInfo(productSlug).shortName.toLowerCase()}{' '}
+                        designs
                       </p>
                     </div>
 
                     <div className="mt-4 flex items-center justify-end">
                       <span className="day:text-[#8a651f] inline-flex items-center text-xs font-semibold tracking-wider text-[#cfac6c] uppercase">
                         <span>View</span>
-                        <ChevronRightIcon className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+                        <ChevronRightIcon
+                          className="ml-1 h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                       </span>
                     </div>
                   </Link>
@@ -744,7 +855,9 @@ export default async function DesignsPage({
                   href={href}
                   className="day:border-[#e4ddd2] day:bg-white day:shadow-sm rounded-sm border border-white/10 bg-[#141311] p-5 text-sm font-medium transition-all hover:border-[#cfac6c]/60"
                 >
-                  <span className="day:text-[#1d1a17] text-white/90">{label}</span>
+                  <span className="day:text-[#1d1a17] text-white/90">
+                    {label}
+                  </span>
                 </Link>
               ))}
             </div>
@@ -758,16 +871,20 @@ export default async function DesignsPage({
               </h2>
               <div className="day:text-[#625a51] space-y-4 text-sm leading-relaxed text-white/70">
                 <p>
-                  Forever Shining memorial designs are built as practical starting points for families choosing
-                  a personalized cemetery memorial. Browse custom memorial designs by product type, tribute theme,
-                  material and finish, then open any layout in the online design tool to adjust the inscription,
-                  motif placement, photos and overall balance.
+                  Forever Shining memorial designs are built as practical
+                  starting points for families choosing a personalized cemetery
+                  memorial. Browse custom memorial designs by product type,
+                  tribute theme, material and finish, then open any layout in
+                  the online design tool to adjust the inscription, motif
+                  placement, photos and overall balance.
                 </p>
                 <p>
-                  The gallery includes laser-etched black granite headstones, traditional engraved headstones,
-                  bronze memorial plaques, stainless steel plaques, stone plaques, monuments and pet memorials.
-                  Each template is designed to help you compare proportions, headstone motifs and wording before
-                  a final proof is prepared for manufacture and delivery.
+                  The gallery includes laser-etched black granite headstones,
+                  traditional engraved headstones, bronze memorial plaques,
+                  stainless steel plaques, stone plaques, monuments and pet
+                  memorials. Each template is designed to help you compare
+                  proportions, headstone motifs and wording before a final proof
+                  is prepared for manufacture and delivery.
                 </p>
               </div>
 
@@ -777,14 +894,18 @@ export default async function DesignsPage({
                   Need Help or Cemetery Bylaw Advice?
                 </h3>
                 <p className="day:text-[#625a51] mt-2 text-xs leading-relaxed text-white/70">
-                  Our memorial consultants are here to help verify guidelines and ensure 100% cemetery approval.
+                  Our memorial consultants are here to help verify guidelines
+                  and ensure 100% cemetery approval.
                 </p>
                 <div className="mt-4 space-y-2 text-xs">
                   <a
                     href="tel:+16473880931"
                     className="day:text-[#1d1a17] inline-flex min-h-9 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
                   >
-                    <PhoneIcon className="day:text-[#8a651f] size-4 text-[#cfac6c]" aria-hidden="true" />
+                    <PhoneIcon
+                      className="day:text-[#8a651f] size-4 text-[#cfac6c]"
+                      aria-hidden="true"
+                    />
                     <span>North America: (+1) 647 388 0931</span>
                   </a>
                   <br />
@@ -792,7 +913,10 @@ export default async function DesignsPage({
                     href="tel:+61861910396"
                     className="day:text-[#1d1a17] inline-flex min-h-9 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
                   >
-                    <PhoneIcon className="day:text-[#8a651f] size-4 text-[#cfac6c]" aria-hidden="true" />
+                    <PhoneIcon
+                      className="day:text-[#8a651f] size-4 text-[#cfac6c]"
+                      aria-hidden="true"
+                    />
                     <span>Australia &amp; International: +61 8 6191 0396</span>
                   </a>
                   <br />
@@ -800,7 +924,10 @@ export default async function DesignsPage({
                     href="mailto:admin@bronze-plaque.com"
                     className="day:text-[#1d1a17] inline-flex min-h-9 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
                   >
-                    <EnvelopeIcon className="day:text-[#8a651f] size-4 text-[#cfac6c]" aria-hidden="true" />
+                    <EnvelopeIcon
+                      className="day:text-[#8a651f] size-4 text-[#cfac6c]"
+                      aria-hidden="true"
+                    />
                     <span>admin@bronze-plaque.com</span>
                   </a>
                 </div>

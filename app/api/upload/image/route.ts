@@ -10,17 +10,42 @@ const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 function replaceAccents(str: string): string {
   const accents: Record<string, string> = {
-    'à': 'a', 'á': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'ą': 'a',
-    'è': 'e', 'é': 'e', 'ê': 'e', 'ë': 'e', 'ę': 'e',
-    'ì': 'i', 'í': 'i', 'î': 'i', 'ï': 'i',
-    'ò': 'o', 'ó': 'o', 'ô': 'o', 'õ': 'o', 'ö': 'o',
-    'ù': 'u', 'ú': 'u', 'û': 'u', 'ü': 'u',
-    'ý': 'y', 'ÿ': 'y',
-    'ñ': 'n', 'ç': 'c',
+    à: 'a',
+    á: 'a',
+    â: 'a',
+    ã: 'a',
+    ä: 'a',
+    ą: 'a',
+    è: 'e',
+    é: 'e',
+    ê: 'e',
+    ë: 'e',
+    ę: 'e',
+    ì: 'i',
+    í: 'i',
+    î: 'i',
+    ï: 'i',
+    ò: 'o',
+    ó: 'o',
+    ô: 'o',
+    õ: 'o',
+    ö: 'o',
+    ù: 'u',
+    ú: 'u',
+    û: 'u',
+    ü: 'u',
+    ý: 'y',
+    ÿ: 'y',
+    ñ: 'n',
+    ç: 'c',
   };
-  
-  return str.toLowerCase().replace(/[àáâãäąèéêëęìíîïòóôõöùúûüýÿñç]/g, 
-    (match) => accents[match] || match);
+
+  return str
+    .toLowerCase()
+    .replace(
+      /[àáâãäąèéêëęìíîïòóôõöùúûüýÿñç]/g,
+      (match) => accents[match] || match,
+    );
 }
 
 function filenameSafe(filename: string): string {
@@ -43,11 +68,17 @@ export async function POST(request: NextRequest) {
     }
 
     if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
-      return NextResponse.json({ error: 'Unsupported file type' }, { status: 415 });
+      return NextResponse.json(
+        { error: 'Unsupported file type' },
+        { status: 415 },
+      );
     }
 
     if (file.size <= 0 || file.size > MAX_IMAGE_BYTES) {
-      return NextResponse.json({ error: 'File is too large. Maximum size is 8 MB.' }, { status: 413 });
+      return NextResponse.json(
+        { error: 'File is too large. Maximum size is 8 MB.' },
+        { status: 413 },
+      );
     }
 
     const bytes = await file.arrayBuffer();
@@ -55,7 +86,10 @@ export async function POST(request: NextRequest) {
     const metadata = await sharp(buffer).metadata();
 
     if (!metadata.width || !metadata.height) {
-      return NextResponse.json({ error: 'Invalid image file' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Invalid image file' },
+        { status: 400 },
+      );
     }
 
     // Create safe filename
@@ -67,7 +101,7 @@ export async function POST(request: NextRequest) {
     const now = new Date();
     const year = now.getFullYear().toString();
     const month = (now.getMonth() + 1).toString().padStart(2, '0');
-    
+
     const uploadPath = path.join(process.cwd(), 'public', 'upload');
     const yearPath = path.join(uploadPath, year);
     const monthPath = path.join(yearPath, month);
@@ -89,7 +123,9 @@ export async function POST(request: NextRequest) {
 
     // Apply grayscale if requested
     if (grayscale) {
-      thumbnailBuffer = await sharp(thumbnailBuffer, { limitInputPixels: 50_000_000 })
+      thumbnailBuffer = await sharp(thumbnailBuffer, {
+        limitInputPixels: 50_000_000,
+      })
         .grayscale()
         .toBuffer();
     }
@@ -109,11 +145,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       img: `${safeName}_masked.png`,
       path: relativePath,
-      result: 1
+      result: 1,
     });
-
   } catch (error) {
     console.error('Upload error:', error);
-    return NextResponse.json({ result: 0, error: 'Upload failed' }, { status: 500 });
+    return NextResponse.json(
+      { result: 0, error: 'Upload failed' },
+      { status: 500 },
+    );
   }
 }

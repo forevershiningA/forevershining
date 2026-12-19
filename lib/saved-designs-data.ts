@@ -2,7 +2,7 @@
  * Saved Designs Data - Auto-generated
  * Generated on: 2025-11-15T17:47:57.031Z
  * Total designs: 3114
- * 
+ *
  * This file contains metadata for all saved designs with:
  * - Proper product mapping from productid
  * - Privacy-safe slugs (no personal names)
@@ -10,9 +10,12 @@
  */
 /* eslint-disable @typescript-eslint/no-require-imports */
 
-import { SAVED_DESIGN_ML_TAGS, type SavedDesignMLTags } from './saved-designs-ml-tags';
+import {
+  SAVED_DESIGN_ML_TAGS,
+  type SavedDesignMLTags,
+} from './saved-designs-ml-tags';
 
-export type DesignCategory = 
+export type DesignCategory =
   | 'biblical-memorial'
   | 'dove-memorial'
   | 'memorial'
@@ -50,19 +53,19 @@ export type DesignCategory =
   | 'hawaiian-memorial';
 
 export interface SavedDesignMetadata {
-  id: string;              // Design ID (timestamp)
-  productId: string;       // Product ID from _data.ts
-  productName: string;     // Full product name
+  id: string; // Design ID (timestamp)
+  productId: string; // Product ID from _data.ts
+  productName: string; // Full product name
   productType: 'headstone' | 'plaque' | 'monument';
-  productSlug: string;     // URL-friendly product slug
+  productSlug: string; // URL-friendly product slug
   category: DesignCategory;
-  slug: string;            // Privacy-safe URL slug
-  title: string;           // Display title
-  motifNames: string[];    // Extracted motif names (cross, angel, flower, etc.)
-  inscriptions?: string;   // Extracted inscription text (optional)
-  shapeName?: string;      // Shape name (optional)
-  preview: string;         // Preview image path
-  mlDir: string;           // ML directory (forevershining, headstonesdesigner, bronze-plaque)
+  slug: string; // Privacy-safe URL slug
+  title: string; // Display title
+  motifNames: string[]; // Extracted motif names (cross, angel, flower, etc.)
+  inscriptions?: string; // Extracted inscription text (optional)
+  shapeName?: string; // Shape name (optional)
+  preview: string; // Preview image path
+  mlDir: string; // ML directory (forevershining, headstonesdesigner, bronze-plaque)
   hasPhoto: boolean;
   hasLogo: boolean;
   hasMotifs: boolean;
@@ -83,25 +86,30 @@ export interface CategoryInfo {
  * Design categories with display information
  */
 export const DESIGN_CATEGORIES: Record<DesignCategory, CategoryInfo> = {
-  'memorial': {
+  memorial: {
     name: 'Memorial',
-    description: 'General memorial layouts for names, dates, personal messages and balanced decorative details.',
+    description:
+      'General memorial layouts for names, dates, personal messages and balanced decorative details.',
   },
   'mother-memorial': {
     name: 'Mother Memorial',
-    description: 'Warm memorial layouts for mothers, grandmothers and maternal tributes.',
+    description:
+      'Warm memorial layouts for mothers, grandmothers and maternal tributes.',
   },
   'biblical-memorial': {
     name: 'Biblical Memorial',
-    description: 'Faith-based memorials with scripture, crosses, doves and other biblical symbols.',
+    description:
+      'Faith-based memorials with scripture, crosses, doves and other biblical symbols.',
   },
   'religious-memorial': {
     name: 'Religious Memorial',
-    description: 'Religious memorial layouts with space for prayers, verses and sacred symbols.',
+    description:
+      'Religious memorial layouts with space for prayers, verses and sacred symbols.',
   },
   'father-memorial': {
     name: 'Father Memorial',
-    description: 'Memorial layouts for fathers, grandfathers and paternal tributes.',
+    description:
+      'Memorial layouts for fathers, grandfathers and paternal tributes.',
   },
   'in-loving-memory': {
     name: 'In Loving Memory',
@@ -109,23 +117,28 @@ export const DESIGN_CATEGORIES: Record<DesignCategory, CategoryInfo> = {
   },
   'wife-memorial': {
     name: 'Wife Memorial',
-    description: 'Personal memorial designs for wives, partners and lifelong companions.',
+    description:
+      'Personal memorial designs for wives, partners and lifelong companions.',
   },
   'son-memorial': {
     name: 'Son Memorial',
-    description: 'Thoughtful memorial layouts for sons with room for family messages and meaningful motifs.',
+    description:
+      'Thoughtful memorial layouts for sons with room for family messages and meaningful motifs.',
   },
   'husband-memorial': {
     name: 'Husband Memorial',
-    description: 'Memorial designs for husbands and partners with space for family tributes.',
+    description:
+      'Memorial designs for husbands and partners with space for family tributes.',
   },
   'dove-memorial': {
     name: 'Dove Memorial',
-    description: 'Peaceful memorial designs featuring dove motifs and gentle symbolic layouts.',
+    description:
+      'Peaceful memorial designs featuring dove motifs and gentle symbolic layouts.',
   },
   'daughter-memorial': {
     name: 'Daughter Memorial',
-    description: 'Tender memorial layouts for daughters with space for loving family messages.',
+    description:
+      'Tender memorial layouts for daughters with space for loving family messages.',
   },
   'rest-in-peace': {
     name: 'Rest In Peace',
@@ -133,11 +146,13 @@ export const DESIGN_CATEGORIES: Record<DesignCategory, CategoryInfo> = {
   },
   'butterfly-memorial': {
     name: 'Butterfly Memorial',
-    description: 'Memorial designs with butterfly motifs symbolising remembrance, hope and transformation.',
+    description:
+      'Memorial designs with butterfly motifs symbolising remembrance, hope and transformation.',
   },
   'baby-memorial': {
     name: 'Baby Memorial',
-    description: 'Gentle memorial layouts for babies and infants with soft, simple design details.',
+    description:
+      'Gentle memorial layouts for babies and infants with soft, simple design details.',
   },
   'military-veteran': {
     name: 'Military Veteran',
@@ -145,59 +160,71 @@ export const DESIGN_CATEGORIES: Record<DesignCategory, CategoryInfo> = {
   },
   'floral-memorial': {
     name: 'Floral Memorial',
-    description: 'Memorial designs with floral motifs, sprays and decorative botanical details.',
+    description:
+      'Memorial designs with floral motifs, sprays and decorative botanical details.',
   },
   'garden-memorial': {
     name: 'Garden Memorial',
-    description: 'Garden-style memorial layouts suited to natural, floral and outdoor remembrance themes.',
+    description:
+      'Garden-style memorial layouts suited to natural, floral and outdoor remembrance themes.',
   },
   'music-memorial': {
     name: 'Music Memorial',
-    description: 'Memorial designs for musicians and music lovers, with room for instruments or notes.',
+    description:
+      'Memorial designs for musicians and music lovers, with room for instruments or notes.',
   },
   'brother-memorial': {
     name: 'Brother Memorial',
-    description: 'Memorial layouts for brothers with space for family relationships and personal messages.',
+    description:
+      'Memorial layouts for brothers with space for family relationships and personal messages.',
   },
-  'dedication': {
+  dedication: {
     name: 'Dedication',
     description: 'Dedication plaques and commemorative designs',
   },
-  'commemorative': {
+  commemorative: {
     name: 'Commemorative',
     description: 'Commemorative memorial designs',
   },
   'islamic-memorial': {
     name: 'Islamic Memorial',
-    description: 'Islamic memorial layouts with respectful space for names, dates and faith-based wording.',
+    description:
+      'Islamic memorial layouts with respectful space for names, dates and faith-based wording.',
   },
   'child-memorial': {
     name: 'Child Memorial',
-    description: 'Sensitive memorial designs for children with gentle layouts and soft symbolic details.',
+    description:
+      'Sensitive memorial designs for children with gentle layouts and soft symbolic details.',
   },
   'service-memorial': {
     name: 'Service Memorial',
-    description: 'Service memorial layouts for public service, community roles and duty-based tributes.',
+    description:
+      'Service memorial layouts for public service, community roles and duty-based tributes.',
   },
   'sister-memorial': {
     name: 'Sister Memorial',
-    description: 'Memorial designs for sisters with space for family messages and personal details.',
+    description:
+      'Memorial designs for sisters with space for family messages and personal details.',
   },
   'pet-memorial': {
     name: 'Pet Memorial',
-    description: 'Memorial designs for pets including dogs, cats and other animals',
+    description:
+      'Memorial designs for pets including dogs, cats and other animals',
   },
   'fishing-memorial': {
     name: 'Fishing Memorial',
-    description: 'Memorial designs for fishing enthusiasts with angling, water and outdoor motifs.',
+    description:
+      'Memorial designs for fishing enthusiasts with angling, water and outdoor motifs.',
   },
   'maori-memorial': {
     name: 'Maori Memorial',
-    description: 'Maori-inspired memorial designs with space for cultural wording and symbolic motifs.',
+    description:
+      'Maori-inspired memorial designs with space for cultural wording and symbolic motifs.',
   },
   'nurse-memorial': {
     name: 'Nurse Memorial',
-    description: 'Memorial designs for nurses and carers, with layouts suited to service and care tributes.',
+    description:
+      'Memorial designs for nurses and carers, with layouts suited to service and care tributes.',
   },
   'teacher-memorial': {
     name: 'Teacher Memorial',
@@ -205,11 +232,13 @@ export const DESIGN_CATEGORIES: Record<DesignCategory, CategoryInfo> = {
   },
   'jewish-memorial': {
     name: 'Jewish Memorial',
-    description: 'Jewish memorial layouts with respectful space for Hebrew, English and symbolic details.',
+    description:
+      'Jewish memorial layouts with respectful space for Hebrew, English and symbolic details.',
   },
   'psalm-23-memorial': {
     name: 'Psalm 23 Memorial',
-    description: 'Psalm 23 memorial designs with space for scripture, names and religious motifs.',
+    description:
+      'Psalm 23 memorial designs with space for scripture, names and religious motifs.',
   },
   'doctor-memorial': {
     name: 'Doctor Memorial',
@@ -217,18 +246,21 @@ export const DESIGN_CATEGORIES: Record<DesignCategory, CategoryInfo> = {
   },
   'golf-memorial': {
     name: 'Golf Memorial',
-    description: 'Memorial designs for golfers with sport, club and landscape-inspired details.',
+    description:
+      'Memorial designs for golfers with sport, club and landscape-inspired details.',
   },
   'hawaiian-memorial': {
     name: 'Hawaiian Memorial',
-    description: 'Hawaiian memorial designs with tropical, floral and island-inspired motifs.',
+    description:
+      'Hawaiian memorial designs with tropical, floral and island-inspired motifs.',
   },
 };
 
 /**
  * All saved designs indexed by ID
  */
-export const SAVED_DESIGNS: Record<string, SavedDesignMetadata> = require("./saved-designs-data.json") as Record<string, SavedDesignMetadata>;
+export const SAVED_DESIGNS: Record<string, SavedDesignMetadata> =
+  require('./saved-designs-data.json') as Record<string, SavedDesignMetadata>;
 
 /**
  * Get saved design by ID
@@ -247,22 +279,34 @@ export function getAllSavedDesigns(): SavedDesignMetadata[] {
 /**
  * Get all designs for a category
  */
-export function getDesignsByCategory(category: DesignCategory): SavedDesignMetadata[] {
-  return Object.values(SAVED_DESIGNS).filter(design => design.category === category);
+export function getDesignsByCategory(
+  category: DesignCategory,
+): SavedDesignMetadata[] {
+  return Object.values(SAVED_DESIGNS).filter(
+    (design) => design.category === category,
+  );
 }
 
 /**
  * Get all designs for a product slug
  */
-export function getDesignsByProduct(productSlug: string): SavedDesignMetadata[] {
-  return Object.values(SAVED_DESIGNS).filter(design => design.productSlug === productSlug);
+export function getDesignsByProduct(
+  productSlug: string,
+): SavedDesignMetadata[] {
+  return Object.values(SAVED_DESIGNS).filter(
+    (design) => design.productSlug === productSlug,
+  );
 }
 
 /**
  * Get all designs for a product type
  */
-export function getDesignsByProductType(productType: 'headstone' | 'plaque' | 'monument'): SavedDesignMetadata[] {
-  return Object.values(SAVED_DESIGNS).filter(design => design.productType === productType);
+export function getDesignsByProductType(
+  productType: 'headstone' | 'plaque' | 'monument',
+): SavedDesignMetadata[] {
+  return Object.values(SAVED_DESIGNS).filter(
+    (design) => design.productType === productType,
+  );
 }
 
 /**
@@ -279,11 +323,21 @@ function normalizeDesignText(value: string | undefined): string {
 }
 
 function tokenizeDesignText(value: string | undefined): Set<string> {
-  const stopWords = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'the', 'to', 'with']);
+  const stopWords = new Set([
+    'a',
+    'an',
+    'and',
+    'for',
+    'in',
+    'of',
+    'the',
+    'to',
+    'with',
+  ]);
   return new Set(
     normalizeDesignText(value)
       .split(/[^a-z0-9]+/)
-      .filter((token) => token.length > 2 && !stopWords.has(token))
+      .filter((token) => token.length > 2 && !stopWords.has(token)),
   );
 }
 
@@ -320,7 +374,10 @@ function getSetOverlapScore(a: Set<string>, b: Set<string>): number {
   return overlap / Math.max(a.size, b.size);
 }
 
-function getShapeSimilarityScore(a: string | undefined, b: string | undefined): number {
+function getShapeSimilarityScore(
+  a: string | undefined,
+  b: string | undefined,
+): number {
   const first = normalizeDesignText(a);
   const second = normalizeDesignText(b);
 
@@ -340,7 +397,7 @@ function getAspectRatio(tags: SavedDesignMLTags | undefined): number | null {
 
 function getMLTagSimilarityScore(
   currentTags: SavedDesignMLTags | undefined,
-  candidateTags: SavedDesignMLTags | undefined
+  candidateTags: SavedDesignMLTags | undefined,
 ): number {
   if (!currentTags || !candidateTags) return 0;
 
@@ -350,16 +407,22 @@ function getMLTagSimilarityScore(
     if (currentTags.motif === candidateTags.motif) {
       score += 12;
     } else {
-      score += getSetOverlapScore(
-        tokenizeDesignText(currentTags.motif),
-        tokenizeDesignText(candidateTags.motif)
-      ) * 4;
+      score +=
+        getSetOverlapScore(
+          tokenizeDesignText(currentTags.motif),
+          tokenizeDesignText(candidateTags.motif),
+        ) * 4;
     }
   }
 
-  if (currentTags.style && currentTags.style === candidateTags.style) score += 6;
+  if (currentTags.style && currentTags.style === candidateTags.style)
+    score += 6;
   if (currentTags.type && currentTags.type === candidateTags.type) score += 5;
-  if (currentTags.orientation && currentTags.orientation === candidateTags.orientation) score += 2;
+  if (
+    currentTags.orientation &&
+    currentTags.orientation === candidateTags.orientation
+  )
+    score += 2;
 
   score += getShapeSimilarityScore(currentTags.shape, candidateTags.shape) * 6;
 
@@ -383,7 +446,7 @@ function getNumericTimestamp(id: string): number {
  */
 export function getRelatedDesigns(
   currentDesign: SavedDesignMetadata,
-  limit: number = 6
+  limit: number = 6,
 ): SavedDesignMetadata[] {
   const designs = Object.values(SAVED_DESIGNS);
 
@@ -393,8 +456,8 @@ export function getRelatedDesigns(
   const currentMLTags = SAVED_DESIGN_ML_TAGS[currentDesign.id];
 
   const scored = designs
-    .filter(d => d.id !== currentDesign.id)
-    .map(d => {
+    .filter((d) => d.id !== currentDesign.id)
+    .map((d) => {
       let score = 0;
 
       if (d.productSlug === currentDesign.productSlug) {
@@ -406,22 +469,36 @@ export function getRelatedDesigns(
       if (d.category === currentDesign.category) score += 14;
       if (d.mlDir === currentDesign.mlDir) score += 4;
 
-      score += getShapeSimilarityScore(currentDesign.shapeName, d.shapeName) * 10;
+      score +=
+        getShapeSimilarityScore(currentDesign.shapeName, d.shapeName) * 10;
 
       if (d.hasPhoto === currentDesign.hasPhoto) score += 4;
       if (d.hasMotifs === currentDesign.hasMotifs) score += 3;
       if (d.hasAdditions === currentDesign.hasAdditions) score += 2;
       if (d.hasLogo === currentDesign.hasLogo) score += 1;
 
-      const motifOverlapScore = getSetOverlapScore(currentMotifs, getMotifSet(d));
+      const motifOverlapScore = getSetOverlapScore(
+        currentMotifs,
+        getMotifSet(d),
+      );
       score += motifOverlapScore * 8;
 
-      const inscriptionDifference = Math.abs(d.inscriptionCount - currentDesign.inscriptionCount);
+      const inscriptionDifference = Math.abs(
+        d.inscriptionCount - currentDesign.inscriptionCount,
+      );
       score += Math.max(0, 5 - inscriptionDifference);
 
-      score += getSetOverlapScore(currentTitleTokens, tokenizeDesignText(d.title)) * 3;
-      score += getSetOverlapScore(currentCategoryTokens, tokenizeDesignText(d.category)) * 2;
-      score += getMLTagSimilarityScore(currentMLTags, SAVED_DESIGN_ML_TAGS[d.id]);
+      score +=
+        getSetOverlapScore(currentTitleTokens, tokenizeDesignText(d.title)) * 3;
+      score +=
+        getSetOverlapScore(
+          currentCategoryTokens,
+          tokenizeDesignText(d.category),
+        ) * 2;
+      score += getMLTagSimilarityScore(
+        currentMLTags,
+        SAVED_DESIGN_ML_TAGS[d.id],
+      );
 
       return { design: d, score };
     });
@@ -429,10 +506,12 @@ export function getRelatedDesigns(
   return scored
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
-      return getNumericTimestamp(b.design.id) - getNumericTimestamp(a.design.id);
+      return (
+        getNumericTimestamp(b.design.id) - getNumericTimestamp(a.design.id)
+      );
     })
     .slice(0, limit)
-    .map(s => s.design);
+    .map((s) => s.design);
 }
 
 /**
@@ -440,29 +519,28 @@ export function getRelatedDesigns(
  */
 export function searchDesigns(query: string): SavedDesignMetadata[] {
   const lowerQuery = query.toLowerCase();
-  return Object.values(SAVED_DESIGNS).filter(design => 
-    design.title.toLowerCase().includes(lowerQuery) ||
-    design.category.includes(lowerQuery) ||
-    design.productName.toLowerCase().includes(lowerQuery)
+  return Object.values(SAVED_DESIGNS).filter(
+    (design) =>
+      design.title.toLowerCase().includes(lowerQuery) ||
+      design.category.includes(lowerQuery) ||
+      design.productName.toLowerCase().includes(lowerQuery),
   );
 }
 
 /** Counts stay aligned with generated metadata. */
-export const CATEGORY_STATS = Object.values(SAVED_DESIGNS).reduce<Record<string, number>>(
-  (stats, design) => {
-    stats[design.category] = (stats[design.category] ?? 0) + 1;
-    return stats;
-  },
-  {},
-);
+export const CATEGORY_STATS = Object.values(SAVED_DESIGNS).reduce<
+  Record<string, number>
+>((stats, design) => {
+  stats[design.category] = (stats[design.category] ?? 0) + 1;
+  return stats;
+}, {});
 
-export const PRODUCT_STATS = Object.values(SAVED_DESIGNS).reduce<Record<string, number>>(
-  (stats, design) => {
-    stats[design.productSlug] = (stats[design.productSlug] ?? 0) + 1;
-    return stats;
-  },
-  {},
-);
+export const PRODUCT_STATS = Object.values(SAVED_DESIGNS).reduce<
+  Record<string, number>
+>((stats, design) => {
+  stats[design.productSlug] = (stats[design.productSlug] ?? 0) + 1;
+  return stats;
+}, {});
 
 /**
  * Extract design ID from old slug format (timestamp_description)
@@ -529,7 +607,7 @@ export function getDesignFromSlug(
 export function getCanonicalSlugForDesign(designId: string): string | null {
   const design = SAVED_DESIGNS[designId];
   if (!design) return null;
-  
+
   // Return the slug from the design metadata (which is now unique and SEO-friendly)
   return design.slug;
 }

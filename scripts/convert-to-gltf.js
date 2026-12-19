@@ -1,25 +1,25 @@
 /**
  * 3D Model to glTF Converter Helper Script
- * 
+ *
  * This script provides instructions and methods for converting 3D models to glTF format.
- * 
+ *
  * RECOMMENDED METHODS:
- * 
+ *
  * 1. ONLINE CONVERTERS (Easiest):
  *    - https://products.aspose.app/3d/conversion/fbx-to-gltf (FBX to glTF)
  *    - https://products.aspose.app/3d/conversion/3ds-to-gltf (3DS to glTF)
  *    - https://imagetostl.com/convert/file/fbx/to/gltf (FBX to glTF)
- * 
+ *
  * 2. BLENDER (Most Powerful):
  *    - Install Blender: https://www.blender.org/download/
  *    - Import your model: File > Import > FBX/3DS/etc.
  *    - Export as glTF: File > Export > glTF 2.0
  *    - Choose settings (glTF Binary .glb or glTF Separate .gltf + .bin)
- * 
+ *
  * 3. FBX2glTF COMMAND LINE TOOL:
  *    - Download from: https://github.com/facebookincubator/FBX2glTF/releases
  *    - Usage: FBX2glTF.exe input.fbx
- * 
+ *
  * 4. AUTOMATED BLENDER CONVERSION (if Blender is installed):
  *    Run this with: node convert-to-gltf.js <input-file> <output-file>
  */
@@ -49,7 +49,9 @@ if (args.length === 0) {
 }
 
 const inputFile = path.resolve(args[0]);
-const outputFile = args[1] ? path.resolve(args[1]) : inputFile.replace(/\.[^.]+$/, '.glb');
+const outputFile = args[1]
+  ? path.resolve(args[1])
+  : inputFile.replace(/\.[^.]+$/, '.glb');
 
 // Check if input file exists
 if (!fs.existsSync(inputFile)) {
@@ -105,14 +107,19 @@ except Exception as e:
 const scriptPath = path.join(__dirname, 'temp_convert.py');
 fs.writeFileSync(scriptPath, pythonScript);
 
-console.log(`Converting: ${path.basename(inputFile)} -> ${path.basename(outputFile)}`);
+console.log(
+  `Converting: ${path.basename(inputFile)} -> ${path.basename(outputFile)}`,
+);
 console.log('Running Blender in background...\n');
 
 // Run Blender
 const blender = spawn(blenderCommand, [
   '--background',
-  '--python', scriptPath,
-  '--', inputFile, outputFile
+  '--python',
+  scriptPath,
+  '--',
+  inputFile,
+  outputFile,
 ]);
 
 blender.stdout.on('data', (data) => {
@@ -134,7 +141,7 @@ blender.on('close', (code) => {
   if (fs.existsSync(scriptPath)) {
     fs.unlinkSync(scriptPath);
   }
-  
+
   if (code === 0 && fs.existsSync(outputFile)) {
     console.log('\n✓ Conversion successful!');
     console.log(`Output: ${outputFile}`);

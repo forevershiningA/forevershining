@@ -91,7 +91,9 @@ function createCornerGroup(
   return group;
 }
 
-export default function SelectionBox<T extends THREE.Object3D = THREE.Object3D>({
+export default function SelectionBox<
+  T extends THREE.Object3D = THREE.Object3D,
+>({
   targetRef,
   visible = true,
   color = '#f3d48f',
@@ -114,16 +116,27 @@ export default function SelectionBox<T extends THREE.Object3D = THREE.Object3D>(
   React.useEffect(() => {
     if (!targetReady) return;
 
-    const thicknessRatio = size.width < MOBILE_BREAKPOINT_PX
-      ? SELECTION_THICKNESS_RATIO
-      : DESKTOP_SELECTION_THICKNESS_RATIO;
-    const outline = createCornerGroup(lineLength, color, through, renderOrder, thicknessRatio);
+    const thicknessRatio =
+      size.width < MOBILE_BREAKPOINT_PX
+        ? SELECTION_THICKNESS_RATIO
+        : DESKTOP_SELECTION_THICKNESS_RATIO;
+    const outline = createCornerGroup(
+      lineLength,
+      color,
+      through,
+      renderOrder,
+      thicknessRatio,
+    );
     outlineRef.current = outline;
     scene.add(outline);
 
     return () => {
-      const geometry = outline.userData.selectionGeometry as THREE.BufferGeometry | undefined;
-      const material = outline.userData.selectionMaterial as THREE.Material | undefined;
+      const geometry = outline.userData.selectionGeometry as
+        | THREE.BufferGeometry
+        | undefined;
+      const material = outline.userData.selectionMaterial as
+        | THREE.Material
+        | undefined;
       geometry?.dispose();
       material?.dispose();
       scene.remove(outline);

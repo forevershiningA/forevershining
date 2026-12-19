@@ -23,15 +23,23 @@ export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
     const category = searchParams.get('category');
-    
+
     if (!db) {
-      return NextResponse.json({ error: 'Database not available' }, { status: 503 });
+      return NextResponse.json(
+        { error: 'Database not available' },
+        { status: 503 },
+      );
     }
-    
+
     if (!category) {
-      const result = await db.execute(sql`SELECT sku, name, category, tags, price_cents, preview_url, attributes, is_active, sort_order FROM motifs WHERE sku LIKE 'MOTIF-CAT-%' AND is_active = true ORDER BY sort_order, name`);
+      const result = await db.execute(
+        sql`SELECT sku, name, category, tags, price_cents, preview_url, attributes, is_active, sort_order FROM motifs WHERE sku LIKE 'MOTIF-CAT-%' AND is_active = true ORDER BY sort_order, name`,
+      );
       const categories = getRows<DbRecord>(result).map((cat) => {
-        const attributes = typeof cat.attributes === 'string' ? JSON.parse(cat.attributes) : cat.attributes;
+        const attributes =
+          typeof cat.attributes === 'string'
+            ? JSON.parse(cat.attributes)
+            : cat.attributes;
         return {
           id: cat.sku,
           name: cat.name,
@@ -44,10 +52,15 @@ export async function GET(request: NextRequest) {
       });
       return NextResponse.json({ categories, count: categories.length });
     }
-    
-    const result = await db.execute(sql`SELECT sku, name, category, tags, price_cents, preview_url, svg_url, attributes, is_active FROM motifs WHERE LOWER(category) = LOWER(${category}) AND sku NOT LIKE 'MOTIF-CAT-%' AND is_active = true ORDER BY name`);
+
+    const result = await db.execute(
+      sql`SELECT sku, name, category, tags, price_cents, preview_url, svg_url, attributes, is_active FROM motifs WHERE LOWER(category) = LOWER(${category}) AND sku NOT LIKE 'MOTIF-CAT-%' AND is_active = true ORDER BY name`,
+    );
     const motifs = getRows<DbRecord>(result).map((motif) => {
-      const attributes = typeof motif.attributes === 'string' ? JSON.parse(motif.attributes) : motif.attributes;
+      const attributes =
+        typeof motif.attributes === 'string'
+          ? JSON.parse(motif.attributes)
+          : motif.attributes;
       return {
         id: motif.sku,
         name: motif.name,
@@ -60,6 +73,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ motifs, count: motifs.length });
   } catch (error) {
     console.error('Error fetching motifs:', error);
-    return NextResponse.json({ error: 'Failed to fetch motifs' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Failed to fetch motifs' },
+      { status: 500 },
+    );
   }
 }

@@ -24,10 +24,7 @@ type PageConfig = {
   gallery: MemorialGalleryImage[];
 };
 
-export type MemorialGalleryImage = {
-  src: string;
-  alt: string;
-};
+export type MemorialGalleryImage = { src: string; alt: string };
 
 export type ProductShapeSummary = {
   name: string;
@@ -249,7 +246,10 @@ export const memorialTypePages: Record<MemorialTypeSlug, PageConfig> = {
 };
 
 function readPublicXml(relativePath: string) {
-  return fs.readFileSync(path.join(process.cwd(), 'public', 'xml', relativePath), 'utf8');
+  return fs.readFileSync(
+    path.join(process.cwd(), 'public', 'xml', relativePath),
+    'utf8',
+  );
 }
 
 function parseXml(xml: string) {
@@ -286,7 +286,12 @@ function formatRange(min?: string, max?: string) {
 }
 
 function getCatalogShapes(productId: string): ProductShapeSummary[] {
-  const file = path.join(process.cwd(), 'public', 'xml', `catalog-id-${productId}.xml`);
+  const file = path.join(
+    process.cwd(),
+    'public',
+    'xml',
+    `catalog-id-${productId}.xml`,
+  );
   if (!fs.existsSync(file)) return [];
 
   const doc = parseXml(fs.readFileSync(file, 'utf8'));
@@ -296,22 +301,29 @@ function getCatalogShapes(productId: string): ProductShapeSummary[] {
   const summaries: ProductShapeSummary[] = [];
 
   shapes.forEach((shape) => {
-      const table = Array.from(shape.getElementsByTagName('file')).find(
-        (fileNode) => fileNode.getAttribute('type') === 'table',
-      );
-      const name = shape.getAttribute('name') || shape.getAttribute('code') || 'Shape';
-      const code = shape.getAttribute('code') || name;
-      const key = `${name}-${code}`;
-      if (seen.has(key)) return;
-      seen.add(key);
+    const table = Array.from(shape.getElementsByTagName('file')).find(
+      (fileNode) => fileNode.getAttribute('type') === 'table',
+    );
+    const name =
+      shape.getAttribute('name') || shape.getAttribute('code') || 'Shape';
+    const code = shape.getAttribute('code') || name;
+    const key = `${name}-${code}`;
+    if (seen.has(key)) return;
+    seen.add(key);
 
-      summaries.push({
-        name,
-        code,
-        widthRange: formatRange(table?.getAttribute('min_width') ?? undefined, table?.getAttribute('max_width') ?? undefined),
-        heightRange: formatRange(table?.getAttribute('min_height') ?? undefined, table?.getAttribute('max_height') ?? undefined),
-      });
+    summaries.push({
+      name,
+      code,
+      widthRange: formatRange(
+        table?.getAttribute('min_width') ?? undefined,
+        table?.getAttribute('max_width') ?? undefined,
+      ),
+      heightRange: formatRange(
+        table?.getAttribute('min_height') ?? undefined,
+        table?.getAttribute('max_height') ?? undefined,
+      ),
     });
+  });
 
   if (productId === '8') {
     return summaries
@@ -338,19 +350,26 @@ function productsForConfig(config: PageConfig) {
   );
 }
 
-export function getMemorialTypePageData(slug: MemorialTypeSlug): MemorialTypePageData {
+export function getMemorialTypePageData(
+  slug: MemorialTypeSlug,
+): MemorialTypePageData {
   const config = memorialTypePages[slug];
   const languageDoc = parseXml(readPublicXml('au_EN/languages24.xml'));
   const products = productsForConfig(config).map((product) => {
     const descriptionTag = PRODUCT_DESCRIPTION_TAGS[product.id];
     const sizeTag = PRODUCT_SIZE_TAGS[product.id];
-    const xmlDescription = descriptionTag ? getText(languageDoc, descriptionTag) : '';
+    const xmlDescription = descriptionTag
+      ? getText(languageDoc, descriptionTag)
+      : '';
     const xmlSize = sizeTag ? getText(languageDoc, sizeTag) : '';
 
     return {
       ...product,
       displayName: publicProductName(product.name),
-      description: shortText(xmlDescription || `${product.name} can be configured in the Designer with shapes, materials, inscriptions, motifs and images.`),
+      description: shortText(
+        xmlDescription ||
+          `${product.name} can be configured in the Designer with shapes, materials, inscriptions, motifs and images.`,
+      ),
       sizeText: shortText(xmlSize, 180),
       shapes: getCatalogShapes(product.id),
     };
@@ -361,11 +380,7 @@ export function getMemorialTypePageData(slug: MemorialTypeSlug): MemorialTypePag
     .filter(Boolean)
     .slice(0, 5);
 
-  return {
-    ...config,
-    products,
-    tutorialNotes,
-  };
+  return { ...config, products, tutorialNotes };
 }
 
 export function isMemorialTypeSlug(slug: string): slug is MemorialTypeSlug {

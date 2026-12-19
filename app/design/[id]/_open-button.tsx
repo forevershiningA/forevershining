@@ -30,7 +30,9 @@ export function OpenInDesignerButton({ projectId, imageSrc, imageAlt }: Props) {
         },
       };
       await applyDesignSnapshot(snapshot);
-      router.push(getDesignerProductStepHref('select-size', snapshot.productId));
+      router.push(
+        getDesignerProductStepHref('select-size', snapshot.productId),
+      );
     } catch {
       alert('Failed to load design. Please try again.');
       setLoading(false);
@@ -43,7 +45,7 @@ export function OpenInDesignerButton({ projectId, imageSrc, imageAlt }: Props) {
         <button
           onClick={handleOpen}
           disabled={loading}
-          className="group relative overflow-hidden rounded-xl bg-black/40 cursor-zoom-in disabled:cursor-wait"
+          className="group relative cursor-zoom-in overflow-hidden rounded-xl bg-black/40 disabled:cursor-wait"
         >
           <img
             src={imageSrc}
@@ -60,10 +62,11 @@ export function OpenInDesignerButton({ projectId, imageSrc, imageAlt }: Props) {
       <button
         onClick={handleOpen}
         disabled={loading}
-        className="w-full rounded-xl py-3 text-sm font-semibold text-black transition disabled:opacity-50 cursor-pointer"
+        className="w-full cursor-pointer rounded-xl py-3 text-sm font-semibold text-black transition disabled:opacity-50"
         style={{ backgroundColor: '#D4A84F' }}
         onMouseEnter={(e) => {
-          if (!loading) (e.currentTarget as HTMLElement).style.backgroundColor = '#C49940';
+          if (!loading)
+            (e.currentTarget as HTMLElement).style.backgroundColor = '#C49940';
         }}
         onMouseLeave={(e) => {
           (e.currentTarget as HTMLElement).style.backgroundColor = '#D4A84F';

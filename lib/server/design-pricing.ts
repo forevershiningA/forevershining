@@ -133,11 +133,6 @@ export async function calculateAuthoritativeQuote(
     totalCents: Math.round(total * 100),
     currency,
     authority: 'confirmed',
-    breakdown: {
-      ...checkPriceQuote.breakdown,
-      subtotal,
-      tax,
-      total,
-    },
+    breakdown: { ...checkPriceQuote.breakdown, subtotal, tax, total },
   };
 }

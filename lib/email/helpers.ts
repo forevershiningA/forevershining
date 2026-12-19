@@ -20,7 +20,8 @@ export function savedQuoteTotals(
     tax < 0 ||
     totalCents == null ||
     Math.round((subtotal + tax) * 100) !== totalCents
-  ) return {};
+  )
+    return {};
   const subtotalCents = Math.round(subtotal * 100);
   // Keep the displayed amounts additive when the estimate has fractional cents.
   return { subtotalCents, taxCents: totalCents - subtotalCents };
@@ -84,12 +85,17 @@ export function detailedQuoteItems(args: {
   const { quote, breakdown, designState, totalCents, currency } = args;
   if (!designState) return breakdownToQuoteItems(breakdown);
 
-  const detailedQuote = buildPdfQuoteFromProject({
-    totalPriceCents: quote?.totalCents ?? totalCents ?? null,
-    currency: quote?.currency ?? currency ?? null,
-    pricingBreakdown: quote?.breakdown ?? breakdown ?? null,
-    designState: designState as unknown as Parameters<typeof buildPdfQuoteFromProject>[0]['designState'],
-  }, quote);
+  const detailedQuote = buildPdfQuoteFromProject(
+    {
+      totalPriceCents: quote?.totalCents ?? totalCents ?? null,
+      currency: quote?.currency ?? currency ?? null,
+      pricingBreakdown: quote?.breakdown ?? breakdown ?? null,
+      designState: designState as unknown as Parameters<
+        typeof buildPdfQuoteFromProject
+      >[0]['designState'],
+    },
+    quote,
+  );
 
   const toCents = (v: number) => Math.round(v * 100);
   const items: QuoteLineItem[] = [];
@@ -114,7 +120,11 @@ export function detailedQuoteItems(args: {
     });
   }
 
-  for (const label of ['Ledger Slab', 'Kerbset Border', 'Stainless Steel Border']) {
+  for (const label of [
+    'Ledger Slab',
+    'Kerbset Border',
+    'Stainless Steel Border',
+  ]) {
     const component = detailedQuote.items.find((item) => item.label === label);
     if (!component || component.amount <= 0) continue;
     const cents = toCents(component.amount);
@@ -127,7 +137,11 @@ export function detailedQuoteItems(args: {
   }
 
   for (const line of detailedQuote.inscriptions) {
-    const meta = [line.font, line.sizeMm ? `${line.sizeMm}mm` : null, line.colorName]
+    const meta = [
+      line.font,
+      line.sizeMm ? `${line.sizeMm}mm` : null,
+      line.colorName,
+    ]
       .filter(Boolean)
       .join(', ');
     items.push({
@@ -139,7 +153,9 @@ export function detailedQuoteItems(args: {
   }
 
   for (const motif of detailedQuote.motifs) {
-    const motifDetail = motif.colorName ? `${motif.detailLabel}: ${motif.colorName}` : null;
+    const motifDetail = motif.colorName
+      ? `${motif.detailLabel}: ${motif.colorName}`
+      : null;
     const meta = [motif.heightMm ? `${motif.heightMm}mm` : null, motifDetail]
       .filter(Boolean)
       .join(', ');
@@ -152,7 +168,10 @@ export function detailedQuoteItems(args: {
   }
 
   for (const addition of detailedQuote.additions) {
-    const meta = [addition.type, addition.variant ? `variant ${addition.variant}` : null]
+    const meta = [
+      addition.type,
+      addition.variant ? `variant ${addition.variant}` : null,
+    ]
       .filter(Boolean)
       .join(', ');
     items.push({
@@ -168,7 +187,9 @@ export function detailedQuoteItems(args: {
     items.push({
       description: 'Images',
       quantity: imagesLine.quantity,
-      unitPriceCents: toCents(imagesLine.amount / Math.max(1, imagesLine.quantity ?? 1)),
+      unitPriceCents: toCents(
+        imagesLine.amount / Math.max(1, imagesLine.quantity ?? 1),
+      ),
       totalCents: toCents(imagesLine.amount),
     });
   }

@@ -8,7 +8,10 @@ import {
 } from '#/lib/saved-design-loader-utils';
 import { logger } from '#/lib/logger';
 import { useHeadstoneStore } from '#/lib/headstone-store';
-import { getDesignPersonalizationHold, getExpectedDesignProductId } from '#/lib/design-personalization';
+import {
+  getDesignPersonalizationHold,
+  getExpectedDesignProductId,
+} from '#/lib/design-personalization';
 const isDevEnvironment = process.env.NODE_ENV !== 'production';
 const DEFAULT_DESIGN_ID = '1725769905504';
 
@@ -22,9 +25,13 @@ export default function DefaultDesignLoader() {
   return null;
 }
 
-export async function loadDesignById(designId: string, options?: { expectedProductId: string }) {
+export async function loadDesignById(
+  designId: string,
+  options?: { expectedProductId: string },
+) {
   const hold = getDesignPersonalizationHold(designId);
-  if (hold) return { success: false, message: hold.message ?? 'Template unavailable' };
+  if (hold)
+    return { success: false, message: hold.message ?? 'Template unavailable' };
   try {
     if (isDevEnvironment) {
       logger.log(`[loadDesignById] Loading canonical design: ${designId}`);
@@ -33,28 +40,45 @@ export async function loadDesignById(designId: string, options?: { expectedProdu
     const canonicalData = await fetchCanonicalDesign(designId);
     if (!canonicalData) {
       if (isDevEnvironment) {
-        console.warn(`[loadDesignById] No canonical design found for ${designId}`);
+        console.warn(
+          `[loadDesignById] No canonical design found for ${designId}`,
+        );
       }
       return { success: false, message: 'Failed to fetch design' };
     }
 
     const actualProductId = String(canonicalData.product?.id);
-    if (actualProductId !== getExpectedDesignProductId(designId) || (options && actualProductId !== options.expectedProductId)) {
-      return { success: false, message: 'This template is being checked. Please choose another design.' };
+    if (
+      actualProductId !== getExpectedDesignProductId(designId) ||
+      (options && actualProductId !== options.expectedProductId)
+    ) {
+      return {
+        success: false,
+        message:
+          'This template is being checked. Please choose another design.',
+      };
     }
     await loadCanonicalDesignIntoEditor(canonicalData, { clearExisting: true });
     useHeadstoneStore.setState({ sourceDesignId: designId });
 
     if (isDevEnvironment) {
-      logger.log(`[loadDesignById] Successfully loaded canonical design ${designId}`);
+      logger.log(
+        `[loadDesignById] Successfully loaded canonical design ${designId}`,
+      );
     }
     return {
       success: true,
       message: 'Design loaded successfully',
-      productId: canonicalData.product?.id != null ? String(canonicalData.product.id) : undefined,
+      productId:
+        canonicalData.product?.id != null
+          ? String(canonicalData.product.id)
+          : undefined,
     };
   } catch (error) {
-    console.error(`[loadDesignById] Error loading canonical design ${designId}:`, error);
+    console.error(
+      `[loadDesignById] Error loading canonical design ${designId}:`,
+      error,
+    );
     return { success: false, message: 'Error loading design' };
   }
 }

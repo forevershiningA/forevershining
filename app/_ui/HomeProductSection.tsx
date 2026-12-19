@@ -50,8 +50,9 @@ export default async function HomeProductSection() {
               Popular Memorial Styles
             </h2>
             <p className="day:text-[#625a51] mt-4 text-base leading-relaxed text-white/70">
-              Select any base style below to personalize dimensions, stone colors,
-              photo laser etchings, and heartfelt inscriptions with immediate pricing.
+              Select any base style below to personalize dimensions, stone
+              colors, photo laser etchings, and heartfelt inscriptions with
+              immediate pricing.
             </p>
           </div>
 
@@ -119,14 +120,19 @@ export default async function HomeProductSection() {
                     <div className="mb-3 flex items-baseline justify-between">
                       {priceSample ? (
                         <div>
-                          <span className="day:text-[#756c62] block text-[11px] uppercase tracking-wider text-white/50">
+                          <span className="day:text-[#756c62] block text-[11px] tracking-wider text-white/50 uppercase">
                             Starting from
                           </span>
                           <span className="day:text-[#1d1a17] text-xl font-semibold text-white">
                             {formatSamplePrice(priceSample)}
                           </span>
                           <span className="day:text-[#756c62] ml-1.5 text-xs text-white/50">
-                            ({formatSampleDimensions(priceSample.width, priceSample.height)})
+                            (
+                            {formatSampleDimensions(
+                              priceSample.width,
+                              priceSample.height,
+                            )}
+                            )
                           </span>
                         </div>
                       ) : (
@@ -169,7 +175,8 @@ export default async function HomeProductSection() {
             <ArrowRightIcon className="size-4" />
           </Link>
           <p className="day:text-[#756c62] mt-3 text-xs text-white/50">
-            Compare granite headstones, bronze plaques, full monuments, and keepsake urns.
+            Compare granite headstones, bronze plaques, full monuments, and
+            keepsake urns.
           </p>
         </div>
       </div>

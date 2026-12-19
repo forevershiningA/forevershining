@@ -156,7 +156,15 @@ type NavFn = (href: string, opts?: { replace?: boolean }) => void;
 export type LinePatch = Partial<
   Pick<
     Line,
-    'text' | 'font' | 'sizeMm' | 'rotationDeg' | 'xPos' | 'yPos' | 'color' | 'textAlign' | 'coordinateSpace'
+    | 'text'
+    | 'font'
+    | 'sizeMm'
+    | 'rotationDeg'
+    | 'xPos'
+    | 'yPos'
+    | 'color'
+    | 'textAlign'
+    | 'coordinateSpace'
   >
 >;
 
@@ -223,12 +231,16 @@ export type HeadstoneState = {
       widthMm: number;
       heightMm: number;
       target: 'headstone' | 'base' | 'ledger';
-      coordinateSpace?: 'offset' | 'mm-center' | 'absolute';      baseWidthMm?: number;
+      coordinateSpace?: 'offset' | 'mm-center' | 'absolute';
+      baseWidthMm?: number;
       baseHeightMm?: number;
       layer?: number;
     }
   >;
-  setEmblemOffset: (id: string, offset: Partial<HeadstoneState['emblemOffsets'][string]>) => void;
+  setEmblemOffset: (
+    id: string,
+    offset: Partial<HeadstoneState['emblemOffsets'][string]>,
+  ) => void;
 
   selectedImages: Array<{
     id: string;
@@ -268,9 +280,20 @@ export type HeadstoneState = {
   }) => void;
   removeImage: (id: string) => void;
   duplicateImage: (id: string) => void;
-  updateImageData: (id: string, imageUrl: string, croppedAspectRatio: number, colorMode?: 'full' | 'bw' | 'sepia') => void;
+  updateImageData: (
+    id: string,
+    imageUrl: string,
+    croppedAspectRatio: number,
+    colorMode?: 'full' | 'bw' | 'sepia',
+  ) => void;
   updateImagePosition: (id: string, xPos: number, yPos: number) => void;
-  updateImageTarget: (id: string, target: 'headstone' | 'base' | 'ledger', xPos: number, yPos: number, coordinateSpace?: 'mm-center') => void;
+  updateImageTarget: (
+    id: string,
+    target: 'headstone' | 'base' | 'ledger',
+    xPos: number,
+    yPos: number,
+    coordinateSpace?: 'mm-center',
+  ) => void;
   updateImageSize: (id: string, widthMm: number, heightMm: number) => void;
   updateImageSizeVariant: (id: string, sizeVariant: number) => void;
   updateImageRotation: (id: string, rotationZ: number) => void;
@@ -286,7 +309,10 @@ export type HeadstoneState = {
   layoutRevision: number;
   markLayoutReplacement: () => void;
   currentProjectTitle: string | null;
-  setProjectMeta: (meta: { projectId?: string | null; title?: string | null }) => void;
+  setProjectMeta: (meta: {
+    projectId?: string | null;
+    title?: string | null;
+  }) => void;
 
   showBase: boolean;
   setShowBase: (showBase: boolean) => void;
@@ -506,7 +532,10 @@ export type HeadstoneState = {
   duplicateAddition: (id: string) => void;
 
   setMotifRef: (id: string, ref: React.RefObject<Group | null>) => void;
-  setMotifOffset: (id: string, offset: Partial<HeadstoneState['motifOffsets'][string]>) => void;
+  setMotifOffset: (
+    id: string,
+    offset: Partial<HeadstoneState['motifOffsets'][string]>,
+  ) => void;
   duplicateMotif: (id: string) => void;
 
   navTo?: NavFn;

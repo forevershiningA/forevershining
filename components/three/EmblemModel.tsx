@@ -51,7 +51,10 @@ export default function EmblemModel({
     [],
   );
   const fallbackIntersection = React.useMemo(() => new THREE.Vector3(), []);
-  const [textureInfo, setTextureInfo] = React.useState<{ texture: THREE.Texture; sourceUrl: string } | null>(null);
+  const [textureInfo, setTextureInfo] = React.useState<{
+    texture: THREE.Texture;
+    sourceUrl: string;
+  } | null>(null);
   const texture = textureInfo?.texture ?? null;
   const planeGeometry = React.useMemo(() => new THREE.PlaneGeometry(1, 1), []);
 
@@ -365,7 +368,11 @@ export default function EmblemModel({
       ref={ref}
       position={[displayX, displayY, groupZ]}
       rotation={[0, 0, rotZ]}
-      userData={{ previewEmblemId: id, previewEmblemUrl: textureInfo?.sourceUrl, previewEmblemSurface: surface }}
+      userData={{
+        previewEmblemId: id,
+        previewEmblemUrl: textureInfo?.sourceUrl,
+        previewEmblemSurface: surface,
+      }}
     >
       {/* Emblem texture plane */}
       <mesh

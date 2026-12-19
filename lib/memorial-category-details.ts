@@ -7,10 +7,7 @@ export type MaterialComparison = {
   features: string[];
 };
 
-export type CategoryFaq = {
-  question: string;
-  answer: string;
-};
+export type CategoryFaq = { question: string; answer: string };
 
 export type CategoryDetails = {
   slug: string;
@@ -22,23 +19,68 @@ export type CategoryDetails = {
   faqs: CategoryFaq[];
 };
 
-export const PRODUCT_BADGES: Record<string, { label: string; highlight: string }> = {
-  '1': { label: 'Architectural Steel', highlight: 'Cut-through glass backed inscription' },
-  '4': { label: 'Most Popular', highlight: 'High-resolution photo laser etching' },
-  '5': { label: 'Heritage Cast Bronze', highlight: 'Hand-poured bronze with raised gold lettering' },
-  '8': { label: 'Pet Favorite', highlight: 'Compact black granite with pet portrait' },
-  '9': { label: 'Garden Marker', highlight: 'Granite plaque for garden or home' },
+export const PRODUCT_BADGES: Record<
+  string,
+  { label: string; highlight: string }
+> = {
+  '1': {
+    label: 'Architectural Steel',
+    highlight: 'Cut-through glass backed inscription',
+  },
+  '4': {
+    label: 'Most Popular',
+    highlight: 'High-resolution photo laser etching',
+  },
+  '5': {
+    label: 'Heritage Cast Bronze',
+    highlight: 'Hand-poured bronze with raised gold lettering',
+  },
+  '8': {
+    label: 'Pet Favorite',
+    highlight: 'Compact black granite with pet portrait',
+  },
+  '9': {
+    label: 'Garden Marker',
+    highlight: 'Granite plaque for garden or home',
+  },
   '22': { label: 'Mini Headstone', highlight: 'Compact black granite marker' },
-  '23': { label: '316 Marine Steel', highlight: 'Mirror reflective chamfers & finish' },
+  '23': {
+    label: '316 Marine Steel',
+    highlight: 'Mirror reflective chamfers & finish',
+  },
   '30': { label: 'Laser Granite', highlight: 'Micro-dot portrait engraving' },
-  '32': { label: 'Full Colour', highlight: 'Vivid photographic porcelain & chrome' },
-  '34': { label: 'Traditional Chiseled', highlight: 'Natural Blue Pearl granite engraving' },
-  '52': { label: 'YAG Laser Annealed', highlight: 'Brushed stainless steel plate' },
-  '100': { label: 'Complete Monument', highlight: 'Full ledger, headstone & kerbing' },
-  '101': { label: 'Classic Monument', highlight: 'Traditional stone craftsmanship' },
-  '124': { label: 'Classic Engraved', highlight: 'V-cut lettering on natural stone' },
-  '135': { label: 'Natural Stone', highlight: 'Laser etched heart-shaped river stone' },
-  '2350': { label: 'Artisan Keepsake', highlight: 'Stainless steel with vitreous enamel' },
+  '32': {
+    label: 'Full Colour',
+    highlight: 'Vivid photographic porcelain & chrome',
+  },
+  '34': {
+    label: 'Traditional Chiseled',
+    highlight: 'Natural Blue Pearl granite engraving',
+  },
+  '52': {
+    label: 'YAG Laser Annealed',
+    highlight: 'Brushed stainless steel plate',
+  },
+  '100': {
+    label: 'Complete Monument',
+    highlight: 'Full ledger, headstone & kerbing',
+  },
+  '101': {
+    label: 'Classic Monument',
+    highlight: 'Traditional stone craftsmanship',
+  },
+  '124': {
+    label: 'Classic Engraved',
+    highlight: 'V-cut lettering on natural stone',
+  },
+  '135': {
+    label: 'Natural Stone',
+    highlight: 'Laser etched heart-shaped river stone',
+  },
+  '2350': {
+    label: 'Artisan Keepsake',
+    highlight: 'Stainless steel with vitreous enamel',
+  },
 };
 
 export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
@@ -55,18 +97,30 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         badge: 'Photographic Precision',
         description:
           'Utilises state-of-the-art diamond laser technology to etch portraits, detailed landscapes, and fine typography directly into dense black granite.',
-        bestFor: 'Photorealistic family portraits, scenic backdrops, extensive inscriptions.',
-        durability: 'Lifetime weather resistance; etching will not fade, peel, or wash away.',
-        features: ['Crystal-sharp micro-dots', 'Maintenance-free surface', 'Zero painted inks needed'],
+        bestFor:
+          'Photorealistic family portraits, scenic backdrops, extensive inscriptions.',
+        durability:
+          'Lifetime weather resistance; etching will not fade, peel, or wash away.',
+        features: [
+          'Crystal-sharp micro-dots',
+          'Maintenance-free surface',
+          'Zero painted inks needed',
+        ],
       },
       {
         title: 'Traditional Engraved Stone',
         badge: 'Classic Heritage',
         description:
           'Timeless stonemasonry with V-cut carved lettering and motifs, finished with architectural gold leaf or durable enamel infill.',
-        bestFor: 'Heritage cemetery requirements, classic dignified lettering, textured stone.',
-        durability: '100+ years of proven outdoor durability across all climates.',
-        features: ['Deep tactile V-groove relief', 'Choice of Blue Pearl, Marble & Granite', 'Accepted in all historic cemeteries'],
+        bestFor:
+          'Heritage cemetery requirements, classic dignified lettering, textured stone.',
+        durability:
+          '100+ years of proven outdoor durability across all climates.',
+        features: [
+          'Deep tactile V-groove relief',
+          'Choice of Blue Pearl, Marble & Granite',
+          'Accepted in all historic cemeteries',
+        ],
       },
       {
         title: 'Light-Transmitting Steel',
@@ -75,17 +129,23 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
           'Combines 316 marine-grade stainless steel with coloured art glass backing, creating a radiant memorial that glows in changing sunlight.',
         bestFor: 'Families seeking a contemporary, luminous work of art.',
         durability: 'Impervious to salt spray, frost, and coastal conditions.',
-        features: ['Stunning daylight illumination', 'Cut-through typography', 'Polished chrome mirror bevels'],
+        features: [
+          'Stunning daylight illumination',
+          'Cut-through typography',
+          'Polished chrome mirror bevels',
+        ],
       },
     ],
     faqs: [
       {
-        question: 'Will my cemetery approve a headstone designed on Forever Shining?',
+        question:
+          'Will my cemetery approve a headstone designed on Forever Shining?',
         answer:
           'Yes. Every cemetery has specific bylaws regarding maximum height, base depth, and material finish. Before production begins, our memorial consultants review your design against your cemetery’s exact regulations and can submit technical architectural drawings directly to the cemetery authority on your behalf.',
       },
       {
-        question: 'How durable is laser etching compared to traditional engraving?',
+        question:
+          'How durable is laser etching compared to traditional engraving?',
         answer:
           'Laser etching is permanent. The high-energy laser beam micro-fractures the quartz crystals in black granite, permanently exposing the lighter natural crystalline structure beneath the polished surface. Because no paints or dyes are required, the portrait and lettering will never fade, peel, or degrade in sun or rain.',
       },
@@ -120,8 +180,13 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         description:
           'Poured molten bronze alloy with hand-finished patina, raised polished letters, and classic bas-relief borders.',
         bestFor: 'Cemetery walls, garden niche walls, lawn cemetery markers.',
-        durability: 'Virtually indestructible alloy, tested across centuries of outdoor exposure.',
-        features: ['Raised gold-bronze relief', 'Traditional decorative borders', 'Concealed mounting lugs'],
+        durability:
+          'Virtually indestructible alloy, tested across centuries of outdoor exposure.',
+        features: [
+          'Raised gold-bronze relief',
+          'Traditional decorative borders',
+          'Concealed mounting lugs',
+        ],
       },
       {
         title: 'Laser-Etched Granite',
@@ -129,17 +194,27 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         description:
           'Flat polished black granite slab featuring high-resolution photographic portraits and fine text.',
         bestFor: 'Portraits, extensive family poetry, cemetery wall recesses.',
-        durability: 'Non-porous stone unaffected by ultraviolet radiation or rain.',
-        features: ['Ultra-crisp lettering', 'Edge chamfer polish', 'Drilled screw holes or adhesive mount'],
+        durability:
+          'Non-porous stone unaffected by ultraviolet radiation or rain.',
+        features: [
+          'Ultra-crisp lettering',
+          'Edge chamfer polish',
+          'Drilled screw holes or adhesive mount',
+        ],
       },
       {
         title: 'Full Colour Ceramic & Stainless',
         badge: 'Vivid Photography',
         description:
           'High-temperature kiln-fired vitreous ceramic print housed within a beveled stainless steel protective frame.',
-        bestFor: 'Colour portraits, vibrant landscapes, modern remembrance walls.',
+        bestFor:
+          'Colour portraits, vibrant landscapes, modern remembrance walls.',
         durability: 'UV-stable pigments fired into glass enamel.',
-        features: ['True-to-life color', 'Mirror beveled frame', 'Weather-sealed assembly'],
+        features: [
+          'True-to-life color',
+          'Mirror beveled frame',
+          'Weather-sealed assembly',
+        ],
       },
     ],
     faqs: [
@@ -178,9 +253,15 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         badge: 'Artistic Masterpiece',
         description:
           'Complete solid granite ledger slab and upright tablet featuring extensive botanical artwork, portraits, and family tributes.',
-        bestFor: 'Families wanting a prominent, maintenance-free full plot memorial.',
-        durability: 'Full solid stone structure engineered for decades of structural stability.',
-        features: ['Polished slab ledger', 'Headstone with custom vase pillars', 'Solid kerbing with chamfers'],
+        bestFor:
+          'Families wanting a prominent, maintenance-free full plot memorial.',
+        durability:
+          'Full solid stone structure engineered for decades of structural stability.',
+        features: [
+          'Polished slab ledger',
+          'Headstone with custom vase pillars',
+          'Solid kerbing with chamfers',
+        ],
       },
       {
         title: 'Traditional Engraved Monument',
@@ -189,7 +270,11 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
           'Classic multi-tier natural stone monument featuring traditional V-carved lettering and architectural mouldings.',
         bestFor: 'Historic cemetery plots, traditional religious memorials.',
         durability: 'Massive granite sections built to heritage standards.',
-        features: ['Deep chiseled lettering', 'Choice of polished or rock-pitch kerbs', 'Matching vase inserts'],
+        features: [
+          'Deep chiseled lettering',
+          'Choice of polished or rock-pitch kerbs',
+          'Matching vase inserts',
+        ],
       },
     ],
     faqs: [
@@ -223,9 +308,15 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         badge: 'Heirloom Quality',
         description:
           'Precision-formed 316 stainless steel vessel with a high-gloss vitreous enamel artwork inlay and secure threaded base plate.',
-        bestFor: 'Indoor home display, columbarium niches, or outdoor memorial placement.',
-        durability: 'Non-tarnishing, rustproof steel with permanent glass enamel finish.',
-        features: ['Vivid personalized photo', 'Polished chrome pedestal', 'Hermetically sealable chamber'],
+        bestFor:
+          'Indoor home display, columbarium niches, or outdoor memorial placement.',
+        durability:
+          'Non-tarnishing, rustproof steel with permanent glass enamel finish.',
+        features: [
+          'Vivid personalized photo',
+          'Polished chrome pedestal',
+          'Hermetically sealable chamber',
+        ],
       },
     ],
     faqs: [
@@ -260,15 +351,21 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         description:
           'Upright black granite headstone on a matching base with photo-etched portrait of your dog, cat, or companion animal.',
         bestFor: 'Pet cemetery plots or a prominent garden memorial corner.',
-        durability: 'Solid outdoor granite that withstands lawn care and weather.',
-        features: ['Whiskers & fur detail', 'Choice of shape', 'Included solid stone base'],
+        durability:
+          'Solid outdoor granite that withstands lawn care and weather.',
+        features: [
+          'Whiskers & fur detail',
+          'Choice of shape',
+          'Included solid stone base',
+        ],
       },
       {
         title: 'Pet Memorial Rocks',
         badge: 'Natural Harmony',
         description:
           'Heart-shaped and organic natural river stone memorials that blend seamlessly into garden beds and flower borders.',
-        bestFor: 'Backyard gardens, favorite resting trees, indoor keepsake display.',
+        bestFor:
+          'Backyard gardens, favorite resting trees, indoor keepsake display.',
         durability: 'Natural river stone permanently laser etched.',
         features: ['Warm organic shape', 'Deep laser engraving', 'Low profile'],
       },
@@ -277,9 +374,14 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         badge: 'Versatile Marker',
         description:
           'Compact black granite plaque for stepping stones, patio walls, or potted plant memorials.',
-        bestFor: 'Subtle remembrance in apartments, gardens, or memorial trees.',
+        bestFor:
+          'Subtle remembrance in apartments, gardens, or memorial trees.',
         durability: 'Scratch-proof, UV-proof polished granite.',
-        features: ['Beveled edges', 'Custom paw prints & motifs', 'Compact footprint'],
+        features: [
+          'Beveled edges',
+          'Custom paw prints & motifs',
+          'Compact footprint',
+        ],
       },
     ],
     faqs: [
@@ -289,12 +391,14 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
           'A clear, well-lit smartphone photo works great! Our graphic artists enhance contrast, isolate your pet from the background, and sharpen fur details before laser etching.',
       },
       {
-        question: 'Can these pet memorials stay outside in winter frost and rain?',
+        question:
+          'Can these pet memorials stay outside in winter frost and rain?',
         answer:
           'Yes, 100%. We use the same commercial-grade black granite and laser etching technology used on traditional human cemetery monuments.',
       },
       {
-        question: 'Can I add paw prints, breed silhouettes, or personal quotes?',
+        question:
+          'Can I add paw prints, breed silhouettes, or personal quotes?',
         answer:
           'Yes. Our library includes hundreds of dog breeds, cat silhouettes, equine artwork, and memorial verses at no extra cost.',
       },

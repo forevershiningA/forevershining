@@ -13,7 +13,9 @@ console.log(`Reading: ${mlPath}`);
 
 if (!fs.existsSync(mlPath)) {
   console.error('❌ ml.json not found!');
-  console.log('Run the PHP script to generate it first: public/ml/headstonesdesigner/generate_file.php');
+  console.log(
+    'Run the PHP script to generate it first: public/ml/headstonesdesigner/generate_file.php',
+  );
   process.exit(1);
 }
 
@@ -30,7 +32,7 @@ const stats = {
   types: new Set(),
 };
 
-mlData.forEach(design => {
+mlData.forEach((design) => {
   if (design.design_shape) stats.shapes.add(design.design_shape);
   if (design.ml_motif) stats.motifs.add(design.ml_motif);
   if (design.product_name) stats.products.add(design.product_name);
@@ -74,32 +76,33 @@ function extractNameAndInscription(tags, designName) {
       inscription: 'In loving memory',
     };
   }
-  
+
   // Try to extract meaningful text
   const lines = tags
     .split(/\s{2,}|\n/)
-    .map(l => l.trim())
-    .filter(l => l.length > 0);
-  
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0);
+
   const primaryName = lines[0]?.substring(0, 60) || designName || 'Memorial';
-  const inscription = lines.slice(1, 3).join(' ').substring(0, 120) || 'In loving memory';
-  
+  const inscription =
+    lines.slice(1, 3).join(' ').substring(0, 120) || 'In loving memory';
+
   return { primaryName, inscription };
 }
 
 const templates = mlData.map((design, index) => {
   const { primaryName, inscription } = extractNameAndInscription(
     design.ml_tags,
-    design.design_name
+    design.design_name,
   );
-  
+
   const shape = design.design_shape || 'Standard';
   const motif = design.ml_motif || 'Classic';
   const width = Math.round(parseFloat(design.design_width) || 600);
   const height = Math.round(parseFloat(design.design_height) || 600);
-  
+
   const slug = `${slugify(shape)}-${slugify(motif)}-${design.design_stampid}`;
-  
+
   return {
     id: `ml-${design.design_stampid}`,
     stampId: design.design_stampid,
@@ -158,7 +161,9 @@ const groupedBySize = templates.reduce((acc, t) => {
 console.log('\n=== GROUPED DATA ===');
 console.log(`Shapes: ${Object.keys(groupedByShape).length} groups`);
 console.log(`Motifs: ${Object.keys(groupedByMotif).length} groups`);
-console.log(`Sizes: ${Object.keys(groupedBySize).length} unique size combinations`);
+console.log(
+  `Sizes: ${Object.keys(groupedBySize).length} unique size combinations`,
+);
 
 // Top combinations
 console.log('\n=== TOP COMBINATIONS ===');
@@ -289,7 +294,9 @@ fs.writeFileSync(summaryPath, JSON.stringify(summary, null, 2));
 console.log(`✅ Summary saved to: ${summaryPath}`);
 
 console.log('\n=== DONE ===');
-console.log(`\n🎉 You now have ${templates.length} SEO templates ready to deploy!`);
+console.log(
+  `\n🎉 You now have ${templates.length} SEO templates ready to deploy!`,
+);
 console.log('\nNext steps:');
 console.log('1. Review lib/seo-templates-ml.ts');
 console.log('2. Create route: app/designs/[shape]/[motif]/[slug]/page.tsx');

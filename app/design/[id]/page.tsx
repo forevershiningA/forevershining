@@ -15,11 +15,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await params;
   return {
     title: 'Memorial Design | Forever Shining',
-    description: 'A personalised memorial design created with Forever Shining Design Online.',
-    robots: {
-      index: false,
-      follow: false,
-    },
+    description:
+      'A personalised memorial design created with Forever Shining Design Online.',
+    robots: { index: false, follow: false },
   };
 }
 
@@ -29,9 +27,12 @@ export default async function DesignSharePage({ params }: Props) {
   const session = await getServerSession();
   if (!session) notFound();
 
-  const project = await db?.query.projects.findFirst({ where: eq(projects.id, id) });
+  const project = await db?.query.projects.findFirst({
+    where: eq(projects.id, id),
+  });
   if (!project) notFound();
-  if (project.accountId !== session.accountId && session.role !== 'admin') notFound();
+  if (project.accountId !== session.accountId && session.role !== 'admin')
+    notFound();
 
   const fullImage = project.screenshotPath || project.thumbnailPath || null;
   const priceQuote = buildPdfQuoteFromProject(
@@ -58,11 +59,15 @@ export default async function DesignSharePage({ params }: Props) {
         <div className="mb-4 flex items-center justify-between">
           <Link href="/">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/ico/forever-transparent-logo.png" alt="Forever Shining" className="h-20 w-auto" />
+            <img
+              src="/ico/forever-transparent-logo.png"
+              alt="Forever Shining"
+              className="h-20 w-auto"
+            />
           </Link>
           <Link
             href="/select-product"
-            className="rounded-lg px-4 py-2 text-sm font-medium text-black transition cursor-pointer"
+            className="cursor-pointer rounded-lg px-4 py-2 text-sm font-medium text-black transition"
             style={{ backgroundColor: '#D4A84F' }}
           >
             Create Your Own
@@ -73,10 +78,18 @@ export default async function DesignSharePage({ params }: Props) {
           {/* Compact header: title left, price right */}
           <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/5 pb-5">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.4em] text-white/40">Memorial Design</p>
-              <h1 className="mt-0.5 text-xl font-semibold tracking-tight leading-tight">{project.title}</h1>
+              <p className="text-[10px] tracking-[0.4em] text-white/40 uppercase">
+                Memorial Design
+              </p>
+              <h1 className="mt-0.5 text-xl leading-tight font-semibold tracking-tight">
+                {project.title}
+              </h1>
             </div>
-            {priceLabel && <p className="shrink-0 text-lg font-bold text-[#D4A84F]">{priceLabel}</p>}
+            {priceLabel && (
+              <p className="shrink-0 text-lg font-bold text-[#D4A84F]">
+                {priceLabel}
+              </p>
+            )}
           </div>
 
           {/* Image + Open in Designer centred at 50% width */}
@@ -92,7 +105,7 @@ export default async function DesignSharePage({ params }: Props) {
 
           {/* Price Quote */}
           <div className="mt-8">
-            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-white/40">
+            <p className="mb-2 text-xs font-medium tracking-widest text-white/40 uppercase">
               Price Quote
             </p>
             <PriceQuoteDisplay quote={priceQuote} />

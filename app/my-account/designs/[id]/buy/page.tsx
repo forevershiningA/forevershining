@@ -317,9 +317,18 @@ export default function BuyDesignPage() {
               const response = await fetch(`/api/projects/${id}`);
               if (!response.ok) throw new Error('Failed to load design');
               const { project: savedProject } = await response.json();
-              const snapshot = { ...savedProject.designState, metadata: { ...savedProject.designState?.metadata, currentProjectId: savedProject.id, currentProjectTitle: savedProject.title } };
+              const snapshot = {
+                ...savedProject.designState,
+                metadata: {
+                  ...savedProject.designState?.metadata,
+                  currentProjectId: savedProject.id,
+                  currentProjectTitle: savedProject.title,
+                },
+              };
               await applyDesignSnapshot(snapshot);
-              router.push(getDesignerProductStepHref('select-size', snapshot.productId));
+              router.push(
+                getDesignerProductStepHref('select-size', snapshot.productId),
+              );
             } catch {
               setError('Could not return to your design. Please try again.');
               setReturningToDesign(false);

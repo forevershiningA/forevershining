@@ -45,23 +45,37 @@ export default function EditImagePanel() {
   }
 
   return (
-    <SceneOverlayController section="image" title="Edit Image" onClose={handleClose}>
+    <SceneOverlayController
+      section="image"
+      title="Edit Image"
+      onClose={handleClose}
+    >
       <div className="flex flex-col gap-4 text-white">
         {/* Header */}
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-medium">Edit Image</h2>
           <button
             onClick={handleClose}
-            className="text-white/60 hover:text-white transition-colors"
+            className="text-white/60 transition-colors hover:text-white"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         </div>
 
         {/* Image Info */}
-        <div className="bg-white/5 rounded p-3 text-sm">
+        <div className="rounded bg-white/5 p-3 text-sm">
           <div className="text-white/60">Type:</div>
           <div>{activeImage.typeName}</div>
         </div>
@@ -69,17 +83,22 @@ export default function EditImagePanel() {
         {/* Position Controls */}
         <div className="space-y-3">
           <div className="text-sm font-medium text-white/80">Position</div>
-          
+
           {/* X Position */}
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <label className="text-xs text-white/60">Horizontal (X)</label>
-              <span className="text-xs text-white/80">{activeImage.xPos < 0 ? '-' : ''}{formatLengthFromMm(Math.abs(activeImage.xPos), unitSystem)}</span>
+              <span className="text-xs text-white/80">
+                {activeImage.xPos < 0 ? '-' : ''}
+                {formatLengthFromMm(Math.abs(activeImage.xPos), unitSystem)}
+              </span>
             </div>
             <TailwindSlider
               label="X"
               value={activeImage.xPos}
-              onChange={(val) => updateImagePosition(activeId, val, activeImage.yPos)}
+              onChange={(val) =>
+                updateImagePosition(activeId, val, activeImage.yPos)
+              }
               min={-200}
               max={200}
               step={1}
@@ -89,14 +108,19 @@ export default function EditImagePanel() {
 
           {/* Y Position */}
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <label className="text-xs text-white/60">Vertical (Y)</label>
-              <span className="text-xs text-white/80">{activeImage.yPos < 0 ? '-' : ''}{formatLengthFromMm(Math.abs(activeImage.yPos), unitSystem)}</span>
+              <span className="text-xs text-white/80">
+                {activeImage.yPos < 0 ? '-' : ''}
+                {formatLengthFromMm(Math.abs(activeImage.yPos), unitSystem)}
+              </span>
             </div>
             <TailwindSlider
               label="Y"
               value={activeImage.yPos}
-              onChange={(val) => updateImagePosition(activeId, activeImage.xPos, val)}
+              onChange={(val) =>
+                updateImagePosition(activeId, activeImage.xPos, val)
+              }
               min={-200}
               max={200}
               step={1}
@@ -108,12 +132,14 @@ export default function EditImagePanel() {
         {/* Size Controls */}
         <div className="space-y-3">
           <div className="text-sm font-medium text-white/80">Size</div>
-          
+
           {/* Width */}
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <label className="text-xs text-white/60">Width</label>
-              <span className="text-xs text-white/80">{formatLengthFromMm(activeImage.widthMm, unitSystem)}</span>
+              <span className="text-xs text-white/80">
+                {formatLengthFromMm(activeImage.widthMm, unitSystem)}
+              </span>
             </div>
             <TailwindSlider
               label="W"
@@ -131,9 +157,11 @@ export default function EditImagePanel() {
 
           {/* Height */}
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <label className="text-xs text-white/60">Height</label>
-              <span className="text-xs text-white/80">{formatLengthFromMm(activeImage.heightMm, unitSystem)}</span>
+              <span className="text-xs text-white/80">
+                {formatLengthFromMm(activeImage.heightMm, unitSystem)}
+              </span>
             </div>
             <TailwindSlider
               label="H"
@@ -154,9 +182,11 @@ export default function EditImagePanel() {
         <div className="space-y-3">
           <div className="text-sm font-medium text-white/80">Rotation</div>
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <label className="text-xs text-white/60">Angle</label>
-              <span className="text-xs text-white/80">{activeImage.rotationZ.toFixed(0)}°</span>
+              <span className="text-xs text-white/80">
+                {activeImage.rotationZ.toFixed(0)}°
+              </span>
             </div>
             <TailwindSlider
               label="Rot"
@@ -170,16 +200,16 @@ export default function EditImagePanel() {
         </div>
 
         {/* Actions */}
-        <div className="flex gap-2 pt-4 border-t border-white/10">
+        <div className="flex gap-2 border-t border-white/10 pt-4">
           <button
             onClick={handleDuplicate}
-            className="flex-1 px-4 py-2 bg-white/10 hover:bg-white/20 rounded transition-colors text-sm"
+            className="flex-1 rounded bg-white/10 px-4 py-2 text-sm transition-colors hover:bg-white/20"
           >
             Duplicate
           </button>
           <button
             onClick={handleDelete}
-            className="flex-1 px-4 py-2 bg-red-500/20 hover:bg-red-500/30 text-red-400 rounded transition-colors text-sm"
+            className="flex-1 rounded bg-red-500/20 px-4 py-2 text-sm text-red-400 transition-colors hover:bg-red-500/30"
           >
             Delete
           </button>

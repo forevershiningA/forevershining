@@ -2,10 +2,17 @@
 
 import { formatAudPrice } from '#/lib/currency';
 import type { ProductPriceSample } from '#/lib/types/pricing';
-import { formatDimensionPair, resolveUnitSystemFromCurrency } from '#/lib/unit-system';
+import {
+  formatDimensionPair,
+  resolveUnitSystemFromCurrency,
+} from '#/lib/unit-system';
 import { useCurrency } from '#/lib/use-currency';
 
-export default function HomeMemorialPrice({ sample }: { sample: ProductPriceSample }) {
+export default function HomeMemorialPrice({
+  sample,
+}: {
+  sample: ProductPriceSample;
+}) {
   const { currency, rates } = useCurrency();
   const unitSystem = resolveUnitSystemFromCurrency(currency);
 

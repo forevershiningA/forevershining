@@ -317,11 +317,11 @@ function renderDesignerSidebar(
             ? 'h-[44dvh] max-h-[44dvh] md:h-[44dvh] md:max-h-[44dvh]'
             : isInscriptionSheet
               ? 'h-[60dvh] max-h-[60dvh] md:h-[44dvh] md:max-h-[44dvh]'
-            : (mobileSheetTitle === 'Select Material' ||
-              mobileSheetTitle === 'Select Background') &&
-            !isImageCropActive
-              ? 'h-[48dvh] max-h-[48dvh] md:h-[44dvh] md:max-h-[44dvh]'
-              : 'h-[75dvh] max-h-[75dvh] md:h-[44dvh] md:max-h-[44dvh]'
+              : (mobileSheetTitle === 'Select Material' ||
+                    mobileSheetTitle === 'Select Background') &&
+                  !isImageCropActive
+                ? 'h-[48dvh] max-h-[48dvh] md:h-[44dvh] md:max-h-[44dvh]'
+                : 'h-[75dvh] max-h-[75dvh] md:h-[44dvh] md:max-h-[44dvh]'
           : 'h-[100dvh]';
   return (
     <>

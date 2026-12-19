@@ -1,25 +1,45 @@
 /* Adapt the existing detailed content to the collection's night palette. */
-[data-theme="dark"] .design-detail-content :is(.bg-white, .bg-slate-50, .bg-stone-50, .bg-amber-50\/50) {
+[data-theme='dark']
+  .design-detail-content
+  :is(.bg-white, .bg-slate-50, .bg-stone-50, .bg-amber-50\/50) {
   background-color: #141311;
 }
-[data-theme="dark"] .design-detail-content :is(.bg-slate-100, .bg-stone-100) {
+[data-theme='dark'] .design-detail-content :is(.bg-slate-100, .bg-stone-100) {
   background-color: #24211d;
 }
-[data-theme="dark"] .design-detail-content :is(.border-slate-100, .border-slate-200, .border-slate-300, .border-stone-200, .border-amber-200\/50) {
+[data-theme='dark']
+  .design-detail-content
+  :is(
+    .border-slate-100,
+    .border-slate-200,
+    .border-slate-300,
+    .border-stone-200,
+    .border-amber-200\/50
+  ) {
   border-color: rgb(255 255 255 / 10%);
 }
-[data-theme="dark"] .design-detail-content :is(.text-slate-900, .text-slate-800, .text-stone-900, .text-stone-950) {
+[data-theme='dark']
+  .design-detail-content
+  :is(.text-slate-900, .text-slate-800, .text-stone-900, .text-stone-950) {
   color: #f4eee4;
 }
-[data-theme="dark"] .design-detail-content :is(.text-slate-700, .text-slate-600, .text-stone-700, .text-stone-600) {
+[data-theme='dark']
+  .design-detail-content
+  :is(.text-slate-700, .text-slate-600, .text-stone-700, .text-stone-600) {
   color: #c3bbb0;
 }
-[data-theme="dark"] .design-detail-content :is(.text-slate-500, .text-slate-400, .text-stone-500) {
+[data-theme='dark']
+  .design-detail-content
+  :is(.text-slate-500, .text-slate-400, .text-stone-500) {
   color: #a89d8d;
 }
-[data-theme="dark"] .design-detail-content :is(.hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover) {
+[data-theme='dark']
+  .design-detail-content
+  :is(.hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover) {
   background-color: #24211d;
 }
-[data-theme="dark"] .design-detail-content :is(.hover\:text-slate-900:hover, .hover\:text-slate-600:hover) {
+[data-theme='dark']
+  .design-detail-content
+  :is(.hover\:text-slate-900:hover, .hover\:text-slate-600:hover) {
   color: #f0d89f;
 }

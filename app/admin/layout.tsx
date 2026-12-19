@@ -25,13 +25,13 @@ export default async function AdminLayout({
 
   return (
     <AdminThemeProvider>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+      <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
         <div className="flex min-h-screen">
-          <aside className="w-56 shrink-0 border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+          <aside className="w-56 shrink-0 border-r border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
             <AdminNav />
           </aside>
           <div className="flex flex-1 flex-col overflow-hidden">
-            <header className="flex items-center justify-end border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-3">
+            <header className="flex items-center justify-end border-b border-gray-200 bg-white px-6 py-3 dark:border-gray-700 dark:bg-gray-800">
               <ThemeToggle />
             </header>
             <main className="flex-1 overflow-y-auto">{children}</main>

@@ -2,24 +2,22 @@
 
 import React, { useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree, useLoader } from '@react-three/fiber';
-import { 
-  OrbitControls, 
+import {
+  OrbitControls,
   Environment,
   PerspectiveCamera,
   ContactShadows,
   useTexture,
-  Text
+  Text,
 } from '@react-three/drei';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 
-type SvgPath = {
-  toShapes: (isCCW: boolean) => THREE.Shape[];
-};
+type SvgPath = { toShapes: (isCCW: boolean) => THREE.Shape[] };
 
 // --- Constants ---
-const STONE_WIDTH = 2.55; 
-const STONE_HEIGHT = 2.55; 
+const STONE_WIDTH = 2.55;
+const STONE_HEIGHT = 2.55;
 const STONE_THICKNESS = 0.44;
 const BASE_HEIGHT = 0.46;
 const BASE_EXTRA_WIDTH = 0.58;
@@ -33,7 +31,11 @@ const FRONT_LAYOUT_Y_OFFSET = 0.12;
 
 const easeOutSine = (value: number) => Math.sin((value * Math.PI) / 2);
 
-function buildBoxGeometryWithScaledUvs(width: number, height: number, depth: number) {
+function buildBoxGeometryWithScaledUvs(
+  width: number,
+  height: number,
+  depth: number,
+) {
   const geometry = new THREE.BoxGeometry(width, height, depth);
   const position = geometry.getAttribute('position');
   const normal = geometry.getAttribute('normal');
@@ -50,13 +52,22 @@ function buildBoxGeometryWithScaledUvs(width: number, height: number, depth: num
 
     if (ny >= nx && ny >= nz) {
       const repeatX = visibleFaceRepeatY * (width / depth);
-      uvs.push(((x + width / 2) / width) * repeatX, ((z + depth / 2) / depth) * visibleFaceRepeatY);
+      uvs.push(
+        ((x + width / 2) / width) * repeatX,
+        ((z + depth / 2) / depth) * visibleFaceRepeatY,
+      );
     } else if (nx >= nz) {
       const repeatX = visibleFaceRepeatY * (depth / height);
-      uvs.push(((z + depth / 2) / depth) * repeatX, ((y + height / 2) / height) * visibleFaceRepeatY);
+      uvs.push(
+        ((z + depth / 2) / depth) * repeatX,
+        ((y + height / 2) / height) * visibleFaceRepeatY,
+      );
     } else {
       const repeatX = visibleFaceRepeatY * (width / height);
-      uvs.push(((x + width / 2) / width) * repeatX, ((y + height / 2) / height) * visibleFaceRepeatY);
+      uvs.push(
+        ((x + width / 2) / width) * repeatX,
+        ((y + height / 2) / height) * visibleFaceRepeatY,
+      );
     }
   }
 
@@ -64,7 +75,13 @@ function buildBoxGeometryWithScaledUvs(width: number, height: number, depth: num
   return geometry;
 }
 
-function fitCanvasText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxSize: number, minSize: number) {
+function fitCanvasText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  maxSize: number,
+  minSize: number,
+) {
   let size = maxSize;
   while (size > minSize) {
     ctx.font = `bold ${size}px serif`;
@@ -79,7 +96,7 @@ function fitCanvasText(ctx: CanvasRenderingContext2D, text: string, maxWidth: nu
 // 1. Optimized Granite Material
 const GraniteMaterial = () => {
   const texture = useTexture('/textures/forever/l/Blue-Pearl.webp');
-  
+
   useMemo(() => {
     if (texture) {
       texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
@@ -89,7 +106,7 @@ const GraniteMaterial = () => {
       texture.needsUpdate = true;
     }
   }, [texture]);
-  
+
   return (
     <meshPhysicalMaterial
       color="#e6e6e6"
@@ -113,7 +130,13 @@ interface GoldTextProps {
   fontWeight?: number | string;
 }
 
-const GoldText: React.FC<GoldTextProps> = ({ text, position, fontSize, font, fontWeight = 'normal' }) => {
+const GoldText: React.FC<GoldTextProps> = ({
+  text,
+  position,
+  fontSize,
+  font,
+  fontWeight = 'normal',
+}) => {
   return (
     <Text
       position={position}
@@ -163,7 +186,8 @@ function InscriptionMesh({
 
     const scale = 2;
     const canvas = document.createElement('canvas');
-    canvas.width = Math.max(512, Math.round(width * 512 * textureOverscan)) * scale;
+    canvas.width =
+      Math.max(512, Math.round(width * 512 * textureOverscan)) * scale;
     canvas.height = Math.max(128, Math.round(height * 512)) * scale;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
@@ -175,7 +199,13 @@ function InscriptionMesh({
 
     const fontSize = Math.floor(canvas.height * 0.65);
     const horizontalPadding = Math.round(canvas.width * 0.12);
-    fitCanvasText(ctx, text, canvas.width - horizontalPadding * 2, fontSize, Math.floor(canvas.height * 0.36));
+    fitCanvasText(
+      ctx,
+      text,
+      canvas.width - horizontalPadding * 2,
+      fontSize,
+      Math.floor(canvas.height * 0.36),
+    );
 
     ctx.shadowColor = 'rgba(0,0,0,0.95)';
     ctx.shadowBlur = 6;
@@ -252,7 +282,11 @@ function GroundingShadow() {
   React.useEffect(() => () => texture?.dispose(), [texture]);
 
   return (
-    <mesh position={[0, -1.07, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
+    <mesh
+      position={[0, -1.07, 0]}
+      rotation={[-Math.PI / 2, 0, 0]}
+      renderOrder={1}
+    >
       <planeGeometry args={[3.5, 1.15]} />
       <meshBasicMaterial
         map={texture ?? undefined}
@@ -367,7 +401,11 @@ const HeroCeramicImage: React.FC<HeroCeramicImageProps> = ({
         scale={[scaleX * ceramicBorder, scaleY * ceramicBorder, 1]}
         renderOrder={8}
       >
-        <meshStandardMaterial color="#f3f3f3" roughness={0.2} metalness={0.05} />
+        <meshStandardMaterial
+          color="#f3f3f3"
+          roughness={0.2}
+          metalness={0.05}
+        />
       </mesh>
 
       <mesh
@@ -389,12 +427,21 @@ const HeroCeramicImage: React.FC<HeroCeramicImageProps> = ({
   );
 };
 
-const GoldMotif: React.FC<GoldMotifProps> = ({ position, rotation = [0, 0, 0], scale = 1 }) => {
-  const svgData = useLoader(SVGLoader, '/shapes/motifs/hero_qr_forevershining.svg');
+const GoldMotif: React.FC<GoldMotifProps> = ({
+  position,
+  rotation = [0, 0, 0],
+  scale = 1,
+}) => {
+  const svgData = useLoader(
+    SVGLoader,
+    '/shapes/motifs/hero_qr_forevershining.svg',
+  );
 
   const geometry = useMemo(() => {
     if (!svgData?.paths?.length) return null;
-    const shapes = svgData.paths.flatMap((path: SvgPath) => path.toShapes(true));
+    const shapes = svgData.paths.flatMap((path: SvgPath) =>
+      path.toShapes(true),
+    );
     if (!shapes.length) return null;
     const geom = new THREE.ShapeGeometry(shapes);
     geom.center();
@@ -418,7 +465,7 @@ const GoldMotif: React.FC<GoldMotifProps> = ({ position, rotation = [0, 0, 0], s
         toneMapped: false,
         envMapIntensity: 1.5,
       }),
-    []
+    [],
   );
 
   React.useEffect(() => () => material.dispose(), [material]);
@@ -440,19 +487,23 @@ interface HeadstoneProps {
   thickness: number;
 }
 
-const HeartHeadstone: React.FC<HeadstoneProps> = ({ width, height, thickness }) => {
+const HeartHeadstone: React.FC<HeadstoneProps> = ({
+  width,
+  height,
+  thickness,
+}) => {
   const shape = useMemo(() => {
     const s = new THREE.Shape();
     const w2 = width / 2;
     const h = height;
-    
+
     // Stand dimensions
-    const baseW = 0.35; 
-    const footH = 0.05; 
-    
-    // Width Multiplier: 
+    const baseW = 0.35;
+    const footH = 0.05;
+
+    // Width Multiplier:
     // Increased from 1.0 to 1.12 to push the sides out, making the top wider
-    const wMult = 1.12; 
+    const wMult = 1.12;
     const wideX = w2 * wMult;
 
     // Start at bottom-left of the foot
@@ -462,33 +513,31 @@ const HeartHeadstone: React.FC<HeadstoneProps> = ({ width, height, thickness }) 
     // Left Side of Heart (Bottom to Wide Side)
     // Adjusted control points to flare out wider
     s.bezierCurveTo(
-      -w2 * 0.8, h * 0.15, 
-      -wideX,    h * 0.5,  // Pushed out
-      -wideX,    h * 0.65  // Pushed out
+      -w2 * 0.8,
+      h * 0.15,
+      -wideX,
+      h * 0.5, // Pushed out
+      -wideX,
+      h * 0.65, // Pushed out
     );
 
     // Left Side Top Lobe -> Center Dip
     // Adjusted control points to support the wider top
     s.bezierCurveTo(
-      -wideX,     h * 0.98, // CP1: Stays wide
-      -w2 * 0.45, h * 1.05, // CP2: Shifted outward (from 0.3 to 0.45) for fuller lobes
-      0,          h * 0.87  // End: Sharp center dip
+      -wideX,
+      h * 0.98, // CP1: Stays wide
+      -w2 * 0.45,
+      h * 1.05, // CP2: Shifted outward (from 0.3 to 0.45) for fuller lobes
+      0,
+      h * 0.87, // End: Sharp center dip
     );
 
     // Right Side Top Lobe -> Wide Side (Mirrored)
-    s.bezierCurveTo(
-      w2 * 0.45,  h * 1.05,
-      wideX,      h * 0.98,
-      wideX,      h * 0.65
-    );
+    s.bezierCurveTo(w2 * 0.45, h * 1.05, wideX, h * 0.98, wideX, h * 0.65);
 
     // Right Side (Wide Side to Bottom)
-    s.bezierCurveTo(
-      wideX,     h * 0.5,
-      w2 * 0.8,  h * 0.15,
-      baseW,     footH
-    );
-    
+    s.bezierCurveTo(wideX, h * 0.5, w2 * 0.8, h * 0.15, baseW, footH);
+
     // Right foot and close
     s.lineTo(baseW, 0);
     s.lineTo(-baseW, 0);
@@ -496,14 +545,17 @@ const HeartHeadstone: React.FC<HeadstoneProps> = ({ width, height, thickness }) 
     return s;
   }, [width, height]);
 
-  const extrudeSettings = useMemo(() => ({
-    depth: thickness,
-    bevelEnabled: true,
-    bevelSegments: 4,
-    bevelSize: BEVEL_SIZE,
-    bevelThickness: BEVEL_SIZE,
-    curveSegments: 28
-  }), [thickness]);
+  const extrudeSettings = useMemo(
+    () => ({
+      depth: thickness,
+      bevelEnabled: true,
+      bevelSegments: 4,
+      bevelSize: BEVEL_SIZE,
+      bevelThickness: BEVEL_SIZE,
+      curveSegments: 28,
+    }),
+    [thickness],
+  );
 
   return (
     <group position={[0, BASE_HEIGHT, 0]}>
@@ -520,7 +572,10 @@ const Base: React.FC<{ stoneWidth: number }> = ({ stoneWidth }) => {
   const depth = STONE_THICKNESS + 0.3;
   const tex = useTexture('/textures/forever/l/Blue-Pearl.webp');
   const baseTex = useMemo(() => (tex ? tex.clone() : null), [tex]);
-  const geometry = useMemo(() => buildBoxGeometryWithScaledUvs(width, BASE_HEIGHT, depth), [width, depth]);
+  const geometry = useMemo(
+    () => buildBoxGeometryWithScaledUvs(width, BASE_HEIGHT, depth),
+    [width, depth],
+  );
 
   useMemo(() => {
     if (baseTex) {
@@ -540,7 +595,12 @@ const Base: React.FC<{ stoneWidth: number }> = ({ stoneWidth }) => {
   }, [baseTex, geometry]);
 
   return (
-    <mesh geometry={geometry} position={[0, BASE_HEIGHT / 2, 0]} castShadow receiveShadow>
+    <mesh
+      geometry={geometry}
+      position={[0, BASE_HEIGHT / 2, 0]}
+      castShadow
+      receiveShadow
+    >
       <meshPhysicalMaterial
         map={baseTex ?? undefined}
         color="#e6e6e6"
@@ -562,17 +622,23 @@ interface HeroCanvasProps {
   onReady?: () => void;
 }
 
-const SceneContent = ({ targetRotation, onReady }: { targetRotation: number; onReady?: () => void }) => {
+const SceneContent = ({
+  targetRotation,
+  onReady,
+}: {
+  targetRotation: number;
+  onReady?: () => void;
+}) => {
   const groupRef = useRef<THREE.Group>(null);
   const lastInteractionTime = useRef(0);
   const introStartTime = useRef<number | null>(null);
   const introInitialized = useRef(false);
   const readySignaled = useRef(false);
   const isAnimatingToTarget = useRef(false);
-  
+
   const { clock } = useThree();
-  
-  const textZ = (STONE_THICKNESS / 2) + BEVEL_SIZE + 0.02;
+
+  const textZ = STONE_THICKNESS / 2 + BEVEL_SIZE + 0.02;
 
   const setGroupRef = React.useCallback((group: THREE.Group | null) => {
     groupRef.current = group;
@@ -596,10 +662,17 @@ const SceneContent = ({ targetRotation, onReady }: { targetRotation: number; onR
       introStartTime.current = state.clock.elapsedTime;
     }
 
-    const introProgress = Math.min((state.clock.elapsedTime - introStartTime.current) / INTRO_DURATION, 1);
+    const introProgress = Math.min(
+      (state.clock.elapsedTime - introStartTime.current) / INTRO_DURATION,
+      1,
+    );
     const introEase = easeOutSine(introProgress);
     const y = THREE.MathUtils.lerp(INTRO_START_Y, MODEL_Y, introEase);
-    const scale = THREE.MathUtils.lerp(INTRO_START_SCALE, MODEL_SCALE, introEase);
+    const scale = THREE.MathUtils.lerp(
+      INTRO_START_SCALE,
+      MODEL_SCALE,
+      introEase,
+    );
     groupRef.current.visible = introProgress > 0.015;
     groupRef.current.position.set(0, y, 0);
     groupRef.current.scale.setScalar(scale);
@@ -612,7 +685,7 @@ const SceneContent = ({ targetRotation, onReady }: { targetRotation: number; onR
     if (isAnimatingToTarget.current) {
       const step = 0.1;
       const diff = targetRotation - groupRef.current.rotation.y;
-      
+
       if (Math.abs(diff) > 0.001) {
         groupRef.current.rotation.y += diff * step;
         lastInteractionTime.current = state.clock.elapsedTime;
@@ -623,12 +696,16 @@ const SceneContent = ({ targetRotation, onReady }: { targetRotation: number; onR
       return;
     }
 
-    const timeSinceInteraction = state.clock.elapsedTime - lastInteractionTime.current;
+    const timeSinceInteraction =
+      state.clock.elapsedTime - lastInteractionTime.current;
     const AUTO_ROTATE_DELAY = 3;
-    
+
     if (timeSinceInteraction > AUTO_ROTATE_DELAY) {
-      const idleRotation = targetRotation + Math.sin(state.clock.elapsedTime * 0.65) * 0.08;
-      groupRef.current.rotation.y += (idleRotation - groupRef.current.rotation.y) * Math.min(delta * 3, 0.08);
+      const idleRotation =
+        targetRotation + Math.sin(state.clock.elapsedTime * 0.65) * 0.08;
+      groupRef.current.rotation.y +=
+        (idleRotation - groupRef.current.rotation.y) *
+        Math.min(delta * 3, 0.08);
     }
   });
 
@@ -640,9 +717,13 @@ const SceneContent = ({ targetRotation, onReady }: { targetRotation: number; onR
         position={[0, INTRO_START_Y, 0]}
         scale={[INTRO_START_SCALE, INTRO_START_SCALE, INTRO_START_SCALE]}
       >
-        <HeartHeadstone width={STONE_WIDTH} height={STONE_HEIGHT} thickness={STONE_THICKNESS} />
+        <HeartHeadstone
+          width={STONE_WIDTH}
+          height={STONE_HEIGHT}
+          thickness={STONE_THICKNESS}
+        />
         <Base stoneWidth={STONE_WIDTH} />
-        
+
         <group position={[0, FRONT_LAYOUT_Y_OFFSET, 0]}>
           <InscriptionMesh
             text="In Loving Memory"
@@ -650,14 +731,14 @@ const SceneContent = ({ targetRotation, onReady }: { targetRotation: number; onR
             height={0.41}
             position={[0, BASE_HEIGHT + STONE_HEIGHT * 0.735, textZ]}
           />
-          
+
           <InscriptionMesh
             text="Margaret Ann Cole"
             width={1.75}
             height={0.53}
             position={[0, BASE_HEIGHT + STONE_HEIGHT * 0.655, textZ]}
           />
-          
+
           <HeroCeramicImage
             position={[0, BASE_HEIGHT + STONE_HEIGHT * 0.465, textZ + 0.008]}
             imageUrl="/jpg/photos/vitreous-enamel-image.webp"
@@ -710,9 +791,9 @@ const SceneContent = ({ targetRotation, onReady }: { targetRotation: number; onR
           </group>
         </group>
       </group>
-      
+
       <GroundingShadow />
-      <ContactShadows 
+      <ContactShadows
         position={[0, -1.06, 0]}
         opacity={0.62}
         scale={6.5}
@@ -721,13 +802,13 @@ const SceneContent = ({ targetRotation, onReady }: { targetRotation: number; onR
         resolution={512}
         color="#15110d"
       />
-      
+
       <OrbitControls
         enablePan={false}
         enableZoom={false}
         enableRotate={true}
-        minPolarAngle={0} 
-        maxPolarAngle={Math.PI / 2 - 0.05} 
+        minPolarAngle={0}
+        maxPolarAngle={Math.PI / 2 - 0.05}
         enableDamping={true}
         dampingFactor={0.05}
         onChange={() => {
@@ -748,22 +829,26 @@ export default function HeroCanvas({ rotation = 0, onReady }: HeroCanvasProps) {
         key="hero-canvas"
         shadows
         dpr={[1, 2]}
-        gl={{ 
-          alpha: true, 
+        gl={{
+          alpha: true,
           antialias: true,
           powerPreference: 'high-performance',
           stencil: false,
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.1
-        }} 
+          toneMappingExposure: 1.1,
+        }}
         style={{ background: 'transparent' }}
       >
         <React.Suspense fallback={null}>
           <PerspectiveCamera makeDefault position={[0, 0.4, 5.5]} fov={40} />
-          
+
           <ambientLight intensity={0.3} color="#ffffff" />
-          <directionalLight position={[0, 2, 5]} intensity={1.2} color="#ffffff" />
-          
+          <directionalLight
+            position={[0, 2, 5]}
+            intensity={1.2}
+            color="#ffffff"
+          />
+
           <directionalLight
             position={[5, 8, 5]}
             intensity={1.5}
@@ -774,7 +859,11 @@ export default function HeroCanvas({ rotation = 0, onReady }: HeroCanvasProps) {
             shadow-bias={-0.0005}
           />
 
-          <directionalLight position={[-5, 5, 2]} intensity={0.4} color="#a0c0ff" />
+          <directionalLight
+            position={[-5, 5, 2]}
+            intensity={0.4}
+            color="#a0c0ff"
+          />
 
           <Environment files="/hdri/spring.hdr" background={false} blur={0.8} />
 

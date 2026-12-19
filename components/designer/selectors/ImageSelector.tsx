@@ -22,7 +22,12 @@ import {
 import { MASK_OPTIONS, getMaskAspectRatio, getMaskUrl } from '#/lib/image-mask';
 import { useImageCropState } from './useImageCropState';
 import { logger } from '#/lib/logger';
-import { ArrowUpTrayIcon, CheckCircleIcon, ChevronLeftIcon, SquaresPlusIcon } from '@heroicons/react/24/outline';
+import {
+  ArrowUpTrayIcon,
+  CheckCircleIcon,
+  ChevronLeftIcon,
+  SquaresPlusIcon,
+} from '@heroicons/react/24/outline';
 import {
   formatImperialFractionFromMm,
   getLengthUnitLabel,
@@ -212,7 +217,8 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
 
   const sectionCardClass =
     'rounded-xl border border-white/10 bg-[#161412] p-3 shadow-sm day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)] md:p-3.5';
-  const labelClass = 'font-serif text-sm font-normal text-white day:text-[#1a1714]';
+  const labelClass =
+    'font-serif text-sm font-normal text-white day:text-[#1a1714]';
   const controlButtonClass =
     'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f] day:shadow-sm';
   const numberInputBaseClass =
@@ -797,7 +803,9 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
   );
   const browseImages = () => {
     handleBackToImageTypes();
-    requestAnimationFrame(() => imagePanelRef.current?.scrollIntoView({ block: 'start' }));
+    requestAnimationFrame(() =>
+      imagePanelRef.current?.scrollIntoView({ block: 'start' }),
+    );
   };
 
   // Show message if no image types available
@@ -825,14 +833,24 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
   const imagesOnDesign = selectedImages.length > 0 && (
     <section className={sectionCardClass} aria-label="Images on your design">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className={labelClass}>Images on your design ({selectedImages.length})</p>
+        <p className={labelClass}>
+          Images on your design ({selectedImages.length})
+        </p>
         {selectedImage && (
-          <DesignerOptionButton selected={false} onClick={browseImages} className="px-2.5 py-1.5 text-xs font-semibold">
+          <DesignerOptionButton
+            selected={false}
+            onClick={browseImages}
+            className="px-2.5 py-1.5 text-xs font-semibold"
+          >
             <span aria-hidden="true">+ </span>New Image
           </DesignerOptionButton>
         )}
       </div>
-      <div role="group" aria-label="Select an image" className="flex max-h-44 flex-col gap-1 overflow-y-auto">
+      <div
+        role="group"
+        aria-label="Select an image"
+        className="flex max-h-44 flex-col gap-1 overflow-y-auto"
+      >
         {selectedImages.map((image, index) => (
           <DesignerOptionButton
             key={image.id}
@@ -840,17 +858,30 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
             aria-label={`Edit image ${index + 1}: ${image.typeName}`}
             onClick={() => {
               setSelectedImageId(image.id);
-              requestAnimationFrame(() => imagePanelRef.current?.scrollIntoView({ block: 'start' }));
+              requestAnimationFrame(() =>
+                imagePanelRef.current?.scrollIntoView({ block: 'start' }),
+              );
             }}
             className="flex min-w-0 items-center gap-2 px-2 py-1.5 text-left"
           >
-            <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-[#0c0b0a] day:bg-[#f4efe6]">
-              <Image src={image.imageUrl} alt="" fill sizes="32px" className="object-cover" unoptimized />
+            <span className="day:bg-[#f4efe6] relative size-8 shrink-0 overflow-hidden rounded-md bg-[#0c0b0a]">
+              <Image
+                src={image.imageUrl}
+                alt=""
+                fill
+                sizes="32px"
+                className="object-cover"
+                unoptimized
+              />
             </span>
             <span className="min-w-0 flex-1 truncate">{image.typeName}</span>
             {hasMultipleImageTargets && (
               <span className="text-xs opacity-80">
-                {image.target === 'base' ? 'Base' : image.target === 'ledger' ? 'Ledger' : 'Headstone'}
+                {image.target === 'base'
+                  ? 'Base'
+                  : image.target === 'ledger'
+                    ? 'Ledger'
+                    : 'Headstone'}
               </span>
             )}
           </DesignerOptionButton>
@@ -935,7 +966,11 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
       );
     };
     return (
-      <div ref={imagePanelRef} data-testid="designer-images-panel" className="flex min-h-0 flex-col gap-2 md:gap-3">
+      <div
+        ref={imagePanelRef}
+        data-testid="designer-images-panel"
+        className="flex min-h-0 flex-col gap-2 md:gap-3"
+      >
         {/* Hidden file input for image update flow */}
         <input
           ref={updateFileInputRef}
@@ -946,7 +981,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
         />
 
         <div className="flex items-center justify-between gap-1.5 px-1">
-          <p className="min-w-0 flex-1 truncate font-serif text-base text-white day:text-[#1a1714]">
+          <p className="day:text-[#1a1714] min-w-0 flex-1 truncate font-serif text-base text-white">
             {selectedImage.typeName}
           </p>
           <DesignerOptionButton
@@ -981,7 +1016,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
               <select
                 value={currentSizeVariant}
                 onChange={(e) => applyFixedSizeVariant(Number(e.target.value))}
-                className="w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-sans text-xs font-semibold text-white transition-colors outline-none focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] day:focus:border-[#9a742f] day:shadow-sm [&>option]:bg-white [&>option]:text-gray-900"
+                className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] day:focus:border-[#9a742f] day:shadow-sm w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-sans text-xs font-semibold text-white transition-colors outline-none focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 [&>option]:bg-white [&>option]:text-gray-900"
               >
                 {sizeOptions.map((size, index) => (
                   <option key={size.label} value={index + 1}>
@@ -1039,7 +1074,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                       }}
                       className={`${numberInputBaseClass} w-20`}
                     />
-                    <span className="font-sans text-xs text-white/70 day:text-[#6a6156]">
+                    <span className="day:text-[#6a6156] font-sans text-xs text-white/70">
                       {lengthUnit}
                     </span>
                     <button
@@ -1093,7 +1128,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
               </div>
             )}
           </div>
-          <div className="mt-3 border-t border-white/10 pt-3 day:border-[#dfd7ca]">
+          <div className="day:border-[#dfd7ca] mt-3 border-t border-white/10 pt-3">
             <div className="flex items-center justify-between gap-2">
               <p className={labelClass}>Rotation</p>
               <div className="flex items-center justify-end gap-2">
@@ -1167,7 +1202,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     />
                   </svg>
                 </button>
-                <span className="font-sans text-xs text-white/70 day:text-[#6a6156]">
+                <span className="day:text-[#6a6156] font-sans text-xs text-white/70">
                   °
                 </span>
               </div>
@@ -1192,7 +1227,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                   <button
                     type="button"
                     onClick={() => updateImageRotationDegrees(0)}
-                    className="rounded border border-[#c49a45]/50 px-2 py-0.5 text-xs font-semibold text-[#f0d89f] transition-colors hover:bg-[#c49a45]/15 day:border-[#9a742f]/40 day:text-[#9a742f] day:hover:bg-[#9a742f]/10"
+                    className="day:border-[#9a742f]/40 day:text-[#9a742f] day:hover:bg-[#9a742f]/10 rounded border border-[#c49a45]/50 px-2 py-0.5 text-xs font-semibold text-[#f0d89f] transition-colors hover:bg-[#c49a45]/15"
                   >
                     Reset 0°
                   </button>
@@ -1206,10 +1241,18 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
         </section>
 
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" className="cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40 day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm" onClick={() => duplicateImage(selectedImageId)}>
+          <button
+            type="button"
+            className="day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40"
+            onClick={() => duplicateImage(selectedImageId)}
+          >
             Duplicate
           </button>
-          <button type="button" className="cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40 day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm" onClick={() => removeImage(selectedImageId)}>
+          <button
+            type="button"
+            className="day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40"
+            onClick={() => removeImage(selectedImageId)}
+          >
             Delete
           </button>
         </div>
@@ -1221,7 +1264,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
             onClick={() =>
               updateSelectedImagePosition(0, selectedImage.yPos ?? 0)
             }
-            className="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:text-[#1a1714]"
+            className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:text-[#1a1714] mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f]"
           >
             <span aria-hidden="true">↔</span>
             Center Horizontally
@@ -1284,7 +1327,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
               onClick={() =>
                 setNudgeStepIndex((index) => (index + 1) % nudgeSteps.length)
               }
-              className="rounded px-2 py-1 text-xs font-semibold text-[#f0d89f] transition-colors hover:bg-[#c49a45]/15 day:text-[#9a742f]"
+              className="day:text-[#9a742f] rounded px-2 py-1 text-xs font-semibold text-[#f0d89f] transition-colors hover:bg-[#c49a45]/15"
             >
               {nudgeStep.label}
             </button>
@@ -1374,18 +1417,22 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
         </div>
       )}
       {!selectedType && availableSlots.length > 0 && (
-        <label className="flex items-center justify-between gap-2 text-sm text-white day:text-[#1a1714]">
+        <label className="day:text-[#1a1714] flex items-center justify-between gap-2 text-sm text-white">
           Photo placement
           <select
             value={photoSlot?.index ?? ''}
             onChange={(event) =>
-              setPreferredSlot(event.target.value === '' ? null : Number(event.target.value))
+              setPreferredSlot(
+                event.target.value === '' ? null : Number(event.target.value),
+              )
             }
             className="rounded border border-white/20 bg-[#282522] px-2 py-1 text-white"
           >
             <option value="">Free placement</option>
             {availableSlots.map(({ index }) => (
-              <option key={index} value={index}>Photo {index + 1}</option>
+              <option key={index} value={index}>
+                Photo {index + 1}
+              </option>
             ))}
           </select>
         </label>
@@ -1393,10 +1440,10 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
       {!selectedType ? (
         <>
           <div className="flex items-center justify-between pb-1">
-            <h3 className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+            <h3 className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
               Select image type
             </h3>
-            <span className="font-sans text-xs font-medium text-white/60 day:text-[#786e61]">
+            <span className="day:text-[#786e61] font-sans text-xs font-medium text-white/60">
               {imageTypes.length} types
             </span>
           </div>
@@ -1411,9 +1458,9 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     key={imageType.id}
                     type="button"
                     onClick={() => handleImageTypeSelect(imageType)}
-                    className="group relative flex min-h-[174px] cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl day:border-[#dfd7ca] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_10px_26px_rgba(40,30,20,0.12)]"
+                    className="group day:border-[#dfd7ca] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_10px_26px_rgba(40,30,20,0.12)] relative flex min-h-[174px] cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl"
                   >
-                    <div className="relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210] day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8]">
+                    <div className="day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8] relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]">
                       <Image
                         src={thumbnail}
                         alt={imageType.name}
@@ -1427,7 +1474,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                       />
                     </div>
                     <div className="flex min-h-[58px] items-center justify-center p-2">
-                      <span className="line-clamp-2 text-center font-sans text-xs leading-snug font-medium text-white transition-colors group-hover:text-[#f0d89f] day:text-[#1a1714] day:group-hover:text-[#9a742f]">
+                      <span className="day:text-[#1a1714] day:group-hover:text-[#9a742f] line-clamp-2 text-center font-sans text-xs leading-snug font-medium text-white transition-colors group-hover:text-[#f0d89f]">
                         {getImageTypeLabel(imageType.name)}
                       </span>
                     </div>
@@ -1443,7 +1490,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
             <div className="flex items-center justify-between">
               <button
                 onClick={handleBackToImageTypes}
-                className="flex items-center gap-1.5 font-sans text-xs font-semibold text-white/80 transition-colors hover:text-[#c49a45] day:text-[#5a5248] day:hover:text-[#9a742f]"
+                className="day:text-[#5a5248] day:hover:text-[#9a742f] flex items-center gap-1.5 font-sans text-xs font-semibold text-white/80 transition-colors hover:text-[#c49a45]"
               >
                 <ChevronLeftIcon className="h-4 w-4" />
                 Back to image types
@@ -1458,8 +1505,8 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
               }
             >
               {selectedType && !showCropSection && (
-                <div className="flex items-center gap-3 rounded-xl border border-[#c49a45] bg-[#161412] p-3 shadow-md day:border-[#9a742f] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)]">
-                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] day:border-[#ebe4d8]">
+                <div className="day:border-[#9a742f] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)] flex items-center gap-3 rounded-xl border border-[#c49a45] bg-[#161412] p-3 shadow-md">
+                  <div className="day:border-[#ebe4d8] relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white/[0.04]">
                     <Image
                       src={
                         IMAGE_THUMBNAILS[selectedType.id] || '/jpg/photos/m.jpg'
@@ -1472,20 +1519,20 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="font-sans text-[10px] font-semibold tracking-wider text-[#c49a45] uppercase day:text-[#9a742f]">
+                    <div className="day:text-[#9a742f] font-sans text-[10px] font-semibold tracking-wider text-[#c49a45] uppercase">
                       Selected
                     </div>
-                    <div className="font-serif text-sm leading-snug font-normal text-white day:text-[#1a1714]">
+                    <div className="day:text-[#1a1714] font-serif text-sm leading-snug font-normal text-white">
                       {getImageTypeLabel(selectedType.name)}
                     </div>
                   </div>
-                  <CheckCircleIcon className="h-5 w-5 shrink-0 text-[#c49a45] day:text-[#9a742f]" />
+                  <CheckCircleIcon className="day:text-[#9a742f] h-5 w-5 shrink-0 text-[#c49a45]" />
                 </div>
               )}
 
               {/* Upload Section */}
               {!showCropSection && (
-                <div className="rounded-xl border border-dashed border-white/20 bg-[#161412] p-6 text-center transition-all hover:border-[#c49a45]/60 day:border-[#d6cebf] day:bg-white day:shadow-sm day:hover:border-[#9a742f]">
+                <div className="day:border-[#d6cebf] day:bg-white day:shadow-sm day:hover:border-[#9a742f] rounded-xl border border-dashed border-white/20 bg-[#161412] p-6 text-center transition-all hover:border-[#c49a45]/60">
                   <input
                     type="file"
                     accept="image/*"
@@ -1499,7 +1546,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                   >
                     <div className="mb-4">
                       <svg
-                        className="mx-auto h-12 w-12 text-stone-400 transition-colors group-hover:text-[#c49a45] day:text-[#8a8175] day:group-hover:text-[#9a742f]"
+                        className="day:text-[#8a8175] day:group-hover:text-[#9a742f] mx-auto h-12 w-12 text-stone-400 transition-colors group-hover:text-[#c49a45]"
                         stroke="currentColor"
                         fill="none"
                         viewBox="0 0 48 48"
@@ -1512,10 +1559,10 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                         />
                       </svg>
                     </div>
-                    <div className="mb-1.5 font-serif text-base font-normal text-white day:text-[#1a1714]">
+                    <div className="day:text-[#1a1714] mb-1.5 font-serif text-base font-normal text-white">
                       Click to upload photo
                     </div>
-                    <div className="font-sans text-xs text-stone-400 day:text-[#786e61]">
+                    <div className="day:text-[#786e61] font-sans text-xs text-stone-400">
                       PNG, JPG, WebP up to 5MB
                     </div>
                   </label>
@@ -1528,10 +1575,12 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                   {/* Step 1: Select Mask — hidden for Full Color Plaque (printed directly) */}
                   {productId !== '32' && (
                     <div className={cropSectionClass}>
-                      <div className="mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase day:text-[#9a742f]">
+                      <div className="day:text-[#9a742f] mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
                         Step 1 · Mask
                       </div>
-                      <div className={`grid gap-1.5 ${isGraniteImage ? 'grid-cols-5' : 'grid-cols-4'}`}>
+                      <div
+                        className={`grid gap-1.5 ${isGraniteImage ? 'grid-cols-5' : 'grid-cols-4'}`}
+                      >
                         {MASK_OPTIONS.filter((mask) =>
                           isGraniteImage
                             ? true
@@ -1549,7 +1598,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                             className={`h-12 rounded-lg border-2 transition-all ${
                               selectedMask === mask.id
                                 ? 'border-[#c49a45] bg-[#c49a45]/20 shadow-[0_0_0_2px_rgba(196,154,69,0.2)]'
-                                : 'border-white/10 bg-white/[0.04] hover:border-[#c49a45]/50 day:border-[#dfd7ca] day:bg-white day:shadow-sm day:hover:border-[#9a742f]'
+                                : 'day:border-[#dfd7ca] day:bg-white day:shadow-sm day:hover:border-[#9a742f] border-white/10 bg-white/[0.04] hover:border-[#c49a45]/50'
                             }`}
                           >
                             <div className="flex h-full items-center justify-center p-1">
@@ -1558,7 +1607,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                                 alt={mask.label}
                                 width={24}
                                 height={24}
-                                className="h-8 w-8 object-contain opacity-80 invert day:invert-0"
+                                className="day:invert-0 h-8 w-8 object-contain opacity-80 invert"
                                 unoptimized
                               />
                             </div>
@@ -1570,7 +1619,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
 
                   {/* Step 2: Color Mode */}
                   <div className={cropSectionClass}>
-                    <div className="mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase day:text-[#9a742f]">
+                    <div className="day:text-[#9a742f] mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
                       Step 2 · Photo finish
                     </div>
                     <div className="grid grid-cols-3 gap-2">
@@ -1588,8 +1637,8 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                           disabled={isGraniteImage && mode.id !== 'bw'}
                           className={`flex h-9 items-center justify-center rounded-lg border text-xs font-medium transition-all ${
                             cropColorMode === mode.id
-                              ? 'border-[#c49a45] bg-[#c49a45]/20 text-[#f0d89f] shadow-sm day:border-[#9a742f] day:bg-[#9a742f]/15 day:text-[#9a742f]'
-                              : 'border-white/10 bg-white/[0.04] text-white/70 hover:border-white/20 hover:text-white day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:text-[#1a1714]'
+                              ? 'day:border-[#9a742f] day:bg-[#9a742f]/15 day:text-[#9a742f] border-[#c49a45] bg-[#c49a45]/20 text-[#f0d89f] shadow-sm'
+                              : 'day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:text-[#1a1714] border-white/10 bg-white/[0.04] text-white/70 hover:border-white/20 hover:text-white'
                           } ${isGraniteImage && mode.id !== 'bw' ? 'cursor-not-allowed opacity-40' : ''}`}
                         >
                           {mode.label}
@@ -1597,7 +1646,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                       ))}
                     </div>
                     {isGraniteImage && (
-                      <div className="mt-2 font-sans text-xs text-white/60 day:text-[#6a6156]">
+                      <div className="day:text-[#6a6156] mt-2 font-sans text-xs text-white/60">
                         Granite images are laser etched and limited to Black &
                         White.
                       </div>
@@ -1606,17 +1655,17 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
 
                   {/* Step 3: Position and Resize */}
                   <div className={cropSectionClass}>
-                    <div className="mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase day:text-[#9a742f]">
+                    <div className="day:text-[#9a742f] mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
                       Step 3 · Crop area
                     </div>
 
                     {/* Size Slider - controls mask height */}
                     <div className="pt-0.5">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+                        <span className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
                           Size
                         </span>
-                        <span className="rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-sans text-xs font-semibold tabular-nums text-white/70 day:border-[#dfd7ca] day:bg-white day:text-[#6a6156]">
+                        <span className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-sans text-xs font-semibold text-white/70 tabular-nums">
                           {Math.round(cropArea.height)}%
                         </span>
                       </div>
@@ -1765,12 +1814,12 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     </div>
 
                     {/* Rotation (always available) */}
-                    <div className="mt-3 border-t border-white/10 pt-3 day:border-[#eee7da]">
+                    <div className="day:border-[#eee7da] mt-3 border-t border-white/10 pt-3">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+                        <span className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
                           Rotation
                         </span>
-                        <span className="rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-sans text-xs font-semibold tabular-nums text-white/70 day:border-[#dfd7ca] day:bg-white day:text-[#6a6156]">
+                        <span className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-sans text-xs font-semibold text-white/70 tabular-nums">
                           {cropRotation}°
                         </span>
                       </div>
@@ -1822,12 +1871,12 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     </div>
                   </div>
 
-                  <div className="space-y-2 border-t border-white/10 pt-3 day:border-[#dfd7ca]">
+                  <div className="day:border-[#dfd7ca] space-y-2 border-t border-white/10 pt-3">
                     {/* Crop Button */}
                     <button
                       onClick={handleCropImage}
                       disabled={isCropping}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#c49a45] px-4 py-2.5 font-sans text-sm font-semibold text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] flex w-full items-center justify-center gap-2 rounded-xl bg-[#c49a45] px-4 py-2.5 font-sans text-sm font-semibold text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isCropping ? (
                         <>
@@ -1879,7 +1928,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                         resetCropState();
                         setUpdatingImageId(null);
                       }}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-950/20 px-3 py-2 font-sans text-sm font-medium text-red-300 transition-colors hover:bg-red-900/30 day:border-red-200 day:bg-red-50 day:text-red-700"
+                      className="day:border-red-200 day:bg-red-50 day:text-red-700 flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-950/20 px-3 py-2 font-sans text-sm font-medium text-red-300 transition-colors hover:bg-red-900/30"
                     >
                       <svg
                         className="h-4 w-4"

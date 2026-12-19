@@ -7,15 +7,15 @@ type SsHoles = 'corner' | 'side-center' | 'none';
 
 interface SsPlaqueHolesProps {
   ssHoles: SsHoles;
-  worldWidth: number;   // plaque width in world metres
-  worldHeight: number;  // plaque height in world metres
+  worldWidth: number; // plaque width in world metres
+  worldHeight: number; // plaque height in world metres
   meshRef: React.RefObject<THREE.Mesh | null>;
 }
 
 const HOLE_RADIUS_M = 0.004; // 4 mm
-const EDGE_INSET_M  = 0.018; // 18 mm
-const CANVAS_SIZE   = 1024;
-const RIM_RATIO     = 1.65;  // rim outer radius / hole radius
+const EDGE_INSET_M = 0.018; // 18 mm
+const CANVAS_SIZE = 1024;
+const RIM_RATIO = 1.65; // rim outer radius / hole radius
 
 /** UV positions (0-1) for each hole, given the selected option. */
 function holeUVs(
@@ -28,15 +28,15 @@ function holeUVs(
   const iv = EDGE_INSET_M / worldHeight;
   if (ssHoles === 'corner') {
     return [
-      { u: iu,     v: iv     }, // bottom-left
-      { u: 1 - iu, v: iv     }, // bottom-right
-      { u: iu,     v: 1 - iv }, // top-left
+      { u: iu, v: iv }, // bottom-left
+      { u: 1 - iu, v: iv }, // bottom-right
+      { u: iu, v: 1 - iv }, // top-left
       { u: 1 - iu, v: 1 - iv }, // top-right
     ];
   }
   // side-center
   return [
-    { u: iu,     v: 0.5 },
+    { u: iu, v: 0.5 },
     { u: 1 - iu, v: 0.5 },
   ];
 }
@@ -64,7 +64,7 @@ export function SsPlaqueHoles({
 
     // Build the alpha-map canvas ------------------------------------------------
     const canvas = document.createElement('canvas');
-    canvas.width  = CANVAS_SIZE;
+    canvas.width = CANVAS_SIZE;
     canvas.height = CANVAS_SIZE;
     const ctx = canvas.getContext('2d')!;
 
@@ -73,9 +73,9 @@ export function SsPlaqueHoles({
     ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
 
     // Ellipse radii in canvas pixels, corrected for plaque aspect ratio
-    const rimRU  = (HOLE_RADIUS_M * RIM_RATIO / worldWidth)  * CANVAS_SIZE;
-    const rimRV  = (HOLE_RADIUS_M * RIM_RATIO / worldHeight) * CANVAS_SIZE;
-    const holeRU = (HOLE_RADIUS_M / worldWidth)  * CANVAS_SIZE;
+    const rimRU = ((HOLE_RADIUS_M * RIM_RATIO) / worldWidth) * CANVAS_SIZE;
+    const rimRV = ((HOLE_RADIUS_M * RIM_RATIO) / worldHeight) * CANVAS_SIZE;
+    const holeRU = (HOLE_RADIUS_M / worldWidth) * CANVAS_SIZE;
     const holeRV = (HOLE_RADIUS_M / worldHeight) * CANVAS_SIZE;
 
     for (const { u, v } of holeUVs(ssHoles, worldWidth, worldHeight)) {
@@ -100,15 +100,17 @@ export function SsPlaqueHoles({
 
     // Clone face material so we don't mutate the shared instance
     const clonedFace = origFace.clone();
-    clonedFace.alphaMap  = alphaMap;
+    clonedFace.alphaMap = alphaMap;
     clonedFace.alphaTest = 0.5; // hard cutout — discard pixels inside the hole
     clonedFace.transparent = false;
 
     // Apply same punch-through to back face (material[1]) — same UV layout as front.
     // Note: material[1] also covers the narrow side walls; the tiny alpha-circle
     // footprint on the perimeter UV is negligible at typical plaque depths.
-    const clonedBack = (origMaterials[1] as THREE.MeshPhysicalMaterial ?? origFace).clone();
-    clonedBack.alphaMap  = alphaMap;
+    const clonedBack = (
+      (origMaterials[1] as THREE.MeshPhysicalMaterial) ?? origFace
+    ).clone();
+    clonedBack.alphaMap = alphaMap;
     clonedBack.alphaTest = 0.5;
     clonedBack.transparent = false;
 
@@ -117,9 +119,10 @@ export function SsPlaqueHoles({
 
     return () => {
       // Restore original face material and free GPU resources
-      mesh.material = origMaterials.length > 1
-        ? [origMaterials[0], origMaterials[1]]
-        : origMaterials[0];
+      mesh.material =
+        origMaterials.length > 1
+          ? [origMaterials[0], origMaterials[1]]
+          : origMaterials[0];
       clonedFace.dispose();
       clonedBack.dispose();
       alphaMap.dispose();

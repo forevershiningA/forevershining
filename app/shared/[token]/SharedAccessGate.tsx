@@ -3,9 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-type Props = {
-  token: string;
-};
+type Props = { token: string };
 
 export default function SharedAccessGate({ token }: Props) {
   const router = useRouter();
@@ -19,11 +17,14 @@ export default function SharedAccessGate({ token }: Props) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`/api/share/${encodeURIComponent(token)}/verify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code }),
-      });
+      const response = await fetch(
+        `/api/share/${encodeURIComponent(token)}/verify`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code }),
+        },
+      );
       const body = await response.json().catch(() => ({}));
 
       if (!response.ok) {
@@ -50,24 +51,34 @@ export default function SharedAccessGate({ token }: Props) {
           onSubmit={handleSubmit}
           className="w-full rounded-2xl border border-white/10 bg-[#0c0805]/85 p-8 shadow-[0_25px_65px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
         >
-          <p className="text-xs uppercase tracking-[0.35em] text-white/40">Family Review</p>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight">Enter review code</h1>
+          <p className="text-xs tracking-[0.35em] text-white/40 uppercase">
+            Family Review
+          </p>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight">
+            Enter review code
+          </h1>
           <p className="mt-2 text-sm text-white/60">
-            This shared design is protected. Enter the 6-digit code provided by the design owner.
+            This shared design is protected. Enter the 6-digit code provided by
+            the design owner.
           </p>
 
-          <label htmlFor="share-code" className="mt-6 block text-xs uppercase tracking-widest text-white/40">
+          <label
+            htmlFor="share-code"
+            className="mt-6 block text-xs tracking-widest text-white/40 uppercase"
+          >
             Access code
           </label>
           <input
             id="share-code"
             value={code}
-            onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+            onChange={(event) =>
+              setCode(event.target.value.replace(/\D/g, '').slice(0, 6))
+            }
             inputMode="numeric"
             autoComplete="one-time-code"
             pattern="[0-9]{6}"
             required
-            className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-center text-2xl tracking-[0.5em] text-white outline-none transition focus:border-[#D4A84F]/70"
+            className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-center text-2xl tracking-[0.5em] text-white transition outline-none focus:border-[#D4A84F]/70"
           />
 
           {error && <p className="mt-3 text-sm text-red-300">{error}</p>}

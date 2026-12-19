@@ -18,7 +18,9 @@ import PolishMonumentAssembly from './PolishMonumentAssembly';
 
 export default function HeadstoneAssembly() {
   const selected = useHeadstoneStore((s) => s.selected);
-  const selectedInscriptionId = useHeadstoneStore((s) => s.selectedInscriptionId);
+  const selectedInscriptionId = useHeadstoneStore(
+    (s) => s.selectedInscriptionId,
+  );
   const selectedAdditionId = useHeadstoneStore((s) => s.selectedAdditionId);
   const selectedMotifId = useHeadstoneStore((s) => s.selectedMotifId);
   const selectedImageId = useHeadstoneStore((s) => s.selectedImageId);
@@ -46,11 +48,15 @@ export default function HeadstoneAssembly() {
   const isUrn = productType === 'urn';
   // Only oval and heart urn shapes get the landscape oval base disc
   const urnShapeCode = shapeUrl?.split('/').pop()?.replace('.svg', '') ?? '';
-  const urnHasOvalBase = isUrn && (urnShapeCode === 'oval' || urnShapeCode === 'heart');
+  const urnHasOvalBase =
+    isUrn && (urnShapeCode === 'oval' || urnShapeCode === 'heart');
   const isNonRectangularPlaque =
-    isPlaque && Boolean(shapeUrl?.includes('oval_') || shapeUrl?.includes('circle'));
+    isPlaque &&
+    Boolean(shapeUrl?.includes('oval_') || shapeUrl?.includes('circle'));
   const hasBorder =
-    isPlaque && borderName ? !borderName.toLowerCase().includes('no border') : false;
+    isPlaque && borderName
+      ? !borderName.toLowerCase().includes('no border')
+      : false;
   const headstoneOutlinePad = isPlaque ? 0.0012 : 0.006;
   const headstoneOutlineDepthPad = isPlaque
     ? hasBorder
@@ -68,10 +74,10 @@ export default function HeadstoneAssembly() {
   const baseBottomLift = isPlaque ? 0.002 : 0.006;
   const hasElementSelection = Boolean(
     selectedInscriptionId ||
-    selectedAdditionId ||
-    selectedMotifId ||
-    selectedImageId ||
-    selectedEmblemId,
+      selectedAdditionId ||
+      selectedMotifId ||
+      selectedImageId ||
+      selectedEmblemId,
   );
 
   const ledgerOutlinePad = 0.004;
@@ -80,13 +86,13 @@ export default function HeadstoneAssembly() {
 
   const kerbsetOutlinePad = 0.005;
   const kerbsetOutlineDepthPad = 0.003;
-  const kerbsetOutlineLineLength = 0.10;
+  const kerbsetOutlineLineLength = 0.1;
 
   // For full monument, shift the whole assembly back so the ledger/kerbset
   // is centred in view. Shifting by the full ledger depth places the headstone
   // behind the camera target and the ledger stretching forward into the scene.
   const zGroupOffset = isFullMonument ? -(ledgerDepthMm / 1000) : 0;
-  
+
   // Convert base height from mm to meters
   const baseHeightMeters = baseHeightMm / 1000;
 
@@ -124,7 +130,20 @@ export default function HeadstoneAssembly() {
 
   return (
     <group ref={monumentGroupRef} position={[0, 0, zGroupOffset]}>
-      <group ref={assemblyRef} position={[0, showBase && !isNonRectangularPlaque ? (urnHasOvalBase ? 0.01 : isUrn ? 0 : baseHeightMeters) : 0, 0]}>
+      <group
+        ref={assemblyRef}
+        position={[
+          0,
+          showBase && !isNonRectangularPlaque
+            ? urnHasOvalBase
+              ? 0.01
+              : isUrn
+                ? 0
+                : baseHeightMeters
+            : 0,
+          0,
+        ]}
+      >
         <ShapeSwapper
           tabletRef={tabletRef}
           headstoneMeshRef={headstoneMeshRef}
@@ -164,18 +183,18 @@ export default function HeadstoneAssembly() {
         />
 
         {showBase && !isUrn && !isNonRectangularPlaque && (
-            <HeadstoneBaseAuto
-              ref={baseRef}
-              headstoneObject={tabletRef}
-              wrapper={assemblyRef}
-              name="base"
-              height={baseHeightMeters}
-              onClick={(e) => {
-                e.stopPropagation();
-                setEditingObject('base');
-                setSelected('base');
-              }}
-            />
+          <HeadstoneBaseAuto
+            ref={baseRef}
+            headstoneObject={tabletRef}
+            wrapper={assemblyRef}
+            name="base"
+            height={baseHeightMeters}
+            onClick={(e) => {
+              e.stopPropagation();
+              setEditingObject('base');
+              setSelected('base');
+            }}
+          />
         )}
       </group>
 

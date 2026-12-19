@@ -15,7 +15,11 @@ const MINIMAL_DESIGN_STATE = {
 };
 
 test.describe('protected share review flow', () => {
-  test('requires and accepts the generated access code', async ({ request, browser, baseURL }) => {
+  test('requires and accepts the generated access code', async ({
+    request,
+    browser,
+    baseURL,
+  }) => {
     const title = `Share Flow Test ${Date.now()}`;
     let projectId: string | undefined;
 
@@ -46,7 +50,9 @@ test.describe('protected share review flow', () => {
       const familyPage = await familyContext.newPage();
 
       try {
-        await familyPage.goto(new URL(`/shared/${share.shareToken}`, baseURL).toString());
+        await familyPage.goto(
+          new URL(`/shared/${share.shareToken}`, baseURL).toString(),
+        );
         await expect(
           familyPage.getByRole('heading', { name: 'Enter review code' }),
         ).toBeVisible();
@@ -59,7 +65,9 @@ test.describe('protected share review flow', () => {
         );
         await familyPage.getByRole('button', { name: 'View Design' }).click();
         expect((await invalidResponse).status()).toBe(401);
-        await expect(familyPage.locator('form').getByText(/invalid access code/i)).toBeVisible();
+        await expect(
+          familyPage.locator('form').getByText(/invalid access code/i),
+        ).toBeVisible();
 
         await familyPage.getByLabel('Access code').fill(share.accessCode);
         const validResponse = familyPage.waitForResponse(
@@ -70,7 +78,9 @@ test.describe('protected share review flow', () => {
         await familyPage.getByRole('button', { name: 'View Design' }).click();
         expect((await validResponse).status()).toBe(200);
         await expect(familyPage.getByText(title)).toBeVisible();
-        await expect(familyPage.getByText('Shared Memorial Design')).toBeVisible();
+        await expect(
+          familyPage.getByText('Shared Memorial Design'),
+        ).toBeVisible();
       } finally {
         await familyContext.close();
       }

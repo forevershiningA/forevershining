@@ -8,7 +8,11 @@ export default function BorderPanelWrapper({
   children: React.ReactNode;
 }) {
   return (
-    <SceneOverlayController section="border" title="Select Border" isOpen={true}>
+    <SceneOverlayController
+      section="border"
+      title="Select Border"
+      isOpen={true}
+    >
       {children}
     </SceneOverlayController>
   );

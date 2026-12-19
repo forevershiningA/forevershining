@@ -28,7 +28,9 @@ export default function MemorialFlagshipCard({
   price,
   priceDetails,
   actionVariant = 'filled',
-  actionLabel = actionVariant === 'outline' ? 'Customize this style in 3D' : 'Customize this Style in 3D',
+  actionLabel = actionVariant === 'outline'
+    ? 'Customize this style in 3D'
+    : 'Customize this Style in 3D',
   priority,
   imageFillsFrame,
 }: Props) {
@@ -73,7 +75,7 @@ export default function MemorialFlagshipCard({
 
         {price && (
           <div className="text-right">
-            <span className="day:text-[#7a7063] block text-[11px] uppercase tracking-wider text-white/50">
+            <span className="day:text-[#7a7063] block text-[11px] tracking-wider text-white/50 uppercase">
               Starting from
             </span>
             <span className="day:text-[#1d1a17] font-serif text-xl font-semibold text-[#f0d89f]">

@@ -4,7 +4,8 @@ import { useState } from 'react';
 
 const FIELD_CLS =
   'w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-amber-400 focus:outline-none day:border-gray-300 day:bg-white day:text-gray-900 day:placeholder:text-gray-400';
-const LABEL_CLS = 'text-xs uppercase tracking-wide text-gray-400 day:text-gray-600';
+const LABEL_CLS =
+  'text-xs uppercase tracking-wide text-gray-400 day:text-gray-600';
 
 interface Props {
   projectId?: string | null;
@@ -12,12 +13,18 @@ interface Props {
 
 export default function QuickEnquiryForm({ projectId }: Props) {
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+  });
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
 
-  const set = (field: string, value: string) => setForm((f) => ({ ...f, [field]: value }));
+  const set = (field: string, value: string) =>
+    setForm((f) => ({ ...f, [field]: value }));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -45,30 +52,44 @@ export default function QuickEnquiryForm({ projectId }: Props) {
       setDone(true);
       setForm({ name: '', email: '', phone: '', message: '' });
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to send. Please try again.');
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Failed to send. Please try again.',
+      );
     } finally {
       setSending(false);
     }
   }
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 day:border-gray-200 day:bg-gray-50">
+    <div className="day:border-gray-200 day:bg-gray-50 rounded-2xl border border-white/10 bg-white/5 p-4">
       <button
         type="button"
-        onClick={() => { setOpen((o) => !o); setDone(false); setError(''); }}
+        onClick={() => {
+          setOpen((o) => !o);
+          setDone(false);
+          setError('');
+        }}
         className="flex w-full items-center justify-between"
       >
         <div>
-          <p className="text-left text-sm font-semibold text-white day:text-gray-900">Quick Enquiry</p>
-          <p className="text-left text-xs text-gray-400 day:text-gray-500">Ask us anything about your design</p>
+          <p className="day:text-gray-900 text-left text-sm font-semibold text-white">
+            Quick Enquiry
+          </p>
+          <p className="day:text-gray-500 text-left text-xs text-gray-400">
+            Ask us anything about your design
+          </p>
         </div>
-        <span className="ml-2 text-lg leading-none text-white/60 day:text-gray-400">{open ? '▲' : '▼'}</span>
+        <span className="day:text-gray-400 ml-2 text-lg leading-none text-white/60">
+          {open ? '▲' : '▼'}
+        </span>
       </button>
 
       {open && (
         <div className="mt-4">
           {done ? (
-            <div className="rounded-xl bg-green-500/10 border border-green-500/30 px-4 py-3 text-sm text-green-300">
+            <div className="rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-300">
               ✓ Enquiry sent! We'll be in touch shortly.
             </div>
           ) : (
@@ -83,7 +104,9 @@ export default function QuickEnquiryForm({ projectId }: Props) {
                 />
               </div>
               <div>
-                <label className={LABEL_CLS}>Email <span className="text-red-400">*</span></label>
+                <label className={LABEL_CLS}>
+                  Email <span className="text-red-400">*</span>
+                </label>
                 <input
                   type="email"
                   className={`mt-1 ${FIELD_CLS}`}
@@ -103,7 +126,9 @@ export default function QuickEnquiryForm({ projectId }: Props) {
                 />
               </div>
               <div>
-                <label className={LABEL_CLS}>Message <span className="text-red-400">*</span></label>
+                <label className={LABEL_CLS}>
+                  Message <span className="text-red-400">*</span>
+                </label>
                 <textarea
                   rows={3}
                   className={`mt-1 resize-none ${FIELD_CLS}`}
@@ -118,7 +143,7 @@ export default function QuickEnquiryForm({ projectId }: Props) {
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full rounded-full bg-amber-400 px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-amber-300 disabled:opacity-50 transition-colors"
+                className="w-full rounded-full bg-amber-400 px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-amber-300 disabled:opacity-50"
               >
                 {sending ? 'Sending…' : 'Send Enquiry'}
               </button>

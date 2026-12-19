@@ -122,7 +122,8 @@ export default function HomeVirtualDesignerBar() {
 
   const handleSubmit = async (e?: React.FormEvent, customPrompt?: string) => {
     if (e) e.preventDefault();
-    const promptToRun = typeof customPrompt === 'string' ? customPrompt.trim() : command.trim();
+    const promptToRun =
+      typeof customPrompt === 'string' ? customPrompt.trim() : command.trim();
     if (!promptToRun) {
       inputRef.current?.focus();
       return;
@@ -142,7 +143,9 @@ export default function HomeVirtualDesignerBar() {
 
       const data: VirtualAgentResponse = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.error || 'An error occurred while creating the design.');
+        throw new Error(
+          data.error || 'An error occurred while creating the design.',
+        );
       }
 
       // Persist snapshot to local IndexedDB draft store
@@ -160,7 +163,9 @@ export default function HomeVirtualDesignerBar() {
         setLoading(false);
       }, 500);
     } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to process command. Please try again.');
+      setErrorMsg(
+        err.message || 'Failed to process command. Please try again.',
+      );
       setLoading(false);
     }
   };
@@ -188,14 +193,25 @@ export default function HomeVirtualDesignerBar() {
 
         <div className="flex flex-col gap-4">
           {/* Header Row: Clean Informational Trust Badges */}
-          <div className="hidden items-center justify-end gap-2.5 text-xs font-normal text-[#a89d8d] day:text-[#756c60] sm:flex">
+          <div className="day:text-[#756c60] hidden items-center justify-end gap-2.5 text-xs font-normal text-[#a89d8d] sm:flex">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <CubeTransparentIcon className="h-3.5 w-3.5 text-[#cfac6c]" aria-hidden="true" />
+              <CubeTransparentIcon
+                className="h-3.5 w-3.5 text-[#cfac6c]"
+                aria-hidden="true"
+              />
               <span>Instant 3D Preview</span>
             </span>
-            <span className="text-[#554e44] day:text-[#cfc5b7] select-none" aria-hidden="true">•</span>
+            <span
+              className="day:text-[#cfc5b7] text-[#554e44] select-none"
+              aria-hidden="true"
+            >
+              •
+            </span>
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <ShieldCheckIcon className="h-3.5 w-3.5 text-[#cfac6c]" aria-hidden="true" />
+              <ShieldCheckIcon
+                className="h-3.5 w-3.5 text-[#cfac6c]"
+                aria-hidden="true"
+              />
               <span>Stonemason Guidelines</span>
             </span>
           </div>
@@ -203,7 +219,7 @@ export default function HomeVirtualDesignerBar() {
           {/* Integrated Modern Input & CTA (Perplexity / ChatGPT Pattern) */}
           <form onSubmit={(e) => handleSubmit(e)} className="relative">
             {/* Outer container: rounded-[18px] with p-1.5 (6px) padding */}
-            <div className="day:border-[#cfc5b7] day:bg-white day:shadow-[0_2px_10px_rgba(40,30,20,0.05)] relative flex flex-col sm:flex-row items-stretch sm:items-center rounded-[18px] border border-white/20 bg-white/[0.06] p-1.5 transition-all duration-200 focus-within:border-[#cfac6c] focus-within:ring-2 focus-within:ring-[#cfac6c]/25">
+            <div className="day:border-[#cfc5b7] day:bg-white day:shadow-[0_2px_10px_rgba(40,30,20,0.05)] relative flex flex-col items-stretch rounded-[18px] border border-white/20 bg-white/[0.06] p-1.5 transition-all duration-200 focus-within:border-[#cfac6c] focus-within:ring-2 focus-within:ring-[#cfac6c]/25 sm:flex-row sm:items-center">
               <input
                 ref={inputRef}
                 type="text"
@@ -211,7 +227,7 @@ export default function HomeVirtualDesignerBar() {
                 onChange={(e) => setCommand(e.target.value)}
                 aria-label="Describe your memorial design idea"
                 placeholder={ROTATING_PLACEHOLDERS[placeholderIndex]}
-                className="day:text-[#1d1a17] day:placeholder-[#8e8476] min-w-0 flex-1 border-0 bg-transparent px-3.5 py-2.5 text-sm text-[#f4eee4] placeholder-[#8e8476] transition-colors !outline-none focus:!outline-none focus-visible:!outline-none !ring-0 focus:!ring-0 focus-visible:!ring-0"
+                className="day:text-[#1d1a17] day:placeholder-[#8e8476] min-w-0 flex-1 border-0 bg-transparent px-3.5 py-2.5 text-sm text-[#f4eee4] placeholder-[#8e8476] !ring-0 transition-colors !outline-none focus:!ring-0 focus:!outline-none focus-visible:!ring-0 focus-visible:!outline-none"
                 style={{ outline: 'none', boxShadow: 'none' }}
                 disabled={loading}
               />
@@ -260,7 +276,7 @@ export default function HomeVirtualDesignerBar() {
           </div>
 
           {/* Mobile Trust Indicators — Clean bullet-separated line on small viewports */}
-          <div className="flex sm:hidden items-center justify-center gap-3 border-t border-white/10 pt-2 text-[11px] text-[#8e8476] day:border-[#ebe6dc] day:text-[#756c60]">
+          <div className="day:border-[#ebe6dc] day:text-[#756c60] flex items-center justify-center gap-3 border-t border-white/10 pt-2 text-[11px] text-[#8e8476] sm:hidden">
             <span className="inline-flex items-center gap-1">
               <CubeTransparentIcon className="h-3.5 w-3.5 text-[#cfac6c]" />
               <span>Instant 3D Preview</span>
@@ -289,7 +305,9 @@ export default function HomeVirtualDesignerBar() {
             <div>
               <div className="day:text-[#2e7d32] inline-flex items-center gap-1.5 text-xs font-semibold text-[#82e0aa]">
                 <CheckCircleIcon className="day:text-[#2e7d32] h-4 w-4 text-[#82e0aa]" />
-                <span>Design created • 0 layout conflicts • Stonemason verified</span>
+                <span>
+                  Design created • 0 layout conflicts • Stonemason verified
+                </span>
               </div>
               <h3 className="day:text-[#1d1a17] mt-1 font-serif text-xl font-bold tracking-tight text-[#f4eee4] sm:text-2xl">
                 {result.title}
@@ -329,32 +347,49 @@ export default function HomeVirtualDesignerBar() {
                   {result.message}
                 </p>
 
-                {result.snapshot?.inscriptions && result.snapshot.inscriptions.length > 0 && (
-                  <div className="day:border-[#cfc5b7]/70 day:bg-white/80 day:text-[#514a43] rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs">
-                    <span className="day:text-[#1d1a17] font-semibold text-[#f3d48f] block mb-1">
-                      Personalized Inscription Layout:
-                    </span>
-                    <ul className="space-y-0.5 day:text-[#554e44] text-[#cfc5b6]">
-                      {result.snapshot.inscriptions.slice(0, 4).map((ins: any, idx: number) => (
-                        <li key={idx} className="truncate">
-                          • <span className="font-medium text-[#f4eee4] day:text-[#1d1a17]">{ins.text}</span> {ins.font ? <span className="opacity-70">({ins.font})</span> : null}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                {result.snapshot?.inscriptions &&
+                  result.snapshot.inscriptions.length > 0 && (
+                    <div className="day:border-[#cfc5b7]/70 day:bg-white/80 day:text-[#514a43] rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs">
+                      <span className="day:text-[#1d1a17] mb-1 block font-semibold text-[#f3d48f]">
+                        Personalized Inscription Layout:
+                      </span>
+                      <ul className="day:text-[#554e44] space-y-0.5 text-[#cfc5b6]">
+                        {result.snapshot.inscriptions
+                          .slice(0, 4)
+                          .map((ins: any, idx: number) => (
+                            <li key={idx} className="truncate">
+                              •{' '}
+                              <span className="day:text-[#1d1a17] font-medium text-[#f4eee4]">
+                                {ins.text}
+                              </span>{' '}
+                              {ins.font ? (
+                                <span className="opacity-70">({ins.font})</span>
+                              ) : null}
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  )}
 
                 <div className="day:border-[#cfc5b7]/70 day:bg-white/70 day:text-[#625a51] rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-xs text-[#b8ad9c]">
                   <p>
-                    <strong className="day:text-[#1d1a17] text-[#f3d48f]">Generation time:</strong>{' '}
+                    <strong className="day:text-[#1d1a17] text-[#f3d48f]">
+                      Generation time:
+                    </strong>{' '}
                     {((result.executionTimeMs || 0) / 1000).toFixed(1)} s
                   </p>
                   <p className="mt-1">
-                    <strong className="day:text-[#1d1a17] text-[#f3d48f]">Design ID:</strong>{' '}
-                    <span className="font-mono text-[11px]">{result.draftId}</span>
+                    <strong className="day:text-[#1d1a17] text-[#f3d48f]">
+                      Design ID:
+                    </strong>{' '}
+                    <span className="font-mono text-[11px]">
+                      {result.draftId}
+                    </span>
                   </p>
                   <p className="day:text-[#7d7468] mt-2 text-[11px] text-[#8e8476]">
-                    This design has been saved. You can now open it directly in the 3D designer to customize inscriptions, dimensions, motifs, materials, or proceed to order.
+                    This design has been saved. You can now open it directly in
+                    the 3D designer to customize inscriptions, dimensions,
+                    motifs, materials, or proceed to order.
                   </p>
                 </div>
               </div>

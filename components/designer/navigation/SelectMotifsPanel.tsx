@@ -15,7 +15,10 @@ import { DesignerOptionButton } from '#/components/designer/ui/DesignerControl';
 
 function MotifPreview({ path, color }: { path: string; color?: string }) {
   return (
-    <span className="relative size-8 shrink-0 rounded-md bg-[#0c0b0a] day:bg-[#f4efe6]" aria-hidden="true">
+    <span
+      className="day:bg-[#f4efe6] relative size-8 shrink-0 rounded-md bg-[#0c0b0a]"
+      aria-hidden="true"
+    >
       <span
         className="absolute inset-1.5"
         style={{
@@ -124,13 +127,16 @@ export default function SelectMotifsPanel({
     (forceMotifCatalog || !hasActiveMotif);
   const showMotifColorControls =
     !isLaser && !isStainlessSteelHeadstone && catalog?.product?.color !== '0';
-  const firstTarget = motifOffsets[selectedMotifs[0]?.id]?.target ?? 'headstone';
+  const firstTarget =
+    motifOffsets[selectedMotifs[0]?.id]?.target ?? 'headstone';
   const hasMultipleTargets = selectedMotifs.some(
     ({ id }) => (motifOffsets[id]?.target ?? 'headstone') !== firstTarget,
   );
   const selectMotif = (id: string | null) => {
     setSelectedMotifId(id);
-    requestAnimationFrame(() => panelRef.current?.scrollIntoView({ block: 'start' }));
+    requestAnimationFrame(() =>
+      panelRef.current?.scrollIntoView({ block: 'start' }),
+    );
   };
 
   const nudgeSteps = [
@@ -144,19 +150,12 @@ export default function SelectMotifsPanel({
 
   const updateMotifPosition = (xPos: number, yPos: number) => {
     if (!selectedMotifId || !activeOffset) return;
-    setMotifOffset(selectedMotifId, {
-      ...activeOffset,
-      xPos,
-      yPos,
-    });
+    setMotifOffset(selectedMotifId, { ...activeOffset, xPos, yPos });
   };
 
   const centerMotifHorizontally = () => {
     if (!selectedMotifId || !activeOffset) return;
-    setMotifOffset(selectedMotifId, {
-      ...activeOffset,
-      xPos: 0,
-    });
+    setMotifOffset(selectedMotifId, { ...activeOffset, xPos: 0 });
   };
 
   const sectionCardClass =
@@ -171,11 +170,15 @@ export default function SelectMotifsPanel({
     'mt-1 flex w-full justify-between font-sans text-[10px] font-medium tabular-nums text-white/50 day:text-[#786e61]';
 
   return (
-    <div ref={panelRef} data-testid="designer-motifs-panel" className="flex min-h-0 flex-col gap-2 md:gap-2.5">
+    <div
+      ref={panelRef}
+      data-testid="designer-motifs-panel"
+      className="flex min-h-0 flex-col gap-2 md:gap-2.5"
+    >
       {hasActiveMotif && (
         <>
           <div className="flex items-center justify-between gap-2 px-1">
-            <p className="min-w-0 font-serif text-base text-white day:text-[#1a1714]">
+            <p className="day:text-[#1a1714] min-w-0 font-serif text-base text-white">
               Motif
             </p>
             <DesignerOptionButton
@@ -192,14 +195,13 @@ export default function SelectMotifsPanel({
           {showMotifColorControls && (
             <div className={sectionCardClass}>
               <div className="flex items-center justify-between">
-                <span className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+                <span className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
                   Color
                 </span>
-                <span className="font-sans text-xs font-medium text-white/70 day:text-[#6a6156]">
+                <span className="day:text-[#6a6156] font-sans text-xs font-medium text-white/70">
                   {data.colors.find(
                     (c) =>
-                      c.hex.toLowerCase() ===
-                      activeMotif?.color?.toLowerCase(),
+                      c.hex.toLowerCase() === activeMotif?.color?.toLowerCase(),
                   )?.name ?? 'Custom'}
                 </span>
               </div>
@@ -213,8 +215,8 @@ export default function SelectMotifsPanel({
                     }
                     className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 text-left transition-all ${
                       activeMotif?.color?.toLowerCase() === '#c99d44'
-                        ? 'border-[#c49a45] bg-[#c49a45]/15 shadow-xs day:border-[#9a742f] day:bg-[#9a742f]/10'
-                        : 'border-white/10 bg-white/[0.04] hover:border-white/20 day:border-[#dfd7ca] day:bg-[#f7f4ee] day:hover:border-[#c5b9a8]'
+                        ? 'day:border-[#9a742f] day:bg-[#9a742f]/10 border-[#c49a45] bg-[#c49a45]/15 shadow-xs'
+                        : 'day:border-[#dfd7ca] day:bg-[#f7f4ee] day:hover:border-[#c5b9a8] border-white/10 bg-white/[0.04] hover:border-white/20'
                     }`}
                   >
                     <span
@@ -237,7 +239,7 @@ export default function SelectMotifsPanel({
                         </svg>
                       )}
                     </span>
-                    <span className="font-sans text-xs font-medium text-white day:text-[#1a1714]">
+                    <span className="day:text-[#1a1714] font-sans text-xs font-medium text-white">
                       Gold Gilding
                     </span>
                   </button>
@@ -249,8 +251,8 @@ export default function SelectMotifsPanel({
                     }
                     className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 text-left transition-all ${
                       activeMotif?.color?.toLowerCase() === '#eeeeee'
-                        ? 'border-[#c49a45] bg-[#c49a45]/15 shadow-xs day:border-[#9a742f] day:bg-[#9a742f]/10'
-                        : 'border-white/10 bg-white/[0.04] hover:border-white/20 day:border-[#dfd7ca] day:bg-[#f7f4ee] day:hover:border-[#c5b9a8]'
+                        ? 'day:border-[#9a742f] day:bg-[#9a742f]/10 border-[#c49a45] bg-[#c49a45]/15 shadow-xs'
+                        : 'day:border-[#dfd7ca] day:bg-[#f7f4ee] day:hover:border-[#c5b9a8] border-white/10 bg-white/[0.04] hover:border-white/20'
                     }`}
                   >
                     <span
@@ -273,13 +275,13 @@ export default function SelectMotifsPanel({
                         </svg>
                       )}
                     </span>
-                    <span className="font-sans text-xs font-medium text-white day:text-[#1a1714]">
+                    <span className="day:text-[#1a1714] font-sans text-xs font-medium text-white">
                       Silver Gilding
                     </span>
                   </button>
                 </div>
               )}
-              <div className="mt-2 grid grid-cols-8 gap-1.5 place-items-center">
+              <div className="mt-2 grid grid-cols-8 place-items-center gap-1.5">
                 {data.colors.map((color) => {
                   const isSelected =
                     activeMotif?.color?.toLowerCase() ===
@@ -290,8 +292,8 @@ export default function SelectMotifsPanel({
                       type="button"
                       className={`relative flex h-6 w-6 items-center justify-center rounded-full border transition-all hover:scale-105 ${
                         isSelected
-                          ? 'border-[#c49a45] shadow-sm ring-2 ring-[#c49a45]/70 day:border-[#9a742f] day:ring-[#9a742f]/70'
-                          : 'border-white/20 day:border-[#cfc6b8]'
+                          ? 'day:border-[#9a742f] day:ring-[#9a742f]/70 border-[#c49a45] shadow-sm ring-2 ring-[#c49a45]/70'
+                          : 'day:border-[#cfc6b8] border-white/20'
                       }`}
                       style={{ backgroundColor: color.hex }}
                       onClick={() =>
@@ -327,7 +329,7 @@ export default function SelectMotifsPanel({
           )}
           <section className={sectionCardClass} aria-label="Size & Rotation">
             <div className="flex items-center justify-between gap-3">
-              <span className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+              <span className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
                 Size
               </span>
               <div className="flex items-center justify-end gap-2">
@@ -364,9 +366,7 @@ export default function SelectMotifsPanel({
                 <input
                   type="text"
                   inputMode="decimal"
-                  value={formatMotifHeight(
-                    activeOffset.heightMm ?? initHeight,
-                  )}
+                  value={formatMotifHeight(activeOffset.heightMm ?? initHeight)}
                   onChange={(e) => {
                     if (!selectedMotifId) return;
                     const parsedValue = parseMotifHeight(e.target.value);
@@ -424,7 +424,7 @@ export default function SelectMotifsPanel({
                     />
                   </svg>
                 </button>
-                <span className="font-sans text-xs text-white/70 day:text-[#6a6156]">
+                <span className="day:text-[#6a6156] font-sans text-xs text-white/70">
                   {lengthUnit}
                 </span>
               </div>
@@ -455,9 +455,9 @@ export default function SelectMotifsPanel({
                 </span>
               </div>
             </div>
-            <div className="mt-2 border-t border-white/10 pt-2 day:border-[#eee7da]">
+            <div className="day:border-[#eee7da] mt-2 border-t border-white/10 pt-2">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+                <span className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
                   Rotation
                 </span>
                 <div className="flex items-center justify-end gap-2">
@@ -471,7 +471,7 @@ export default function SelectMotifsPanel({
                           rotationZ: 0,
                         });
                       }}
-                      className="rounded-md border border-white/10 bg-white/[0.06] px-2 py-1 font-sans text-xs font-medium text-white/70 transition-colors hover:text-white day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#6a6156] day:hover:text-[#1a1714]"
+                      className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#6a6156] day:hover:text-[#1a1714] rounded-md border border-white/10 bg-white/[0.06] px-2 py-1 font-sans text-xs font-medium text-white/70 transition-colors hover:text-white"
                     >
                       Reset 0°
                     </button>
@@ -564,7 +564,7 @@ export default function SelectMotifsPanel({
                       />
                     </svg>
                   </button>
-                  <span className="font-sans text-xs text-white/70 day:text-[#6a6156]">
+                  <span className="day:text-[#6a6156] font-sans text-xs text-white/70">
                     °
                   </span>
                 </div>
@@ -596,14 +596,18 @@ export default function SelectMotifsPanel({
             <div className="mt-2 grid grid-cols-2 gap-1.5">
               <DesignerOptionButton
                 selected={Boolean(activeOffset.flipX)}
-                onClick={() => setMotifOffset(activeMotif.id, { flipX: !activeOffset.flipX })}
+                onClick={() =>
+                  setMotifOffset(activeMotif.id, { flipX: !activeOffset.flipX })
+                }
                 className="px-2 py-1.5 text-xs"
               >
                 Flip X
               </DesignerOptionButton>
               <DesignerOptionButton
                 selected={Boolean(activeOffset.flipY)}
-                onClick={() => setMotifOffset(activeMotif.id, { flipY: !activeOffset.flipY })}
+                onClick={() =>
+                  setMotifOffset(activeMotif.id, { flipY: !activeOffset.flipY })
+                }
                 className="px-2 py-1.5 text-xs"
               >
                 Flip Y
@@ -611,22 +615,30 @@ export default function SelectMotifsPanel({
             </div>
           </section>
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" className="cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40 day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm" onClick={() => duplicateMotif(activeMotif.id)}>
+            <button
+              type="button"
+              className="day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => duplicateMotif(activeMotif.id)}
+            >
               Duplicate
             </button>
-            <button type="button" className="cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40 day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm" onClick={() => removeMotif(activeMotif.id)}>
+            <button
+              type="button"
+              className="day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => removeMotif(activeMotif.id)}
+            >
               Delete
             </button>
           </div>
           <div className={`${sectionCardClass} md:hidden`}>
             <div className="flex items-center justify-between">
-              <div className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+              <div className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
                 Position
               </div>
               <button
                 type="button"
                 onClick={centerMotifHorizontally}
-                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45]/50 hover:bg-[#c49a45]/15 hover:text-[#f0d89f] day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f]"
+                className="day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f] rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45]/50 hover:bg-[#c49a45]/15 hover:text-[#f0d89f]"
               >
                 ↔ Center Horizontally
               </button>
@@ -690,7 +702,7 @@ export default function SelectMotifsPanel({
                 onClick={() =>
                   setNudgeStepIndex((index) => (index + 1) % nudgeSteps.length)
                 }
-                className="flex h-8 w-12 shrink-0 items-center justify-center rounded-lg border border-[#c49a45]/30 bg-[#c49a45]/10 px-1 font-sans text-xs font-semibold tabular-nums text-[#f0d89f] transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/20 day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#9a742f] day:shadow-xs active:scale-90"
+                className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#9a742f] day:shadow-xs flex h-8 w-12 shrink-0 items-center justify-center rounded-lg border border-[#c49a45]/30 bg-[#c49a45]/10 px-1 font-sans text-xs font-semibold text-[#f0d89f] tabular-nums transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/20 active:scale-90"
                 title="Change nudge step"
               >
                 {nudgeStep.label}
@@ -763,18 +775,29 @@ export default function SelectMotifsPanel({
       )}
 
       {selectedMotifs.length > 0 && (
-        <section className={sectionCardClass} aria-label="Motifs on your design">
+        <section
+          className={sectionCardClass}
+          aria-label="Motifs on your design"
+        >
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <p className="font-serif text-sm text-white day:text-[#1a1714]">
+            <p className="day:text-[#1a1714] font-serif text-sm text-white">
               Motifs on your design ({selectedMotifs.length})
             </p>
             {hasActiveMotif && (
-              <DesignerOptionButton selected={false} onClick={() => selectMotif(null)} className="px-2.5 py-1.5 text-xs font-semibold">
+              <DesignerOptionButton
+                selected={false}
+                onClick={() => selectMotif(null)}
+                className="px-2.5 py-1.5 text-xs font-semibold"
+              >
                 <span aria-hidden="true">+ </span>New Motif
               </DesignerOptionButton>
             )}
           </div>
-          <div role="group" aria-label="Select a motif" className="flex max-h-44 flex-col gap-1 overflow-y-auto">
+          <div
+            role="group"
+            aria-label="Select a motif"
+            className="flex max-h-44 flex-col gap-1 overflow-y-auto"
+          >
             {selectedMotifs.map((motif, index) => {
               const target = motifOffsets[motif.id]?.target ?? 'headstone';
               return (
@@ -789,7 +812,11 @@ export default function SelectMotifsPanel({
                   <span className="flex-1">Motif {index + 1}</span>
                   {hasMultipleTargets && (
                     <span className="text-xs opacity-80">
-                      {target === 'base' ? 'Base' : target === 'ledger' ? 'Ledger' : 'Headstone'}
+                      {target === 'base'
+                        ? 'Base'
+                        : target === 'ledger'
+                          ? 'Ledger'
+                          : 'Headstone'}
                     </span>
                   )}
                 </DesignerOptionButton>

@@ -108,7 +108,10 @@ function formatDesignTitle(design: {
 function getCollectionDesigns(productSlug: string, category: string) {
   return getSeoReadyDesigns().filter((design) => {
     if (design.productSlug !== productSlug) return false;
-    if (productSlug === 'traditional-headstone' && category === 'serpentine-top') {
+    if (
+      productSlug === 'traditional-headstone' &&
+      category === 'serpentine-top'
+    ) {
       return design.shapeName?.toLowerCase().startsWith('serpentine');
     }
     return design.category === category;
@@ -184,12 +187,7 @@ export async function generateMetadata({
       siteName: 'Forever Shining',
       locale: 'en_US',
       type: 'website',
-      images: [
-        {
-          url: previewImage,
-          alt: `${searchTitle} preview`,
-        },
-      ],
+      images: [{ url: previewImage, alt: `${searchTitle} preview` }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -214,8 +212,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     productInfo.kind,
     `${categoryTitle} ${productInfo.shortName} Designs`,
   );
-  const designs = getCollectionDesigns(productSlug, category)
-    .sort((a, b) => formatDesignTitle(a).localeCompare(formatDesignTitle(b)));
+  const designs = getCollectionDesigns(productSlug, category).sort((a, b) =>
+    formatDesignTitle(a).localeCompare(formatDesignTitle(b)),
+  );
 
   if (!designs.length) {
     notFound();
@@ -238,12 +237,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
         itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: baseUrl,
-          },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
           {
             '@type': 'ListItem',
             position: 2,
@@ -269,13 +263,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         '@id': `${canonicalUrl}#itemlist`,
         name: `${categoryTitle} ${productInfo.shortName} Designs`,
         numberOfItems: designs.length,
-        itemListElement: designs.slice(0, 30).map((design, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: formatDesignTitle(design),
-          url: `${baseUrl}/designs/${design.productSlug}/${design.category}/${design.slug}`,
-          image: `${baseUrl}/screenshots/v2026-3d/${design.id}.png`,
-        })),
+        itemListElement: designs
+          .slice(0, 30)
+          .map((design, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: formatDesignTitle(design),
+            url: `${baseUrl}/designs/${design.productSlug}/${design.category}/${design.slug}`,
+            image: `${baseUrl}/screenshots/v2026-3d/${design.id}.png`,
+          })),
       },
     ],
   };
@@ -334,21 +330,30 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               >
                 Home
               </Link>
-              <ChevronRightIcon className="h-3.5 w-3.5 text-[#a89d8d]" aria-hidden="true" />
+              <ChevronRightIcon
+                className="h-3.5 w-3.5 text-[#a89d8d]"
+                aria-hidden="true"
+              />
               <Link
                 href="/designs"
                 className="day:hover:text-[#1d1a17] transition-colors hover:text-[#cfac6c]"
               >
                 Memorial Designs
               </Link>
-              <ChevronRightIcon className="h-3.5 w-3.5 text-[#a89d8d]" aria-hidden="true" />
+              <ChevronRightIcon
+                className="h-3.5 w-3.5 text-[#a89d8d]"
+                aria-hidden="true"
+              />
               <Link
                 href={`/designs/${productSlug}`}
                 className="day:hover:text-[#1d1a17] transition-colors hover:text-[#cfac6c]"
               >
                 {productInfo.name}
               </Link>
-              <ChevronRightIcon className="h-3.5 w-3.5 text-[#a89d8d]" aria-hidden="true" />
+              <ChevronRightIcon
+                className="h-3.5 w-3.5 text-[#a89d8d]"
+                aria-hidden="true"
+              />
               <span
                 aria-current="page"
                 className="day:text-[#1d1a17] font-medium text-[#c0b39f]"
@@ -369,14 +374,16 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               </h1>
             </div>
             <p className="day:text-[#5c544a] mt-4 max-w-3xl text-base leading-relaxed text-[#c3bbb0] sm:text-lg">
-              {categoryDescription} {designs.length === 1 ? 'This' : 'These'} {productInfo.kind}{' '}
+              {categoryDescription} {designs.length === 1 ? 'This' : 'These'}{' '}
+              {productInfo.kind}{' '}
               {designs.length === 1 ? 'template' : 'templates'} can be
               personalized with names, dates, verses, motifs and photos before
               ordering in real-time 3D.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-4">
               <p className="day:text-[#756c62] text-xs text-white/60">
-                {designs.length.toLocaleString()} design {designs.length === 1 ? 'template' : 'templates'} to personalize
+                {designs.length.toLocaleString()} design{' '}
+                {designs.length === 1 ? 'template' : 'templates'} to personalize
               </p>
               <Link
                 href="/select-product"
@@ -388,7 +395,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </div>
           </header>
 
-          <section id="category-design-list" aria-labelledby="category-designs-heading">
+          <section
+            id="category-design-list"
+            aria-labelledby="category-designs-heading"
+          >
             <CategoryReturnFocus />
             <h2 id="category-designs-heading" className="sr-only">
               {categoryTitle} design templates

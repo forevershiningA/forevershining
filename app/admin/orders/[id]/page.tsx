@@ -57,7 +57,9 @@ async function updateOrderStatus(formData: FormData) {
     .set({
       status: nextStatus,
       paidAt:
-        nextStatus === 'paid' ? sql`coalesce(${orders.paidAt}, now())` : undefined,
+        nextStatus === 'paid'
+          ? sql`coalesce(${orders.paidAt}, now())`
+          : undefined,
       updatedAt: new Date(),
     })
     .where(eq(orders.id, orderId));

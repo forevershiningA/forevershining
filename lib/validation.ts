@@ -27,7 +27,7 @@ export function validateXMLContent(xmlText: string): void {
   if (xmlText.includes('<!ENTITY')) {
     throw new Error('Invalid XML: External entities are not allowed');
   }
-  
+
   // Check for DOCTYPE declarations that could be malicious
   if (xmlText.includes('<!DOCTYPE') && xmlText.includes('SYSTEM')) {
     throw new Error('Invalid XML: System DOCTYPE declarations are not allowed');
@@ -44,7 +44,10 @@ export function clamp(value: number, min: number, max: number): number {
 /**
  * Safely parses a number from a string, returning default if invalid
  */
-export function safeParseInt(value: string | null, defaultValue: number): number {
+export function safeParseInt(
+  value: string | null,
+  defaultValue: number,
+): number {
   if (!value) return defaultValue;
   const parsed = parseInt(value, 10);
   return isNaN(parsed) ? defaultValue : parsed;
@@ -53,7 +56,10 @@ export function safeParseInt(value: string | null, defaultValue: number): number
 /**
  * Safely parses a float from a string, returning default if invalid
  */
-export function safeParseFloat(value: string | null, defaultValue: number): number {
+export function safeParseFloat(
+  value: string | null,
+  defaultValue: number,
+): number {
   if (!value) return defaultValue;
   const parsed = parseFloat(value);
   return isNaN(parsed) ? defaultValue : parsed;

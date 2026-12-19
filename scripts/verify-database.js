@@ -2,7 +2,7 @@
 
 /**
  * Database Verification Script
- * 
+ *
  * Checks that all tables and seed data are properly set up
  */
 
@@ -13,15 +13,15 @@ async function verifyDatabase() {
 
   if (!process.env.POSTGRES_URL) {
     console.error('❌ Error: POSTGRES_URL not found in environment variables');
-    console.error('Please create a .env.local file with your database credentials.\n');
+    console.error(
+      'Please create a .env.local file with your database credentials.\n',
+    );
     process.exit(1);
   }
 
   const client = new Client({
     connectionString: process.env.POSTGRES_URL,
-    ssl: {
-      rejectUnauthorized: false
-    }
+    ssl: { rejectUnauthorized: false },
   });
 
   try {
@@ -44,7 +44,7 @@ async function verifyDatabase() {
       'orders',
       'order_items',
       'payments',
-      'audit_log'
+      'audit_log',
     ];
 
     console.log('📊 Checking tables...');
@@ -55,12 +55,14 @@ async function verifyDatabase() {
       ORDER BY table_name;
     `);
 
-    const existingTables = tablesResult.rows.map(row => row.table_name);
-    const missingTables = expectedTables.filter(t => !existingTables.includes(t));
+    const existingTables = tablesResult.rows.map((row) => row.table_name);
+    const missingTables = expectedTables.filter(
+      (t) => !existingTables.includes(t),
+    );
 
     if (missingTables.length > 0) {
       console.log('❌ Missing tables:');
-      missingTables.forEach(t => console.log(`   - ${t}`));
+      missingTables.forEach((t) => console.log(`   - ${t}`));
       console.log('\nRun "npm run db:setup" to create missing tables.\n');
       process.exit(1);
     }
@@ -69,7 +71,7 @@ async function verifyDatabase() {
 
     // Check seed data
     console.log('📦 Checking seed data...');
-    
+
     const counts = await Promise.all([
       client.query('SELECT COUNT(*) FROM materials'),
       client.query('SELECT COUNT(*) FROM shapes'),
@@ -78,7 +80,9 @@ async function verifyDatabase() {
       client.query('SELECT COUNT(*) FROM projects'),
     ]);
 
-    const [materials, shapes, borders, motifs, projects] = counts.map(r => parseInt(r.rows[0].count));
+    const [materials, shapes, borders, motifs, projects] = counts.map((r) =>
+      parseInt(r.rows[0].count),
+    );
 
     console.log(`   Materials: ${materials}`);
     console.log(`   Shapes: ${shapes}`);
@@ -121,7 +125,6 @@ async function verifyDatabase() {
 
     console.log('✨ Database verification complete!\n');
     console.log('Your database is ready to use. 🎉\n');
-
   } catch (error) {
     console.error('\n❌ Verification failed:');
     console.error(error.message);
@@ -132,7 +135,7 @@ async function verifyDatabase() {
   }
 }
 
-verifyDatabase().catch(error => {
+verifyDatabase().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });

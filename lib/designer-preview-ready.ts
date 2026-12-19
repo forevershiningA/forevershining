@@ -3,20 +3,51 @@ import type { Object3D } from 'three';
 type PreviewMesh = Object3D & {
   isMesh?: boolean;
   geometry?: { attributes?: { position?: { count?: number } } };
-  material?: { map?: { image?: { width?: number; height?: number; complete?: boolean } } } | Array<{ map?: { image?: { width?: number; height?: number; complete?: boolean } } }>;
+  material?:
+    | {
+        map?: {
+          image?: { width?: number; height?: number; complete?: boolean };
+        };
+      }
+    | Array<{
+        map?: {
+          image?: { width?: number; height?: number; complete?: boolean };
+        };
+      }>;
 };
 
-function hasVisibleMesh(group: Object3D, name: string, textured: boolean): boolean {
+function hasVisibleMesh(
+  group: Object3D,
+  name: string,
+  textured: boolean,
+): boolean {
   let found = false;
-  for (let ancestor: Object3D | null = group.parent; ancestor; ancestor = ancestor.parent) if (!ancestor.visible) return false;
+  for (
+    let ancestor: Object3D | null = group.parent;
+    ancestor;
+    ancestor = ancestor.parent
+  )
+    if (!ancestor.visible) return false;
   const walk = (object: Object3D, ancestorsVisible: boolean) => {
     const visible = ancestorsVisible && object.visible;
     const mesh = object as PreviewMesh;
-    if (visible && object.name === name && mesh.isMesh && (mesh.geometry?.attributes?.position?.count ?? 0) > 0) {
-      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    if (
+      visible &&
+      object.name === name &&
+      mesh.isMesh &&
+      (mesh.geometry?.attributes?.position?.count ?? 0) > 0
+    ) {
+      const materials = Array.isArray(mesh.material)
+        ? mesh.material
+        : [mesh.material];
       const loaded = materials.some((material) => {
         const image = material?.map?.image;
-        return Boolean(image && (image.width ?? 0) > 0 && (image.height ?? 0) > 0 && image.complete !== false);
+        return Boolean(
+          image &&
+            (image.width ?? 0) > 0 &&
+            (image.height ?? 0) > 0 &&
+            image.complete !== false,
+        );
       });
       if (!textured || loaded) found = true;
     }
@@ -29,7 +60,13 @@ function hasVisibleMesh(group: Object3D, name: string, textured: boolean): boole
 /** Readiness is currently verified only for the traditional engraved headstone. */
 export function getTraditionalHeadstoneReadiness(
   scene: Object3D,
-  snapshot: { productId: string | null; shapeUrl: string | null; headstoneMaterialUrl: string | null; baseMaterialUrl: string | null; showBase: boolean },
+  snapshot: {
+    productId: string | null;
+    shapeUrl: string | null;
+    headstoneMaterialUrl: string | null;
+    baseMaterialUrl: string | null;
+    showBase: boolean;
+  },
 ) {
   if (snapshot.productId !== '124') return { supported: false as const };
   let shapeReady = false;
@@ -37,15 +74,30 @@ export function getTraditionalHeadstoneReadiness(
   let baseReady = !snapshot.showBase;
   scene.traverse((group) => {
     if (group.userData.previewHeadstone === true) {
-      const shapeMatches = group.userData.previewShapeUrl === snapshot.shapeUrl && group.userData.previewShapeReady === true;
+      const shapeMatches =
+        group.userData.previewShapeUrl === snapshot.shapeUrl &&
+        group.userData.previewShapeReady === true;
       shapeReady ||= shapeMatches && hasVisibleMesh(group, 'headstone', false);
-      headstoneMaterialReady ||= shapeMatches && group.userData.previewHeadstoneMaterialUrl === snapshot.headstoneMaterialUrl && group.userData.previewHeadstoneMaterialReady === true && hasVisibleMesh(group, 'headstone', true);
+      headstoneMaterialReady ||=
+        shapeMatches &&
+        group.userData.previewHeadstoneMaterialUrl ===
+          snapshot.headstoneMaterialUrl &&
+        group.userData.previewHeadstoneMaterialReady === true &&
+        hasVisibleMesh(group, 'headstone', true);
     }
     if (snapshot.showBase && group.userData.previewBase === true) {
-      baseReady ||= group.userData.previewBaseMaterialUrl === snapshot.baseMaterialUrl && group.userData.previewBaseMaterialReady === true && hasVisibleMesh(group, 'base', true);
+      baseReady ||=
+        group.userData.previewBaseMaterialUrl === snapshot.baseMaterialUrl &&
+        group.userData.previewBaseMaterialReady === true &&
+        hasVisibleMesh(group, 'base', true);
     }
   });
-  return { supported: true as const, shapeReady, headstoneMaterialReady, baseReady };
+  return {
+    supported: true as const,
+    shapeReady,
+    headstoneMaterialReady,
+    baseReady,
+  };
 }
 
 type TextMesh = Object3D & {

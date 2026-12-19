@@ -136,7 +136,9 @@ export function QuoteTable({
             </tr>
           </tfoot>
         </table>
-        <Text style={ruledDisclaimer}>Price is in {currencyName(currency)}.</Text>
+        <Text style={ruledDisclaimer}>
+          Price is in {currencyName(currency)}.
+        </Text>
       </Section>
     );
   }

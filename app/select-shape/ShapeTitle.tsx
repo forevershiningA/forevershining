@@ -24,9 +24,5 @@ export default function ShapeTitle({ products }: { products: Product[] }) {
     return null;
   }
 
-  return (
-    <h2 className="text-xl font-semibold text-gray-300">
-      Select Shape
-    </h2>
-  );
+  return <h2 className="text-xl font-semibold text-gray-300">Select Shape</h2>;
 }

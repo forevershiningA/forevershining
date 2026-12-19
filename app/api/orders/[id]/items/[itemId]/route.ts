@@ -10,11 +10,15 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   try {
     await requireAdminSession();
     const { itemId } = await params;
-    const body = (await request.json()) as { quantity?: number; unitPriceCents?: number };
+    const body = (await request.json()) as {
+      quantity?: number;
+      unitPriceCents?: number;
+    };
 
     const update: Partial<{ quantity: number; unitPriceCents: number }> = {};
     if (typeof body.quantity === 'number') update.quantity = body.quantity;
-    if (typeof body.unitPriceCents === 'number') update.unitPriceCents = body.unitPriceCents;
+    if (typeof body.unitPriceCents === 'number')
+      update.unitPriceCents = body.unitPriceCents;
 
     if (Object.keys(update).length === 0) {
       return NextResponse.json({ error: 'Nothing to update' }, { status: 400 });
@@ -29,6 +33,9 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     return NextResponse.json({ item: updated });
   } catch (error) {
     console.error('Error updating order item:', error);
-    return NextResponse.json({ error: 'Failed to update item' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Failed to update item' },
+      { status: 500 },
+    );
   }
 }

@@ -22,10 +22,12 @@ function centsToAud(cents: number) {
 
 export function OrderItemsSection({ items, orderId, totalCents }: Props) {
   const [qtys, setQtys] = useState<Record<string, number>>(
-    Object.fromEntries(items.map((i) => [i.id, i.quantity]))
+    Object.fromEntries(items.map((i) => [i.id, i.quantity])),
   );
   const [prices, setPrices] = useState<Record<string, string>>(
-    Object.fromEntries(items.map((i) => [i.id, (i.unitPriceCents / 100).toFixed(2)]))
+    Object.fromEntries(
+      items.map((i) => [i.id, (i.unitPriceCents / 100).toFixed(2)]),
+    ),
   );
   const [saving, setSaving] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
@@ -49,13 +51,17 @@ export function OrderItemsSection({ items, orderId, totalCents }: Props) {
   }, 0);
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 overflow-hidden">
-      <div className="border-b border-gray-200 dark:border-gray-700 px-5 py-3">
-        <h2 className="text-sm font-semibold text-gray-800 dark:text-gray-100">Order Items</h2>
+    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+      <div className="border-b border-gray-200 px-5 py-3 dark:border-gray-700">
+        <h2 className="text-sm font-semibold text-gray-800 dark:text-gray-100">
+          Order Items
+        </h2>
       </div>
 
       {items.length === 0 ? (
-        <p className="px-5 py-8 text-center text-sm text-gray-400">No items recorded.</p>
+        <p className="px-5 py-8 text-center text-sm text-gray-400">
+          No items recorded.
+        </p>
       ) : (
         <>
           <div className="overflow-x-auto">
@@ -63,28 +69,37 @@ export function OrderItemsSection({ items, orderId, totalCents }: Props) {
               <thead className="bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase dark:bg-gray-700/50 dark:text-gray-400">
                 <tr>
                   <th className="px-4 py-3">Order Item</th>
-                  <th className="px-4 py-3 w-20 text-center">Quantity</th>
-                  <th className="px-4 py-3 w-28 text-right">Unit Price</th>
-                  <th className="px-4 py-3 w-28 text-right">Item Price</th>
-                  <th className="px-4 py-3 w-16 text-center">Save</th>
+                  <th className="w-20 px-4 py-3 text-center">Quantity</th>
+                  <th className="w-28 px-4 py-3 text-right">Unit Price</th>
+                  <th className="w-28 px-4 py-3 text-right">Item Price</th>
+                  <th className="w-16 px-4 py-3 text-center">Save</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
                 {items.map((item) => {
                   const thumb = item.metadata?.thumbnailUrl;
                   const qty = qtys[item.id] ?? item.quantity;
-                  const priceStr = prices[item.id] ?? (item.unitPriceCents / 100).toFixed(2);
-                  const lineTotal = Math.round(parseFloat(priceStr || '0') * 100) * qty;
+                  const priceStr =
+                    prices[item.id] ?? (item.unitPriceCents / 100).toFixed(2);
+                  const lineTotal =
+                    Math.round(parseFloat(priceStr || '0') * 100) * qty;
 
                   return (
-                    <tr key={item.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 align-top">
+                    <tr
+                      key={item.id}
+                      className="align-top hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                    >
                       <td className="px-4 py-3">
-                        <div className="flex gap-3 items-start">
+                        <div className="flex items-start gap-3">
                           {thumb ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={thumb} alt="" className="h-12 w-12 rounded object-contain bg-gray-100 dark:bg-gray-700 flex-shrink-0" />
+                            <img
+                              src={thumb}
+                              alt=""
+                              className="h-12 w-12 flex-shrink-0 rounded bg-gray-100 object-contain dark:bg-gray-700"
+                            />
                           ) : null}
-                          <p className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-5">
+                          <p className="text-xs leading-5 whitespace-pre-wrap text-gray-700 dark:text-gray-300">
                             {item.description}
                           </p>
                         </div>
@@ -95,9 +110,12 @@ export function OrderItemsSection({ items, orderId, totalCents }: Props) {
                           min={1}
                           value={qty}
                           onChange={(e) =>
-                            setQtys((prev) => ({ ...prev, [item.id]: parseInt(e.target.value) || 1 }))
+                            setQtys((prev) => ({
+                              ...prev,
+                              [item.id]: parseInt(e.target.value) || 1,
+                            }))
                           }
-                          className="w-16 rounded border border-gray-300 px-2 py-1 text-center text-xs text-gray-800 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-400"
+                          className="w-16 rounded border border-gray-300 px-2 py-1 text-center text-xs text-gray-800 focus:ring-1 focus:ring-blue-400 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
                         />
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -109,9 +127,12 @@ export function OrderItemsSection({ items, orderId, totalCents }: Props) {
                             step={0.01}
                             value={priceStr}
                             onChange={(e) =>
-                              setPrices((prev) => ({ ...prev, [item.id]: e.target.value }))
+                              setPrices((prev) => ({
+                                ...prev,
+                                [item.id]: e.target.value,
+                              }))
                             }
-                            className="w-24 rounded border border-gray-300 px-2 py-1 text-right text-xs text-gray-800 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-400"
+                            className="w-24 rounded border border-gray-300 px-2 py-1 text-right text-xs text-gray-800 focus:ring-1 focus:ring-blue-400 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
                           />
                         </div>
                       </td>
@@ -124,7 +145,11 @@ export function OrderItemsSection({ items, orderId, totalCents }: Props) {
                           disabled={saving === item.id}
                           className="text-xs text-blue-600 hover:underline disabled:opacity-50 dark:text-blue-400"
                         >
-                          {saving === item.id ? '…' : saved === item.id ? '✓' : 'Save'}
+                          {saving === item.id
+                            ? '…'
+                            : saved === item.id
+                              ? '✓'
+                              : 'Save'}
                         </button>
                       </td>
                     </tr>
@@ -134,10 +159,12 @@ export function OrderItemsSection({ items, orderId, totalCents }: Props) {
             </table>
           </div>
 
-          <div className="border-t border-gray-200 dark:border-gray-700 px-4 py-3 flex justify-end">
+          <div className="flex justify-end border-t border-gray-200 px-4 py-3 dark:border-gray-700">
             <div className="text-sm font-semibold text-gray-800 dark:text-gray-100">
               Total &nbsp;
-              <span className="text-gray-600 dark:text-gray-300">{centsToAud(computedTotal || totalCents)}</span>
+              <span className="text-gray-600 dark:text-gray-300">
+                {centsToAud(computedTotal || totalCents)}
+              </span>
             </div>
           </div>
         </>

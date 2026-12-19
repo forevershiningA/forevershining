@@ -12,8 +12,16 @@ import HomeMemorialPrice from './HomeMemorialPrice';
 
 export default async function HomeSplash() {
   const prices = await getProductPriceSamples([
-    ...new Set(featuredHeadstoneShapes.map(({ studioProductId = '4' }) => studioProductId)),
-    '5', '34', '30', '32', '2350',
+    ...new Set(
+      featuredHeadstoneShapes.map(
+        ({ studioProductId = '4' }) => studioProductId,
+      ),
+    ),
+    '5',
+    '34',
+    '30',
+    '32',
+    '2350',
   ]);
   const priceDetails = (productId: string) => {
     const sample = prices[productId];
@@ -21,7 +29,10 @@ export default async function HomeSplash() {
   };
 
   const slides = featuredHeadstoneShapes.map(
-    ({ id, label, studioRender, studioProductId = '4', studioDescription }, index) => (
+    (
+      { id, label, studioRender, studioProductId = '4', studioDescription },
+      index,
+    ) => (
       <MemorialFlagshipCard
         key={id}
         href={featuredHeadstoneShapeHref(studioProductId, id)}
@@ -139,7 +150,8 @@ export default async function HomeSplash() {
                   className="day:text-[#74551d] font-medium text-[#e6cb8b] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   local cemetery’s requirements
-                </Link>.
+                </Link>
+                .
               </p>
               <p>
                 Preview your design in 3D with live pricing. Save or share it,

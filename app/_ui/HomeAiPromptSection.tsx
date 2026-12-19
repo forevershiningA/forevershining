@@ -24,8 +24,9 @@ export default function HomeAiPromptSection() {
           </h2>
 
           <p className="day:text-[#5c544a] mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-            Tell our assistant who the tribute is for, preferred materials (granite, bronze, stainless steel),
-            or heartfelt inscriptions. We will instantly configure a 3D draft for you.
+            Tell our assistant who the tribute is for, preferred materials
+            (granite, bronze, stainless steel), or heartfelt inscriptions. We
+            will instantly configure a 3D draft for you.
           </p>
         </div>
 

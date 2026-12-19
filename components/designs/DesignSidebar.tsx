@@ -1,7 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { type SavedDesignMetadata, getDesignsByCategory, type DesignCategory } from '#/lib/saved-designs-data';
+import {
+  type SavedDesignMetadata,
+  getDesignsByCategory,
+  type DesignCategory,
+} from '#/lib/saved-designs-data';
 import Image from 'next/image';
 import Link from 'next/link';
 import { isHiddenDesign } from '#/lib/design-hidden';
@@ -13,11 +17,11 @@ interface DesignSidebarProps {
   maxItems?: number;
 }
 
-export default function DesignSidebar({ 
-  currentDesignId, 
-  category, 
+export default function DesignSidebar({
+  currentDesignId,
+  category,
   productSlug,
-  maxItems = 15 
+  maxItems = 15,
 }: DesignSidebarProps) {
   const [designs, setDesigns] = useState<SavedDesignMetadata[]>([]);
   const [loading, setLoading] = useState(true);
@@ -25,24 +29,31 @@ export default function DesignSidebar({
   useEffect(() => {
     // Get all designs in this category
     const categoryDesigns = getDesignsByCategory(category);
-    
+
     // Filter by product slug and exclude current design
     const filtered = categoryDesigns
-      .filter(d => d.productSlug === productSlug && d.id !== currentDesignId && !isHiddenDesign(d.id))
+      .filter(
+        (d) =>
+          d.productSlug === productSlug &&
+          d.id !== currentDesignId &&
+          !isHiddenDesign(d.id),
+      )
       .slice(0, maxItems);
-    
+
     setDesigns(filtered);
     setLoading(false);
   }, [category, productSlug, currentDesignId, maxItems]);
 
   // Format slug to readable text with dash separator after shape name
   const formatSlugToTitle = (slug: string) => {
-    const words = slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1));
-    
+    const words = slug
+      .split('-')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1));
+
     // List of known shape names
     const shapeNames = [
       'Cropped Peak',
-      'Curved Gable', 
+      'Curved Gable',
       'Curved Peak',
       'Curved Top',
       'Half Round',
@@ -52,14 +63,14 @@ export default function DesignSidebar({
       'Right Wave',
       'Serpentine',
       'Square',
-      'Rectangle'
+      'Rectangle',
     ];
-    
+
     // Check if the slug starts with any known shape name
     for (const shapeName of shapeNames) {
       const shapeWords = shapeName.split(' ');
       const slugStart = words.slice(0, shapeWords.length).join(' ');
-      
+
       if (slugStart === shapeName && words.length > shapeWords.length) {
         // Found a match - add dash separator
         const shapePartFormatted = shapeWords.join(' ');
@@ -67,7 +78,7 @@ export default function DesignSidebar({
         return `${shapePartFormatted} - ${restPart}`;
       }
     }
-    
+
     // No shape match found, return default formatting
     return words.join(' ');
   };
@@ -76,8 +87,8 @@ export default function DesignSidebar({
 
   if (loading) {
     return (
-      <div className="hidden md:block fixed left-0 top-0 h-screen w-96 bg-white border-r border-slate-200 overflow-y-auto p-6">
-        <div className="flex items-center justify-center h-32">
+      <div className="fixed top-0 left-0 hidden h-screen w-96 overflow-y-auto border-r border-slate-200 bg-white p-6 md:block">
+        <div className="flex h-32 items-center justify-center">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-slate-800" />
         </div>
       </div>
@@ -89,14 +100,14 @@ export default function DesignSidebar({
   }
 
   return (
-    <div className="hidden md:block fixed left-0 top-0 h-screen w-96 bg-gradient-to-b from-slate-50 to-white border-r border-slate-200 overflow-y-auto shadow-xl">
+    <div className="fixed top-0 left-0 hidden h-screen w-96 overflow-y-auto border-r border-slate-200 bg-gradient-to-b from-slate-50 to-white shadow-xl md:block">
       <div className="p-6">
         {/* Header */}
         <div className="mb-8">
-          <h2 className="text-xl font-serif font-light text-slate-900 mb-2">
+          <h2 className="mb-2 font-serif text-xl font-light text-slate-900">
             More {categoryTitle} Designs
           </h2>
-          <div className="w-16 h-px bg-slate-300" />
+          <div className="h-px w-16 bg-slate-300" />
         </div>
 
         {/* Design List */}
@@ -104,41 +115,43 @@ export default function DesignSidebar({
           {designs.map((design) => {
             const designUrl = `/designs/${design.productSlug}/${design.category}/${design.slug}`;
             const displayText = formatSlugToTitle(design.slug);
-            
+
             return (
               <Link
                 key={design.id}
                 href={designUrl}
-                className="group block bg-white rounded-lg border border-slate-200 hover:border-slate-300 hover:shadow-lg transition-all duration-300 overflow-hidden"
+                className="group block overflow-hidden rounded-lg border border-slate-200 bg-white transition-all duration-300 hover:border-slate-300 hover:shadow-lg"
               >
                 {/* Thumbnail */}
-                <div className="relative h-48 bg-slate-100 overflow-hidden">
+                <div className="relative h-48 overflow-hidden bg-slate-100">
                   <Image
                     src={design.preview}
                     alt={displayText}
                     fill
                     sizes="384px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
 
                 {/* Content */}
                 <div className="p-4">
-                  <h3 className="font-light text-slate-900 group-hover:text-slate-700 transition-colors line-clamp-2 leading-snug">
+                  <h3 className="line-clamp-2 leading-snug font-light text-slate-900 transition-colors group-hover:text-slate-700">
                     {displayText}
                   </h3>
-                  
+
                   {/* Badges */}
-                  {(design.hasMotifs || design.hasPhoto || design.hasAdditions) && (
-                    <div className="flex items-center gap-2 mt-3 flex-wrap">
+                  {(design.hasMotifs ||
+                    design.hasPhoto ||
+                    design.hasAdditions) && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
                       {design.hasMotifs && design.motifNames.length > 0 && (
-                        <span className="px-2 py-0.5 bg-amber-50 text-amber-700 text-xs font-light border border-amber-200 rounded">
+                        <span className="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-light text-amber-700">
                           {design.motifNames[0]}
                         </span>
                       )}
                       {design.hasPhoto && (
-                        <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-xs font-light border border-emerald-200 rounded">
+                        <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-light text-emerald-700">
                           Photo
                         </span>
                       )}
@@ -151,14 +164,24 @@ export default function DesignSidebar({
         </div>
 
         {/* View All Link */}
-        <div className="mt-8 pt-6 border-t border-slate-200">
+        <div className="mt-8 border-t border-slate-200 pt-6">
           <Link
             href={`/designs/${productSlug}/${category}`}
-            className="text-sm text-slate-600 hover:text-slate-900 font-light uppercase tracking-wider transition-colors flex items-center gap-2"
+            className="flex items-center gap-2 text-sm font-light tracking-wider text-slate-600 uppercase transition-colors hover:text-slate-900"
           >
             <span>View All {categoryTitle}</span>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            <svg
+              className="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
             </svg>
           </Link>
         </div>

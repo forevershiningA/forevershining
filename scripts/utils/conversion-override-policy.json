@@ -7,31 +7,15 @@
     "missing-productid": 2
   },
   "mlDirWeightOverrides": {
-    "forevershining": {
-      "missing-device": 0,
-      "missing-dpr": 0
-    },
-    "bronze-plaque": {
-      "missing-device": 0,
-      "missing-dpr": 0
-    }
+    "forevershining": { "missing-device": 0, "missing-dpr": 0 },
+    "bronze-plaque": { "missing-device": 0, "missing-dpr": 0 }
   },
-  "confidenceThresholds": {
-    "highMaxScore": 0,
-    "mediumMaxScore": 2
-  },
+  "confidenceThresholds": { "highMaxScore": 0, "mediumMaxScore": 2 },
   "filters": {
-    "skipDesignIds": [
-      "1607102336393",
-      "1609405832748"
-    ],
+    "skipDesignIds": ["1607102336393", "1609405832748"],
     "skipIfTestInscription": true,
     "testInscriptionRegex": "\\btest\\b",
     "skipIfSingleImageOnly": true
   },
-  "designOverrides": {
-    "1578016189116": {
-      "forceConfidence": "medium"
-    }
-  }
+  "designOverrides": { "1578016189116": { "forceConfidence": "medium" } }
 }

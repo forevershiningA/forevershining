@@ -18,8 +18,11 @@ export default function CanvasFallback({
     // Check if canvas and WebGL are supported
     try {
       const canvas = document.createElement('canvas');
-      const gl = canvas.getContext('webgl') || canvas.getContext('webgl2') || canvas.getContext('experimental-webgl');
-      
+      const gl =
+        canvas.getContext('webgl') ||
+        canvas.getContext('webgl2') ||
+        canvas.getContext('experimental-webgl');
+
       // Show fallback only if WebGL is NOT supported
       setShowFallback(!gl);
       if (!gl) reportWebGLEvent('unavailable');

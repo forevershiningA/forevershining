@@ -1,17 +1,7 @@
 {
   "duration": 24,
   "transition": 0.4,
-  "offsets": [
-    2,
-    4,
-    6,
-    8,
-    10.4,
-    12.8,
-    15.2,
-    17.6,
-    22.8
-  ],
+  "offsets": [2, 4, 6, 8, 10.4, 12.8, 15.2, 17.6, 22.8],
   "stages": [
     "choose-shape",
     "serpentine-selected",

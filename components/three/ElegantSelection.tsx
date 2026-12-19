@@ -6,7 +6,9 @@ import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 
 type ElegantSelectionProps = {
-  targetRef: React.RefObject<THREE.Object3D> | React.MutableRefObject<THREE.Object3D | null>;
+  targetRef:
+    | React.RefObject<THREE.Object3D>
+    | React.MutableRefObject<THREE.Object3D | null>;
   visible?: boolean;
   color?: string;
   padding?: number; // How far from the object the corners sit
@@ -48,7 +50,7 @@ export default function ElegantSelection({
     const obj = targetRef.current;
     const lines = lineRef.current;
     const group = groupRef.current;
-    
+
     if (!obj || !lines || !group || !visible) {
       if (group) group.visible = false;
       return;
@@ -86,7 +88,14 @@ export default function ElegantSelection({
     const positions: number[] = [];
 
     // Helper to push a line segment
-    const pushLine = (x1: number, y1: number, z1: number, x2: number, y2: number, z2: number) => {
+    const pushLine = (
+      x1: number,
+      y1: number,
+      z1: number,
+      x2: number,
+      y2: number,
+      z2: number,
+    ) => {
       positions.push(x1, y1, z1, x2, y2, z2);
     };
 
@@ -133,7 +142,10 @@ export default function ElegantSelection({
     pushLine(max.x, max.y, min.z, max.x, max.y, min.z + lenZ);
 
     // Update geometry
-    lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    lines.geometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(positions, 3),
+    );
     lines.geometry.computeBoundingSphere();
   });
 
@@ -141,11 +153,11 @@ export default function ElegantSelection({
     <group ref={groupRef}>
       <lineSegments ref={lineRef}>
         <bufferGeometry />
-        <lineBasicMaterial 
-          color={effectiveColor} 
+        <lineBasicMaterial
+          color={effectiveColor}
           depthTest={false} // Draw on top of everything
-          opacity={isDayTheme ? 0.85 : 0.8} 
-          transparent 
+          opacity={isDayTheme ? 0.85 : 0.8}
+          transparent
           linewidth={1} // Note: WebGL limits line width to 1 on most browsers
         />
       </lineSegments>

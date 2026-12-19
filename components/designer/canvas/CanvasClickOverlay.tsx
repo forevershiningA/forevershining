@@ -10,9 +10,10 @@ export default function CanvasClickOverlay() {
 
   // Check if we're on a design page
   useEffect(() => {
-    const onDesignPage = pathname?.startsWith('/designs/') && pathname.split('/').length > 3;
+    const onDesignPage =
+      pathname?.startsWith('/designs/') && pathname.split('/').length > 3;
     setIsDesignPage(onDesignPage);
-    
+
     // Show overlay when navigating to a design page
     if (onDesignPage) {
       setShowOverlay(true);
@@ -38,12 +39,10 @@ export default function CanvasClickOverlay() {
 
   return (
     <div
-      className="absolute inset-0 z-[40] flex items-center justify-center pointer-events-auto cursor-pointer"
+      className="pointer-events-auto absolute inset-0 z-[40] flex cursor-pointer items-center justify-center"
       onClick={handleClick}
       onMouseLeave={handleMouseLeave}
-      style={{ 
-        background: 'rgba(0, 0, 0, 0.75)'
-      }}
+      style={{ background: 'rgba(0, 0, 0, 0.75)' }}
     >
       <p className="text-4xl font-bold text-gray-400">Click to edit</p>
     </div>

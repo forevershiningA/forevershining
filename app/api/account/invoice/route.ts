@@ -7,7 +7,7 @@ import { eq } from 'drizzle-orm';
 export async function GET(request: NextRequest) {
   try {
     const session = await getServerSession();
-    
+
     if (!session?.accountId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
     console.error('Error fetching invoice details:', error);
     return NextResponse.json(
       { error: 'Failed to fetch invoice details' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   try {
     const session = await getServerSession();
-    
+
     if (!session?.accountId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -82,7 +82,7 @@ export async function PUT(request: NextRequest) {
     console.error('Error updating invoice details:', error);
     return NextResponse.json(
       { error: 'Failed to update invoice details' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

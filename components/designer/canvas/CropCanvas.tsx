@@ -5,8 +5,17 @@ import Image from 'next/image';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
 
-type MaskShape = 'oval' | 'horizontal-oval' | 'square' | 'rectangle' | 'heart' | 'teardrop' | 'triangle';
-type CropCanvasData = NonNullable<ReturnType<typeof useHeadstoneStore.getState>['cropCanvasData']>;
+type MaskShape =
+  | 'oval'
+  | 'horizontal-oval'
+  | 'square'
+  | 'rectangle'
+  | 'heart'
+  | 'teardrop'
+  | 'triangle';
+type CropCanvasData = NonNullable<
+  ReturnType<typeof useHeadstoneStore.getState>['cropCanvasData']
+>;
 
 export default function CropCanvas() {
   const cropCanvasData = useHeadstoneStore((s) => s.cropCanvasData);
@@ -18,8 +27,14 @@ export default function CropCanvas() {
   return <CropCanvasContent cropCanvasData={cropCanvasData} />;
 }
 
-function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData }) {
-  const isBottomSheetCollapsed = useMobileNavStore((s) => s.isBottomSheetCollapsed);
+function CropCanvasContent({
+  cropCanvasData,
+}: {
+  cropCanvasData: CropCanvasData;
+}) {
+  const isBottomSheetCollapsed = useMobileNavStore(
+    (s) => s.isBottomSheetCollapsed,
+  );
   const [dragState, setDragState] = useState({
     isDragging: false,
     handle: null as 'move' | 'nw' | 'ne' | 'sw' | 'se' | null,
@@ -31,7 +46,10 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
   const previewRef = useRef<HTMLDivElement>(null);
   const cropAreaRef = useRef<HTMLDivElement>(null);
   const [previewSize, setPreviewSize] = useState({ width: 0, height: 0 });
-  const [imageNaturalSize, setImageNaturalSize] = useState<{ width: number; height: number } | null>(null);
+  const [imageNaturalSize, setImageNaturalSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
 
   const {
     uploadedImage,
@@ -51,13 +69,13 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
   // Map mask names to SVG files
   const getMaskUrl = (mask: string) => {
     const maskMap: Record<string, string> = {
-      'oval': '/shapes/masks/oval_vertical.svg',
+      oval: '/shapes/masks/oval_vertical.svg',
       'horizontal-oval': '/shapes/masks/oval_horizontal.svg',
-      'square': '/shapes/masks/rectangle_vertical.svg',
-      'rectangle': '/shapes/masks/rectangle_horizontal.svg',
-      'heart': '/shapes/masks/heart.svg',
-      'teardrop': '/shapes/masks/teardrop.svg',
-      'triangle': '/shapes/masks/triangle.svg',
+      square: '/shapes/masks/rectangle_vertical.svg',
+      rectangle: '/shapes/masks/rectangle_horizontal.svg',
+      heart: '/shapes/masks/heart.svg',
+      teardrop: '/shapes/masks/teardrop.svg',
+      triangle: '/shapes/masks/triangle.svg',
     };
     return maskMap[mask];
   };
@@ -72,7 +90,10 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
     updateSize();
 
     if (!previewRef.current) return;
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => updateSize()) : null;
+    const observer =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => updateSize())
+        : null;
     observer?.observe(previewRef.current);
     window.addEventListener('resize', updateSize);
 
@@ -107,14 +128,73 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
     };
   }, [uploadedImage]);
 
-  const FALLBACK_BOUNDS: Record<MaskShape, { left: number; top: number; width: number; height: number; viewWidth: number; viewHeight: number }> = {
-    oval: { left: 50, top: 0, width: 400, height: 500, viewWidth: 500, viewHeight: 500 },
-    'horizontal-oval': { left: 0, top: 50, width: 500, height: 400, viewWidth: 500, viewHeight: 500 },
-    square: { left: 50, top: 0, width: 400, height: 500, viewWidth: 500, viewHeight: 500 },
-    rectangle: { left: 0, top: 50, width: 500, height: 400, viewWidth: 500, viewHeight: 500 },
-    heart: { left: 0, top: 0, width: 500, height: 470, viewWidth: 640, viewHeight: 600 },
-    teardrop: { left: 80, top: 0, width: 340, height: 480, viewWidth: 400, viewHeight: 400 },
-    triangle: { left: 30, top: 60, width: 340, height: 280, viewWidth: 400, viewHeight: 400 },
+  const FALLBACK_BOUNDS: Record<
+    MaskShape,
+    {
+      left: number;
+      top: number;
+      width: number;
+      height: number;
+      viewWidth: number;
+      viewHeight: number;
+    }
+  > = {
+    oval: {
+      left: 50,
+      top: 0,
+      width: 400,
+      height: 500,
+      viewWidth: 500,
+      viewHeight: 500,
+    },
+    'horizontal-oval': {
+      left: 0,
+      top: 50,
+      width: 500,
+      height: 400,
+      viewWidth: 500,
+      viewHeight: 500,
+    },
+    square: {
+      left: 50,
+      top: 0,
+      width: 400,
+      height: 500,
+      viewWidth: 500,
+      viewHeight: 500,
+    },
+    rectangle: {
+      left: 0,
+      top: 50,
+      width: 500,
+      height: 400,
+      viewWidth: 500,
+      viewHeight: 500,
+    },
+    heart: {
+      left: 0,
+      top: 0,
+      width: 500,
+      height: 470,
+      viewWidth: 640,
+      viewHeight: 600,
+    },
+    teardrop: {
+      left: 80,
+      top: 0,
+      width: 340,
+      height: 480,
+      viewWidth: 400,
+      viewHeight: 400,
+    },
+    triangle: {
+      left: 30,
+      top: 60,
+      width: 340,
+      height: 280,
+      viewWidth: 400,
+      viewHeight: 400,
+    },
   };
 
   const fallback = FALLBACK_BOUNDS[selectedMask as MaskShape];
@@ -135,7 +215,12 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
     }
 
     if (!imageNaturalSize?.width || !imageNaturalSize?.height) {
-      return { left: 0, top: 0, width: previewSize.width, height: previewSize.height };
+      return {
+        left: 0,
+        top: 0,
+        width: previewSize.width,
+        height: previewSize.height,
+      };
     }
 
     const previewAspect = previewSize.width / previewSize.height;
@@ -152,7 +237,12 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
     const height = width / imageAspect;
     const top = (previewSize.height - height) / 2;
     return { left: 0, top, width, height };
-  }, [imageNaturalSize?.height, imageNaturalSize?.width, previewSize.height, previewSize.width]);
+  }, [
+    imageNaturalSize?.height,
+    imageNaturalSize?.width,
+    previewSize.height,
+    previewSize.width,
+  ]);
 
   const cropPx = useMemo(() => {
     if (!imageBoxPx.width || !imageBoxPx.height) {
@@ -165,7 +255,13 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
       width: (cropArea.width / 100) * imageBoxPx.width,
       height: (cropArea.height / 100) * imageBoxPx.height,
     };
-  }, [cropArea, imageBoxPx.height, imageBoxPx.left, imageBoxPx.top, imageBoxPx.width]);
+  }, [
+    cropArea,
+    imageBoxPx.height,
+    imageBoxPx.left,
+    imageBoxPx.top,
+    imageBoxPx.width,
+  ]);
 
   const maskFit = useMemo(() => {
     const sw = maskBounds.width;
@@ -210,7 +306,15 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
       maskBoundsWidthPx: sw * scale,
       maskBoundsHeightPx: sh * scale,
     };
-  }, [cropPx.height, cropPx.width, cropPx.x, cropPx.y, maskBounds, maskViewHeight, maskViewWidth]);
+  }, [
+    cropPx.height,
+    cropPx.width,
+    cropPx.x,
+    cropPx.y,
+    maskBounds,
+    maskViewHeight,
+    maskViewWidth,
+  ]);
 
   const maskHandlesBox = useMemo(() => {
     if (cropPx.width === 0 || cropPx.height === 0) {
@@ -225,7 +329,10 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
     return { left, top, width, height };
   }, [cropPx.height, cropPx.width, cropPx.x, cropPx.y, maskFit]);
 
-  const handlePointerDown = (e: React.PointerEvent, handle: 'move' | 'nw' | 'ne' | 'sw' | 'se') => {
+  const handlePointerDown = (
+    e: React.PointerEvent,
+    handle: 'move' | 'nw' | 'ne' | 'sw' | 'se',
+  ) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -245,8 +352,14 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
       const rect = previewRef.current.getBoundingClientRect();
       const boxWidth = Math.max(imageBoxPx.width, 1);
       const boxHeight = Math.max(imageBoxPx.height, 1);
-      const deltaX = ((e.clientX - dragState.startX) / rect.width) * (rect.width / boxWidth) * 100;
-      const deltaY = ((e.clientY - dragState.startY) / rect.height) * (rect.height / boxHeight) * 100;
+      const deltaX =
+        ((e.clientX - dragState.startX) / rect.width) *
+        (rect.width / boxWidth) *
+        100;
+      const deltaY =
+        ((e.clientY - dragState.startY) / rect.height) *
+        (rect.height / boxHeight) *
+        100;
 
       const { initialCropArea, handle } = dragState;
 
@@ -254,8 +367,14 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
 
       if (handle === 'move') {
         // Move the entire crop area
-        newCropArea.x = Math.max(0, Math.min(100 - initialCropArea.width, initialCropArea.x + deltaX));
-        newCropArea.y = Math.max(0, Math.min(100 - initialCropArea.height, initialCropArea.y + deltaY));
+        newCropArea.x = Math.max(
+          0,
+          Math.min(100 - initialCropArea.width, initialCropArea.x + deltaX),
+        );
+        newCropArea.y = Math.max(
+          0,
+          Math.min(100 - initialCropArea.height, initialCropArea.y + deltaY),
+        );
       } else {
         if (!handle) return;
 
@@ -292,7 +411,10 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
 
           if (handle.includes('s')) {
             const proposedHeight = initialCropArea.height + deltaY;
-            nextHeight = Math.max(minSize, Math.min(100 - nextY, proposedHeight));
+            nextHeight = Math.max(
+              minSize,
+              Math.min(100 - nextY, proposedHeight),
+            );
           }
 
           newCropArea = {
@@ -318,9 +440,15 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
           const dragDelta = projection / Math.SQRT2;
           const baseDimension = Math.max(
             0.0001,
-            Math.sqrt(initialCropArea.width * initialCropArea.width + initialCropArea.height * initialCropArea.height)
+            Math.sqrt(
+              initialCropArea.width * initialCropArea.width +
+                initialCropArea.height * initialCropArea.height,
+            ),
           );
-          const scale = Math.max(minSize / baseDimension, 1 + dragDelta / baseDimension);
+          const scale = Math.max(
+            minSize / baseDimension,
+            1 + dragDelta / baseDimension,
+          );
 
           let nextWidth = initialCropArea.width * scale;
           let nextHeight = nextWidth / aspectRatio;
@@ -361,17 +489,23 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
       }
 
       // Ensure crop area stays within bounds (without mutating width/height)
-      newCropArea.x = Math.max(0, Math.min(100 - newCropArea.width, newCropArea.x));
-      newCropArea.y = Math.max(0, Math.min(100 - newCropArea.height, newCropArea.y));
+      newCropArea.x = Math.max(
+        0,
+        Math.min(100 - newCropArea.width, newCropArea.x),
+      );
+      newCropArea.y = Math.max(
+        0,
+        Math.min(100 - newCropArea.height, newCropArea.y),
+      );
 
       updateCropArea(newCropArea);
     };
 
     const handlePointerUp = () => {
-      setDragState({ 
-        isDragging: false, 
-        handle: null, 
-        startX: 0, 
+      setDragState({
+        isDragging: false,
+        handle: null,
+        startX: 0,
         startY: 0,
         initialCropArea: { x: 0, y: 0, width: 0, height: 0 },
       });
@@ -388,68 +522,89 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('pointercancel', handlePointerUp);
     };
-  }, [allowFreeformHandles, dragState, hasFixedSizes, imageBoxPx.height, imageBoxPx.width, maskBounds, updateCropArea]);
+  }, [
+    allowFreeformHandles,
+    dragState,
+    hasFixedSizes,
+    imageBoxPx.height,
+    imageBoxPx.width,
+    maskBounds,
+    updateCropArea,
+  ]);
 
   return (
-    <div className={`absolute inset-x-0 top-[112px] ${isBottomSheetCollapsed ? 'bottom-[52px]' : 'bottom-[75dvh]'} flex items-center justify-center bg-[#0c0b0a] day:bg-[#ece7de] md:top-0 md:bottom-0`}>
+    <div
+      className={`absolute inset-x-0 top-[112px] ${isBottomSheetCollapsed ? 'bottom-[52px]' : 'bottom-[75dvh]'} day:bg-[#ece7de] flex items-center justify-center bg-[#0c0b0a] md:top-0 md:bottom-0`}
+    >
       <div className="h-full w-full max-w-6xl p-3 md:max-h-[90vh] md:p-8">
         {/* Interactive Crop Preview */}
-        <div className="relative w-full h-full bg-[#161412] day:bg-[#1e1b18] rounded-2xl border border-white/10 day:border-[#dfd7ca] shadow-2xl overflow-hidden" ref={previewRef}>
+        <div
+          className="day:bg-[#1e1b18] day:border-[#dfd7ca] relative h-full w-full overflow-hidden rounded-2xl border border-white/10 bg-[#161412] shadow-2xl"
+          ref={previewRef}
+        >
           {/* Uploaded Image */}
           <Image
             src={uploadedImage}
             alt="Preview"
             fill
             className={`object-contain ${
-              cropColorMode === 'bw' ? 'grayscale' : 
-              cropColorMode === 'sepia' ? 'sepia' : ''
+              cropColorMode === 'bw'
+                ? 'grayscale'
+                : cropColorMode === 'sepia'
+                  ? 'sepia'
+                  : ''
             }`}
             style={{
               transform: `scale(${cropScale / 100}) rotate(${cropRotation}deg) scaleX(${flipX ? -1 : 1}) scaleY(${flipY ? -1 : 1})`,
             }}
             unoptimized
           />
-          
-          {/* Darkened outside scrim with clear true-color cutout inside mask */}
-          {previewSize.width > 0 && previewSize.height > 0 && cropPx.width > 0 && cropPx.height > 0 && (
-            <svg
-              className="absolute inset-0 pointer-events-none"
-              width="100%"
-              height="100%"
-              viewBox={`0 0 ${Math.max(previewSize.width, 1)} ${Math.max(previewSize.height, 1)}`}
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <mask
-                  id={`crop-scrim-${selectedMask || 'default'}`}
-                  maskUnits="userSpaceOnUse"
-                >
-                  <rect
-                    width={Math.max(previewSize.width, 1)}
-                    height={Math.max(previewSize.height, 1)}
-                    fill="white"
-                  />
-                  <g transform={`translate(${maskFit.drawX}, ${maskFit.drawY}) scale(${maskFit.scale})`}>
-                    <image
-                      href={getMaskUrl(selectedMask || '') || ''}
-                      x="0"
-                      y="0"
-                      width={maskImageWidth}
-                      height={maskImageHeight}
-                      preserveAspectRatio="xMidYMid meet"
-                    />
-                  </g>
-                </mask>
-              </defs>
 
-              <rect
-                width={Math.max(previewSize.width, 1)}
-                height={Math.max(previewSize.height, 1)}
-                fill="rgba(14, 12, 10, 0.56)"
-                mask={`url(#crop-scrim-${selectedMask || 'default'})`}
-              />
-            </svg>
-          )}
+          {/* Darkened outside scrim with clear true-color cutout inside mask */}
+          {previewSize.width > 0 &&
+            previewSize.height > 0 &&
+            cropPx.width > 0 &&
+            cropPx.height > 0 && (
+              <svg
+                className="pointer-events-none absolute inset-0"
+                width="100%"
+                height="100%"
+                viewBox={`0 0 ${Math.max(previewSize.width, 1)} ${Math.max(previewSize.height, 1)}`}
+                preserveAspectRatio="none"
+              >
+                <defs>
+                  <mask
+                    id={`crop-scrim-${selectedMask || 'default'}`}
+                    maskUnits="userSpaceOnUse"
+                  >
+                    <rect
+                      width={Math.max(previewSize.width, 1)}
+                      height={Math.max(previewSize.height, 1)}
+                      fill="white"
+                    />
+                    <g
+                      transform={`translate(${maskFit.drawX}, ${maskFit.drawY}) scale(${maskFit.scale})`}
+                    >
+                      <image
+                        href={getMaskUrl(selectedMask || '') || ''}
+                        x="0"
+                        y="0"
+                        width={maskImageWidth}
+                        height={maskImageHeight}
+                        preserveAspectRatio="xMidYMid meet"
+                      />
+                    </g>
+                  </mask>
+                </defs>
+
+                <rect
+                  width={Math.max(previewSize.width, 1)}
+                  height={Math.max(previewSize.height, 1)}
+                  fill="rgba(14, 12, 10, 0.56)"
+                  mask={`url(#crop-scrim-${selectedMask || 'default'})`}
+                />
+              </svg>
+            )}
 
           {/* Crop Area Rectangle with Handles */}
           <div
@@ -471,25 +626,50 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
                 height: `${maskHandlesBox.height}%`,
               };
 
-              const handleConfigs: Array<{ corner: 'nw' | 'ne' | 'se' | 'sw'; cursor: string; left: number; top: number }> = [
-                { corner: 'nw', cursor: 'nwse-resize', left: maskHandlesBox.left, top: maskHandlesBox.top },
-                { corner: 'ne', cursor: 'nesw-resize', left: maskHandlesBox.left + maskHandlesBox.width, top: maskHandlesBox.top },
-                { corner: 'se', cursor: 'nwse-resize', left: maskHandlesBox.left + maskHandlesBox.width, top: maskHandlesBox.top + maskHandlesBox.height },
-                { corner: 'sw', cursor: 'nesw-resize', left: maskHandlesBox.left, top: maskHandlesBox.top + maskHandlesBox.height },
+              const handleConfigs: Array<{
+                corner: 'nw' | 'ne' | 'se' | 'sw';
+                cursor: string;
+                left: number;
+                top: number;
+              }> = [
+                {
+                  corner: 'nw',
+                  cursor: 'nwse-resize',
+                  left: maskHandlesBox.left,
+                  top: maskHandlesBox.top,
+                },
+                {
+                  corner: 'ne',
+                  cursor: 'nesw-resize',
+                  left: maskHandlesBox.left + maskHandlesBox.width,
+                  top: maskHandlesBox.top,
+                },
+                {
+                  corner: 'se',
+                  cursor: 'nwse-resize',
+                  left: maskHandlesBox.left + maskHandlesBox.width,
+                  top: maskHandlesBox.top + maskHandlesBox.height,
+                },
+                {
+                  corner: 'sw',
+                  cursor: 'nesw-resize',
+                  left: maskHandlesBox.left,
+                  top: maskHandlesBox.top + maskHandlesBox.height,
+                },
               ];
-              
+
               return (
                 <>
-                  <div className="absolute inset-0 pointer-events-none">
+                  <div className="pointer-events-none absolute inset-0">
                     <div
-                      className="absolute border-2 border-[#c49a45] day:border-[#9a742f] rounded-lg shadow-sm"
+                      className="day:border-[#9a742f] absolute rounded-lg border-2 border-[#c49a45] shadow-sm"
                       style={boundingStyle}
                     />
                   </div>
 
                   <div
                     className="absolute cursor-move touch-none"
-                    style={{ 
+                    style={{
                       left: '0',
                       top: '0',
                       width: '100%',
@@ -503,7 +683,7 @@ function CropCanvasContent({ cropCanvasData }: { cropCanvasData: CropCanvasData 
                     <button
                       key={corner}
                       type="button"
-                      className="absolute h-7 w-7 touch-none -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#c49a45] day:bg-[#9a742f] shadow-md transition-transform hover:scale-110 active:scale-95 md:h-4 md:w-4"
+                      className="day:bg-[#9a742f] absolute h-7 w-7 -translate-x-1/2 -translate-y-1/2 touch-none rounded-full border-2 border-white bg-[#c49a45] shadow-md transition-transform hover:scale-110 active:scale-95 md:h-4 md:w-4"
                       style={{
                         left: `${left}%`,
                         top: `${top}%`,

@@ -12,9 +12,7 @@
     "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36",
     "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
     "benchmarkIndex": 2738,
-    "credits": {
-      "axe-core": "4.11.4"
-    }
+    "credits": { "axe-core": "4.11.4" }
   },
   "audits": {
     "is-on-https": {
@@ -26,16 +24,8 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "Niezabezpieczony URL"
-          },
-          {
-            "key": "resolution",
-            "valueType": "text",
-            "label": "Obsługa żądań"
-          }
+          { "key": "url", "valueType": "url", "label": "Niezabezpieczony URL" },
+          { "key": "resolution", "valueType": "text", "label": "Obsługa żądań" }
         ],
         "items": []
       }
@@ -56,10 +46,7 @@
       "numericValue": 1307.7694000000001,
       "numericUnit": "millisecond",
       "displayValue": "1,3 s",
-      "scoringOptions": {
-        "p10": 1800,
-        "median": 3000
-      }
+      "scoringOptions": { "p10": 1800, "median": 3000 }
     },
     "largest-contentful-paint": {
       "id": "largest-contentful-paint",
@@ -70,10 +57,7 @@
       "numericValue": 5982.2694,
       "numericUnit": "millisecond",
       "displayValue": "6,0 s",
-      "scoringOptions": {
-        "p10": 2500,
-        "median": 4000
-      }
+      "scoringOptions": { "p10": 2500, "median": 4000 }
     },
     "speed-index": {
       "id": "speed-index",
@@ -84,10 +68,7 @@
       "numericValue": 3291.511703808596,
       "numericUnit": "millisecond",
       "displayValue": "3,3 s",
-      "scoringOptions": {
-        "p10": 3387,
-        "median": 5800
-      }
+      "scoringOptions": { "p10": 3387, "median": 5800 }
     },
     "screenshot-thumbnails": {
       "id": "screenshot-thumbnails",
@@ -164,10 +145,7 @@
       "numericValue": 437.5,
       "numericUnit": "millisecond",
       "displayValue": "440 ms",
-      "scoringOptions": {
-        "p10": 200,
-        "median": 600
-      }
+      "scoringOptions": { "p10": 200, "median": 600 }
     },
     "max-potential-fid": {
       "id": "max-potential-fid",
@@ -188,10 +166,7 @@
       "numericValue": 0,
       "numericUnit": "unitless",
       "displayValue": "0",
-      "scoringOptions": {
-        "p10": 0.1,
-        "median": 0.25
-      },
+      "scoringOptions": { "p10": 0.1, "median": 0.25 },
       "details": {
         "type": "debugdata",
         "items": [
@@ -220,11 +195,7 @@
             "valueType": "source-location",
             "label": "Źródło"
           },
-          {
-            "key": "description",
-            "valueType": "code",
-            "label": "Opis"
-          }
+          { "key": "description", "valueType": "code", "label": "Opis" }
         ],
         "items": []
       }
@@ -238,18 +209,11 @@
       "numericValue": 27,
       "numericUnit": "millisecond",
       "displayValue": "Czas odpowiedzi głównego dokumentu: 30 ms",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "opportunity",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
+          { "key": "url", "valueType": "url", "label": "URL" },
           {
             "key": "responseTime",
             "valueType": "timespanMs",
@@ -257,10 +221,7 @@
           }
         ],
         "items": [
-          {
-            "url": "https://forevershining.org/designs",
-            "responseTime": 27
-          }
+          { "url": "https://forevershining.org/designs", "responseTime": 27 }
         ],
         "overallSavingsMs": 0
       },
@@ -285,16 +246,8 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "name",
-            "valueType": "text",
-            "label": "Nazwa"
-          },
-          {
-            "key": "timingType",
-            "valueType": "text",
-            "label": "Typ"
-          },
+          { "key": "name", "valueType": "text", "label": "Nazwa" },
+          { "key": "timingType", "valueType": "text", "label": "Typ" },
           {
             "key": "startTime",
             "valueType": "ms",
@@ -321,10 +274,7 @@
       "numericValue": 0,
       "numericUnit": "millisecond",
       "displayValue": "",
-      "metricSavings": {
-        "LCP": 0,
-        "FCP": 0
-      },
+      "metricSavings": { "LCP": 0, "FCP": 0 },
       "details": {
         "type": "opportunity",
         "headings": [],
@@ -342,16 +292,8 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "node",
-            "valueType": "node",
-            "label": ""
-          },
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
+          { "key": "node", "valueType": "node", "label": "" },
+          { "key": "url", "valueType": "url", "label": "URL" },
           {
             "key": "displayedAspectRatio",
             "valueType": "text",
@@ -375,16 +317,8 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "node",
-            "valueType": "node",
-            "label": ""
-          },
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
+          { "key": "node", "valueType": "node", "label": "" },
+          { "key": "url", "valueType": "url", "label": "URL" },
           {
             "key": "displayedSize",
             "valueType": "text",
@@ -418,11 +352,7 @@
             "valueType": "text",
             "label": "Wycofanie/ostrzeżenie"
           },
-          {
-            "key": "source",
-            "valueType": "source-location",
-            "label": "Źródło"
-          }
+          { "key": "source", "valueType": "source-location", "label": "Źródło" }
         ],
         "items": []
       }
@@ -436,16 +366,8 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "name",
-            "valueType": "text",
-            "label": "Nazwa"
-          },
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          }
+          { "key": "name", "valueType": "text", "label": "Nazwa" },
+          { "key": "url", "valueType": "url", "label": "URL" }
         ],
         "items": []
       }
@@ -459,17 +381,11 @@
       "numericValue": 1949.204000000012,
       "numericUnit": "millisecond",
       "displayValue": "1,9 s",
-      "metricSavings": {
-        "TBT": 450
-      },
+      "metricSavings": { "TBT": 450 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "groupLabel",
-            "valueType": "text",
-            "label": "Kategoria"
-          },
+          { "key": "groupLabel", "valueType": "text", "label": "Kategoria" },
           {
             "key": "duration",
             "valueType": "ms",
@@ -514,9 +430,7 @@
             "duration": 15.623999999999992
           }
         ],
-        "sortedBy": [
-          "duration"
-        ]
+        "sortedBy": ["duration"]
       },
       "guidanceLevel": 1
     },
@@ -529,17 +443,11 @@
       "numericValue": 924.0240000000003,
       "numericUnit": "millisecond",
       "displayValue": "0,9 s",
-      "metricSavings": {
-        "TBT": 450
-      },
+      "metricSavings": { "TBT": 450 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
+          { "key": "url", "valueType": "url", "label": "URL" },
           {
             "key": "total",
             "granularity": 1,
@@ -591,12 +499,8 @@
             "scriptParseCompile": 171.472
           }
         ],
-        "summary": {
-          "wastedMs": 924.0240000000003
-        },
-        "sortedBy": [
-          "total"
-        ]
+        "summary": { "wastedMs": 924.0240000000003 },
+        "sortedBy": ["total"]
       },
       "guidanceLevel": 1
     },
@@ -640,16 +544,8 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
-          {
-            "key": "protocol",
-            "valueType": "text",
-            "label": "Protocol"
-          },
+          { "key": "url", "valueType": "url", "label": "URL" },
+          { "key": "protocol", "valueType": "text", "label": "Protocol" },
           {
             "key": "networkRequestTime",
             "valueType": "ms",
@@ -676,16 +572,8 @@
             "granularity": 1,
             "label": "Resource Size"
           },
-          {
-            "key": "statusCode",
-            "valueType": "text",
-            "label": "Status Code"
-          },
-          {
-            "key": "mimeType",
-            "valueType": "text",
-            "label": "MIME Type"
-          },
+          { "key": "statusCode", "valueType": "text", "label": "Status Code" },
+          { "key": "mimeType", "valueType": "text", "label": "MIME Type" },
           {
             "key": "resourceType",
             "valueType": "text",
@@ -1447,11 +1335,7 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "origin",
-            "valueType": "text",
-            "label": "URL"
-          },
+          { "key": "origin", "valueType": "text", "label": "URL" },
           {
             "key": "rtt",
             "valueType": "ms",
@@ -1459,15 +1343,8 @@
             "label": "Spędzony czas"
           }
         ],
-        "items": [
-          {
-            "origin": "https://forevershining.org",
-            "rtt": 0.0201
-          }
-        ],
-        "sortedBy": [
-          "rtt"
-        ]
+        "items": [{ "origin": "https://forevershining.org", "rtt": 0.0201 }],
+        "sortedBy": ["rtt"]
       }
     },
     "network-server-latency": {
@@ -1482,11 +1359,7 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "origin",
-            "valueType": "text",
-            "label": "URL"
-          },
+          { "key": "origin", "valueType": "text", "label": "URL" },
           {
             "key": "serverResponseTime",
             "valueType": "ms",
@@ -1500,9 +1373,7 @@
             "serverResponseTime": 45.769400000000005
           }
         ],
-        "sortedBy": [
-          "serverResponseTime"
-        ]
+        "sortedBy": ["serverResponseTime"]
       }
     },
     "main-thread-tasks": {
@@ -1528,90 +1399,27 @@
           }
         ],
         "items": [
-          {
-            "duration": 11.399,
-            "startTime": 1440.53
-          },
-          {
-            "duration": 41.95,
-            "startTime": 1452.417
-          },
-          {
-            "duration": 13.023,
-            "startTime": 1494.402
-          },
-          {
-            "duration": 5.431,
-            "startTime": 1583.176
-          },
-          {
-            "duration": 15.613,
-            "startTime": 1588.683
-          },
-          {
-            "duration": 6.211,
-            "startTime": 1604.303
-          },
-          {
-            "duration": 10.313,
-            "startTime": 1611.062
-          },
-          {
-            "duration": 10.576,
-            "startTime": 1623.149
-          },
-          {
-            "duration": 5.401,
-            "startTime": 1671.185
-          },
-          {
-            "duration": 5.095,
-            "startTime": 1684.079
-          },
-          {
-            "duration": 7.019,
-            "startTime": 1699.933
-          },
-          {
-            "duration": 10.609,
-            "startTime": 1907.432
-          },
-          {
-            "duration": 18.382,
-            "startTime": 1918.056
-          },
-          {
-            "duration": 43.242,
-            "startTime": 1936.448
-          },
-          {
-            "duration": 92.989,
-            "startTime": 2119.461
-          },
-          {
-            "duration": 5.251,
-            "startTime": 2216.409
-          },
-          {
-            "duration": 7.615,
-            "startTime": 2226.758
-          },
-          {
-            "duration": 5.322,
-            "startTime": 2236.933
-          },
-          {
-            "duration": 5.105,
-            "startTime": 2242.259
-          },
-          {
-            "duration": 6.498,
-            "startTime": 2247.37
-          },
-          {
-            "duration": 22.924,
-            "startTime": 2499.277
-          }
+          { "duration": 11.399, "startTime": 1440.53 },
+          { "duration": 41.95, "startTime": 1452.417 },
+          { "duration": 13.023, "startTime": 1494.402 },
+          { "duration": 5.431, "startTime": 1583.176 },
+          { "duration": 15.613, "startTime": 1588.683 },
+          { "duration": 6.211, "startTime": 1604.303 },
+          { "duration": 10.313, "startTime": 1611.062 },
+          { "duration": 10.576, "startTime": 1623.149 },
+          { "duration": 5.401, "startTime": 1671.185 },
+          { "duration": 5.095, "startTime": 1684.079 },
+          { "duration": 7.019, "startTime": 1699.933 },
+          { "duration": 10.609, "startTime": 1907.432 },
+          { "duration": 18.382, "startTime": 1918.056 },
+          { "duration": 43.242, "startTime": 1936.448 },
+          { "duration": 92.989, "startTime": 2119.461 },
+          { "duration": 5.251, "startTime": 2216.409 },
+          { "duration": 7.615, "startTime": 2226.758 },
+          { "duration": 5.322, "startTime": 2236.933 },
+          { "duration": 5.105, "startTime": 2242.259 },
+          { "duration": 6.498, "startTime": 2247.37 },
+          { "duration": 22.924, "startTime": 2499.277 }
         ]
       }
     },
@@ -1665,9 +1473,7 @@
             "observedSpeedIndex": 1964,
             "observedSpeedIndexTs": 361515844069
           },
-          {
-            "lcpInvalidated": false
-          }
+          { "lcpInvalidated": false }
         ]
       }
     },
@@ -1680,16 +1486,8 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "label",
-            "valueType": "text",
-            "label": "Typ zasobu"
-          },
-          {
-            "key": "requestCount",
-            "valueType": "numeric",
-            "label": "Żądania"
-          },
+          { "key": "label", "valueType": "text", "label": "Typ zasobu" },
+          { "key": "requestCount", "valueType": "numeric", "label": "Żądania" },
           {
             "key": "transferSize",
             "valueType": "bytes",
@@ -1760,27 +1558,20 @@
       "description": "To są największe przesunięcia układu zaobserwowane na stronie. Każdy element tabeli przedstawia jedno przesunięcie układu i pokazuje element, który przesunął się najbardziej. Pod każdym elementem znajdziesz listę możliwych głównych przyczyn, które doprowadziły do przesunięcia układu. Niektóre z tych przesunięć układu mogą nie być uwzględnione w wartości danych CLS z powodu [okienkowania](https://web.dev/articles/cls#what_is_cls). [Dowiedz się, jak poprawić wartość CLS](https://web.dev/articles/optimize-cls)",
       "score": null,
       "scoreDisplayMode": "notApplicable",
-      "metricSavings": {
-        "CLS": 0
-      },
+      "metricSavings": { "CLS": 0 },
       "details": {
         "type": "table",
         "headings": [
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "extra"
-            },
+            "subItemsHeading": { "key": "extra" },
             "label": "Element"
           },
           {
             "key": "score",
             "valueType": "numeric",
-            "subItemsHeading": {
-              "key": "cause",
-              "valueType": "text"
-            },
+            "subItemsHeading": { "key": "cause", "valueType": "text" },
             "granularity": 0.001,
             "label": "Wynik przesunięcia układu"
           }
@@ -1796,17 +1587,11 @@
       "score": 1,
       "scoreDisplayMode": "informative",
       "displayValue": "Znaleziono 6 długich zadań",
-      "metricSavings": {
-        "TBT": 450
-      },
+      "metricSavings": { "TBT": 450 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
+          { "key": "url", "valueType": "url", "label": "URL" },
           {
             "key": "startTime",
             "valueType": "ms",
@@ -1852,12 +1637,8 @@
             "startTime": 1159.7694000000001
           }
         ],
-        "sortedBy": [
-          "duration"
-        ],
-        "skipSumming": [
-          "startTime"
-        ],
+        "sortedBy": ["duration"],
+        "skipSumming": ["startTime"],
         "debugData": {
           "type": "debugdata",
           "urls": [
@@ -1887,12 +1668,7 @@
               "duration": 168,
               "other": 168
             },
-            {
-              "urlIndex": 2,
-              "startTime": 1385.8,
-              "duration": 92,
-              "other": 92
-            },
+            { "urlIndex": 2, "startTime": 1385.8, "duration": 92, "other": 92 },
             {
               "urlIndex": 3,
               "startTime": 1477.8,
@@ -1919,19 +1695,14 @@
       "description": "Nieskomponowane animacje mogą działać nieprawidłowo i zwiększać CLS. [Jak unikać nieskomponowanych animacji](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
       "score": null,
       "scoreDisplayMode": "notApplicable",
-      "metricSavings": {
-        "CLS": 0
-      },
+      "metricSavings": { "CLS": 0 },
       "details": {
         "type": "table",
         "headings": [
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "failureReason",
-              "valueType": "text"
-            },
+            "subItemsHeading": { "key": "failureReason", "valueType": "text" },
             "label": "Element"
           }
         ],
@@ -1945,22 +1716,12 @@
       "description": "W elementach graficznych określ wyraźnie szerokość i wysokość, aby ograniczyć przesunięcia układu i ulepszyć CLS. [Jak ustawić wymiary obrazu](https://web.dev/articles/optimize-cls#images_without_dimensions)",
       "score": 1,
       "scoreDisplayMode": "metricSavings",
-      "metricSavings": {
-        "CLS": 0
-      },
+      "metricSavings": { "CLS": 0 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "node",
-            "valueType": "node",
-            "label": ""
-          },
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          }
+          { "key": "node", "valueType": "node", "label": "" },
+          { "key": "url", "valueType": "url", "label": "URL" }
         ],
         "items": []
       },
@@ -1978,27 +1739,17 @@
           {
             "key": "scriptUrl",
             "valueType": "url",
-            "subItemsHeading": {
-              "key": "error"
-            },
+            "subItemsHeading": { "key": "error" },
             "label": "URL"
           },
-          {
-            "key": "sourceMapUrl",
-            "valueType": "url",
-            "label": "URL mapy"
-          }
+          { "key": "sourceMapUrl", "valueType": "url", "label": "URL mapy" }
         ],
         "items": [
           {
             "scriptUrl": "https://forevershining.org/_next/static/chunks/1912-e56344f2d9c04898.js?dpl=dpl_43DmYgYfHkQz63xJCwPU9okSWW38",
             "subItems": {
               "type": "subitems",
-              "items": [
-                {
-                  "error": "Duży plik JavaScript nie ma mapy źródeł"
-                }
-              ]
+              "items": [{ "error": "Duży plik JavaScript nie ma mapy źródeł" }]
             }
           }
         ]
@@ -2016,25 +1767,19 @@
           {
             "key": "description",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "description"
-            },
+            "subItemsHeading": { "key": "description" },
             "label": "Opis"
           },
           {
             "key": "directive",
             "valueType": "code",
-            "subItemsHeading": {
-              "key": "directive"
-            },
+            "subItemsHeading": { "key": "directive" },
             "label": "Dyrektywa"
           },
           {
             "key": "severity",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "severity"
-            },
+            "subItemsHeading": { "key": "severity" },
             "label": "Waga"
           }
         ],
@@ -2058,25 +1803,19 @@
           {
             "key": "description",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "description"
-            },
+            "subItemsHeading": { "key": "description" },
             "label": "Opis"
           },
           {
             "key": "directive",
             "valueType": "code",
-            "subItemsHeading": {
-              "key": "directive"
-            },
+            "subItemsHeading": { "key": "directive" },
             "label": "Dyrektywa"
           },
           {
             "key": "severity",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "severity"
-            },
+            "subItemsHeading": { "key": "severity" },
             "label": "Waga"
           }
         ],
@@ -2106,25 +1845,19 @@
           {
             "key": "description",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "description"
-            },
+            "subItemsHeading": { "key": "description" },
             "label": "Opis"
           },
           {
             "key": "directive",
             "valueType": "code",
-            "subItemsHeading": {
-              "key": "directive"
-            },
+            "subItemsHeading": { "key": "directive" },
             "label": "Dyrektywa"
           },
           {
             "key": "severity",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "severity"
-            },
+            "subItemsHeading": { "key": "severity" },
             "label": "Waga"
           }
         ],
@@ -2148,17 +1881,13 @@
           {
             "key": "description",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "description"
-            },
+            "subItemsHeading": { "key": "description" },
             "label": "Opis"
           },
           {
             "key": "severity",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "severity"
-            },
+            "subItemsHeading": { "key": "severity" },
             "label": "Waga"
           }
         ],
@@ -2182,17 +1911,13 @@
           {
             "key": "description",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "description"
-            },
+            "subItemsHeading": { "key": "description" },
             "label": "Opis"
           },
           {
             "key": "severity",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "severity"
-            },
+            "subItemsHeading": { "key": "severity" },
             "label": "Waga"
           }
         ],
@@ -3591,10 +3316,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3627,10 +3349,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3649,10 +3368,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3678,10 +3394,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3700,10 +3413,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3743,10 +3453,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3765,10 +3472,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3801,10 +3505,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3851,10 +3552,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3873,10 +3571,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3895,10 +3590,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -3924,10 +3616,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4103,10 +3792,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4153,10 +3839,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4175,10 +3858,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4197,10 +3877,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4233,10 +3910,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4283,10 +3957,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4305,10 +3976,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4327,10 +3995,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4377,10 +4042,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4441,10 +4103,7 @@
           {
             "key": "node",
             "valueType": "node",
-            "subItemsHeading": {
-              "key": "relatedNode",
-              "valueType": "node"
-            },
+            "subItemsHeading": { "key": "relatedNode", "valueType": "node" },
             "label": "Nieprawidłowe elementy"
           }
         ],
@@ -4589,11 +4248,7 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
+          { "key": "url", "valueType": "url", "label": "URL" },
           {
             "key": "totalBytes",
             "valueType": "bytes",
@@ -4642,9 +4297,7 @@
             "totalBytes": 29522
           }
         ],
-        "sortedBy": [
-          "totalBytes"
-        ]
+        "sortedBy": ["totalBytes"]
       },
       "guidanceLevel": 1
     },
@@ -4657,25 +4310,17 @@
       "numericValue": 0,
       "numericUnit": "millisecond",
       "displayValue": "",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "opportunity",
         "headings": [],
         "items": [],
         "overallSavingsMs": 0,
         "overallSavingsBytes": 0,
-        "sortedBy": [
-          "wastedBytes"
-        ],
+        "sortedBy": ["wastedBytes"],
         "debugData": {
           "type": "debugdata",
-          "metricSavings": {
-            "FCP": 0,
-            "LCP": 0
-          }
+          "metricSavings": { "FCP": 0, "LCP": 0 }
         }
       },
       "guidanceLevel": 3
@@ -4690,25 +4335,17 @@
       "numericUnit": "millisecond",
       "displayValue": "",
       "warnings": [],
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "opportunity",
         "headings": [],
         "items": [],
         "overallSavingsMs": 0,
         "overallSavingsBytes": 0,
-        "sortedBy": [
-          "wastedBytes"
-        ],
+        "sortedBy": ["wastedBytes"],
         "debugData": {
           "type": "debugdata",
-          "metricSavings": {
-            "FCP": 0,
-            "LCP": 0
-          }
+          "metricSavings": { "FCP": 0, "LCP": 0 }
         }
       },
       "guidanceLevel": 3
@@ -4722,25 +4359,17 @@
       "numericValue": 0,
       "numericUnit": "millisecond",
       "displayValue": "",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "opportunity",
         "headings": [],
         "items": [],
         "overallSavingsMs": 0,
         "overallSavingsBytes": 0,
-        "sortedBy": [
-          "wastedBytes"
-        ],
+        "sortedBy": ["wastedBytes"],
         "debugData": {
           "type": "debugdata",
-          "metricSavings": {
-            "FCP": 0,
-            "LCP": 0
-          }
+          "metricSavings": { "FCP": 0, "LCP": 0 }
         }
       },
       "guidanceLevel": 1
@@ -4754,36 +4383,26 @@
       "numericValue": 900,
       "numericUnit": "millisecond",
       "displayValue": "Szacunkowe zmniejszenie rozmiaru: 222 KiB",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 900
-      },
+      "metricSavings": { "FCP": 0, "LCP": 900 },
       "details": {
         "type": "opportunity",
         "headings": [
           {
             "key": "url",
             "valueType": "url",
-            "subItemsHeading": {
-              "key": "source",
-              "valueType": "code"
-            },
+            "subItemsHeading": { "key": "source", "valueType": "code" },
             "label": "URL"
           },
           {
             "key": "totalBytes",
             "valueType": "bytes",
-            "subItemsHeading": {
-              "key": "sourceBytes"
-            },
+            "subItemsHeading": { "key": "sourceBytes" },
             "label": "Rozmiar przesłanych danych"
           },
           {
             "key": "wastedBytes",
             "valueType": "bytes",
-            "subItemsHeading": {
-              "key": "sourceWastedBytes"
-            },
+            "subItemsHeading": { "key": "sourceWastedBytes" },
             "label": "Szacunkowe zmniejszenie rozmiaru"
           }
         ],
@@ -4815,15 +4434,10 @@
         ],
         "overallSavingsMs": 900,
         "overallSavingsBytes": 227764,
-        "sortedBy": [
-          "wastedBytes"
-        ],
+        "sortedBy": ["wastedBytes"],
         "debugData": {
           "type": "debugdata",
-          "metricSavings": {
-            "FCP": 0,
-            "LCP": 900
-          }
+          "metricSavings": { "FCP": 0, "LCP": 900 }
         }
       },
       "guidanceLevel": 1
@@ -4851,11 +4465,7 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "source",
-            "valueType": "source-location",
-            "label": "Źródło"
-          }
+          { "key": "source", "valueType": "source-location", "label": "Źródło" }
         ],
         "items": []
       }
@@ -4872,10 +4482,7 @@
           {
             "key": "issueType",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "url",
-              "valueType": "url"
-            },
+            "subItemsHeading": { "key": "url", "valueType": "url" },
             "label": "Typ problemu"
           }
         ],
@@ -4898,11 +4505,7 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "source",
-            "valueType": "source-location",
-            "label": "Źródło"
-          }
+          { "key": "source", "valueType": "source-location", "label": "Źródło" }
         ],
         "items": []
       }
@@ -4934,21 +4537,13 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "featureId",
-            "valueType": "link",
-            "label": "Web-features"
-          },
+          { "key": "featureId", "valueType": "link", "label": "Web-features" },
           {
             "key": "displayStatus",
             "valueType": "baseline-status",
             "label": "Baseline Status"
           },
-          {
-            "key": "source",
-            "valueType": "source-location",
-            "label": "Źródło"
-          }
+          { "key": "source", "valueType": "source-location", "label": "Źródło" }
         ],
         "items": [
           {
@@ -5775,16 +5370,8 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "href",
-            "valueType": "url",
-            "label": "Link destination"
-          },
-          {
-            "key": "text",
-            "valueType": "text",
-            "label": "Link Text"
-          }
+          { "key": "href", "valueType": "url", "label": "Link destination" },
+          { "key": "text", "valueType": "text", "label": "Link Text" }
         ],
         "items": []
       }
@@ -5835,21 +5422,9 @@
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "index",
-            "valueType": "text",
-            "label": "Line #"
-          },
-          {
-            "key": "line",
-            "valueType": "code",
-            "label": "Content"
-          },
-          {
-            "key": "message",
-            "valueType": "code",
-            "label": "Error"
-          }
+          { "key": "index", "valueType": "text", "label": "Line #" },
+          { "key": "line", "valueType": "code", "label": "Content" },
+          { "key": "message", "valueType": "code", "label": "Error" }
         ],
         "items": []
       }
@@ -5866,10 +5441,7 @@
           {
             "key": "source",
             "valueType": "code",
-            "subItemsHeading": {
-              "key": "reason",
-              "valueType": "text"
-            },
+            "subItemsHeading": { "key": "reason", "valueType": "text" },
             "label": ""
           }
         ],
@@ -5903,17 +5475,10 @@
           {
             "key": "reason",
             "valueType": "text",
-            "subItemsHeading": {
-              "key": "frameUrl",
-              "valueType": "url"
-            },
+            "subItemsHeading": { "key": "frameUrl", "valueType": "url" },
             "label": "Przyczyna niepowodzenia"
           },
-          {
-            "key": "failureType",
-            "valueType": "text",
-            "label": "Rodzaj błędu"
-          }
+          { "key": "failureType", "valueType": "text", "label": "Rodzaj błędu" }
         ],
         "items": [
           {
@@ -5921,11 +5486,7 @@
             "failureType": "Nie umożliwiające wykonania czynności",
             "subItems": {
               "type": "subitems",
-              "items": [
-                {
-                  "frameUrl": "https://forevershining.org/designs"
-                }
-              ]
+              "items": [{ "frameUrl": "https://forevershining.org/designs" }]
             },
             "protocolReason": "MainResourceHasCacheControlNoStore"
           },
@@ -5934,11 +5495,7 @@
             "failureType": "Nie umożliwiające wykonania czynności",
             "subItems": {
               "type": "subitems",
-              "items": [
-                {
-                  "frameUrl": "https://forevershining.org/designs"
-                }
-              ]
+              "items": [{ "frameUrl": "https://forevershining.org/designs" }]
             },
             "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
           }
@@ -5952,18 +5509,11 @@
       "description": "Długi czas przechowywania w pamięci podręcznej może przyspieszyć ponowne otwarcie strony. [Więcej informacji o zapisywaniu w pamięci podręcznej](https://developer.chrome.com/docs/performance/insights/cache)",
       "score": 1,
       "scoreDisplayMode": "metricSavings",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "Żądanie"
-          },
+          { "key": "url", "valueType": "url", "label": "Żądanie" },
           {
             "key": "cacheLifetimeMs",
             "valueType": "ms",
@@ -5979,10 +5529,7 @@
           }
         ],
         "items": [],
-        "debugData": {
-          "type": "debugdata",
-          "wastedBytes": 0
-        }
+        "debugData": { "type": "debugdata", "wastedBytes": 0 }
       },
       "guidanceLevel": 3
     },
@@ -5992,13 +5539,8 @@
       "description": "Przesunięcia układu występują, gdy elementy poruszają się bez interakcji ze strony użytkownika. [Zbadaj przyczyny przesunięć układu](https://developer.chrome.com/docs/performance/insights/cls-culprit) takie jak dodanie lub usunięcie elementów lub zmiana czcionek podczas wczytywania strony.",
       "score": 1,
       "scoreDisplayMode": "numeric",
-      "metricSavings": {
-        "CLS": 0
-      },
-      "details": {
-        "type": "list",
-        "items": []
-      },
+      "metricSavings": { "CLS": 0 },
+      "details": { "type": "list", "items": [] },
       "guidanceLevel": 3
     },
     "document-latency-insight": {
@@ -6007,17 +5549,11 @@
       "description": "Pierwsze żądanie sieciowe jest najważniejsze. [Zmniejsz jego opóźnienie](https://developer.chrome.com/docs/performance/insights/document-latency), unikając przekierowań, zapewniając szybką reakcję serwera i włączając kompresję tekstu.",
       "score": 1,
       "scoreDisplayMode": "metricSavings",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "checklist",
         "items": {
-          "noRedirects": {
-            "label": "Nie używa przekierowań",
-            "value": true
-          },
+          "noRedirects": { "label": "Nie używa przekierowań", "value": true },
           "serverResponseIsFast": {
             "label": "Serwer odpowiada szybko (zaobserwowany czas: 27 ms)",
             "value": true
@@ -6045,36 +5581,18 @@
       "scoreDisplayMode": "numeric",
       "numericValue": 1873,
       "numericUnit": "element",
-      "metricSavings": {
-        "INP": 0
-      },
+      "metricSavings": { "INP": 0 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "statistic",
-            "valueType": "text",
-            "label": "Statystyki"
-          },
-          {
-            "key": "node",
-            "valueType": "node",
-            "label": "Element"
-          },
-          {
-            "key": "value",
-            "valueType": "numeric",
-            "label": "Wartość"
-          }
+          { "key": "statistic", "valueType": "text", "label": "Statystyki" },
+          { "key": "node", "valueType": "node", "label": "Element" },
+          { "key": "value", "valueType": "numeric", "label": "Wartość" }
         ],
         "items": [
           {
             "statistic": "Łączna liczba elementów",
-            "value": {
-              "type": "numeric",
-              "granularity": 1,
-              "value": 1873
-            }
+            "value": { "type": "numeric", "granularity": 1, "value": 1873 }
           },
           {
             "statistic": "Głębokość DOM",
@@ -6094,11 +5612,7 @@
               "snippet": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m8.25 4.5 7.5 7.5-7.5 7.5\">",
               "nodeLabel": "div.mt-auto > span.inline-flex > svg.w-4 > path"
             },
-            "value": {
-              "type": "numeric",
-              "granularity": 1,
-              "value": 12
-            }
+            "value": { "type": "numeric", "granularity": 1, "value": 12 }
           },
           {
             "statistic": "Maksymalna liczba elementów podrzędnych",
@@ -6118,11 +5632,7 @@
               "snippet": "<body class=\"overflow-y-scroll font-sans __variable_246ccd __variable_c29908 __variable…\" style=\"background:transparent\">",
               "nodeLabel": "body.overflow-y-scroll"
             },
-            "value": {
-              "type": "numeric",
-              "granularity": 1,
-              "value": 253
-            }
+            "value": { "type": "numeric", "granularity": 1, "value": 253 }
           }
         ],
         "debugData": {
@@ -6140,37 +5650,26 @@
       "description": "Usuń z pakietów duże [duplikaty modułów JavaScript](https://developer.chrome.com/docs/performance/insights/duplicated-javascript), aby zmniejszyć ilość danych niepotrzebnie przesyłanych w sieci.",
       "score": 1,
       "scoreDisplayMode": "metricSavings",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "table",
         "headings": [
           {
             "key": "source",
             "valueType": "code",
-            "subItemsHeading": {
-              "key": "url",
-              "valueType": "url"
-            },
+            "subItemsHeading": { "key": "url", "valueType": "url" },
             "label": "Źródło"
           },
           {
             "key": "wastedBytes",
             "valueType": "bytes",
-            "subItemsHeading": {
-              "key": "sourceTransferBytes"
-            },
+            "subItemsHeading": { "key": "sourceTransferBytes" },
             "granularity": 10,
             "label": "Zduplikowane bajty"
           }
         ],
         "items": [],
-        "debugData": {
-          "type": "debugdata",
-          "wastedBytes": 0
-        }
+        "debugData": { "type": "debugdata", "wastedBytes": 0 }
       },
       "guidanceLevel": 2
     },
@@ -6180,17 +5679,11 @@
       "description": "Sugerujemy ustawienie właściwości [font-display](https://developer.chrome.com/docs/performance/insights/font-display) na swap lub optional, aby tekst był zawsze widoczny. Element swap można dodatkowo zoptymalizować za pomocą [zastąpień danych o czcionkach](https://developer.chrome.com/blog/font-fallbacks) – pozwoli to zmniejszyć przesunięcia układu.",
       "score": 1,
       "scoreDisplayMode": "metricSavings",
-      "metricSavings": {
-        "INP": 0
-      },
+      "metricSavings": { "INP": 0 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
+          { "key": "url", "valueType": "url", "label": "URL" },
           {
             "key": "wastedMs",
             "valueType": "ms",
@@ -6198,9 +5691,7 @@
           }
         ],
         "items": [],
-        "skipSumming": [
-          "wastedMs"
-        ]
+        "skipSumming": ["wastedMs"]
       },
       "guidanceLevel": 3
     },
@@ -6240,26 +5731,16 @@
       "description": "Skrócenie czasu pobierania obrazów może poprawić postrzegany czas wczytywania strony i LCP. [Dowiedz się więcej o optymalizowaniu rozmiaru obrazu](https://developer.chrome.com/docs/performance/insights/image-delivery)",
       "score": 1,
       "scoreDisplayMode": "metricSavings",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "node",
-            "valueType": "node",
-            "label": ""
-          },
+          { "key": "node", "valueType": "node", "label": "" },
           {
             "key": "url",
             "valueType": "url",
             "label": "URL",
-            "subItemsHeading": {
-              "key": "reason",
-              "valueType": "text"
-            }
+            "subItemsHeading": { "key": "reason", "valueType": "text" }
           },
           {
             "key": "totalBytes",
@@ -6270,17 +5751,11 @@
             "key": "wastedBytes",
             "valueType": "bytes",
             "label": "Szacunkowe zmniejszenie rozmiaru",
-            "subItemsHeading": {
-              "key": "wastedBytes",
-              "valueType": "bytes"
-            }
+            "subItemsHeading": { "key": "wastedBytes", "valueType": "bytes" }
           }
         ],
         "items": [],
-        "debugData": {
-          "type": "debugdata",
-          "wastedBytes": 0
-        }
+        "debugData": { "type": "debugdata", "wastedBytes": 0 }
       },
       "guidanceLevel": 3
     },
@@ -6298,25 +5773,15 @@
       "description": "Każda [część ma określone strategie poprawy](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). W idealnym przypadku większość czasu LCP powinna być poświęcona na ładowanie zasobów, a nie na opóźnienia.",
       "score": 1,
       "scoreDisplayMode": "informative",
-      "metricSavings": {
-        "LCP": 0
-      },
+      "metricSavings": { "LCP": 0 },
       "details": {
         "type": "list",
         "items": [
           {
             "type": "table",
             "headings": [
-              {
-                "key": "label",
-                "valueType": "text",
-                "label": "Podczęść"
-              },
-              {
-                "key": "duration",
-                "valueType": "ms",
-                "label": "Czas trwania"
-              }
+              { "key": "label", "valueType": "text", "label": "Podczęść" },
+              { "key": "duration", "valueType": "ms", "label": "Czas trwania" }
             ],
             "items": [
               {
@@ -6366,10 +5831,7 @@
       "score": 0.5,
       "scoreDisplayMode": "metricSavings",
       "displayValue": "Szacunkowe zmniejszenie rozmiaru: 11 KiB",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "table",
         "headings": [
@@ -6385,9 +5847,7 @@
           {
             "key": null,
             "valueType": "code",
-            "subItemsHeading": {
-              "key": "signal"
-            },
+            "subItemsHeading": { "key": "signal" },
             "label": ""
           },
           {
@@ -6477,10 +5937,7 @@
             }
           }
         ],
-        "debugData": {
-          "type": "debugdata",
-          "wastedBytes": 11697
-        }
+        "debugData": { "type": "debugdata", "wastedBytes": 11697 }
       },
       "guidanceLevel": 2
     },
@@ -6490,23 +5947,12 @@
       "description": "Protokoły HTTP/2 i HTTP/3 mają wiele zalet w porównaniu z HTTP/1.1, np. multipleksowanie. [Więcej informacji o korzystaniu z nowoczesnego protokołu HTTP](https://developer.chrome.com/docs/performance/insights/modern-http)",
       "score": 1,
       "scoreDisplayMode": "metricSavings",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
-          {
-            "key": "protocol",
-            "valueType": "text",
-            "label": "Protokół"
-          }
+          { "key": "url", "valueType": "url", "label": "URL" },
+          { "key": "protocol", "valueType": "text", "label": "Protokół" }
         ],
         "items": []
       },
@@ -6518,9 +5964,7 @@
       "description": "Aby przyspieszyć ładowanie strony, [unikaj tworzenia łańcuchów żądań krytycznych](https://developer.chrome.com/docs/performance/insights/network-dependency-tree): skróć łańcuchy, zmniejsz rozmiar pobieranych zasobów lub opóźnij pobieranie zasobów, które nie są niezbędne.",
       "score": 1,
       "scoreDisplayMode": "numeric",
-      "metricSavings": {
-        "LCP": 0
-      },
+      "metricSavings": { "LCP": 0 },
       "details": {
         "type": "list",
         "items": [
@@ -6537,9 +5981,7 @@
                   "children": {}
                 }
               },
-              "longestChain": {
-                "duration": 1676
-              }
+              "longestChain": { "duration": 1676 }
             }
           },
           {
@@ -6570,18 +6012,11 @@
       "description": "Żądania blokują początkowe renderowanie strony, co może opóźniać LCP. [Opóźnianie lub wstawianie](https://developer.chrome.com/docs/performance/insights/render-blocking) może skierować te żądania sieciowe poza ścieżkę krytyczną.",
       "score": 1,
       "scoreDisplayMode": "metricSavings",
-      "metricSavings": {
-        "FCP": 0,
-        "LCP": 0
-      },
+      "metricSavings": { "FCP": 0, "LCP": 0 },
       "details": {
         "type": "table",
         "headings": [
-          {
-            "key": "url",
-            "valueType": "url",
-            "label": "URL"
-          },
+          { "key": "url", "valueType": "url", "label": "URL" },
           {
             "key": "totalBytes",
             "valueType": "bytes",
@@ -6610,28 +6045,21 @@
             "key": "entity",
             "valueType": "text",
             "label": "Spoza witryny",
-            "subItemsHeading": {
-              "key": "url",
-              "valueType": "url"
-            }
+            "subItemsHeading": { "key": "url", "valueType": "url" }
           },
           {
             "key": "transferSize",
             "granularity": 1,
             "valueType": "bytes",
             "label": "Rozmiar przesłanych danych",
-            "subItemsHeading": {
-              "key": "transferSize"
-            }
+            "subItemsHeading": { "key": "transferSize" }
           },
           {
             "key": "mainThreadTime",
             "granularity": 1,
             "valueType": "ms",
             "label": "Czas w wątku głównym",
-            "subItemsHeading": {
-              "key": "mainThreadTime"
-            }
+            "subItemsHeading": { "key": "mainThreadTime" }
           }
         ],
         "items": []
@@ -6644,18 +6072,10 @@
       "description": "Interakcje dotykowe mogą być [opóźnione nawet o 300 ms](https://developer.chrome.com/docs/performance/insights/viewport), jeśli widoczny obszar nie jest zoptymalizowany dla telefonów.",
       "score": 1,
       "scoreDisplayMode": "numeric",
-      "metricSavings": {
-        "INP": 0
-      },
+      "metricSavings": { "INP": 0 },
       "details": {
         "type": "table",
-        "headings": [
-          {
-            "key": "node",
-            "valueType": "node",
-            "label": ""
-          }
-        ],
+        "headings": [{ "key": "node", "valueType": "node", "label": "" }],
         "items": [
           {
             "node": {
@@ -6728,22 +6148,13 @@
     "extraHeaders": null,
     "precomputedLanternData": null,
     "onlyAudits": null,
-    "onlyCategories": [
-      "performance",
-      "accessibility",
-      "best-practices",
-      "seo"
-    ],
+    "onlyCategories": ["performance", "accessibility", "best-practices", "seo"],
     "skipAudits": null
   },
   "categories": {
     "performance": {
       "title": "Wydajność",
-      "supportedModes": [
-        "navigation",
-        "timespan",
-        "snapshot"
-      ],
+      "supportedModes": ["navigation", "timespan", "snapshot"],
       "auditRefs": [
         {
           "id": "first-contentful-paint",
@@ -6775,227 +6186,71 @@
           "group": "metrics",
           "acronym": "SI"
         },
-        {
-          "id": "cache-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "cls-culprits-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "document-latency-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "dom-size-insight",
-          "weight": 0,
-          "group": "insights"
-        },
+        { "id": "cache-insight", "weight": 0, "group": "insights" },
+        { "id": "cls-culprits-insight", "weight": 0, "group": "insights" },
+        { "id": "document-latency-insight", "weight": 0, "group": "insights" },
+        { "id": "dom-size-insight", "weight": 0, "group": "insights" },
         {
           "id": "duplicated-javascript-insight",
           "weight": 0,
           "group": "insights"
         },
-        {
-          "id": "font-display-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "forced-reflow-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "image-delivery-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "inp-breakdown-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "lcp-breakdown-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "lcp-discovery-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "legacy-javascript-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "modern-http-insight",
-          "weight": 0,
-          "group": "insights"
-        },
+        { "id": "font-display-insight", "weight": 0, "group": "insights" },
+        { "id": "forced-reflow-insight", "weight": 0, "group": "insights" },
+        { "id": "image-delivery-insight", "weight": 0, "group": "insights" },
+        { "id": "inp-breakdown-insight", "weight": 0, "group": "insights" },
+        { "id": "lcp-breakdown-insight", "weight": 0, "group": "insights" },
+        { "id": "lcp-discovery-insight", "weight": 0, "group": "insights" },
+        { "id": "legacy-javascript-insight", "weight": 0, "group": "insights" },
+        { "id": "modern-http-insight", "weight": 0, "group": "insights" },
         {
           "id": "network-dependency-tree-insight",
           "weight": 0,
           "group": "insights"
         },
-        {
-          "id": "render-blocking-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "third-parties-insight",
-          "weight": 0,
-          "group": "insights"
-        },
-        {
-          "id": "viewport-insight",
-          "weight": 0,
-          "group": "insights"
-        },
+        { "id": "render-blocking-insight", "weight": 0, "group": "insights" },
+        { "id": "third-parties-insight", "weight": 0, "group": "insights" },
+        { "id": "viewport-insight", "weight": 0, "group": "insights" },
         {
           "id": "interactive",
           "weight": 0,
           "group": "hidden",
           "acronym": "TTI"
         },
-        {
-          "id": "max-potential-fid",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "unminified-css",
-          "weight": 0,
-          "group": "diagnostics"
-        },
-        {
-          "id": "unminified-javascript",
-          "weight": 0,
-          "group": "diagnostics"
-        },
-        {
-          "id": "unused-css-rules",
-          "weight": 0,
-          "group": "diagnostics"
-        },
-        {
-          "id": "unused-javascript",
-          "weight": 0,
-          "group": "diagnostics"
-        },
-        {
-          "id": "total-byte-weight",
-          "weight": 0,
-          "group": "diagnostics"
-        },
-        {
-          "id": "user-timings",
-          "weight": 0,
-          "group": "diagnostics"
-        },
-        {
-          "id": "bootup-time",
-          "weight": 0,
-          "group": "diagnostics"
-        },
+        { "id": "max-potential-fid", "weight": 0, "group": "hidden" },
+        { "id": "unminified-css", "weight": 0, "group": "diagnostics" },
+        { "id": "unminified-javascript", "weight": 0, "group": "diagnostics" },
+        { "id": "unused-css-rules", "weight": 0, "group": "diagnostics" },
+        { "id": "unused-javascript", "weight": 0, "group": "diagnostics" },
+        { "id": "total-byte-weight", "weight": 0, "group": "diagnostics" },
+        { "id": "user-timings", "weight": 0, "group": "diagnostics" },
+        { "id": "bootup-time", "weight": 0, "group": "diagnostics" },
         {
           "id": "mainthread-work-breakdown",
           "weight": 0,
           "group": "diagnostics"
         },
-        {
-          "id": "long-tasks",
-          "weight": 0,
-          "group": "diagnostics"
-        },
+        { "id": "long-tasks", "weight": 0, "group": "diagnostics" },
         {
           "id": "non-composited-animations",
           "weight": 0,
           "group": "diagnostics"
         },
-        {
-          "id": "unsized-images",
-          "weight": 0,
-          "group": "diagnostics"
-        },
-        {
-          "id": "bf-cache",
-          "weight": 0,
-          "group": "diagnostics"
-        },
-        {
-          "id": "network-requests",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "network-rtt",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "network-server-latency",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "main-thread-tasks",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "diagnostics",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "metrics",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "screenshot-thumbnails",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "final-screenshot",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "script-treemap-data",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "resource-summary",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "redirects",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "server-response-time",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "layout-shifts",
-          "weight": 0,
-          "group": "hidden"
-        }
+        { "id": "unsized-images", "weight": 0, "group": "diagnostics" },
+        { "id": "bf-cache", "weight": 0, "group": "diagnostics" },
+        { "id": "network-requests", "weight": 0, "group": "hidden" },
+        { "id": "network-rtt", "weight": 0, "group": "hidden" },
+        { "id": "network-server-latency", "weight": 0, "group": "hidden" },
+        { "id": "main-thread-tasks", "weight": 0, "group": "hidden" },
+        { "id": "diagnostics", "weight": 0, "group": "hidden" },
+        { "id": "metrics", "weight": 0, "group": "hidden" },
+        { "id": "screenshot-thumbnails", "weight": 0, "group": "hidden" },
+        { "id": "final-screenshot", "weight": 0, "group": "hidden" },
+        { "id": "script-treemap-data", "weight": 0, "group": "hidden" },
+        { "id": "resource-summary", "weight": 0, "group": "hidden" },
+        { "id": "redirects", "weight": 0, "group": "hidden" },
+        { "id": "server-response-time", "weight": 0, "group": "hidden" },
+        { "id": "layout-shifts", "weight": 0, "group": "hidden" }
       ],
       "id": "performance",
       "score": 0.66
@@ -7004,281 +6259,82 @@
       "title": "Ułatwienia dostępu",
       "description": "Te testy wskazują możliwości [ulepszenia ułatwień dostępu w Twojej aplikacji internetowej](https://developer.chrome.com/docs/lighthouse/accessibility/). Automatycznie wykrywane są tylko niektóre problemy, co nie daje gwarancji, że w Twojej aplikacji internetowej będą działać ułatwienia dostępu, dlatego zalecamy [testy ręczne](https://web.dev/articles/how-to-review).",
       "manualDescription": "Te pozycje dotyczą obszarów, których narzędzie do testów automatycznych nie może zbadać. Więcej informacji w naszym przewodniku po [prowadzeniu przeglądu ułatwień dostępu](https://web.dev/articles/how-to-review).",
-      "supportedModes": [
-        "navigation",
-        "snapshot"
-      ],
+      "supportedModes": ["navigation", "snapshot"],
       "auditRefs": [
-        {
-          "id": "accesskeys",
-          "weight": 0,
-          "group": "a11y-navigation"
-        },
-        {
-          "id": "aria-allowed-attr",
-          "weight": 10,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-command-name",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-conditional-attr",
-          "weight": 7,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-deprecated-role",
-          "weight": 1,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-dialog-name",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-hidden-body",
-          "weight": 10,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-hidden-focus",
-          "weight": 7,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-input-field-name",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-meter-name",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-progressbar-name",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-prohibited-attr",
-          "weight": 7,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-required-attr",
-          "weight": 10,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-required-children",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-required-parent",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-roles",
-          "weight": 10,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-text",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-toggle-field-name",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-tooltip-name",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-treeitem-name",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-valid-attr-value",
-          "weight": 10,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "aria-valid-attr",
-          "weight": 10,
-          "group": "a11y-aria"
-        },
-        {
-          "id": "button-name",
-          "weight": 10,
-          "group": "a11y-names-labels"
-        },
-        {
-          "id": "bypass",
-          "weight": 0,
-          "group": "a11y-navigation"
-        },
-        {
-          "id": "color-contrast",
-          "weight": 7,
-          "group": "a11y-color-contrast"
-        },
-        {
-          "id": "definition-list",
-          "weight": 0,
-          "group": "a11y-tables-lists"
-        },
-        {
-          "id": "dlitem",
-          "weight": 0,
-          "group": "a11y-tables-lists"
-        },
-        {
-          "id": "document-title",
-          "weight": 7,
-          "group": "a11y-names-labels"
-        },
-        {
-          "id": "duplicate-id-aria",
-          "weight": 0,
-          "group": "a11y-aria"
-        },
+        { "id": "accesskeys", "weight": 0, "group": "a11y-navigation" },
+        { "id": "aria-allowed-attr", "weight": 10, "group": "a11y-aria" },
+        { "id": "aria-command-name", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-conditional-attr", "weight": 7, "group": "a11y-aria" },
+        { "id": "aria-deprecated-role", "weight": 1, "group": "a11y-aria" },
+        { "id": "aria-dialog-name", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-hidden-body", "weight": 10, "group": "a11y-aria" },
+        { "id": "aria-hidden-focus", "weight": 7, "group": "a11y-aria" },
+        { "id": "aria-input-field-name", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-meter-name", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-progressbar-name", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-prohibited-attr", "weight": 7, "group": "a11y-aria" },
+        { "id": "aria-required-attr", "weight": 10, "group": "a11y-aria" },
+        { "id": "aria-required-children", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-required-parent", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-roles", "weight": 10, "group": "a11y-aria" },
+        { "id": "aria-text", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-toggle-field-name", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-tooltip-name", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-treeitem-name", "weight": 0, "group": "a11y-aria" },
+        { "id": "aria-valid-attr-value", "weight": 10, "group": "a11y-aria" },
+        { "id": "aria-valid-attr", "weight": 10, "group": "a11y-aria" },
+        { "id": "button-name", "weight": 10, "group": "a11y-names-labels" },
+        { "id": "bypass", "weight": 0, "group": "a11y-navigation" },
+        { "id": "color-contrast", "weight": 7, "group": "a11y-color-contrast" },
+        { "id": "definition-list", "weight": 0, "group": "a11y-tables-lists" },
+        { "id": "dlitem", "weight": 0, "group": "a11y-tables-lists" },
+        { "id": "document-title", "weight": 7, "group": "a11y-names-labels" },
+        { "id": "duplicate-id-aria", "weight": 0, "group": "a11y-aria" },
         {
           "id": "form-field-multiple-labels",
           "weight": 0,
           "group": "a11y-names-labels"
         },
-        {
-          "id": "frame-title",
-          "weight": 0,
-          "group": "a11y-names-labels"
-        },
-        {
-          "id": "heading-order",
-          "weight": 3,
-          "group": "a11y-navigation"
-        },
-        {
-          "id": "html-has-lang",
-          "weight": 7,
-          "group": "a11y-language"
-        },
-        {
-          "id": "html-lang-valid",
-          "weight": 7,
-          "group": "a11y-language"
-        },
+        { "id": "frame-title", "weight": 0, "group": "a11y-names-labels" },
+        { "id": "heading-order", "weight": 3, "group": "a11y-navigation" },
+        { "id": "html-has-lang", "weight": 7, "group": "a11y-language" },
+        { "id": "html-lang-valid", "weight": 7, "group": "a11y-language" },
         {
           "id": "html-xml-lang-mismatch",
           "weight": 0,
           "group": "a11y-language"
         },
-        {
-          "id": "image-alt",
-          "weight": 10,
-          "group": "a11y-names-labels"
-        },
+        { "id": "image-alt", "weight": 10, "group": "a11y-names-labels" },
         {
           "id": "input-button-name",
           "weight": 0,
           "group": "a11y-names-labels"
         },
-        {
-          "id": "input-image-alt",
-          "weight": 0,
-          "group": "a11y-names-labels"
-        },
-        {
-          "id": "label",
-          "weight": 10,
-          "group": "a11y-names-labels"
-        },
+        { "id": "input-image-alt", "weight": 0, "group": "a11y-names-labels" },
+        { "id": "label", "weight": 10, "group": "a11y-names-labels" },
         {
           "id": "link-in-text-block",
           "weight": 0,
           "group": "a11y-color-contrast"
         },
-        {
-          "id": "link-name",
-          "weight": 7,
-          "group": "a11y-names-labels"
-        },
-        {
-          "id": "list",
-          "weight": 0,
-          "group": "a11y-tables-lists"
-        },
-        {
-          "id": "listitem",
-          "weight": 0,
-          "group": "a11y-tables-lists"
-        },
-        {
-          "id": "meta-refresh",
-          "weight": 0,
-          "group": "a11y-best-practices"
-        },
-        {
-          "id": "meta-viewport",
-          "weight": 10,
-          "group": "a11y-best-practices"
-        },
-        {
-          "id": "object-alt",
-          "weight": 0,
-          "group": "a11y-names-labels"
-        },
-        {
-          "id": "select-name",
-          "weight": 0,
-          "group": "a11y-names-labels"
-        },
-        {
-          "id": "skip-link",
-          "weight": 0,
-          "group": "a11y-names-labels"
-        },
-        {
-          "id": "tabindex",
-          "weight": 0,
-          "group": "a11y-navigation"
-        },
-        {
-          "id": "target-size",
-          "weight": 7,
-          "group": "a11y-best-practices"
-        },
-        {
-          "id": "td-headers-attr",
-          "weight": 0,
-          "group": "a11y-tables-lists"
-        },
+        { "id": "link-name", "weight": 7, "group": "a11y-names-labels" },
+        { "id": "list", "weight": 0, "group": "a11y-tables-lists" },
+        { "id": "listitem", "weight": 0, "group": "a11y-tables-lists" },
+        { "id": "meta-refresh", "weight": 0, "group": "a11y-best-practices" },
+        { "id": "meta-viewport", "weight": 10, "group": "a11y-best-practices" },
+        { "id": "object-alt", "weight": 0, "group": "a11y-names-labels" },
+        { "id": "select-name", "weight": 0, "group": "a11y-names-labels" },
+        { "id": "skip-link", "weight": 0, "group": "a11y-names-labels" },
+        { "id": "tabindex", "weight": 0, "group": "a11y-navigation" },
+        { "id": "target-size", "weight": 7, "group": "a11y-best-practices" },
+        { "id": "td-headers-attr", "weight": 0, "group": "a11y-tables-lists" },
         {
           "id": "th-has-data-cells",
           "weight": 0,
           "group": "a11y-tables-lists"
         },
-        {
-          "id": "valid-lang",
-          "weight": 0,
-          "group": "a11y-language"
-        },
-        {
-          "id": "video-caption",
-          "weight": 0,
-          "group": "a11y-audio-video"
-        },
+        { "id": "valid-lang", "weight": 0, "group": "a11y-language" },
+        { "id": "video-caption", "weight": 0, "group": "a11y-audio-video" },
         {
           "id": "landmark-one-main",
           "weight": 3,
@@ -7294,61 +6350,23 @@
           "weight": 0,
           "group": "a11y-best-practices"
         },
-        {
-          "id": "svg-img-alt",
-          "weight": 0,
-          "group": "a11y-best-practices"
-        },
-        {
-          "id": "focusable-controls",
-          "weight": 0
-        },
-        {
-          "id": "interactive-element-affordance",
-          "weight": 0
-        },
-        {
-          "id": "logical-tab-order",
-          "weight": 0
-        },
-        {
-          "id": "visual-order-follows-dom",
-          "weight": 0
-        },
-        {
-          "id": "focus-traps",
-          "weight": 0
-        },
-        {
-          "id": "managed-focus",
-          "weight": 0
-        },
-        {
-          "id": "use-landmarks",
-          "weight": 0
-        },
-        {
-          "id": "offscreen-content-hidden",
-          "weight": 0
-        },
-        {
-          "id": "custom-controls-labels",
-          "weight": 0
-        },
-        {
-          "id": "custom-controls-roles",
-          "weight": 0
-        },
+        { "id": "svg-img-alt", "weight": 0, "group": "a11y-best-practices" },
+        { "id": "focusable-controls", "weight": 0 },
+        { "id": "interactive-element-affordance", "weight": 0 },
+        { "id": "logical-tab-order", "weight": 0 },
+        { "id": "visual-order-follows-dom", "weight": 0 },
+        { "id": "focus-traps", "weight": 0 },
+        { "id": "managed-focus", "weight": 0 },
+        { "id": "use-landmarks", "weight": 0 },
+        { "id": "offscreen-content-hidden", "weight": 0 },
+        { "id": "custom-controls-labels", "weight": 0 },
+        { "id": "custom-controls-roles", "weight": 0 },
         {
           "id": "table-duplicate-name",
           "weight": 0,
           "group": "a11y-best-practices"
         },
-        {
-          "id": "empty-heading",
-          "weight": 0,
-          "group": "a11y-best-practices"
-        },
+        { "id": "empty-heading", "weight": 0, "group": "a11y-best-practices" },
         {
           "id": "aria-allowed-role",
           "weight": 0,
@@ -7364,32 +6382,16 @@
           "weight": 0,
           "group": "a11y-best-practices"
         },
-        {
-          "id": "label-content-name-mismatch",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "table-fake-caption",
-          "weight": 0,
-          "group": "hidden"
-        },
-        {
-          "id": "td-has-header",
-          "weight": 0,
-          "group": "hidden"
-        }
+        { "id": "label-content-name-mismatch", "weight": 0, "group": "hidden" },
+        { "id": "table-fake-caption", "weight": 0, "group": "hidden" },
+        { "id": "td-has-header", "weight": 0, "group": "hidden" }
       ],
       "id": "accessibility",
       "score": 0.96
     },
     "best-practices": {
       "title": "Sprawdzone metody",
-      "supportedModes": [
-        "navigation",
-        "timespan",
-        "snapshot"
-      ],
+      "supportedModes": ["navigation", "timespan", "snapshot"],
       "auditRefs": [
         {
           "id": "is-on-https",
@@ -7504,74 +6506,30 @@
       "title": "SEO",
       "description": "Te testy sprawdzają, czy strona została utworzona z zastosowaniem podstawowych zaleceń dotyczących optymalizacji witryn pod kątem wyszukiwarek (SEO). Na pozycję strony w wyszukiwarce mogą wpływać inne czynniki, których Lighthouse nie sprawdza, np. wydajność mierzona za pomocą [podstawowych wskaźników internetowych](https://web.dev/explore/vitals). [Dowiedz się więcej o podstawowych zasadach wyszukiwania w Google](https://support.google.com/webmasters/answer/35769)",
       "manualDescription": "Uruchom te dodatkowe walidatory w swojej witrynie, by skontrolować więcej sprawdzonych metod SEO.",
-      "supportedModes": [
-        "navigation",
-        "snapshot"
-      ],
+      "supportedModes": ["navigation", "snapshot"],
       "auditRefs": [
         {
           "id": "is-crawlable",
           "weight": 4.043478260869565,
           "group": "seo-crawl"
         },
-        {
-          "id": "document-title",
-          "weight": 1,
-          "group": "seo-content"
-        },
-        {
-          "id": "meta-description",
-          "weight": 1,
-          "group": "seo-content"
-        },
-        {
-          "id": "http-status-code",
-          "weight": 1,
-          "group": "seo-crawl"
-        },
-        {
-          "id": "link-text",
-          "weight": 1,
-          "group": "seo-content"
-        },
-        {
-          "id": "crawlable-anchors",
-          "weight": 1,
-          "group": "seo-crawl"
-        },
-        {
-          "id": "robots-txt",
-          "weight": 1,
-          "group": "seo-crawl"
-        },
-        {
-          "id": "image-alt",
-          "weight": 1,
-          "group": "seo-content"
-        },
-        {
-          "id": "hreflang",
-          "weight": 1,
-          "group": "seo-content"
-        },
-        {
-          "id": "canonical",
-          "weight": 1,
-          "group": "seo-content"
-        },
-        {
-          "id": "structured-data",
-          "weight": 0
-        }
+        { "id": "document-title", "weight": 1, "group": "seo-content" },
+        { "id": "meta-description", "weight": 1, "group": "seo-content" },
+        { "id": "http-status-code", "weight": 1, "group": "seo-crawl" },
+        { "id": "link-text", "weight": 1, "group": "seo-content" },
+        { "id": "crawlable-anchors", "weight": 1, "group": "seo-crawl" },
+        { "id": "robots-txt", "weight": 1, "group": "seo-crawl" },
+        { "id": "image-alt", "weight": 1, "group": "seo-content" },
+        { "id": "hreflang", "weight": 1, "group": "seo-content" },
+        { "id": "canonical", "weight": 1, "group": "seo-content" },
+        { "id": "structured-data", "weight": 0 }
       ],
       "id": "seo",
       "score": 1
     }
   },
   "categoryGroups": {
-    "metrics": {
-      "title": "Dane"
-    },
+    "metrics": { "title": "Dane" },
     "insights": {
       "title": "Statystyki",
       "description": "Te statystyki są też dostępne na panelu Wydajność w Narzędziach deweloperskich w Chrome – [nagraj ślad](https://developer.chrome.com/docs/devtools/performance/reference), aby wyświetlić bardziej szczegółowe informacje."
@@ -7624,18 +6582,10 @@
       "title": "Skanowanie i indeksowanie",
       "description": "Jeśli Twoja aplikacja ma pojawiać się w wynikach wyszukiwania, muszą mieć do niej dostęp roboty."
     },
-    "best-practices-trust-safety": {
-      "title": "Zaufanie i bezpieczeństwo"
-    },
-    "best-practices-ux": {
-      "title": "Wygoda użytkowników"
-    },
-    "best-practices-browser-compat": {
-      "title": "Zgodność z przeglądarką"
-    },
-    "best-practices-general": {
-      "title": "Ogólne"
-    },
+    "best-practices-trust-safety": { "title": "Zaufanie i bezpieczeństwo" },
+    "best-practices-ux": { "title": "Wygoda użytkowników" },
+    "best-practices-browser-compat": { "title": "Zgodność z przeglądarką" },
+    "best-practices-general": { "title": "Ogólne" },
     "webmcp": {
       "title": "WebMCP",
       "description": "Audits validating WebMCP integration."
@@ -7644,17 +6594,13 @@
       "title": "Agent Accessibility",
       "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
     },
-    "hidden": {
-      "title": ""
-    }
+    "hidden": { "title": "" }
   },
   "stackPacks": [],
   "entities": [
     {
       "name": "forevershining.org",
-      "origins": [
-        "https://forevershining.org"
-      ],
+      "origins": ["https://forevershining.org"],
       "isFirstParty": true,
       "isUnrecognized": true
     }
@@ -14343,9 +13289,7 @@
       "warningHeader": "Ostrzeżenia "
     },
     "icuMessagePaths": {
-      "core/audits/is-on-https.js | title": [
-        "audits[is-on-https].title"
-      ],
+      "core/audits/is-on-https.js | title": ["audits[is-on-https].title"],
       "core/audits/is-on-https.js | description": [
         "audits[is-on-https].description"
       ],
@@ -14355,9 +13299,7 @@
       "core/audits/is-on-https.js | columnResolution": [
         "audits[is-on-https].details.headings[1].label"
       ],
-      "core/audits/redirects-http.js | title": [
-        "audits[redirects-http].title"
-      ],
+      "core/audits/redirects-http.js | title": ["audits[redirects-http].title"],
       "core/audits/redirects-http.js | description": [
         "audits[redirects-http].description"
       ],
@@ -14369,39 +13311,27 @@
       ],
       "core/lib/i18n/i18n.js | seconds": [
         {
-          "values": {
-            "timeInMs": 1307.7694000000001
-          },
+          "values": { "timeInMs": 1307.7694000000001 },
           "path": "audits[first-contentful-paint].displayValue"
         },
         {
-          "values": {
-            "timeInMs": 5982.2694
-          },
+          "values": { "timeInMs": 5982.2694 },
           "path": "audits[largest-contentful-paint].displayValue"
         },
         {
-          "values": {
-            "timeInMs": 3291.511703808596
-          },
+          "values": { "timeInMs": 3291.511703808596 },
           "path": "audits[speed-index].displayValue"
         },
         {
-          "values": {
-            "timeInMs": 6383.769400000001
-          },
+          "values": { "timeInMs": 6383.769400000001 },
           "path": "audits.interactive.displayValue"
         },
         {
-          "values": {
-            "timeInMs": 1949.204000000012
-          },
+          "values": { "timeInMs": 1949.204000000012 },
           "path": "audits[mainthread-work-breakdown].displayValue"
         },
         {
-          "values": {
-            "timeInMs": 924.0240000000003
-          },
+          "values": { "timeInMs": 924.0240000000003 },
           "path": "audits[bootup-time].displayValue"
         }
       ],
@@ -14411,9 +13341,7 @@
       "core/audits/metrics/largest-contentful-paint.js | description": [
         "audits[largest-contentful-paint].description"
       ],
-      "core/lib/i18n/i18n.js | speedIndexMetric": [
-        "audits[speed-index].title"
-      ],
+      "core/lib/i18n/i18n.js | speedIndexMetric": ["audits[speed-index].title"],
       "core/audits/metrics/speed-index.js | description": [
         "audits[speed-index].description"
       ],
@@ -14425,27 +13353,19 @@
       ],
       "core/lib/i18n/i18n.js | ms": [
         {
-          "values": {
-            "timeInMs": 437.5
-          },
+          "values": { "timeInMs": 437.5 },
           "path": "audits[total-blocking-time].displayValue"
         },
         {
-          "values": {
-            "timeInMs": 372
-          },
+          "values": { "timeInMs": 372 },
           "path": "audits[max-potential-fid].displayValue"
         },
         {
-          "values": {
-            "timeInMs": 0.0201
-          },
+          "values": { "timeInMs": 0.0201 },
           "path": "audits[network-rtt].displayValue"
         },
         {
-          "values": {
-            "timeInMs": 45.769400000000005
-          },
+          "values": { "timeInMs": 45.769400000000005 },
           "path": "audits[network-server-latency].displayValue"
         }
       ],
@@ -14491,9 +13411,7 @@
       ],
       "core/audits/server-response-time.js | displayValue": [
         {
-          "values": {
-            "timeInMs": 27
-          },
+          "values": { "timeInMs": 27 },
           "path": "audits[server-response-time].displayValue"
         }
       ],
@@ -14522,15 +13440,11 @@
         "audits[network-rtt].details.headings[1].label",
         "audits[network-server-latency].details.headings[1].label"
       ],
-      "core/lib/i18n/i18n.js | interactiveMetric": [
-        "audits.interactive.title"
-      ],
+      "core/lib/i18n/i18n.js | interactiveMetric": ["audits.interactive.title"],
       "core/audits/metrics/interactive.js | description": [
         "audits.interactive.description"
       ],
-      "core/audits/user-timings.js | title": [
-        "audits[user-timings].title"
-      ],
+      "core/audits/user-timings.js | title": ["audits[user-timings].title"],
       "core/audits/user-timings.js | description": [
         "audits[user-timings].description"
       ],
@@ -14551,9 +13465,7 @@
         "audits[lcp-breakdown-insight].details.items[0].headings[1].label",
         "audits[render-blocking-insight].details.headings[2].label"
       ],
-      "core/audits/redirects.js | title": [
-        "audits.redirects.title"
-      ],
+      "core/audits/redirects.js | title": ["audits.redirects.title"],
       "core/audits/redirects.js | description": [
         "audits.redirects.description"
       ],
@@ -14584,9 +13496,7 @@
       "core/audits/image-size-responsive.js | columnExpected": [
         "audits[image-size-responsive].details.headings[4].label"
       ],
-      "core/audits/deprecations.js | title": [
-        "audits.deprecations.title"
-      ],
+      "core/audits/deprecations.js | title": ["audits.deprecations.title"],
       "core/audits/deprecations.js | description": [
         "audits.deprecations.description"
       ],
@@ -14608,9 +13518,7 @@
       "core/audits/mainthread-work-breakdown.js | columnCategory": [
         "audits[mainthread-work-breakdown].details.headings[0].label"
       ],
-      "core/audits/bootup-time.js | title": [
-        "audits[bootup-time].title"
-      ],
+      "core/audits/bootup-time.js | title": ["audits[bootup-time].title"],
       "core/audits/bootup-time.js | description": [
         "audits[bootup-time].description"
       ],
@@ -14623,9 +13531,7 @@
       "core/audits/bootup-time.js | columnScriptParse": [
         "audits[bootup-time].details.headings[3].label"
       ],
-      "core/audits/network-rtt.js | title": [
-        "audits[network-rtt].title"
-      ],
+      "core/audits/network-rtt.js | title": ["audits[network-rtt].title"],
       "core/audits/network-rtt.js | description": [
         "audits[network-rtt].description"
       ],
@@ -14675,9 +13581,7 @@
       "core/lib/i18n/i18n.js | thirdPartyResourceType": [
         "audits[resource-summary].details.items[8].label"
       ],
-      "core/audits/layout-shifts.js | title": [
-        "audits[layout-shifts].title"
-      ],
+      "core/audits/layout-shifts.js | title": ["audits[layout-shifts].title"],
       "core/audits/layout-shifts.js | description": [
         "audits[layout-shifts].description"
       ],
@@ -14689,17 +13593,13 @@
       "core/audits/layout-shifts.js | columnScore": [
         "audits[layout-shifts].details.headings[1].label"
       ],
-      "core/audits/long-tasks.js | title": [
-        "audits[long-tasks].title"
-      ],
+      "core/audits/long-tasks.js | title": ["audits[long-tasks].title"],
       "core/audits/long-tasks.js | description": [
         "audits[long-tasks].description"
       ],
       "core/audits/long-tasks.js | displayValue": [
         {
-          "values": {
-            "itemCount": 6
-          },
+          "values": { "itemCount": 6 },
           "path": "audits[long-tasks].displayValue"
         }
       ],
@@ -14709,9 +13609,7 @@
       "core/audits/non-composited-animations.js | description": [
         "audits[non-composited-animations].description"
       ],
-      "core/audits/unsized-images.js | title": [
-        "audits[unsized-images].title"
-      ],
+      "core/audits/unsized-images.js | title": ["audits[unsized-images].title"],
       "core/audits/unsized-images.js | description": [
         "audits[unsized-images].description"
       ],
@@ -14727,12 +13625,8 @@
       "core/audits/valid-source-maps.js | missingSourceMapErrorMessage": [
         "audits[valid-source-maps].details.items[0].subItems.items[0].error"
       ],
-      "core/audits/csp-xss.js | title": [
-        "audits[csp-xss].title"
-      ],
-      "core/audits/csp-xss.js | description": [
-        "audits[csp-xss].description"
-      ],
+      "core/audits/csp-xss.js | title": ["audits[csp-xss].title"],
+      "core/audits/csp-xss.js | description": ["audits[csp-xss].description"],
       "core/audits/csp-xss.js | columnDirective": [
         "audits[csp-xss].details.headings[1].label"
       ],
@@ -14748,12 +13642,8 @@
       "core/audits/csp-xss.js | noCsp": [
         "audits[csp-xss].details.items[0].description"
       ],
-      "core/audits/has-hsts.js | title": [
-        "audits[has-hsts].title"
-      ],
-      "core/audits/has-hsts.js | description": [
-        "audits[has-hsts].description"
-      ],
+      "core/audits/has-hsts.js | title": ["audits[has-hsts].title"],
+      "core/audits/has-hsts.js | description": ["audits[has-hsts].description"],
       "core/audits/has-hsts.js | columnDirective": [
         "audits[has-hsts].details.headings[1].label"
       ],
@@ -14978,9 +13868,7 @@
       "core/audits/accessibility/button-name.js | description": [
         "audits[button-name].description"
       ],
-      "core/audits/accessibility/bypass.js | title": [
-        "audits.bypass.title"
-      ],
+      "core/audits/accessibility/bypass.js | title": ["audits.bypass.title"],
       "core/audits/accessibility/bypass.js | description": [
         "audits.bypass.description"
       ],
@@ -14996,9 +13884,7 @@
       "core/audits/accessibility/definition-list.js | description": [
         "audits[definition-list].description"
       ],
-      "core/audits/accessibility/dlitem.js | title": [
-        "audits.dlitem.title"
-      ],
+      "core/audits/accessibility/dlitem.js | title": ["audits.dlitem.title"],
       "core/audits/accessibility/dlitem.js | description": [
         "audits.dlitem.description"
       ],
@@ -15092,9 +13978,7 @@
       "core/audits/accessibility/label-content-name-mismatch.js | description": [
         "audits[label-content-name-mismatch].description"
       ],
-      "core/audits/accessibility/label.js | title": [
-        "audits.label.title"
-      ],
+      "core/audits/accessibility/label.js | title": ["audits.label.title"],
       "core/audits/accessibility/label.js | description": [
         "audits.label.description"
       ],
@@ -15116,9 +14000,7 @@
       "core/audits/accessibility/link-in-text-block.js | description": [
         "audits[link-in-text-block].description"
       ],
-      "core/audits/accessibility/list.js | title": [
-        "audits.list.title"
-      ],
+      "core/audits/accessibility/list.js | title": ["audits.list.title"],
       "core/audits/accessibility/list.js | description": [
         "audits.list.description"
       ],
@@ -15238,9 +14120,7 @@
       ],
       "core/audits/byte-efficiency/total-byte-weight.js | displayValue": [
         {
-          "values": {
-            "totalBytes": 1138820
-          },
+          "values": { "totalBytes": 1138820 },
           "path": "audits[total-byte-weight].displayValue"
         }
       ],
@@ -15270,15 +14150,11 @@
       ],
       "core/lib/i18n/i18n.js | displayValueByteSavings": [
         {
-          "values": {
-            "wastedBytes": 227764
-          },
+          "values": { "wastedBytes": 227764 },
           "path": "audits[unused-javascript].displayValue"
         },
         {
-          "values": {
-            "wastedBytes": 11697
-          },
+          "values": { "wastedBytes": 11697 },
           "path": "audits[legacy-javascript-insight].displayValue"
         }
       ],
@@ -15287,15 +14163,11 @@
         "audits[font-display-insight].details.headings[1].label",
         "audits[image-delivery-insight].details.headings[3].label"
       ],
-      "core/audits/dobetterweb/doctype.js | title": [
-        "audits.doctype.title"
-      ],
+      "core/audits/dobetterweb/doctype.js | title": ["audits.doctype.title"],
       "core/audits/dobetterweb/doctype.js | description": [
         "audits.doctype.description"
       ],
-      "core/audits/dobetterweb/charset.js | title": [
-        "audits.charset.title"
-      ],
+      "core/audits/dobetterweb/charset.js | title": ["audits.charset.title"],
       "core/audits/dobetterweb/charset.js | description": [
         "audits.charset.description"
       ],
@@ -15332,14 +14204,10 @@
       "core/audits/dobetterweb/paste-preventing-inputs.js | description": [
         "audits[paste-preventing-inputs].description"
       ],
-      "core/audits/baseline.js | title": [
-        "audits.baseline.title"
-      ],
+      "core/audits/baseline.js | title": ["audits.baseline.title"],
       "core/audits/baseline.js | description": [
         {
-          "values": {
-            "date": "2026-05-01"
-          },
+          "values": { "date": "2026-05-01" },
           "path": "audits.baseline.description"
         }
       ],
@@ -15361,9 +14229,7 @@
       "core/audits/seo/http-status-code.js | description": [
         "audits[http-status-code].description"
       ],
-      "core/audits/seo/link-text.js | title": [
-        "audits[link-text].title"
-      ],
+      "core/audits/seo/link-text.js | title": ["audits[link-text].title"],
       "core/audits/seo/link-text.js | description": [
         "audits[link-text].description"
       ],
@@ -15376,27 +14242,19 @@
       "core/audits/seo/crawlable-anchors.js | columnFailingLink": [
         "audits[crawlable-anchors].details.headings[0].label"
       ],
-      "core/audits/seo/is-crawlable.js | title": [
-        "audits[is-crawlable].title"
-      ],
+      "core/audits/seo/is-crawlable.js | title": ["audits[is-crawlable].title"],
       "core/audits/seo/is-crawlable.js | description": [
         "audits[is-crawlable].description"
       ],
-      "core/audits/seo/robots-txt.js | title": [
-        "audits[robots-txt].title"
-      ],
+      "core/audits/seo/robots-txt.js | title": ["audits[robots-txt].title"],
       "core/audits/seo/robots-txt.js | description": [
         "audits[robots-txt].description"
       ],
-      "core/audits/seo/hreflang.js | title": [
-        "audits.hreflang.title"
-      ],
+      "core/audits/seo/hreflang.js | title": ["audits.hreflang.title"],
       "core/audits/seo/hreflang.js | description": [
         "audits.hreflang.description"
       ],
-      "core/audits/seo/canonical.js | title": [
-        "audits.canonical.title"
-      ],
+      "core/audits/seo/canonical.js | title": ["audits.canonical.title"],
       "core/audits/seo/canonical.js | description": [
         "audits.canonical.description"
       ],
@@ -15406,17 +14264,11 @@
       "core/audits/seo/manual/structured-data.js | description": [
         "audits[structured-data].description"
       ],
-      "core/audits/bf-cache.js | failureTitle": [
-        "audits[bf-cache].title"
-      ],
-      "core/audits/bf-cache.js | description": [
-        "audits[bf-cache].description"
-      ],
+      "core/audits/bf-cache.js | failureTitle": ["audits[bf-cache].title"],
+      "core/audits/bf-cache.js | description": ["audits[bf-cache].description"],
       "core/audits/bf-cache.js | displayValue": [
         {
-          "values": {
-            "itemCount": 2
-          },
+          "values": { "itemCount": 2 },
           "path": "audits[bf-cache].displayValue"
         }
       ],
@@ -15465,9 +14317,7 @@
       ],
       "node_modules/@paulirish/trace_engine/models/trace/insights/DocumentLatency.js | passingServerResponseTime": [
         {
-          "values": {
-            "PH1": "27 ms"
-          },
+          "values": { "PH1": "27 ms" },
           "path": "audits[document-latency-insight].details.items.serverResponseIsFast.label"
         }
       ],

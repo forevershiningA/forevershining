@@ -6,7 +6,9 @@ import TailwindSlider from '#/ui/TailwindSlider';
 
 export default function AdditionOverlayPanel() {
   const selectedAdditionId = useHeadstoneStore((s) => s.selectedAdditionId);
-  const setSelectedAdditionId = useHeadstoneStore((s) => s.setSelectedAdditionId);
+  const setSelectedAdditionId = useHeadstoneStore(
+    (s) => s.setSelectedAdditionId,
+  );
   const additionOffsets = useHeadstoneStore((s) => s.additionOffsets);
   const setAdditionOffset = useHeadstoneStore((s) => s.setAdditionOffset);
   const selectedAdditions = useHeadstoneStore((s) => s.selectedAdditions);
@@ -16,13 +18,15 @@ export default function AdditionOverlayPanel() {
   const setActivePanel = useHeadstoneStore((s) => s.setActivePanel);
 
   const activeId = selectedAdditionId;
-  const activeOffset = activeId ? (additionOffsets[activeId] || {
-    xPos: 0,
-    yPos: 0,
-    zPos: 0,
-    scale: 1,
-    rotationZ: 0,
-  }) : null;
+  const activeOffset = activeId
+    ? additionOffsets[activeId] || {
+        xPos: 0,
+        yPos: 0,
+        zPos: 0,
+        scale: 1,
+        rotationZ: 0,
+      }
+    : null;
 
   const handleClose = useCallback(() => {
     setSelectedAdditionId(null);
@@ -43,10 +47,7 @@ export default function AdditionOverlayPanel() {
   const updateOffset = useCallback(
     (patch: Partial<typeof activeOffset>) => {
       if (!activeId || !activeOffset) return;
-      setAdditionOffset(activeId, {
-        ...activeOffset,
-        ...patch,
-      });
+      setAdditionOffset(activeId, { ...activeOffset, ...patch });
     },
     [activeId, activeOffset, setAdditionOffset],
   );
@@ -63,15 +64,25 @@ export default function AdditionOverlayPanel() {
   return (
     <div className="w-full">
       {/* Section Header */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+      <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
         <h3 className="text-base font-medium text-white">Edit Addition</h3>
         <button
           onClick={handleClose}
-          className="text-white/60 hover:text-white transition-colors"
+          className="text-white/60 transition-colors hover:text-white"
           title="Close"
         >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M6 18L18 6M6 6l12 12"
+            />
           </svg>
         </button>
       </div>
@@ -84,14 +95,14 @@ export default function AdditionOverlayPanel() {
 
         <div className="flex space-x-2">
           <button
-            className="flex-1 cursor-pointer rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium text-white hover:bg-violet-700 transition-colors"
+            className="flex-1 cursor-pointer rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-700"
             onClick={handleDuplicate}
             title="Duplicate this addition"
           >
             Duplicate
           </button>
           <button
-            className="flex-1 cursor-pointer rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 transition-colors"
+            className="flex-1 cursor-pointer rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700"
             onClick={handleDelete}
             title="Remove this addition"
           >

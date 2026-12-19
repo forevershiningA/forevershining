@@ -589,7 +589,10 @@ const HeadstoneBaseAuto = forwardRef<THREE.Mesh, HeadstoneBaseAutoProps>(
       setBaseSwapping(baseSwapping);
     }, [baseSwapping, setBaseSwapping]);
 
-    const baseTexture = useStudioGranite(visibleBaseTex, useTexture(visibleBaseTex));
+    const baseTexture = useStudioGranite(
+      visibleBaseTex,
+      useTexture(visibleBaseTex),
+    );
     const isStainlessSteelBase = requestedBaseTex.includes('ss-swatch');
     const stainlessBaseFinish: 'brushed' | 'polished' =
       requestedBaseTex.includes('high-polished-ss-swatch')
@@ -659,28 +662,30 @@ const HeadstoneBaseAuto = forwardRef<THREE.Mesh, HeadstoneBaseAutoProps>(
     return (
       <React.Fragment>
         <Suspense fallback={null}>
-          <group userData={{
-            previewBase: true,
-            previewBaseMaterialUrl: baseMaterialUrl,
-            previewBaseMaterialReady: !baseSwapping,
-          }}>
-          <BaseMesh
-            baseRef={baseRef}
-            baseTexture={baseTexture}
-            onClick={(e) => {
-              // Prevent click from interfering with drag
-              e.stopPropagation();
-              // Only handle click if not dragging (check for small movement)
-              if (onClick && (!e.delta || e.delta < 2)) {
-                onClick(e);
-              }
+          <group
+            userData={{
+              previewBase: true,
+              previewBaseMaterialUrl: baseMaterialUrl,
+              previewBaseMaterialReady: !baseSwapping,
             }}
-            name={name}
-            dimensions={baseDimensions}
-            finish={baseFinish}
-            isStainlessSteel={isStainlessSteelBase}
-            stainlessFinish={stainlessBaseFinish}
-          />
+          >
+            <BaseMesh
+              baseRef={baseRef}
+              baseTexture={baseTexture}
+              onClick={(e) => {
+                // Prevent click from interfering with drag
+                e.stopPropagation();
+                // Only handle click if not dragging (check for small movement)
+                if (onClick && (!e.delta || e.delta < 2)) {
+                  onClick(e);
+                }
+              }}
+              name={name}
+              dimensions={baseDimensions}
+              finish={baseFinish}
+              isStainlessSteel={isStainlessSteelBase}
+              stainlessFinish={stainlessBaseFinish}
+            />
           </group>
         </Suspense>
 

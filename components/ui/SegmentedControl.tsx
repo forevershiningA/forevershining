@@ -27,7 +27,7 @@ export default function SegmentedControl({
       role="group"
       className={cn(
         // Container / Track styling
-        'relative flex w-full items-center rounded-full border border-white/10 bg-white/[0.04] p-1 day:border-[#dfd7ca] day:bg-white/80 day:shadow-inner backdrop-blur-sm',
+        'day:border-[#dfd7ca] day:bg-white/80 day:shadow-inner relative flex w-full items-center rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-sm',
         className,
       )}
     >
@@ -41,16 +41,16 @@ export default function SegmentedControl({
             aria-pressed={isActive}
             onClick={() => onChange(option.value)}
             className={cn(
-              'relative z-10 flex-1 py-1.5 md:py-2 text-xs md:text-sm font-semibold transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-[#c49a45] day:focus-visible:ring-[#9a742f] focus-visible:ring-offset-2 focus-visible:outline-none',
+              'day:focus-visible:ring-[#9a742f] relative z-10 flex-1 py-1.5 text-xs font-semibold transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-[#c49a45] focus-visible:ring-offset-2 focus-visible:outline-none md:py-2 md:text-sm',
               isActive
-                ? 'text-[#121110] day:text-white'
-                : 'text-white/60 hover:text-white day:text-[#6a6156] day:hover:text-[#1a1714]',
+                ? 'day:text-white text-[#121110]'
+                : 'day:text-[#6a6156] day:hover:text-[#1a1714] text-white/60 hover:text-white',
             )}
           >
             {isActive && (
               <motion.div
                 layoutId={`active-pill-${options[0].value}`} // unique ID per group
-                className="absolute inset-0 rounded-full bg-[#c49a45] shadow-sm day:bg-[#9a742f]"
+                className="day:bg-[#9a742f] absolute inset-0 rounded-full bg-[#c49a45] shadow-sm"
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               />
             )}

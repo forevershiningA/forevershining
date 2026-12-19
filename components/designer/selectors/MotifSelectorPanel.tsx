@@ -1,7 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ChevronLeftIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import {
+  ChevronLeftIcon,
+  MagnifyingGlassIcon,
+} from '@heroicons/react/24/outline';
 import {
   useHeadstoneStore,
   type MotifCatalogItem,
@@ -60,9 +63,7 @@ function getCategoryPriority(name: string) {
 }
 
 function isVisibleMotifCategory(name: string) {
-  return !HIDDEN_MOTIF_CATEGORIES.has(
-    getMotifCategoryName(name).toLowerCase(),
-  );
+  return !HIDDEN_MOTIF_CATEGORIES.has(getMotifCategoryName(name).toLowerCase());
 }
 
 function isAustralianFloraCategory(...categoryNames: string[]) {
@@ -165,7 +166,9 @@ export default function MotifSelectorPanel({
   // Use catalog's default color for motif thumbnails so they match the 3D scene
   const motifPreviewColor = catalog?.product?.defaultColor || '#c99d44';
   const formula: ProductFormula = 'Laser';
-  const shouldUseLazyMotifs = Boolean(selectedCategory && selectedCategory.motifs.length === 0);
+  const shouldUseLazyMotifs = Boolean(
+    selectedCategory && selectedCategory.motifs.length === 0,
+  );
   const {
     files: lazyMotifFiles,
     totalCount: lazyMotifTotalCount,
@@ -174,7 +177,9 @@ export default function MotifSelectorPanel({
     error: lazyMotifsError,
     loadMore: loadMoreLazyMotifs,
   } = useMotifCategory({
-    categoryIndex: shouldUseLazyMotifs ? selectedCategory?.sourceIndex ?? -1 : -1,
+    categoryIndex: shouldUseLazyMotifs
+      ? (selectedCategory?.sourceIndex ?? -1)
+      : -1,
     formula,
     initialLimit: 50,
     loadMoreIncrement: 50,
@@ -236,7 +241,7 @@ export default function MotifSelectorPanel({
           <label className="relative block shrink-0">
             <span className="sr-only">Search motif categories</span>
             <MagnifyingGlassIcon
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/45 day:text-[#756c62]"
+              className="day:text-[#756c62] pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/45"
               aria-hidden="true"
             />
             <input
@@ -244,93 +249,93 @@ export default function MotifSelectorPanel({
               value={categoryQuery}
               onChange={(event) => setCategoryQuery(event.target.value)}
               placeholder="Search categories…"
-              className="h-9 w-full rounded-full border border-white/15 bg-white/[0.04] pr-3 pl-9 text-xs text-white outline-none placeholder:text-white/45 focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:placeholder:text-[#8a8175] day:focus:border-[#9a742f]"
+              className="day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:placeholder:text-[#8a8175] day:focus:border-[#9a742f] h-9 w-full rounded-full border border-white/15 bg-white/[0.04] pr-3 pl-9 text-xs text-white outline-none placeholder:text-white/45 focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20"
             />
           </label>
           <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto pr-1">
             {visibleCategories.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-white/10 bg-[#161412] p-6 text-center text-xs text-white/50 day:border-[#dfd7ca] day:bg-white day:text-[#6a6156]">
+              <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-xl border border-dashed border-white/10 bg-[#161412] p-6 text-center text-xs text-white/50">
                 No categories match “{categoryQuery.trim()}”.
               </div>
             ) : (
-            <div className="grid grid-cols-3 gap-2 pt-1 pb-24">
-              {visibleCategories.map((category) => {
-                const isFlora = isAustralianFloraCategory(
-                  category.name,
-                  category.category,
-                );
-                const categoryImgSrc = getMotifCategoryImage({
-                  name: category.name,
-                  category: category.category || category.id,
-                  src: category.id,
-                  previewUrl: category.previewUrl,
-                });
-                const categoryMaskSrc = isFlora
-                  ? getMotifSvgPath('banksiarufa')
-                  : categoryImgSrc;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    onClick={() => handleCategorySelect(category.id)}
-                    className={`${categoryCardClass} ${inactiveCategoryCardClass}`}
-                  >
-                    <div className={categoryPreviewClass}>
-                      <div className="absolute inset-0 flex items-center justify-center p-2.5">
-                        {allowsColor ? (
-                          <div
-                            className="absolute inset-2.5 transition-transform duration-300 group-hover:scale-105"
-                            style={{
-                              backgroundColor: motifPreviewColor,
-                              WebkitMaskImage: toCssMaskUrl(categoryMaskSrc),
-                              maskImage: toCssMaskUrl(categoryMaskSrc),
-                              WebkitMaskRepeat: 'no-repeat',
-                              maskRepeat: 'no-repeat',
-                              WebkitMaskSize: 'contain',
-                              maskSize: 'contain',
-                              WebkitMaskPosition: 'center',
-                              maskPosition: 'center',
-                            }}
-                          />
-                        ) : (
-                          <img
-                            src={categoryImgSrc}
-                            alt={getMotifCategoryName(category.name)}
-                            className="day:invert-0 max-h-full max-w-full object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
-                            loading="lazy"
-                          />
-                        )}
+              <div className="grid grid-cols-3 gap-2 pt-1 pb-24">
+                {visibleCategories.map((category) => {
+                  const isFlora = isAustralianFloraCategory(
+                    category.name,
+                    category.category,
+                  );
+                  const categoryImgSrc = getMotifCategoryImage({
+                    name: category.name,
+                    category: category.category || category.id,
+                    src: category.id,
+                    previewUrl: category.previewUrl,
+                  });
+                  const categoryMaskSrc = isFlora
+                    ? getMotifSvgPath('banksiarufa')
+                    : categoryImgSrc;
+                  return (
+                    <button
+                      key={category.id}
+                      type="button"
+                      onClick={() => handleCategorySelect(category.id)}
+                      className={`${categoryCardClass} ${inactiveCategoryCardClass}`}
+                    >
+                      <div className={categoryPreviewClass}>
+                        <div className="absolute inset-0 flex items-center justify-center p-2.5">
+                          {allowsColor ? (
+                            <div
+                              className="absolute inset-2.5 transition-transform duration-300 group-hover:scale-105"
+                              style={{
+                                backgroundColor: motifPreviewColor,
+                                WebkitMaskImage: toCssMaskUrl(categoryMaskSrc),
+                                maskImage: toCssMaskUrl(categoryMaskSrc),
+                                WebkitMaskRepeat: 'no-repeat',
+                                maskRepeat: 'no-repeat',
+                                WebkitMaskSize: 'contain',
+                                maskSize: 'contain',
+                                WebkitMaskPosition: 'center',
+                                maskPosition: 'center',
+                              }}
+                            />
+                          ) : (
+                            <img
+                              src={categoryImgSrc}
+                              alt={getMotifCategoryName(category.name)}
+                              className="day:invert-0 max-h-full max-w-full object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                              loading="lazy"
+                            />
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex min-h-[2.6rem] items-center justify-center px-1.5 py-1.5">
-                      <p className={categoryTitleClass}>
-                        {getMotifCategoryName(category.name)}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                      <div className="flex min-h-[2.6rem] items-center justify-center px-1.5 py-1.5">
+                        <p className={categoryTitleClass}>
+                          {getMotifCategoryName(category.name)}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             )}
           </div>
         </>
       ) : (
         <>
           {/* Category drill-down sticky header */}
-          <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#161412]/95 px-2 py-1.5 shadow-sm backdrop-blur-md day:border-[#dfd7ca] day:bg-white/95 day:shadow-xs">
+          <div className="day:border-[#dfd7ca] day:bg-white/95 day:shadow-xs sticky top-0 z-10 flex shrink-0 items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#161412]/95 px-2 py-1.5 shadow-sm backdrop-blur-md">
             <button
               type="button"
               onClick={handleBackToCategories}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-sans text-xs font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-[#c49a45] day:text-[#5a5248] day:hover:bg-[#f7f4ee] day:hover:text-[#9a742f]"
+              className="day:text-[#5a5248] day:hover:bg-[#f7f4ee] day:hover:text-[#9a742f] inline-flex items-center gap-1 rounded-lg px-2 py-1 font-sans text-xs font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-[#c49a45]"
             >
               <ChevronLeftIcon className="h-3.5 w-3.5" />
               Categories
             </button>
             <div className="flex items-center gap-2 pr-1">
-              <span className="font-serif text-sm font-semibold text-white day:text-[#1a1714]">
+              <span className="day:text-[#1a1714] font-serif text-sm font-semibold text-white">
                 {getMotifCategoryName(selectedCategory?.name ?? '')}
               </span>
-              <span className="rounded-md border border-[#c49a45]/30 bg-[#c49a45]/10 px-2 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-[#f0d89f] day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#9a742f]">
+              <span className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#9a742f] rounded-md border border-[#c49a45]/30 bg-[#c49a45]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#f0d89f] tabular-nums">
                 {lazyMotifTotalCount || individualMotifs.length}
               </span>
             </div>
@@ -340,28 +345,28 @@ export default function MotifSelectorPanel({
             {shouldUseLazyMotifs ? (
               <div className="space-y-2.5 pt-1 pb-24">
                 {lazyMotifsLoading && (
-                  <div className="flex items-center gap-1.5 px-1 text-xs text-[#c49a45] day:text-[#9a742f]">
+                  <div className="day:text-[#9a742f] flex items-center gap-1.5 px-1 text-xs text-[#c49a45]">
                     <span className="h-1.5 w-1.5 animate-ping rounded-full bg-current" />
                     Loading…
                   </div>
                 )}
 
                 {lazyMotifsError && (
-                  <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-3 text-xs text-red-200 day:border-red-200 day:bg-red-50 day:text-red-700">
+                  <div className="day:border-red-200 day:bg-red-50 day:text-red-700 rounded-xl border border-red-500/30 bg-red-950/20 p-3 text-xs text-red-200">
                     Error loading motifs: {lazyMotifsError.message}
                   </div>
                 )}
 
                 {lazyMotifFiles.length === 0 && lazyMotifsLoading ? (
-                  <div className="flex min-h-48 items-center justify-center rounded-xl border border-dashed border-white/10 bg-[#161412] day:border-[#dfd7ca] day:bg-white">
+                  <div className="day:border-[#dfd7ca] day:bg-white flex min-h-48 items-center justify-center rounded-xl border border-dashed border-white/10 bg-[#161412]">
                     <div
                       role="status"
                       aria-label="Loading motif thumbnails"
-                      className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#c49a45] day:border-black/10 day:border-t-[#9a742f]"
+                      className="day:border-black/10 day:border-t-[#9a742f] h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#c49a45]"
                     />
                   </div>
                 ) : lazyMotifFiles.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50 day:border-[#dfd7ca] day:bg-white day:text-[#6a6156]">
+                  <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-xl border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50">
                     No motifs available in this category yet.
                   </div>
                 ) : (
@@ -391,7 +396,9 @@ export default function MotifSelectorPanel({
                             addMotif(svgPath);
                           }}
                           className={`${motifCardClass} ${
-                            isSelected ? selectedMotifCardClass : inactiveMotifCardClass
+                            isSelected
+                              ? selectedMotifCardClass
+                              : inactiveMotifCardClass
                           }`}
                         >
                           <div className="relative h-full w-full">
@@ -400,7 +407,8 @@ export default function MotifSelectorPanel({
                                 className="absolute inset-0 transition-transform duration-300 group-hover:scale-105"
                                 style={{
                                   backgroundColor: motifPreviewColor,
-                                  WebkitMaskImage: toCssMaskUrl(thumbnailMaskPath),
+                                  WebkitMaskImage:
+                                    toCssMaskUrl(thumbnailMaskPath),
                                   maskImage: toCssMaskUrl(thumbnailMaskPath),
                                   WebkitMaskRepeat: 'no-repeat',
                                   maskRepeat: 'no-repeat',
@@ -420,7 +428,7 @@ export default function MotifSelectorPanel({
                             )}
                           </div>
                           {isSelected && (
-                            <div className="absolute top-1.5 right-1.5 rounded-full bg-[#c49a45] px-1.5 py-0.5 font-sans text-[9px] font-semibold uppercase tracking-wider text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white">
+                            <div className="day:bg-[#9a742f] day:text-white absolute top-1.5 right-1.5 rounded-full bg-[#c49a45] px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-wider text-[#121110] uppercase shadow-sm">
                               Added
                             </div>
                           )}
@@ -435,7 +443,7 @@ export default function MotifSelectorPanel({
                     type="button"
                     onClick={loadMoreLazyMotifs}
                     disabled={lazyMotifsLoading}
-                    className="w-full rounded-xl bg-[#c49a45] px-4 py-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] w-full rounded-xl bg-[#c49a45] px-4 py-2.5 font-sans text-xs font-semibold tracking-wider text-[#121110] uppercase shadow-sm transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {lazyMotifsLoading
                       ? 'Loading...'
@@ -444,7 +452,7 @@ export default function MotifSelectorPanel({
                 )}
               </div>
             ) : individualMotifs.length === 0 ? (
-              <div className="col-span-3 rounded-xl border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50 day:border-[#dfd7ca] day:bg-white day:text-[#6a6156]">
+              <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] col-span-3 rounded-xl border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50">
                 No motifs available in this category yet.
               </div>
             ) : (
@@ -464,7 +472,9 @@ export default function MotifSelectorPanel({
                       onClick={() => svgPath && handleMotifToggle(motif)}
                       disabled={!svgPath}
                       className={`${motifCardClass} disabled:cursor-not-allowed ${
-                        isSelected ? selectedMotifCardClass : inactiveMotifCardClass
+                        isSelected
+                          ? selectedMotifCardClass
+                          : inactiveMotifCardClass
                       }`}
                     >
                       <div className="relative h-full w-full">
@@ -493,7 +503,7 @@ export default function MotifSelectorPanel({
                         ) : null}
                       </div>
                       {isSelected && (
-                        <div className="absolute top-1.5 right-1.5 rounded-full bg-[#c49a45] px-1.5 py-0.5 font-sans text-[9px] font-semibold uppercase tracking-wider text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white">
+                        <div className="day:bg-[#9a742f] day:text-white absolute top-1.5 right-1.5 rounded-full bg-[#c49a45] px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-wider text-[#121110] uppercase shadow-sm">
                           Added
                         </div>
                       )}

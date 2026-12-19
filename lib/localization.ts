@@ -50,7 +50,7 @@ export const LOCALIZED_CONTENT: Record<Region, LocalizedContent> = {
       metre: 'metre',
       honour: 'honour',
       favourite: 'favourite',
-    }
+    },
   },
   US: {
     region: 'US',
@@ -65,7 +65,7 @@ export const LOCALIZED_CONTENT: Record<Region, LocalizedContent> = {
       metre: 'meter',
       honour: 'honor',
       favourite: 'favorite',
-    }
+    },
   },
   UK: {
     region: 'UK',
@@ -80,8 +80,8 @@ export const LOCALIZED_CONTENT: Record<Region, LocalizedContent> = {
       metre: 'metre',
       honour: 'honour',
       favourite: 'favourite',
-    }
-  }
+    },
+  },
 };
 
 /**
@@ -108,9 +108,9 @@ export function formatDimension(mm: number, region: Region): string {
  * Format dimensions range
  */
 export function formatDimensionRange(
-  minMm: number, 
-  maxMm: number, 
-  region: Region
+  minMm: number,
+  maxMm: number,
+  region: Region,
 ): string {
   const content = LOCALIZED_CONTENT[region];
   if (content.unitSystem === 'metric') {
@@ -131,7 +131,10 @@ export function formatPrice(amount: number, region: Region): string {
 /**
  * Get shipping information by region
  */
-export function getShippingInfo(region: Region, productType: 'headstone' | 'plaque' | 'monument'): string {
+export function getShippingInfo(
+  region: Region,
+  productType: 'headstone' | 'plaque' | 'monument',
+): string {
   if (region === 'AU') {
     if (productType === 'headstone' || productType === 'monument') {
       return 'Delivery included to mainland Australia. Products over 25kg delivered to shipping depot for collection.';
@@ -156,7 +159,11 @@ export function getCemeteryComplianceTitle(region: Region): string {
 /**
  * Get lead time text by region and material
  */
-export function getLeadTime(region: Region, isLaser: boolean, isBronze: boolean): string {
+export function getLeadTime(
+  region: Region,
+  isLaser: boolean,
+  isBronze: boolean,
+): string {
   const weeks = isBronze ? '6-8 weeks' : isLaser ? '2-3 weeks' : '8-15 weeks';
   const express = isLaser ? ', with express 1-week service available' : '';
   return `Standard production time is ${weeks}${express}.`;

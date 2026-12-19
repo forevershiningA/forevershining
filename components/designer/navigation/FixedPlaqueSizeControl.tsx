@@ -63,14 +63,17 @@ export function FixedPlaqueSizeControl({
         <label className={dimensionLabelClass}>
           Choose a catalogue size
           <select
-            className="mt-2 block min-h-10 w-full rounded-md border border-neutral-500/40 bg-neutral-900 px-2 day:bg-white"
+            className="day:bg-white mt-2 block min-h-10 w-full rounded-md border border-neutral-500/40 bg-neutral-900 px-2"
             value=""
             onChange={(event) => applySize(Number(event.target.value))}
           >
-            <option value="" disabled>{widthMm} × {heightMm} mm (unavailable)</option>
+            <option value="" disabled>
+              {widthMm} × {heightMm} mm (unavailable)
+            </option>
             {sizes.map((size, index) => (
               <option key={index} value={index + 1}>
-                {isLandscape ? size.height : size.width} × {isLandscape ? size.width : size.height} mm
+                {isLandscape ? size.height : size.width} ×{' '}
+                {isLandscape ? size.width : size.height} mm
               </option>
             ))}
           </select>
@@ -83,11 +86,11 @@ export function FixedPlaqueSizeControl({
   return (
     <div className="space-y-4">
       {!isCompact && (
-        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 day:border-[#dfd7ca] day:bg-white day:shadow-sm">
-          <div className="mb-1 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase day:text-[#9a742f]">
+        <div className="day:border-[#dfd7ca] day:bg-white day:shadow-sm rounded-xl border border-white/10 bg-white/[0.04] p-4">
+          <div className="day:text-[#9a742f] mb-1 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
             Plaque Price
           </div>
-          <div className="font-serif text-2xl font-normal text-white day:text-[#1a1714]">
+          <div className="day:text-[#1a1714] font-serif text-2xl font-normal text-white">
             {formatAudPrice(activeSize.price, currency, rates)}
           </div>
         </div>
@@ -118,7 +121,7 @@ export function FixedPlaqueSizeControl({
                 />
               </svg>
             </button>
-            <span className="min-w-[90px] text-center font-sans text-sm font-semibold tabular-nums text-white day:text-[#1a1714]">
+            <span className="day:text-[#1a1714] min-w-[90px] text-center font-sans text-sm font-semibold text-white tabular-nums">
               {widthMm} × {heightMm} mm
             </span>
             <button

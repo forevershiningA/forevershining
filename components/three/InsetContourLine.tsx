@@ -44,10 +44,7 @@ export function isContourSupported(
   return CONTOUR_SHAPE_FILES.has(filename);
 }
 
-type InsetContourLineProps = {
-  headstone: HeadstoneAPI;
-  color: string;
-};
+type InsetContourLineProps = { headstone: HeadstoneAPI; color: string };
 
 /**
  * Extract the upper arc of the outline (excluding the flat bottom edge).

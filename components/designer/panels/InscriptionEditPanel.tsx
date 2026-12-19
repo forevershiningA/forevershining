@@ -190,7 +190,7 @@ export default function InscriptionEditPanel() {
   const rangeBoundsClass =
     'mt-1 flex w-full justify-between font-sans text-[10px] font-medium tabular-nums text-white/50 day:text-[#786e61]';
   const AlignControls = (
-    <div className="flex w-full items-center justify-between gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1 day:border-[#dfd7ca] day:bg-[#f7f4ee] day:shadow-inner">
+    <div className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:shadow-inner flex w-full items-center justify-between gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1">
       <div className="grid min-w-0 flex-1 grid-cols-3 gap-1">
         {(
           [
@@ -208,8 +208,8 @@ export default function InscriptionEditPanel() {
               aria-pressed={isActive}
               className={`w-full rounded-lg px-1 py-1.5 text-center font-sans text-xs font-semibold tracking-wide transition-all sm:px-3 ${
                 isActive
-                  ? 'border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white'
-                  : 'text-white/70 hover:bg-white/10 hover:text-white day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714]'
+                  ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                  : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/10 hover:text-white'
               }`}
             >
               {opt.label}
@@ -222,7 +222,7 @@ export default function InscriptionEditPanel() {
           type="button"
           onMouseDown={(event) => event.preventDefault()}
           onClick={finishTextEditing}
-          className="shrink-0 rounded-lg bg-[#c49a45] px-2 py-1.5 text-xs font-semibold text-[#121110] day:bg-[#9a742f] day:text-white md:hidden"
+          className="day:bg-[#9a742f] day:text-white shrink-0 rounded-lg bg-[#c49a45] px-2 py-1.5 text-xs font-semibold text-[#121110] md:hidden"
         >
           Done
         </button>
@@ -251,7 +251,9 @@ export default function InscriptionEditPanel() {
   const draftInscriptionText = activeInscriptionText.trim();
   const canAddInscription = !active && draftInscriptionText.length > 0;
   const firstTarget = lines[0]?.target ?? 'headstone';
-  const hasMultipleTargets = lines.some((line) => (line.target ?? 'headstone') !== firstTarget);
+  const hasMultipleTargets = lines.some(
+    (line) => (line.target ?? 'headstone') !== firstTarget,
+  );
   const handleAddInscription = () => {
     if (active) {
       setSelectedInscriptionId(null);
@@ -273,7 +275,7 @@ export default function InscriptionEditPanel() {
       className="flex flex-col gap-2 md:gap-2.5"
     >
       <div className="flex items-center justify-between gap-2 px-1">
-        <p className="font-serif text-base font-normal text-white day:text-[#1a1714]">
+        <p className="day:text-[#1a1714] font-serif text-base font-normal text-white">
           Inscription
         </p>
         <EpitaphLibrary
@@ -317,15 +319,15 @@ export default function InscriptionEditPanel() {
             <div
               role="group"
               aria-label="Inscription options"
-              className="order-2 hidden grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1 day:border-[#dfd7ca] day:bg-[#f7f4ee] day:shadow-inner md:grid"
+              className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:shadow-inner order-2 hidden grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1 md:grid"
             >
               <button
                 type="button"
                 aria-pressed={activeTab === 'font'}
                 className={`w-full rounded-lg px-3 py-1.5 text-center font-sans text-xs font-semibold tracking-wide transition-all ${
                   activeTab === 'font'
-                    ? 'border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white'
-                    : 'text-white/70 hover:bg-white/10 hover:text-white day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714]'
+                    ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                    : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/10 hover:text-white'
                 }`}
                 onClick={() => setActiveTab('font')}
               >
@@ -336,8 +338,8 @@ export default function InscriptionEditPanel() {
                 aria-pressed={activeTab === 'color'}
                 className={`w-full rounded-lg px-3 py-1.5 text-center font-sans text-xs font-semibold tracking-wide transition-all ${
                   activeTab === 'color'
-                    ? 'border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white'
-                    : 'text-white/70 hover:bg-white/10 hover:text-white day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714]'
+                    ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                    : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/10 hover:text-white'
                 }`}
                 onClick={() => setActiveTab('color')}
               >
@@ -398,7 +400,7 @@ export default function InscriptionEditPanel() {
                       </option>
                     ))}
                   </select>
-                  <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-white/50 day:text-[#6a6156]">
+                  <span className="day:text-[#6a6156] pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-white/50">
                     ▾
                   </span>
                 </div>
@@ -409,7 +411,7 @@ export default function InscriptionEditPanel() {
           {showInscriptionColor && activeTab === 'color' && (
             <div className={`order-4 px-1 ${active ? '' : 'opacity-55'}`}>
               {!active && (
-                <p className="mb-3 text-sm text-stone-300 day:text-[#6a6156]">
+                <p className="day:text-[#6a6156] mb-3 text-sm text-stone-300">
                   Add or select an inscription to choose its colour.
                 </p>
               )}
@@ -420,12 +422,12 @@ export default function InscriptionEditPanel() {
                     disabled={!active}
                     className={`flex flex-col items-center gap-1.5 rounded-xl border p-3 transition-all ${
                       active
-                        ? 'cursor-pointer hover:border-[#c49a45]/60 hover:bg-white/[0.04] day:hover:border-[#9a742f]'
+                        ? 'day:hover:border-[#9a742f] cursor-pointer hover:border-[#c49a45]/60 hover:bg-white/[0.04]'
                         : 'cursor-not-allowed opacity-50'
                     } ${
                       active?.color === '#c99d44'
-                        ? 'border-[#c49a45] bg-[#c49a45]/15 ring-2 ring-[#c49a45] day:border-[#9a742f] day:bg-[#9a742f]/10 day:ring-[#9a742f]'
-                        : 'border-white/10 bg-white/[0.02] day:border-[#dfd7ca] day:bg-white day:shadow-sm'
+                        ? 'day:border-[#9a742f] day:bg-[#9a742f]/10 day:ring-[#9a742f] border-[#c49a45] bg-[#c49a45]/15 ring-2 ring-[#c49a45]'
+                        : 'day:border-[#dfd7ca] day:bg-white day:shadow-sm border-white/10 bg-white/[0.02]'
                     }`}
                     onClick={() =>
                       active && updateLine(active.id, { color: '#c99d44' })
@@ -435,7 +437,7 @@ export default function InscriptionEditPanel() {
                       className="h-6 w-6 rounded-md border border-white/20 shadow-sm"
                       style={{ backgroundColor: '#c99d44' }}
                     />
-                    <span className="font-sans text-xs font-normal text-white day:text-[#1a1714]">
+                    <span className="day:text-[#1a1714] font-sans text-xs font-normal text-white">
                       Gold Gilding
                     </span>
                   </button>
@@ -444,12 +446,12 @@ export default function InscriptionEditPanel() {
                     disabled={!active}
                     className={`flex flex-col items-center gap-1.5 rounded-xl border p-3 transition-all ${
                       active
-                        ? 'cursor-pointer hover:border-[#c49a45]/60 hover:bg-white/[0.04] day:hover:border-[#9a742f]'
+                        ? 'day:hover:border-[#9a742f] cursor-pointer hover:border-[#c49a45]/60 hover:bg-white/[0.04]'
                         : 'cursor-not-allowed opacity-50'
                     } ${
                       active?.color === '#eeeeee'
-                        ? 'border-[#c49a45] bg-[#c49a45]/15 ring-2 ring-[#c49a45] day:border-[#9a742f] day:bg-[#9a742f]/10 day:ring-[#9a742f]'
-                        : 'border-white/10 bg-white/[0.02] day:border-[#dfd7ca] day:bg-white day:shadow-sm'
+                        ? 'day:border-[#9a742f] day:bg-[#9a742f]/10 day:ring-[#9a742f] border-[#c49a45] bg-[#c49a45]/15 ring-2 ring-[#c49a45]'
+                        : 'day:border-[#dfd7ca] day:bg-white day:shadow-sm border-white/10 bg-white/[0.02]'
                     }`}
                     onClick={() =>
                       active && updateLine(active.id, { color: '#eeeeee' })
@@ -459,7 +461,7 @@ export default function InscriptionEditPanel() {
                       className="h-6 w-6 rounded-md border border-white/20 shadow-sm"
                       style={{ backgroundColor: '#eeeeee' }}
                     />
-                    <span className="font-sans text-xs font-normal text-white day:text-[#1a1714]">
+                    <span className="day:text-[#1a1714] font-sans text-xs font-normal text-white">
                       Silver Gilding
                     </span>
                   </button>
@@ -479,12 +481,12 @@ export default function InscriptionEditPanel() {
                     disabled={!active}
                     className={`h-8 w-8 shrink-0 rounded-full border-2 transition-all md:h-7 md:w-7 md:rounded-md ${
                       active
-                        ? 'cursor-pointer hover:border-[#c49a45] hover:scale-110'
+                        ? 'cursor-pointer hover:scale-110 hover:border-[#c49a45]'
                         : 'cursor-not-allowed opacity-40'
                     } ${
                       active?.color === color.hex
-                        ? 'ring-2 ring-[#c49a45] ring-offset-2 ring-offset-[#161412] day:ring-[#9a742f] day:ring-offset-white border-white'
-                        : 'border-white/15 day:border-[#dfd7ca]'
+                        ? 'day:ring-[#9a742f] day:ring-offset-white border-white ring-2 ring-[#c49a45] ring-offset-2 ring-offset-[#161412]'
+                        : 'day:border-[#dfd7ca] border-white/15'
                     }`}
                     style={{ backgroundColor: color.hex }}
                     onClick={() =>
@@ -502,7 +504,7 @@ export default function InscriptionEditPanel() {
             type="button"
             onClick={handleAddInscription}
             disabled={!canAddInscription}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2.5 font-sans text-sm font-semibold text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] disabled:cursor-not-allowed disabled:opacity-40"
+            className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2.5 font-sans text-sm font-semibold text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span aria-hidden="true">+</span>
             Add Inscription
@@ -512,10 +514,13 @@ export default function InscriptionEditPanel() {
 
       {/* Size, position and rotation are independent of the style tab. */}
       {active && (
-        <section className={`${sectionCardClass} order-5`} aria-label="Size & Rotation">
+        <section
+          className={`${sectionCardClass} order-5`}
+          aria-label="Size & Rotation"
+        >
           <div className="px-1">
             <div className="flex items-center justify-between gap-2">
-              <label className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+              <label className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
                 Size
               </label>
               <div className="flex items-center justify-end gap-2">
@@ -566,7 +571,7 @@ export default function InscriptionEditPanel() {
                     (active.sizeMm ?? 30) < inscriptionMinHeight ||
                     (active.sizeMm ?? 30) > inscriptionMaxHeight
                       ? 'border-red-500 focus:border-red-500 focus:ring-red-500/50'
-                      : 'border-white/10 day:border-[#dfd7ca] focus:border-[#c49a45] day:focus:border-[#9a742f] focus:ring-[#c49a45]/20 day:focus:ring-[#9a742f]/20'
+                      : 'day:border-[#dfd7ca] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20 border-white/10 focus:border-[#c49a45] focus:ring-[#c49a45]/20'
                   }`}
                 />
                 <button
@@ -595,7 +600,7 @@ export default function InscriptionEditPanel() {
                     />
                   </svg>
                 </button>
-                <span className="font-sans text-xs font-semibold text-white/60 day:text-[#6a6156]">
+                <span className="day:text-[#6a6156] font-sans text-xs font-semibold text-white/60">
                   {getLengthUnitLabel(unitSystem)}
                 </span>
               </div>
@@ -642,9 +647,9 @@ export default function InscriptionEditPanel() {
               </div>
             </div>
             {/* Rotation Slider */}
-            <div className="mt-2.5 border-t border-white/10 pt-2.5 px-1 day:border-[#eee7da]">
+            <div className="day:border-[#eee7da] mt-2.5 border-t border-white/10 px-1 pt-2.5">
               <div className="flex items-center justify-between gap-2">
-                <label className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+                <label className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
                   Rotation
                 </label>
                 <div className="flex items-center justify-end gap-2">
@@ -697,13 +702,16 @@ export default function InscriptionEditPanel() {
                       (active.rotationDeg ?? 0) < -180 ||
                       (active.rotationDeg ?? 0) > 180
                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500/50'
-                        : 'border-white/10 day:border-[#dfd7ca] focus:border-[#c49a45] day:focus:border-[#9a742f] focus:ring-[#c49a45]/20 day:focus:ring-[#9a742f]/20'
+                        : 'day:border-[#dfd7ca] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20 border-white/10 focus:border-[#c49a45] focus:ring-[#c49a45]/20'
                     }`}
                   />
                   <button
                     type="button"
                     onClick={() => {
-                      const newVal = Math.min(180, (active.rotationDeg ?? 0) + 1);
+                      const newVal = Math.min(
+                        180,
+                        (active.rotationDeg ?? 0) + 1,
+                      );
                       updateLine(active.id, { rotationDeg: newVal });
                     }}
                     className={controlButtonClass}
@@ -723,7 +731,7 @@ export default function InscriptionEditPanel() {
                       />
                     </svg>
                   </button>
-                  <span className="font-sans text-xs font-semibold text-white/60 day:text-[#6a6156]">
+                  <span className="day:text-[#6a6156] font-sans text-xs font-semibold text-white/60">
                     °
                   </span>
                 </div>
@@ -736,7 +744,9 @@ export default function InscriptionEditPanel() {
                   step={1}
                   value={active.rotationDeg ?? 0}
                   onChange={(e) =>
-                    updateLine(active.id, { rotationDeg: Number(e.target.value) })
+                    updateLine(active.id, {
+                      rotationDeg: Number(e.target.value),
+                    })
                   }
                   className={rangeInputClass}
                 />
@@ -755,7 +765,7 @@ export default function InscriptionEditPanel() {
         <div className="order-8 grid grid-cols-2 gap-2">
           <button
             type="button"
-            className="cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40 day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm"
+            className="day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40"
             disabled={!active}
             onClick={() => active && duplicateInscription(active.id)}
           >
@@ -763,7 +773,7 @@ export default function InscriptionEditPanel() {
           </button>
           <button
             type="button"
-            className="cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40 day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm"
+            className="day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40"
             disabled={!active}
             onClick={() => active && deleteInscription(active.id)}
           >
@@ -919,11 +929,15 @@ export default function InscriptionEditPanel() {
       {lines.length > 0 && (
         <div className={`${sectionCardClass} order-10`}>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <p className="font-serif text-sm font-normal text-white day:text-[#1a1714]">
+            <p className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
               Inscriptions on your design ({lines.length})
             </p>
             {active && (
-              <DesignerOptionButton selected={false} onClick={handleAddInscription} className="px-2.5 py-1.5 text-xs font-semibold">
+              <DesignerOptionButton
+                selected={false}
+                onClick={handleAddInscription}
+                className="px-2.5 py-1.5 text-xs font-semibold"
+              >
                 <span aria-hidden="true">+ </span>New Inscription
               </DesignerOptionButton>
             )}
@@ -953,7 +967,9 @@ export default function InscriptionEditPanel() {
                         : 'Headstone'}
                   </span>
                 )}
-                <span className="block truncate">{line.text || 'Empty inscription'}</span>
+                <span className="block truncate">
+                  {line.text || 'Empty inscription'}
+                </span>
               </DesignerOptionButton>
             ))}
           </div>

@@ -23,7 +23,10 @@ import {
 
 type ProductSelectionSlice = Pick<
   HeadstoneState,
-  'productId' | 'productConfigurationReadyId' | 'productConfigurationFailedId' | 'setProductId'
+  | 'productId'
+  | 'productConfigurationReadyId'
+  | 'productConfigurationFailedId'
+  | 'setProductId'
 >;
 
 let selectionSequence = 0;

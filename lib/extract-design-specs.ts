@@ -51,17 +51,17 @@ const GRANITE_MAP: Record<string, string> = {
  */
 function extractGraniteName(texturePath: string): string {
   if (!texturePath) return 'Black Granite';
-  
+
   // Extract filename from path
   const filename = texturePath.split('/').pop() || '';
-  
+
   // Extract ID from numeric filenames (e.g., "18.jpg" → "18")
   const numericMatch = filename.match(/^(\d+)\./);
   if (numericMatch) {
     const graniteId = numericMatch[1];
     return GRANITE_MAP[graniteId] || 'Black Granite';
   }
-  
+
   // Fallback: parse from descriptive filename
   const name = filename
     .replace(/\.jpg$/i, '')
@@ -70,10 +70,10 @@ function extractGraniteName(texturePath: string): string {
     .replace(/-TILE-\d+-X-\d+$/i, '')
     .replace(/_/g, ' ')
     .replace(/-/g, ' ');
-  
+
   return name
     .split(' ')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(' ');
 }
 
@@ -84,16 +84,16 @@ function extractGraniteName(texturePath: string): string {
 function generateThumbnailPath(designId: string, mlDir: string): string {
   // Extract timestamp from design ID (e.g., "1725769905504")
   const timestamp = parseInt(designId, 10);
-  
+
   if (isNaN(timestamp)) {
     return `/screenshots/v2026-3d/${designId}_small.png`;
   }
-  
+
   // Convert timestamp to date
   const date = new Date(timestamp);
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
-  
+
   // Use 3D screenshot (with old path as fallback reference)
   return `/screenshots/v2026-3d/${designId}_small.png`;
 }
@@ -110,31 +110,33 @@ function getFallbackThumbnailPath(designId: string, mlDir: string): string {
  */
 export async function extractDesignSpecs(
   designId: string,
-  mlDir: string = 'forevershining'
+  mlDir: string = 'forevershining',
 ): Promise<DesignSpecs | null> {
   try {
     const jsonPath = `/ml/${mlDir}/saved-designs/json/${designId}.json`;
     const response = await fetch(jsonPath);
-    
+
     if (!response.ok) {
       return null;
     }
-    
+
     const jsonData = await response.json();
-    
+
     // Find the headstone object (first item with type: "Headstone")
-    const headstone = Array.isArray(jsonData) 
+    const headstone = Array.isArray(jsonData)
       ? jsonData.find((item: any) => item.type === 'Headstone')
-      : jsonData.type === 'Headstone' ? jsonData : null;
-    
+      : jsonData.type === 'Headstone'
+        ? jsonData
+        : null;
+
     if (!headstone) {
       return null;
     }
-    
+
     // Round dimensions up using Math.ceil
     const width = Math.ceil(headstone.width || 0);
     const height = Math.ceil(headstone.height || 0);
-    
+
     return {
       width,
       height,

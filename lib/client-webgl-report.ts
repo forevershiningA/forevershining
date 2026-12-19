@@ -8,9 +8,7 @@ export type WebGLReportEvent =
 export function reportWebGLEvent(event: WebGLReportEvent) {
   if (typeof window === 'undefined') return;
 
-  const payload = JSON.stringify({
-    event,
-  });
+  const payload = JSON.stringify({ event });
 
   try {
     if (

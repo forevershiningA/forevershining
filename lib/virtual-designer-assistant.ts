@@ -1,6 +1,6 @@
 /**
  * Forever Shining — Deterministic Virtual Designer Assistant (Tier-0 / Zero Token)
- * 
+ *
  * Fully offline, rule-based autonomous assistant.
  * Understands natural Polish and English memorial design commands,
  * extracts person names, dates, epitaphs and product intents,
@@ -112,7 +112,25 @@ function normalizePolishGenitiveName(name: string): string {
  * Converts a text string to Title Case while respecting common prepositions/conjunctions.
  */
 export function toTitleCase(str: string): string {
-  const smallWords = new Set(['of', 'and', 'the', 'in', 'on', 'at', 'to', 'for', 'a', 'an', 'z', 'i', 'w', 'na', 'do', 'o', 'dla']);
+  const smallWords = new Set([
+    'of',
+    'and',
+    'the',
+    'in',
+    'on',
+    'at',
+    'to',
+    'for',
+    'a',
+    'an',
+    'z',
+    'i',
+    'w',
+    'na',
+    'do',
+    'o',
+    'dla',
+  ]);
   return str
     .trim()
     .toLowerCase()
@@ -150,12 +168,16 @@ export function computeSafeInscriptionSize(
 /**
  * Parses user natural language command into structured memorial intent & slots without LLM.
  */
-export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialIntent {
+export function parseVirtualDesignerCommand(
+  rawCommand: string,
+): ParsedMemorialIntent {
   const text = rawCommand.trim();
   const lower = text.toLowerCase();
 
   // Extract Dates (e.g. 1945 — 2022, 1945-2022, * 10.03.1934 † 14.05.2018)
-  const dateMatch = text.match(/(\*\s*\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\s*[†+]\s*\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b\d{4}\s*[—–-]\s*\d{4}\b|\b\d{4}\b)/i);
+  const dateMatch = text.match(
+    /(\*\s*\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\s*[†+]\s*\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b\d{4}\s*[—–-]\s*\d{4}\b|\b\d{4}\b)/i,
+  );
   const dates = dateMatch ? cleanText(dateMatch[1]) : undefined;
 
   // Extract explicit dimensions (e.g. 450x300, 380x280, 420x280)
@@ -172,9 +194,17 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
 
   // Extract Material preference
   let materialName: string | undefined;
-  if (lower.includes('african black') || lower.includes('czarn') || lower.includes('black')) {
+  if (
+    lower.includes('african black') ||
+    lower.includes('czarn') ||
+    lower.includes('black')
+  ) {
     materialName = 'African Black';
-  } else if (lower.includes('imperial red') || lower.includes('czerwon') || lower.includes('red')) {
+  } else if (
+    lower.includes('imperial red') ||
+    lower.includes('czerwon') ||
+    lower.includes('red')
+  ) {
     materialName = 'Imperial Red';
   } else if (lower.includes('emerald pearl')) {
     materialName = 'Emerald Pearl';
@@ -184,7 +214,12 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
   if (lower.startsWith('zapisz') || lower.startsWith('save')) {
     return { intent: 'save_design', rawCommand: text };
   }
-  if (lower.includes('sprawdź') || lower.includes('audyt') || lower.includes('kolizj') || lower.includes('check warnings')) {
+  if (
+    lower.includes('sprawdź') ||
+    lower.includes('audyt') ||
+    lower.includes('kolizj') ||
+    lower.includes('check warnings')
+  ) {
     return { intent: 'audit_check', rawCommand: text };
   }
 
@@ -199,14 +234,20 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
     let person = 'JOHN MILLER';
     let roleOrTitle: string | undefined;
 
-    const forMatch = text.match(/(?:for|dla|in memory of|pamięci|ku czci|imienia|prof\.?|dr\.?|dedicated to|dedykowan[ay]|upamiętniając[ay]|:)\s+([A-Z0-9ĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s.'/-]+?)(?=\s+\d{4}|\s*[,—–\-]|$|\bwith\b|\bin\b|\bdistinguished\b|\bwybitny\b|\bforever\b|\bwdzięczni\b|\blest we forget\b)/i);
+    const forMatch = text.match(
+      /(?:for|dla|in memory of|pamięci|ku czci|imienia|prof\.?|dr\.?|dedicated to|dedykowan[ay]|upamiętniając[ay]|:)\s+([A-Z0-9ĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s.'/-]+?)(?=\s+\d{4}|\s*[,—–\-]|$|\bwith\b|\bin\b|\bdistinguished\b|\bwybitny\b|\bforever\b|\bwdzięczni\b|\blest we forget\b)/i,
+    );
 
-    const roleRegex = /\b(?:founder(?:\s+of)?|co-founder(?:\s+of)?|założyciel(?:a|em|ka)?|współzałożyciel(?:a)?|creator(?:\s+of)?|twórca|director(?:\s+of)?|dyrektor(?:a)?|president(?:\s+of)?|prezes(?:a)?|chairman(?:\s+of)?|przewodnicząc(?:y|ego)|minister(?:a)?|fundator(?:a|em)?|funder(?:\s+of)?|commander(?:\s+of)?|dowódc(?:a|y)|patron(?:a)?|author(?:\s+of)?|autor(?:a)?)\b\s*(.*)/i;
+    const roleRegex =
+      /\b(?:founder(?:\s+of)?|co-founder(?:\s+of)?|założyciel(?:a|em|ka)?|współzałożyciel(?:a)?|creator(?:\s+of)?|twórca|director(?:\s+of)?|dyrektor(?:a)?|president(?:\s+of)?|prezes(?:a)?|chairman(?:\s+of)?|przewodnicząc(?:y|ego)|minister(?:a)?|fundator(?:a|em)?|funder(?:\s+of)?|commander(?:\s+of)?|dowódc(?:a|y)|patron(?:a)?|author(?:\s+of)?|autor(?:a)?)\b\s*(.*)/i;
 
     if (forMatch && forMatch[1].trim().length > 2) {
       let captured = forMatch[1].trim();
       if (/^(?:prof\.?|profesor(?:a)?|dr\.?|doktor(?:a)?)\s+/i.test(captured)) {
-        captured = captured.replace(/^(?:prof\.?|profesor(?:a)?|dr\.?|doktor(?:a)?)\s+/i, '');
+        captured = captured.replace(
+          /^(?:prof\.?|profesor(?:a)?|dr\.?|doktor(?:a)?)\s+/i,
+          '',
+        );
       }
       const roleMatch = captured.match(roleRegex);
       if (roleMatch && roleMatch.index !== undefined && roleMatch.index > 0) {
@@ -215,7 +256,11 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
           person = normalizePolishGenitiveName(namePart);
         }
         let rawRole = roleMatch[0].trim();
-        rawRole = rawRole.split(/[,—–\n]|(?:\b(?:distinguished|wybitny|forever|wdzięczni|spoczywaj|rest in peace|lest we forget)\b)/i)[0].trim();
+        rawRole = rawRole
+          .split(
+            /[,—–\n]|(?:\b(?:distinguished|wybitny|forever|wdzięczni|spoczywaj|rest in peace|lest we forget)\b)/i,
+          )[0]
+          .trim();
         rawRole = rawRole.replace(/\b(?:funded|founded)\b\s*$/i, '').trim();
         if (rawRole.length > 0) {
           roleOrTitle = toTitleCase(rawRole);
@@ -228,7 +273,11 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
     if (!roleOrTitle) {
       const standaloneRoleMatch = text.match(roleRegex);
       if (standaloneRoleMatch) {
-        let rawRole = standaloneRoleMatch[0].split(/[,—–\n]|(?:\b\d{4}\b)|distinguished|wybitny|forever|wdzięczni|lest we forget/i)[0].trim();
+        let rawRole = standaloneRoleMatch[0]
+          .split(
+            /[,—–\n]|(?:\b\d{4}\b)|distinguished|wybitny|forever|wdzięczni|lest we forget/i,
+          )[0]
+          .trim();
         rawRole = rawRole.replace(/\b(?:funded|founded)\b\s*$/i, '').trim();
         if (rawRole.length > 3) {
           roleOrTitle = toTitleCase(rawRole);
@@ -250,19 +299,33 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
     } else if (/wdzięczni studenci i współpracownicy/i.test(text)) {
       bottomText = 'Wdzięczni Studenci i Współpracownicy';
     } else if (/spoczywaj w pokoju|rest in peace/i.test(text)) {
-      bottomText = lower.includes('tablic') || lower.includes('brąz') ? 'Spoczywaj w Pokoju' : 'Rest in Peace';
+      bottomText =
+        lower.includes('tablic') || lower.includes('brąz')
+          ? 'Spoczywaj w Pokoju'
+          : 'Rest in Peace';
     } else if (/lest we forget/i.test(text)) {
       bottomText = 'Lest We Forget';
     } else if (/nigdy nie zapomnimy/i.test(text)) {
       bottomText = 'Nigdy Nie Zapomnimy';
     }
 
-    const isPl = lower.includes('tablic') || lower.includes('brąz') || lower.includes('braz');
-    if (!subText && /\b(?:prof\.?|profesor|scholar|naukowiec|doktor|dr\.)\b/i.test(text)) {
-      subText = isPl ? 'Wybitny Naukowiec i Pedagog' : 'Distinguished Scholar and Mentor';
+    const isPl =
+      lower.includes('tablic') ||
+      lower.includes('brąz') ||
+      lower.includes('braz');
+    if (
+      !subText &&
+      /\b(?:prof\.?|profesor|scholar|naukowiec|doktor|dr\.)\b/i.test(text)
+    ) {
+      subText = isPl
+        ? 'Wybitny Naukowiec i Pedagog'
+        : 'Distinguished Scholar and Mentor';
     }
-    const title = isPl ? `Tablica Pamiątkowa z Brązu — ${person}` : `Bronze Memorial Plaque — ${person}`;
-    const epitaph = [subText, bottomText].filter(Boolean).join('\n') || undefined;
+    const title = isPl
+      ? `Tablica Pamiątkowa z Brązu — ${person}`
+      : `Bronze Memorial Plaque — ${person}`;
+    const epitaph =
+      [subText, bottomText].filter(Boolean).join('\n') || undefined;
 
     return {
       intent: 'create_bronze_plaque',
@@ -292,15 +355,21 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
     lower.includes('grobowiec rodzinny')
   ) {
     let surname = 'ANDERSON';
-    const famMatch = text.match(/(?:for the|the|dla\s+rodziny|rodziny|rodzina|rodu)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+)(?:\s+family)?/i);
+    const famMatch = text.match(
+      /(?:for the|the|dla\s+rodziny|rodziny|rodzina|rodu)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+)(?:\s+family)?/i,
+    );
     if (famMatch) {
       surname = normalizePolishGenitiveName(famMatch[1]);
     }
 
     const isPl = lower.includes('grobowiec') || lower.includes('nagrobek');
-    const title = isPl ? `Grobowiec Rodzinny — ${surname}` : `Family Full Monument — ${surname}`;
+    const title = isPl
+      ? `Grobowiec Rodzinny — ${surname}`
+      : `Family Full Monument — ${surname}`;
     const baseText = isPl ? `RODZINA ${surname}` : `THE ${surname} FAMILY`;
-    const ledgerText = isPl ? 'PAMIĘĆ O WAS NIGDY NIE ZGAŚNIE' : 'ALWAYS LOVED, NEVER FORGOTTEN';
+    const ledgerText = isPl
+      ? 'PAMIĘĆ O WAS NIGDY NIE ZGAŚNIE'
+      : 'ALWAYS LOVED, NEVER FORGOTTEN';
 
     return {
       intent: 'create_full_monument',
@@ -329,7 +398,9 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
     lower.includes('grawer laserowy')
   ) {
     let name = 'HELEN DAVIS';
-    const forMatch = text.match(/(?:for|dla|in memory of|pamięci)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)(?=\s+\d{4}|\s*[,—–\-]|$|with|in)/i);
+    const forMatch = text.match(
+      /(?:for|dla|in memory of|pamięci)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)(?=\s+\d{4}|\s*[,—–\-]|$|with|in)/i,
+    );
     if (forMatch && forMatch[1].trim().length > 2) {
       name = normalizePolishGenitiveName(forMatch[1].trim());
     }
@@ -338,18 +409,18 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
     const lastName = parts.slice(1).join(' ') || 'DAVIS';
 
     const isPl = lower.includes('nagrobek') || lower.includes('fotograwer');
-    const title = isPl ? `Nagrobek Laserowy — ${name}` : `Laser-Etched Granite Headstone — ${name}`;
-    const epitaph = isPl ? 'Na zawsze w naszych sercach' : 'Forever in our hearts';
+    const title = isPl
+      ? `Nagrobek Laserowy — ${name}`
+      : `Laser-Etched Granite Headstone — ${name}`;
+    const epitaph = isPl
+      ? 'Na zawsze w naszych sercach'
+      : 'Forever in our hearts';
 
     return {
       intent: 'create_laser_etched',
       productId: '4',
       title,
-      names: {
-        singleName: name,
-        firstName,
-        lastName,
-      },
+      names: { singleName: name, firstName, lastName },
       dates: dates || '1948 — 2020',
       epitaph,
       rawCommand: text,
@@ -372,27 +443,38 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
     let rightName = 'MARY SMITH';
 
     const coupleMatch =
-      text.match(/(?:for|dla|in memory of|pamięci)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)\s+(?:and|&|i)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)(?=\s+\d{4}|\s*[,—–\-]|$|with|in|z\s+wazon)/i) ||
-      text.match(/([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+)\s+(?:and|&|i)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)(?=\s+\d{4}|\s*[,—–\-]|$|with|in|z\s+wazon)/i);
+      text.match(
+        /(?:for|dla|in memory of|pamięci)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)\s+(?:and|&|i)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)(?=\s+\d{4}|\s*[,—–\-]|$|with|in|z\s+wazon)/i,
+      ) ||
+      text.match(
+        /([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+)\s+(?:and|&|i)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)(?=\s+\d{4}|\s*[,—–\-]|$|with|in|z\s+wazon)/i,
+      );
 
     if (coupleMatch) {
       let p1 = normalizePolishGenitiveName(coupleMatch[1].trim());
       let p2 = normalizePolishGenitiveName(coupleMatch[2].trim());
 
       // If p2 was e.g. "Anny Kowalskich", assign proper male/female Polish endings
-      const skichMatch = coupleMatch[2].match(/\b([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+?)(?:sk|ck)ich\b/i);
+      const skichMatch = coupleMatch[2].match(
+        /\b([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+?)(?:sk|ck)ich\b/i,
+      );
       if (skichMatch) {
         const root = skichMatch[1].toUpperCase();
         const isCk = coupleMatch[2].toLowerCase().includes('ckich');
         const suffix = isCk ? 'CK' : 'SK';
         if (!p1.includes(' ')) p1 = `${p1} ${root}${suffix}I`;
-        p2 = p2.replace(/\b([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+?)scy\b/i, '$1SKA').replace(/\b([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+?)ccy\b/i, '$1CKA').toUpperCase();
+        p2 = p2
+          .replace(/\b([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+?)scy\b/i, '$1SKA')
+          .replace(/\b([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]+?)ccy\b/i, '$1CKA')
+          .toUpperCase();
       } else {
         // If p2 has surname and p1 is only first name, attach surname to p1
         const p2Parts = p2.split(' ');
         if (p2Parts.length > 1 && !p1.includes(' ')) {
           const surname = p2Parts.slice(1).join(' ');
-          const maleSurname = surname.endsWith('SKA') ? surname.slice(0, -3) + 'SKI' : surname;
+          const maleSurname = surname.endsWith('SKA')
+            ? surname.slice(0, -3) + 'SKI'
+            : surname;
           p1 = `${p1} ${maleSurname}`;
         }
       }
@@ -401,10 +483,17 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
       rightName = p2;
     }
 
-    const isPl = lower.includes('nagrobek') || lower.includes('małżon') || lower.includes('podwójn');
+    const isPl =
+      lower.includes('nagrobek') ||
+      lower.includes('małżon') ||
+      lower.includes('podwójn');
     const surnameFromPair = rightName.split(' ').pop() || 'KOWALSCY';
-    const baseText = isPl ? `RODZINA ${surnameFromPair.endsWith('A') ? surnameFromPair.slice(0, -1) + 'ICH' : surnameFromPair + 'ÓW'}` : `THE ${surnameFromPair} FAMILY`;
-    const title = isPl ? `Nagrobek Tradycyjny — ${leftName} i ${rightName}` : `Companion Headstone — ${leftName} & ${rightName}`;
+    const baseText = isPl
+      ? `RODZINA ${surnameFromPair.endsWith('A') ? surnameFromPair.slice(0, -1) + 'ICH' : surnameFromPair + 'ÓW'}`
+      : `THE ${surnameFromPair} FAMILY`;
+    const title = isPl
+      ? `Nagrobek Tradycyjny — ${leftName} i ${rightName}`
+      : `Companion Headstone — ${leftName} & ${rightName}`;
 
     return {
       intent: 'create_companion_headstone',
@@ -426,22 +515,26 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
 
   // Single Traditional Headstone
   let singlePerson = 'JOHN SMITH';
-  const forMatch = text.match(/(?:for|dla|in memory of|pamięci)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)(?=\s+\d{4}|\s*[,—–\-]|$|with|in)/i);
+  const forMatch = text.match(
+    /(?:for|dla|in memory of|pamięci)\s+([A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż\s]+?)(?=\s+\d{4}|\s*[,—–\-]|$|with|in)/i,
+  );
   if (forMatch && forMatch[1].trim().length > 2) {
     singlePerson = normalizePolishGenitiveName(forMatch[1].trim());
   }
 
   const isPl = lower.includes('nagrobek');
-  const title = isPl ? `Nagrobek Tradycyjny — ${singlePerson}` : `Traditional Headstone — ${singlePerson}`;
-  const baseText = isPl ? (singlePerson.split(' ').pop() || 'PAMIĘĆ') : (singlePerson.split(' ').pop() || 'IN MEMORY');
+  const title = isPl
+    ? `Nagrobek Tradycyjny — ${singlePerson}`
+    : `Traditional Headstone — ${singlePerson}`;
+  const baseText = isPl
+    ? singlePerson.split(' ').pop() || 'PAMIĘĆ'
+    : singlePerson.split(' ').pop() || 'IN MEMORY';
 
   return {
     intent: 'create_single_headstone',
     productId: '124',
     title,
-    names: {
-      singleName: singlePerson,
-    },
+    names: { singleName: singlePerson },
     dates: dates || '1940 — 2019',
     baseText,
     materialName: materialName || 'African Black',
@@ -454,12 +547,19 @@ export function parseVirtualDesignerCommand(rawCommand: string): ParsedMemorialI
  * Universal MCP / Tool Invocation Interface
  */
 export interface AssistantToolCaller {
-  callTool: (req: { name: string; arguments?: Record<string, unknown> }) => Promise<any>;
+  callTool: (req: {
+    name: string;
+    arguments?: Record<string, unknown>;
+  }) => Promise<any>;
 }
 
-function parseMcpResponse(res: { content?: Array<{ type: string; text?: string }>; isError?: boolean }): any {
+function parseMcpResponse(res: {
+  content?: Array<{ type: string; text?: string }>;
+  isError?: boolean;
+}): any {
   if (res.isError) {
-    const errText = res.content?.find((c) => c.type === 'text')?.text || 'Unknown MCP error';
+    const errText =
+      res.content?.find((c) => c.type === 'text')?.text || 'Unknown MCP error';
     throw new Error(errText);
   }
   const textItem = res.content?.find((c) => c.type === 'text');
@@ -474,12 +574,19 @@ function parseMcpResponse(res: { content?: Array<{ type: string; text?: string }
 /**
  * Retries get_preview until WebGL snapshot and previewId are hydrated.
  */
-async function pollPreviewUntilReady(client: AssistantToolCaller, maxAttempts = 8, delayMs = 1000): Promise<any> {
+async function pollPreviewUntilReady(
+  client: AssistantToolCaller,
+  maxAttempts = 8,
+  delayMs = 1000,
+): Promise<any> {
   let lastErr = null;
   for (let i = 1; i <= maxAttempts; i++) {
     await new Promise((r) => setTimeout(r, delayMs));
     try {
-      const res = await client.callTool({ name: 'get_preview', arguments: { expectedRevision: 'latest' } });
+      const res = await client.callTool({
+        name: 'get_preview',
+        arguments: { expectedRevision: 'latest' },
+      });
       const textItem = res.content?.find((c: any) => c.type === 'text');
       if (textItem?.text) {
         const parsed = JSON.parse(textItem.text);
@@ -490,7 +597,9 @@ async function pollPreviewUntilReady(client: AssistantToolCaller, maxAttempts = 
       lastErr = e.message || String(e);
     }
   }
-  throw new Error(`Podgląd 3D nie uzyskał gotowości po ${maxAttempts} próbach: ${JSON.stringify(lastErr)}`);
+  throw new Error(
+    `Podgląd 3D nie uzyskał gotowości po ${maxAttempts} próbach: ${JSON.stringify(lastErr)}`,
+  );
 }
 
 /**
@@ -509,15 +618,24 @@ export async function executeVirtualDesignerIntent(
     // 1. Bronze Plaque (Product 5)
     // -------------------------------------------------------------
     if (parsed.intent === 'create_bronze_plaque') {
-      const s = await client.callTool({ name: 'create_local_session', arguments: { productId: '5' } });
+      const s = await client.callTool({
+        name: 'create_local_session',
+        arguments: { productId: '5' },
+      });
       sessionId = parseMcpResponse(s).sessionId;
       await new Promise((r) => setTimeout(r, 500));
 
       const widthMm = parsed.widthMm || 450;
       const heightMm = parsed.heightMm || 300;
 
-      await client.callTool({ name: 'set_shape', arguments: { shapeId: '67', expectedRevision: 'latest' } });
-      await client.callTool({ name: 'set_dimensions', arguments: { widthMm, heightMm, expectedRevision: 'latest' } });
+      await client.callTool({
+        name: 'set_shape',
+        arguments: { shapeId: '67', expectedRevision: 'latest' },
+      });
+      await client.callTool({
+        name: 'set_dimensions',
+        arguments: { widthMm, heightMm, expectedRevision: 'latest' },
+      });
       await client.callTool({
         name: 'set_assembly_options',
         arguments: {
@@ -544,14 +662,22 @@ export async function executeVirtualDesignerIntent(
         },
       });
 
-      const isPl = (parsed.rawCommand || '').toLowerCase().includes('tablic') || (parsed.rawCommand || '').toLowerCase().includes('brąz');
-      const person = parsed.names?.singleName || (isPl ? 'JAN KOWALSKI' : 'PROF. JOHN MILLER');
+      const isPl =
+        (parsed.rawCommand || '').toLowerCase().includes('tablic') ||
+        (parsed.rawCommand || '').toLowerCase().includes('brąz');
+      const person =
+        parsed.names?.singleName ||
+        (isPl ? 'JAN KOWALSKI' : 'PROF. JOHN MILLER');
       const roleText = parsed.names?.roleOrTitle || parsed.roleOrTitle;
       const headerText = isPl ? 'PAMIĘCI' : 'IN MEMORY OF';
       const subText = parsed.subText;
       const bottomText = parsed.bottomText;
       const rawDates = parsed.dates ? parsed.dates.trim() : undefined;
-      const formattedDates = rawDates ? (/^\d{4}$/.test(rawDates) ? `— ${rawDates} —` : rawDates) : undefined;
+      const formattedDates = rawDates
+        ? /^\d{4}$/.test(rawDates)
+          ? `— ${rawDates} —`
+          : rawDates
+        : undefined;
 
       const rawItems: Array<{
         type: string;
@@ -613,7 +739,10 @@ export async function executeVirtualDesignerIntent(
       let yPositions: number[] = [];
       const count = rawItems.length;
       if (count <= 2) {
-        yPositions = [Math.round(heightMm * 0.12), -Math.round(heightMm * 0.06)];
+        yPositions = [
+          Math.round(heightMm * 0.12),
+          -Math.round(heightMm * 0.06),
+        ];
       } else if (count === 3) {
         yPositions = [
           Math.round(heightMm * 0.18),
@@ -622,7 +751,7 @@ export async function executeVirtualDesignerIntent(
         ];
       } else if (count === 4) {
         yPositions = [
-          Math.round(heightMm * 0.20),
+          Math.round(heightMm * 0.2),
           Math.round(heightMm * 0.07),
           -Math.round(heightMm * 0.08),
           -Math.round(heightMm * 0.22),
@@ -657,14 +786,15 @@ export async function executeVirtualDesignerIntent(
 
       await client.callTool({
         name: 'add_inscriptions',
-        arguments: {
-          inscriptions,
-          expectedRevision: 'latest',
-        },
+        arguments: { inscriptions, expectedRevision: 'latest' },
       });
 
       const prevData = await pollPreviewUntilReady(client);
-      const title = parsed.title || (isPl ? `Tablica Pamiątkowa — ${person}` : `Bronze Memorial Plaque — ${person}`);
+      const title =
+        parsed.title ||
+        (isPl
+          ? `Tablica Pamiątkowa — ${person}`
+          : `Bronze Memorial Plaque — ${person}`);
       const saveRes = await client.callTool({
         name: 'save_local_design',
         arguments: {
@@ -689,7 +819,9 @@ export async function executeVirtualDesignerIntent(
         draftId: saveData.id,
         filePath: saveData.filePath,
         previewPath: saveData.previewPath,
-        warnings: (prevData.motifLayout?.warnings || []).concat(prevData.inscriptionLayout?.warnings || []),
+        warnings: (prevData.motifLayout?.warnings || []).concat(
+          prevData.inscriptionLayout?.warnings || [],
+        ),
         executionTimeMs: Date.now() - t0,
       };
     }
@@ -698,14 +830,40 @@ export async function executeVirtualDesignerIntent(
     // 2. Full Monument (Product 101)
     // -------------------------------------------------------------
     if (parsed.intent === 'create_full_monument') {
-      const isPl = (parsed.rawCommand || '').toLowerCase().includes('grobowiec') || (parsed.rawCommand || '').toLowerCase().includes('nagrobek');
-      const s = await client.callTool({ name: 'create_local_session', arguments: { productId: '101' } });
+      const isPl =
+        (parsed.rawCommand || '').toLowerCase().includes('grobowiec') ||
+        (parsed.rawCommand || '').toLowerCase().includes('nagrobek');
+      const s = await client.callTool({
+        name: 'create_local_session',
+        arguments: { productId: '101' },
+      });
       sessionId = parseMcpResponse(s).sessionId;
       await new Promise((r) => setTimeout(r, 600));
 
-      await client.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'headstone', expectedRevision: 'latest' } });
-      await client.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'base', expectedRevision: 'latest' } });
-      await client.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'ledger', expectedRevision: 'latest' } });
+      await client.callTool({
+        name: 'set_material',
+        arguments: {
+          materialId: '1',
+          target: 'headstone',
+          expectedRevision: 'latest',
+        },
+      });
+      await client.callTool({
+        name: 'set_material',
+        arguments: {
+          materialId: '1',
+          target: 'base',
+          expectedRevision: 'latest',
+        },
+      });
+      await client.callTool({
+        name: 'set_material',
+        arguments: {
+          materialId: '1',
+          target: 'ledger',
+          expectedRevision: 'latest',
+        },
+      });
 
       await client.callTool({
         name: 'compose_memorial_layout',
@@ -720,16 +878,26 @@ export async function executeVirtualDesignerIntent(
             heightMm: 70,
           },
           leftPerson: {
-            name: parsed.names?.leftPersonName || (isPl ? 'STANISŁAW KOWALSKI' : 'JOHN SMITH'),
-            dates: parsed.names?.leftDates || (isPl ? '* 10.03.1934   † 14.05.2018' : '1934 — 2018'),
+            name:
+              parsed.names?.leftPersonName ||
+              (isPl ? 'STANISŁAW KOWALSKI' : 'JOHN SMITH'),
+            dates:
+              parsed.names?.leftDates ||
+              (isPl ? '* 10.03.1934   † 14.05.2018' : '1934 — 2018'),
             font: 'Garamond',
           },
           rightPerson: {
-            name: parsed.names?.rightPersonName || (isPl ? 'STANISŁAWA KOWALSKA' : 'MARY SMITH'),
-            dates: parsed.names?.rightDates || (isPl ? '* 12.04.1936   † 18.09.2023' : '1936 — 2023'),
+            name:
+              parsed.names?.rightPersonName ||
+              (isPl ? 'STANISŁAWA KOWALSKA' : 'MARY SMITH'),
+            dates:
+              parsed.names?.rightDates ||
+              (isPl ? '* 12.04.1936   † 18.09.2023' : '1936 — 2023'),
             font: 'Garamond',
           },
-          bottomText: isPl ? 'Spoczywajcie w pokoju' : 'Together in Eternal Peace',
+          bottomText: isPl
+            ? 'Spoczywajcie w pokoju'
+            : 'Together in Eternal Peace',
           bottomFont: 'Great Vibes',
           clearExisting: true,
           expectedRevision: 'latest',
@@ -739,7 +907,9 @@ export async function executeVirtualDesignerIntent(
       await client.callTool({
         name: 'add_inscription',
         arguments: {
-          text: parsed.baseText || (isPl ? 'RODZINA KOWALSKICH' : 'THE ANDERSON FAMILY'),
+          text:
+            parsed.baseText ||
+            (isPl ? 'RODZINA KOWALSKICH' : 'THE ANDERSON FAMILY'),
           target: 'base',
           font: 'Garamond',
           sizeMm: 40,
@@ -753,7 +923,11 @@ export async function executeVirtualDesignerIntent(
       await client.callTool({
         name: 'add_inscription',
         arguments: {
-          text: parsed.ledgerText || (isPl ? 'PAMIĘĆ O WAS NIGDY NIE ZGAŚNIE' : 'ALWAYS LOVED, NEVER FORGOTTEN'),
+          text:
+            parsed.ledgerText ||
+            (isPl
+              ? 'PAMIĘĆ O WAS NIGDY NIE ZGAŚNIE'
+              : 'ALWAYS LOVED, NEVER FORGOTTEN'),
           target: 'ledger',
           font: 'Great Vibes',
           sizeMm: 36,
@@ -766,26 +940,42 @@ export async function executeVirtualDesignerIntent(
 
       // Add vases if requested
       if (parsed.hasVases !== false) {
-        const v1 = await client.callTool({ name: 'add_addition', arguments: { catalogId: 'K2213', expectedRevision: 'latest' } });
+        const v1 = await client.callTool({
+          name: 'add_addition',
+          arguments: { catalogId: 'K2213', expectedRevision: 'latest' },
+        });
         const v1Data = parseMcpResponse(v1);
         if (v1Data.id) {
           await client.callTool({
             name: 'update_addition',
-            arguments: { id: v1Data.id, patch: { targetSurface: 'base', xPos: -380, yPos: 0 }, expectedRevision: 'latest' },
+            arguments: {
+              id: v1Data.id,
+              patch: { targetSurface: 'base', xPos: -380, yPos: 0 },
+              expectedRevision: 'latest',
+            },
           });
         }
-        const v2 = await client.callTool({ name: 'add_addition', arguments: { catalogId: 'K2213', expectedRevision: 'latest' } });
+        const v2 = await client.callTool({
+          name: 'add_addition',
+          arguments: { catalogId: 'K2213', expectedRevision: 'latest' },
+        });
         const v2Data = parseMcpResponse(v2);
         if (v2Data.id) {
           await client.callTool({
             name: 'update_addition',
-            arguments: { id: v2Data.id, patch: { targetSurface: 'base', xPos: 380, yPos: 0 }, expectedRevision: 'latest' },
+            arguments: {
+              id: v2Data.id,
+              patch: { targetSurface: 'base', xPos: 380, yPos: 0 },
+              expectedRevision: 'latest',
+            },
           });
         }
       }
 
       const prevData = await pollPreviewUntilReady(client);
-      const title = parsed.title || (isPl ? 'Grobowiec Rodzinny — Pełny Monument' : 'Family Full Monument');
+      const title =
+        parsed.title ||
+        (isPl ? 'Grobowiec Rodzinny — Pełny Monument' : 'Family Full Monument');
       const saveRes = await client.callTool({
         name: 'save_local_design',
         arguments: {
@@ -810,7 +1000,9 @@ export async function executeVirtualDesignerIntent(
         draftId: saveData.id,
         filePath: saveData.filePath,
         previewPath: saveData.previewPath,
-        warnings: (prevData.motifLayout?.warnings || []).concat(prevData.inscriptionLayout?.warnings || []),
+        warnings: (prevData.motifLayout?.warnings || []).concat(
+          prevData.inscriptionLayout?.warnings || [],
+        ),
         executionTimeMs: Date.now() - t0,
       };
     }
@@ -819,12 +1011,20 @@ export async function executeVirtualDesignerIntent(
     // 3. Laser-Etched Granite (Product 4)
     // -------------------------------------------------------------
     if (parsed.intent === 'create_laser_etched') {
-      const isPl = (parsed.rawCommand || '').toLowerCase().includes('nagrobek') || (parsed.rawCommand || '').toLowerCase().includes('fotograwer');
-      const s = await client.callTool({ name: 'create_local_session', arguments: { productId: '4' } });
+      const isPl =
+        (parsed.rawCommand || '').toLowerCase().includes('nagrobek') ||
+        (parsed.rawCommand || '').toLowerCase().includes('fotograwer');
+      const s = await client.callTool({
+        name: 'create_local_session',
+        arguments: { productId: '4' },
+      });
       sessionId = parseMcpResponse(s).sessionId;
       await new Promise((r) => setTimeout(r, 500));
 
-      await client.callTool({ name: 'set_dimensions', arguments: { widthMm: 700, heightMm: 800, expectedRevision: 'latest' } });
+      await client.callTool({
+        name: 'set_dimensions',
+        arguments: { widthMm: 700, heightMm: 800, expectedRevision: 'latest' },
+      });
       let fName = parsed.names?.firstName;
       let lName = parsed.names?.lastName;
       if (!fName && parsed.names?.singleName) {
@@ -851,10 +1051,14 @@ export async function executeVirtualDesignerIntent(
             firstName: fName,
             lastName: lName,
             dates: parsed.dates || '1948 — 2020',
-            relation: isPl ? 'Ukochana Mama i Babcia' : 'Beloved Mother and Grandmother',
+            relation: isPl
+              ? 'Ukochana Mama i Babcia'
+              : 'Beloved Mother and Grandmother',
             font: 'Garamond',
           },
-          bottomText: parsed.epitaph || (isPl ? 'Na zawsze w naszych sercach' : 'Forever in our hearts'),
+          bottomText:
+            parsed.epitaph ||
+            (isPl ? 'Na zawsze w naszych sercach' : 'Forever in our hearts'),
           bottomFont: 'Great Vibes',
           clearExisting: true,
           expectedRevision: 'latest',
@@ -862,7 +1066,11 @@ export async function executeVirtualDesignerIntent(
       });
 
       const prevData = await pollPreviewUntilReady(client);
-      const title = parsed.title || (isPl ? `Nagrobek Laserowy — ${parsed.names?.singleName || 'Nowak'}` : `Laser-Etched Granite Headstone — ${parsed.names?.singleName || 'Davis'}`);
+      const title =
+        parsed.title ||
+        (isPl
+          ? `Nagrobek Laserowy — ${parsed.names?.singleName || 'Nowak'}`
+          : `Laser-Etched Granite Headstone — ${parsed.names?.singleName || 'Davis'}`);
       const saveRes = await client.callTool({
         name: 'save_local_design',
         arguments: {
@@ -887,7 +1095,9 @@ export async function executeVirtualDesignerIntent(
         draftId: saveData.id,
         filePath: saveData.filePath,
         previewPath: saveData.previewPath,
-        warnings: (prevData.motifLayout?.warnings || []).concat(prevData.inscriptionLayout?.warnings || []),
+        warnings: (prevData.motifLayout?.warnings || []).concat(
+          prevData.inscriptionLayout?.warnings || [],
+        ),
         executionTimeMs: Date.now() - t0,
       };
     }
@@ -895,14 +1105,36 @@ export async function executeVirtualDesignerIntent(
     // -------------------------------------------------------------
     // 4. Traditional Headstone (Product 124) — Single or Companion
     // -------------------------------------------------------------
-    const isPl = (parsed.rawCommand || '').toLowerCase().includes('nagrobek') || (parsed.rawCommand || '').toLowerCase().includes('małżon');
-    const s = await client.callTool({ name: 'create_local_session', arguments: { productId: '124' } });
+    const isPl =
+      (parsed.rawCommand || '').toLowerCase().includes('nagrobek') ||
+      (parsed.rawCommand || '').toLowerCase().includes('małżon');
+    const s = await client.callTool({
+      name: 'create_local_session',
+      arguments: { productId: '124' },
+    });
     sessionId = parseMcpResponse(s).sessionId;
     await new Promise((r) => setTimeout(r, 500));
 
-    await client.callTool({ name: 'set_dimensions', arguments: { widthMm: 850, heightMm: 900, expectedRevision: 'latest' } });
-    await client.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'headstone', expectedRevision: 'latest' } });
-    await client.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'base', expectedRevision: 'latest' } });
+    await client.callTool({
+      name: 'set_dimensions',
+      arguments: { widthMm: 850, heightMm: 900, expectedRevision: 'latest' },
+    });
+    await client.callTool({
+      name: 'set_material',
+      arguments: {
+        materialId: '1',
+        target: 'headstone',
+        expectedRevision: 'latest',
+      },
+    });
+    await client.callTool({
+      name: 'set_material',
+      arguments: {
+        materialId: '1',
+        target: 'base',
+        expectedRevision: 'latest',
+      },
+    });
 
     if (parsed.intent === 'create_companion_headstone') {
       await client.callTool({
@@ -918,13 +1150,21 @@ export async function executeVirtualDesignerIntent(
             heightMm: 70,
           },
           leftPerson: {
-            name: parsed.names?.leftPersonName || (isPl ? 'STANISŁAW KOWALSKI' : 'JOHN SMITH'),
-            dates: parsed.names?.leftDates || (isPl ? '* 10.03.1934   † 14.05.2018' : '1934 — 2018'),
+            name:
+              parsed.names?.leftPersonName ||
+              (isPl ? 'STANISŁAW KOWALSKI' : 'JOHN SMITH'),
+            dates:
+              parsed.names?.leftDates ||
+              (isPl ? '* 10.03.1934   † 14.05.2018' : '1934 — 2018'),
             font: 'Garamond',
           },
           rightPerson: {
-            name: parsed.names?.rightPersonName || (isPl ? 'STANISŁAWA KOWALSKA' : 'MARY SMITH'),
-            dates: parsed.names?.rightDates || (isPl ? '* 12.04.1936   † 18.09.2023' : '1936 — 2023'),
+            name:
+              parsed.names?.rightPersonName ||
+              (isPl ? 'STANISŁAWA KOWALSKA' : 'MARY SMITH'),
+            dates:
+              parsed.names?.rightDates ||
+              (isPl ? '* 12.04.1936   † 18.09.2023' : '1936 — 2023'),
             font: 'Garamond',
           },
           bottomText: isPl ? 'Spoczywajcie w pokoju' : 'Together Forever',
@@ -937,7 +1177,9 @@ export async function executeVirtualDesignerIntent(
       await client.callTool({
         name: 'add_inscription',
         arguments: {
-          text: parsed.baseText || (isPl ? 'RODZINA KOWALSKICH' : 'THE SMITH FAMILY'),
+          text:
+            parsed.baseText ||
+            (isPl ? 'RODZINA KOWALSKICH' : 'THE SMITH FAMILY'),
           target: 'base',
           font: 'Garamond',
           sizeMm: 38,
@@ -962,11 +1204,15 @@ export async function executeVirtualDesignerIntent(
             heightMm: 75,
           },
           leftPerson: {
-            name: parsed.names?.singleName || (isPl ? 'JAN KOWALSKI' : 'JOHN SMITH'),
+            name:
+              parsed.names?.singleName ||
+              (isPl ? 'JAN KOWALSKI' : 'JOHN SMITH'),
             dates: parsed.dates || '1940 — 2019',
             font: 'Garamond',
           },
-          bottomText: isPl ? 'Na zawsze w naszej pamięci' : 'Forever in our hearts',
+          bottomText: isPl
+            ? 'Na zawsze w naszej pamięci'
+            : 'Forever in our hearts',
           bottomFont: 'Great Vibes',
           clearExisting: true,
           expectedRevision: 'latest',
@@ -976,26 +1222,41 @@ export async function executeVirtualDesignerIntent(
 
     if (parsed.hasVases) {
       await new Promise((r) => setTimeout(r, 400));
-      const v1 = await client.callTool({ name: 'add_addition', arguments: { catalogId: 'K2213', expectedRevision: 'latest' } });
+      const v1 = await client.callTool({
+        name: 'add_addition',
+        arguments: { catalogId: 'K2213', expectedRevision: 'latest' },
+      });
       const v1Data = parseMcpResponse(v1);
       if (v1Data.id) {
         await client.callTool({
           name: 'update_addition',
-          arguments: { id: v1Data.id, patch: { targetSurface: 'base', xPos: -380, yPos: 0 }, expectedRevision: 'latest' },
+          arguments: {
+            id: v1Data.id,
+            patch: { targetSurface: 'base', xPos: -380, yPos: 0 },
+            expectedRevision: 'latest',
+          },
         });
       }
-      const v2 = await client.callTool({ name: 'add_addition', arguments: { catalogId: 'K2213', expectedRevision: 'latest' } });
+      const v2 = await client.callTool({
+        name: 'add_addition',
+        arguments: { catalogId: 'K2213', expectedRevision: 'latest' },
+      });
       const v2Data = parseMcpResponse(v2);
       if (v2Data.id) {
         await client.callTool({
           name: 'update_addition',
-          arguments: { id: v2Data.id, patch: { targetSurface: 'base', xPos: 380, yPos: 0 }, expectedRevision: 'latest' },
+          arguments: {
+            id: v2Data.id,
+            patch: { targetSurface: 'base', xPos: 380, yPos: 0 },
+            expectedRevision: 'latest',
+          },
         });
       }
     }
 
     const prevData = await pollPreviewUntilReady(client);
-    const title = parsed.title || (isPl ? 'Nagrobek Tradycyjny' : 'Traditional Headstone');
+    const title =
+      parsed.title || (isPl ? 'Nagrobek Tradycyjny' : 'Traditional Headstone');
     const saveRes = await client.callTool({
       name: 'save_local_design',
       arguments: {
@@ -1020,12 +1281,19 @@ export async function executeVirtualDesignerIntent(
       draftId: saveData.id,
       filePath: saveData.filePath,
       previewPath: saveData.previewPath,
-      warnings: (prevData.motifLayout?.warnings || []).concat(prevData.inscriptionLayout?.warnings || []),
+      warnings: (prevData.motifLayout?.warnings || []).concat(
+        prevData.inscriptionLayout?.warnings || [],
+      ),
       executionTimeMs: Date.now() - t0,
     };
   } finally {
     if (sessionId) {
-      await client.callTool({ name: 'close_local_session', arguments: { sessionId, discardUnsavedChanges: true } }).catch(() => {});
+      await client
+        .callTool({
+          name: 'close_local_session',
+          arguments: { sessionId, discardUnsavedChanges: true },
+        })
+        .catch(() => {});
     }
   }
 }
@@ -1047,10 +1315,18 @@ export interface DeterministicDraftResult {
 }
 
 function generateDraftUUID(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+  if (
+    typeof crypto !== 'undefined' &&
+    typeof crypto.randomUUID === 'function'
+  ) {
     return crypto.randomUUID();
   }
-  return 'draft-' + Math.random().toString(36).substring(2, 11) + '-' + Date.now().toString(36);
+  return (
+    'draft-' +
+    Math.random().toString(36).substring(2, 11) +
+    '-' +
+    Date.now().toString(36)
+  );
 }
 
 /**
@@ -1076,19 +1352,30 @@ export function buildDeterministicDraft(
 
   // 1. Bronze Plaque (Product 5)
   if (parsed.intent === 'create_bronze_plaque' || parsed.productId === '5') {
-    const isPl = (parsed.rawCommand || '').toLowerCase().includes('tablic') || (parsed.rawCommand || '').toLowerCase().includes('brąz');
-    const person = parsed.names?.singleName || (isPl ? 'JAN KOWALSKI' : 'PROF. JOHN MILLER');
+    const isPl =
+      (parsed.rawCommand || '').toLowerCase().includes('tablic') ||
+      (parsed.rawCommand || '').toLowerCase().includes('brąz');
+    const person =
+      parsed.names?.singleName || (isPl ? 'JAN KOWALSKI' : 'PROF. JOHN MILLER');
     const roleText = parsed.names?.roleOrTitle || parsed.roleOrTitle;
     const headerText = isPl ? 'PAMIĘCI' : 'IN MEMORY OF';
     const subText = parsed.subText;
     const bottomText = parsed.bottomText;
-    const title = parsed.title || (isPl ? `Tablica Pamiątkowa — ${person}` : `Bronze Memorial Plaque — ${person}`);
+    const title =
+      parsed.title ||
+      (isPl
+        ? `Tablica Pamiątkowa — ${person}`
+        : `Bronze Memorial Plaque — ${person}`);
 
     const widthMm = parsed.widthMm || 450;
     const heightMm = parsed.heightMm || 300;
 
     const rawDates = parsed.dates ? parsed.dates.trim() : undefined;
-    const formattedDates = rawDates ? (/^\d{4}$/.test(rawDates) ? `— ${rawDates} —` : rawDates) : undefined;
+    const formattedDates = rawDates
+      ? /^\d{4}$/.test(rawDates)
+        ? `— ${rawDates} —`
+        : rawDates
+      : undefined;
 
     const rawItems: Array<{
       id: string;
@@ -1150,15 +1437,15 @@ export function buildDeterministicDraft(
     const count = rawItems.length;
     let yFactors: number[] = [];
     if (count <= 2) {
-      yFactors = [0.60, 0.38];
+      yFactors = [0.6, 0.38];
     } else if (count === 3) {
-      yFactors = [0.65, 0.48, 0.30];
+      yFactors = [0.65, 0.48, 0.3];
     } else if (count === 4) {
       yFactors = [0.68, 0.53, 0.38, 0.24];
     } else if (count === 5) {
       yFactors = [0.69, 0.57, 0.46, 0.35, 0.24];
     } else {
-      yFactors = [0.70, 0.60, 0.51, 0.41, 0.32, 0.23];
+      yFactors = [0.7, 0.6, 0.51, 0.41, 0.32, 0.23];
     }
 
     const inscriptions: SavedInscription[] = rawItems.map((item, idx) => ({
@@ -1240,10 +1527,7 @@ export function buildDeterministicDraft(
       emblemOffsets: {},
       selectedImages: [],
       inscriptions,
-      metadata: {
-        currentProjectId: null,
-        currentProjectTitle: title,
-      },
+      metadata: { currentProjectId: null, currentProjectTitle: title },
     };
 
     const message = isPl
@@ -1273,10 +1557,21 @@ export function buildDeterministicDraft(
 
   // 2. Full Monument (Product 101)
   if (parsed.intent === 'create_full_monument' || parsed.productId === '101') {
-    const surname = parsed.names?.sharedSurname || (isPl ? 'KOWALSKICH' : 'ANDERSON');
-    const title = parsed.title || (isPl ? `Grobowiec Rodzinny — ${surname}` : `Family Full Monument — ${surname}`);
-    const baseText = parsed.baseText || (isPl ? `RODZINA ${surname}` : `THE ${surname} FAMILY`);
-    const ledgerText = parsed.ledgerText || (isPl ? 'PAMIĘĆ O WAS NIGDY NIE ZGAŚNIE' : 'ALWAYS LOVED, NEVER FORGOTTEN');
+    const surname =
+      parsed.names?.sharedSurname || (isPl ? 'KOWALSKICH' : 'ANDERSON');
+    const title =
+      parsed.title ||
+      (isPl
+        ? `Grobowiec Rodzinny — ${surname}`
+        : `Family Full Monument — ${surname}`);
+    const baseText =
+      parsed.baseText ||
+      (isPl ? `RODZINA ${surname}` : `THE ${surname} FAMILY`);
+    const ledgerText =
+      parsed.ledgerText ||
+      (isPl
+        ? 'PAMIĘĆ O WAS NIGDY NIE ZGAŚNIE'
+        : 'ALWAYS LOVED, NEVER FORGOTTEN');
 
     const snapshot: DesignerSnapshot = {
       version: 1,
@@ -1391,7 +1686,9 @@ export function buildDeterministicDraft(
         },
         {
           id: 'l-full-p1-name',
-          text: parsed.names?.leftPersonName || (isPl ? 'STANISŁAW KOWALSKI' : 'JOHN SMITH'),
+          text:
+            parsed.names?.leftPersonName ||
+            (isPl ? 'STANISŁAW KOWALSKI' : 'JOHN SMITH'),
           font: 'Garamond',
           sizeMm: 38,
           rotationDeg: 0,
@@ -1406,7 +1703,9 @@ export function buildDeterministicDraft(
         },
         {
           id: 'l-full-p1-dates',
-          text: parsed.names?.leftDates || (isPl ? '* 10.03.1934   † 14.05.2018' : '1934 — 2018'),
+          text:
+            parsed.names?.leftDates ||
+            (isPl ? '* 10.03.1934   † 14.05.2018' : '1934 — 2018'),
           font: 'Garamond',
           sizeMm: 20,
           rotationDeg: 0,
@@ -1421,7 +1720,9 @@ export function buildDeterministicDraft(
         },
         {
           id: 'l-full-p2-name',
-          text: parsed.names?.rightPersonName || (isPl ? 'STANISŁAWA KOWALSKA' : 'MARY SMITH'),
+          text:
+            parsed.names?.rightPersonName ||
+            (isPl ? 'STANISŁAWA KOWALSKA' : 'MARY SMITH'),
           font: 'Garamond',
           sizeMm: 38,
           rotationDeg: 0,
@@ -1436,7 +1737,9 @@ export function buildDeterministicDraft(
         },
         {
           id: 'l-full-p2-dates',
-          text: parsed.names?.rightDates || (isPl ? '* 12.04.1936   † 18.09.2023' : '1936 — 2023'),
+          text:
+            parsed.names?.rightDates ||
+            (isPl ? '* 12.04.1936   † 18.09.2023' : '1936 — 2023'),
           font: 'Garamond',
           sizeMm: 20,
           rotationDeg: 0,
@@ -1495,10 +1798,7 @@ export function buildDeterministicDraft(
           baseHeightMm: 50,
         },
       ],
-      metadata: {
-        currentProjectId: null,
-        currentProjectTitle: title,
-      },
+      metadata: { currentProjectId: null, currentProjectTitle: title },
     };
 
     const message = isPl
@@ -1528,9 +1828,16 @@ export function buildDeterministicDraft(
 
   // 3. Laser-Etched Granite (Product 4)
   if (parsed.intent === 'create_laser_etched' || parsed.productId === '4') {
-    const name = parsed.names?.singleName || (isPl ? 'ANNA NOWAK' : 'HELEN DAVIS');
-    const title = parsed.title || (isPl ? `Nagrobek Laserowy — ${name}` : `Laser-Etched Granite Headstone — ${name}`);
-    const epitaph = parsed.epitaph || (isPl ? 'Na zawsze w naszych sercach' : 'Forever in our hearts');
+    const name =
+      parsed.names?.singleName || (isPl ? 'ANNA NOWAK' : 'HELEN DAVIS');
+    const title =
+      parsed.title ||
+      (isPl
+        ? `Nagrobek Laserowy — ${name}`
+        : `Laser-Etched Granite Headstone — ${name}`);
+    const epitaph =
+      parsed.epitaph ||
+      (isPl ? 'Na zawsze w naszych sercach' : 'Forever in our hearts');
     const w = parsed.widthMm || 600;
     const h = parsed.heightMm || 600;
 
@@ -1579,7 +1886,7 @@ export function buildDeterministicDraft(
       motifOffsets: {
         'motif-cross-laser': {
           xPos: 0,
-          yPos: -Math.min(Math.round(h * 0.20), 125),
+          yPos: -Math.min(Math.round(h * 0.2), 125),
           scale: 1,
           rotationZ: 0,
           heightMm: Math.min(65, Math.round(h * 0.09)),
@@ -1656,10 +1963,7 @@ export function buildDeterministicDraft(
           baseHeightMm: h,
         },
       ],
-      metadata: {
-        currentProjectId: null,
-        currentProjectTitle: title,
-      },
+      metadata: { currentProjectId: null, currentProjectTitle: title },
     };
 
     const message = isPl
@@ -1704,8 +2008,8 @@ export function buildDeterministicDraft(
         ? 'Nagrobek Podwójny — Stanisław i Maria Kowalscy'
         : 'Companion Headstone with Base Vases'
       : isPl
-      ? `Nagrobek Tradycyjny — ${parsed.names?.singleName || 'Jan Kowalski'}`
-      : 'Traditional Upright Headstone');
+        ? `Nagrobek Tradycyjny — ${parsed.names?.singleName || 'Jan Kowalski'}`
+        : 'Traditional Upright Headstone');
 
   const snapshot: DesignerSnapshot = {
     version: 1,
@@ -1821,7 +2125,9 @@ export function buildDeterministicDraft(
           },
           {
             id: 'l-trad-p1-name',
-            text: parsed.names?.leftPersonName || (isPl ? 'STANISŁAW KOWALSKI' : 'JOHN SMITH'),
+            text:
+              parsed.names?.leftPersonName ||
+              (isPl ? 'STANISŁAW KOWALSKI' : 'JOHN SMITH'),
             font: 'Garamond',
             sizeMm: 38,
             rotationDeg: 0,
@@ -1836,7 +2142,9 @@ export function buildDeterministicDraft(
           },
           {
             id: 'l-trad-p1-dates',
-            text: parsed.names?.leftDates || (isPl ? '* 10.03.1934   † 14.05.2018' : '1934 — 2018'),
+            text:
+              parsed.names?.leftDates ||
+              (isPl ? '* 10.03.1934   † 14.05.2018' : '1934 — 2018'),
             font: 'Garamond',
             sizeMm: 20,
             rotationDeg: 0,
@@ -1851,7 +2159,9 @@ export function buildDeterministicDraft(
           },
           {
             id: 'l-trad-p2-name',
-            text: parsed.names?.rightPersonName || (isPl ? 'STANISŁAWA KOWALSKA' : 'MARY SMITH'),
+            text:
+              parsed.names?.rightPersonName ||
+              (isPl ? 'STANISŁAWA KOWALSKA' : 'MARY SMITH'),
             font: 'Garamond',
             sizeMm: 38,
             rotationDeg: 0,
@@ -1866,7 +2176,9 @@ export function buildDeterministicDraft(
           },
           {
             id: 'l-trad-p2-dates',
-            text: parsed.names?.rightDates || (isPl ? '* 12.04.1936   † 18.09.2023' : '1936 — 2023'),
+            text:
+              parsed.names?.rightDates ||
+              (isPl ? '* 12.04.1936   † 18.09.2023' : '1936 — 2023'),
             font: 'Garamond',
             sizeMm: 20,
             rotationDeg: 0,
@@ -1913,7 +2225,9 @@ export function buildDeterministicDraft(
           },
           {
             id: 'l-trad-name',
-            text: parsed.names?.singleName || (isPl ? 'JAN KOWALSKI' : 'JOHN SMITH'),
+            text:
+              parsed.names?.singleName ||
+              (isPl ? 'JAN KOWALSKI' : 'JOHN SMITH'),
             font: 'Garamond',
             sizeMm: 50,
             rotationDeg: 0,
@@ -1943,7 +2257,9 @@ export function buildDeterministicDraft(
           },
           {
             id: 'l-trad-bottom',
-            text: parsed.epitaph || (isPl ? 'Spoczywaj w pokoju' : 'Forever in our hearts'),
+            text:
+              parsed.epitaph ||
+              (isPl ? 'Spoczywaj w pokoju' : 'Forever in our hearts'),
             font: 'Great Vibes',
             sizeMm: 34,
             rotationDeg: 0,
@@ -1957,10 +2273,7 @@ export function buildDeterministicDraft(
             baseHeightMm: 900,
           },
         ],
-    metadata: {
-      currentProjectId: null,
-      currentProjectTitle: title,
-    },
+    metadata: { currentProjectId: null, currentProjectTitle: title },
   };
 
   const message = isPl
@@ -1973,7 +2286,9 @@ export function buildDeterministicDraft(
 
   return {
     success: true,
-    intent: isCompanion ? 'create_companion_headstone' : 'create_single_headstone',
+    intent: isCompanion
+      ? 'create_companion_headstone'
+      : 'create_single_headstone',
     productId: '124',
     title,
     message,

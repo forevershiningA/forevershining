@@ -1420,12 +1420,17 @@ function AdditionModelInner({
   return (
     <>
       {/* Parent group for positioning - convert Y-down saved coords to Y-up display */}
-      <group position={groupPosition} rotation={groupRotation} userData={{
-        previewAdditionId: id,
-        previewAdditionSurface: surface,
-        studioAttachmentSurface: targetSurface,
-        studioAttachmentStandsOnSurface: additionKind !== 'application' && targetSurface !== 'headstone',
-      }}>
+      <group
+        position={groupPosition}
+        rotation={groupRotation}
+        userData={{
+          previewAdditionId: id,
+          previewAdditionSurface: surface,
+          studioAttachmentSurface: targetSurface,
+          studioAttachmentStandsOnSurface:
+            additionKind !== 'application' && targetSurface !== 'headstone',
+        }}
+      >
         {additionKind === 'application' &&
           !isLedgerSurface &&
           centerGuideProgress > 0.01 && (

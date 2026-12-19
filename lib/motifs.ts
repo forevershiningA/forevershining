@@ -23,18 +23,20 @@ interface MotifCategoryResult {
 export async function getMotifCategory(
   categoryIndex: number,
   formula?: ProductFormula,
-  limit: number = 50
+  limit: number = 50,
 ): Promise<MotifCategoryResult> {
   const category = data.motifs[categoryIndex];
-  
+
   if (!category) {
     throw new Error(`Motif category not found at index ${categoryIndex}`);
   }
 
   // Try to load from database first
   try {
-    const response = await fetch(`/api/motifs/db?category=${encodeURIComponent(category.class)}`);
-    
+    const response = await fetch(
+      `/api/motifs/db?category=${encodeURIComponent(category.class)}`,
+    );
+
     if (response.ok) {
       const data = await response.json();
       const allFiles = data.motifs.map((m: any) => m.name);
@@ -49,7 +51,10 @@ export async function getMotifCategory(
       }
     }
   } catch (error) {
-    console.warn(`Database API failed for ${category.name}, falling back to files.txt:`, error);
+    console.warn(
+      `Database API failed for ${category.name}, falling back to files.txt:`,
+      error,
+    );
   }
 
   // Fallback to files.txt approach
@@ -57,7 +62,7 @@ export async function getMotifCategory(
 
   try {
     const response = await fetch(url);
-    
+
     if (!response.ok) {
       throw new Error(`Failed to load motif category: ${response.statusText}`);
     }
@@ -65,17 +70,13 @@ export async function getMotifCategory(
     const text = await response.text();
     const allFiles = text
       .split(',')
-      .map(file => file.trim())
-      .filter(file => file.length > 0);
+      .map((file) => file.trim())
+      .filter((file) => file.length > 0);
 
     const files = limit > 0 ? allFiles.slice(0, limit) : allFiles;
     const hasMore = allFiles.length > limit;
 
-    return {
-      files,
-      totalCount: allFiles.length,
-      hasMore,
-    };
+    return { files, totalCount: allFiles.length, hasMore };
   } catch (error) {
     console.error(`Error loading motif category ${category.name}:`, error);
     throw error;
@@ -93,10 +94,10 @@ export async function loadMoreMotifFiles(
   categoryIndex: number,
   formula?: ProductFormula,
   currentCount: number = 0,
-  loadMore: number = 50
+  loadMore: number = 50,
 ): Promise<MotifCategoryResult> {
   const category = data.motifs[categoryIndex];
-  
+
   if (!category) {
     throw new Error(`Motif category not found at index ${categoryIndex}`);
   }
@@ -106,7 +107,7 @@ export async function loadMoreMotifFiles(
 
   try {
     const response = await fetch(url);
-    
+
     if (!response.ok) {
       throw new Error(`Failed to load motif category: ${response.statusText}`);
     }
@@ -114,20 +115,19 @@ export async function loadMoreMotifFiles(
     const text = await response.text();
     const allFiles = text
       .split(',')
-      .map(file => file.trim())
-      .filter(file => file.length > 0);
+      .map((file) => file.trim())
+      .filter((file) => file.length > 0);
 
     const endIndex = currentCount + loadMore;
     const files = allFiles.slice(currentCount, endIndex);
     const hasMore = allFiles.length > endIndex;
 
-    return {
-      files,
-      totalCount: allFiles.length,
-      hasMore,
-    };
+    return { files, totalCount: allFiles.length, hasMore };
   } catch (error) {
-    console.error(`Error loading more motif files from ${category.name}:`, error);
+    console.error(
+      `Error loading more motif files from ${category.name}:`,
+      error,
+    );
     throw error;
   }
 }
@@ -137,7 +137,7 @@ export async function loadMoreMotifFiles(
  */
 export async function getAllMotifFiles(
   categoryIndex: number,
-  formula?: ProductFormula
+  formula?: ProductFormula,
 ): Promise<string[]> {
   const result = await getMotifCategory(categoryIndex, formula, 0);
   return result.files;
@@ -152,10 +152,10 @@ export async function getAllMotifFiles(
 export function getMotifFilePath(
   categoryIndex: number,
   fileName: string,
-  extension: string = 'png'
+  extension: string = 'png',
 ): string {
   const category = data.motifs[categoryIndex];
-  
+
   if (!category) {
     throw new Error(`Motif category not found at index ${categoryIndex}`);
   }
@@ -191,12 +191,12 @@ export function getMotifSvgPath(fileName: string): string {
  */
 export function getMotifCategoryByName(name: string): number {
   const index = data.motifs.findIndex(
-    (motif) => motif.name.toLowerCase() === name.toLowerCase()
+    (motif) => motif.name.toLowerCase() === name.toLowerCase(),
   );
-  
+
   if (index === -1) {
     throw new Error(`Motif category "${name}" not found`);
   }
-  
+
   return index;
 }

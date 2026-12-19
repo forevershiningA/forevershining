@@ -17,11 +17,13 @@ Safely migrate an established, revenue-generating multi-domain business (`foreve
 ## 2. Domain Strategy & Recovering `forevershining.com`
 
 ### Acquiring `forevershining.com`
+
 - **Anonymous negotiations**: do not contact the current owner from a company `@forevershining.com.au` email address or on behalf of a 16-year-old operating business (risk of the asking price being inflated several times over).
 - **Acquisition channel**: domain broker (e.g. Sedo, Afternic/GoDaddy, private broker) or a neutral contact + secure settlement via Escrow.com.
 - **Pre-purchase audit**: check the domain's history (Wayback Machine, backlink profile via Ahrefs / Majestic) for any spam, PBNs, or Google penalties over the past 16 years.
 
 ### Target Domain Split & SEO
+
 - **`forevershining.com.au`** — remains dedicated to the Australian market (`en-AU`, AUD, local cemetery regulations, shipping, AU SMTP). Do not redirect to `.com` — preserve 16 years of SEO authority in Google AU.
 - **`forevershining.com`** — primary commercial domain for the US / global market (`en-US` / `x-default`, USD, US standards, US SMTP).
 - **`hreflang`**: implement proper `en-AU` ↔ `en-US` / `x-default` mapping between `.com.au` and `.com` to avoid keyword cannibalisation and duplicate content issues.
@@ -61,12 +63,14 @@ Safely migrate an established, revenue-generating multi-domain business (`foreve
 ## 5. Technology Priorities (What to Do Now vs. Defer)
 
 ### High Priority (Direct Impact on Sales & Costs)
+
 - **Conversion & mobile UX**: speed, 3D stability on mobile phones, and a clear path from "save design → quote → contact/purchase".
-- **B2C trust**: real photos of completed memorials alongside 3D renders, clear communication of cemetery regulations (*Cemetery Approval Guarantee*), and straightforward consultant support.
+- **B2C trust**: real photos of completed memorials alongside 3D renders, clear communication of cemetery regulations (_Cemetery Approval Guarantee_), and straightforward consultant support.
 - **Operational automation**: reliable previews of saved designs, PDFs, order and supplier workflows, and consistent transactional emails.
 - **Retiring legacy systems**: progressively phasing out maintenance of the old stack (PHP/Flash/Haxe) following successful migrations.
 
 ### Low Priority / R&D (Defer Until Migrations Succeed)
+
 - AI/MCP experiments and side tools not directly tied to conversion, domain migration, or traffic.
 - Unnecessary rewrites of working modules that have no impact on UX, SEO, or stability.
 
@@ -76,4 +80,4 @@ Safely migrate an established, revenue-generating multi-domain business (`foreve
 
 - **GSC data-driven SEO**: expand existing high-purchase-intent collections (e.g. butterfly, dove, serpentine, military/first responders motifs) rather than duplicating pages.
 - **B2B / B2B2C channel**: provide the 3D configurator to funeral homes, cemeteries, and local monumental masons as a sales tool (white-label / partner portal).
-- **"Low-friction" products**: leverage bronze plaques and *pet memorials* (no cemetery red tape, lower barrier to entry) to rapidly scale paid traffic and gather reviews in the US.
+- **"Low-friction" products**: leverage bronze plaques and _pet memorials_ (no cemetery red tape, lower barrier to entry) to rapidly scale paid traffic and gather reviews in the US.

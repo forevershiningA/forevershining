@@ -2,89 +2,25 @@
   "duration": 26,
   "fps": 25,
   "actions": [
-    {
-      "time": 1.6,
-      "x": 339.64,
-      "y": 451.528
-    },
-    {
-      "time": 3.6,
-      "x": 282.24,
-      "y": 410.2
-    },
-    {
-      "time": 5.6,
-      "x": 190.4,
-      "y": 358.53999999999996
-    },
-    {
-      "time": 7.6,
-      "x": 153.09,
-      "y": 424.54999999999995
-    },
-    {
-      "time": 9.6,
-      "x": 217.378,
-      "y": 295.4
-    }
+    { "time": 1.6, "x": 339.64, "y": 451.528 },
+    { "time": 3.6, "x": 282.24, "y": 410.2 },
+    { "time": 5.6, "x": 190.4, "y": 358.53999999999996 },
+    { "time": 7.6, "x": 153.09, "y": 424.54999999999995 },
+    { "time": 9.6, "x": 217.378, "y": 295.4 }
   ],
   "captions": [
-    {
-      "start": 0.2,
-      "end": 2,
-      "text": "Choose your memorial"
-    },
-    {
-      "start": 2.1,
-      "end": 4,
-      "text": "Explore headstone shapes"
-    },
-    {
-      "start": 4.1,
-      "end": 6,
-      "text": "Select your preferred shape"
-    },
-    {
-      "start": 6.1,
-      "end": 8,
-      "text": "Compare granite colours"
-    },
-    {
-      "start": 10.1,
-      "end": 12.4,
-      "text": "Add a personal dedication"
-    },
-    {
-      "start": 12.5,
-      "end": 14.8,
-      "text": "Write a message of remembrance"
-    },
-    {
-      "start": 14.9,
-      "end": 17.2,
-      "text": "Add a symbolic dove"
-    },
-    {
-      "start": 17.3,
-      "end": 19.6,
-      "text": "Add decorative branches"
-    },
-    {
-      "start": 19.7,
-      "end": 21,
-      "text": "View your memorial in 3D"
-    },
-    {
-      "start": 21,
-      "end": 25.1,
-      "text": "Your design. A lasting tribute."
-    }
+    { "start": 0.2, "end": 2, "text": "Choose your memorial" },
+    { "start": 2.1, "end": 4, "text": "Explore headstone shapes" },
+    { "start": 4.1, "end": 6, "text": "Select your preferred shape" },
+    { "start": 6.1, "end": 8, "text": "Compare granite colours" },
+    { "start": 10.1, "end": 12.4, "text": "Add a personal dedication" },
+    { "start": 12.5, "end": 14.8, "text": "Write a message of remembrance" },
+    { "start": 14.9, "end": 17.2, "text": "Add a symbolic dove" },
+    { "start": 17.3, "end": 19.6, "text": "Add decorative branches" },
+    { "start": 19.7, "end": 21, "text": "View your memorial in 3D" },
+    { "start": 21, "end": 25.1, "text": "Your design. A lasting tribute." }
   ],
-  "orbit": {
-    "start": 20,
-    "duration": 5.2,
-    "amplitude": 0.22
-  },
+  "orbit": { "start": 20, "duration": 5.2, "amplitude": 0.22 },
   "title": {
     "text": "Your design. A lasting tribute.",
     "start": 21,

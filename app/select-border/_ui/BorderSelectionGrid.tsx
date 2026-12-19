@@ -6,7 +6,12 @@ import { useHeadstoneStore } from '#/lib/headstone-store';
 import Image from 'next/image';
 import { logger } from '#/lib/logger';
 
-const defaultBorders: { id: string; name: string; displayName?: string; image: string | null }[] = [
+const defaultBorders: {
+  id: string;
+  name: string;
+  displayName?: string;
+  image: string | null;
+}[] = [
   { id: 'border1', name: 'Border 1', image: 'border1a.svg' },
   { id: 'border2', name: 'Border 2', image: 'border2a.svg' },
   { id: 'border3', name: 'Border 3', image: 'border3a.svg' },
@@ -29,65 +34,92 @@ export default function BorderSelectionGrid() {
   const shapeUrl = useHeadstoneStore((s) => s.shapeUrl);
 
   // Use store borders if available (product-specific), otherwise default
-  const baseBorders = storeBorders.length > 0
-    ? storeBorders.map((b) => ({
-        id: b.id === '0' ? 'no-border' : b.id,
-        name: b.name,
-        displayName: b.displayName || b.name,
-        image: b.image ? (b.image.endsWith('a.svg') ? b.image : b.image.replace('.svg', 'a.svg')) : null,
-      }))
-    : defaultBorders;
+  const baseBorders =
+    storeBorders.length > 0
+      ? storeBorders.map((b) => ({
+          id: b.id === '0' ? 'no-border' : b.id,
+          name: b.name,
+          displayName: b.displayName || b.name,
+          image: b.image
+            ? b.image.endsWith('a.svg')
+              ? b.image
+              : b.image.replace('.svg', 'a.svg')
+            : null,
+        }))
+      : defaultBorders;
   const isNonRectangularBronze =
     productId === '5' &&
     Boolean(shapeUrl?.includes('oval_') || shapeUrl?.includes('circle'));
   const borders = isNonRectangularBronze
-    ? baseBorders.filter((border) => border.id === 'no-border' || border.displayName === 'Solid' || border.name === 'Border 4')
+    ? baseBorders.filter(
+        (border) =>
+          border.id === 'no-border' ||
+          border.displayName === 'Solid' ||
+          border.name === 'Border 4',
+      )
     : baseBorders;
 
   useEffect(() => {
-    if (!currentBorderName || borders.some((border) => border.name === currentBorderName)) {
+    if (
+      !currentBorderName ||
+      borders.some((border) => border.name === currentBorderName)
+    ) {
       return;
     }
 
-    const solidBorder = borders.find((border) => border.displayName === 'Solid' || border.name === 'Border 4');
+    const solidBorder = borders.find(
+      (border) => border.displayName === 'Solid' || border.name === 'Border 4',
+    );
     if (solidBorder) {
       setBorderName(solidBorder.name);
     }
   }, [borders, currentBorderName, setBorderName]);
 
-  const isStainlessSteel = storeBorders.some((b) => b.category === 'fullcolour');
+  const isStainlessSteel = storeBorders.some(
+    (b) => b.category === 'fullcolour',
+  );
   const accentColor = isStainlessSteel ? '#C0C0C0' : '#CD7F32';
 
-  const handleBorderSelect = (border: typeof borders[0]) => {
+  const handleBorderSelect = (border: (typeof borders)[0]) => {
     const nameToSet = border.id === 'no-border' ? null : border.name;
-    logger.log('Border selected:', { id: border.id, name: border.name, setting: nameToSet });
+    logger.log('Border selected:', {
+      id: border.id,
+      name: border.name,
+      setting: nameToSet,
+    });
     setBorderName(nameToSet);
   };
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-bold mb-6" style={{ color: accentColor }}>Select Border Style</h2>
-      
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <h2 className="mb-6 text-2xl font-bold" style={{ color: accentColor }}>
+        Select Border Style
+      </h2>
+
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {borders.map((border) => {
-          const isSelected = currentBorderName === border.name || 
-                           (border.id === 'no-border' && !currentBorderName);
-          
+          const isSelected =
+            currentBorderName === border.name ||
+            (border.id === 'no-border' && !currentBorderName);
+
           return (
             <button
               key={border.id}
               type="button"
               onClick={() => handleBorderSelect(border)}
-              className={`
-                relative aspect-square rounded-lg
-                transition-all duration-200 cursor-pointer
-                ${isSelected 
-                  ? `ring-4 shadow-lg scale-105` 
+              className={`relative aspect-square cursor-pointer rounded-lg transition-all duration-200 ${
+                isSelected
+                  ? `scale-105 shadow-lg ring-4`
                   : 'ring-1 ring-gray-600 hover:scale-102'
-                }
-                bg-gray-800 hover:bg-gray-700
-              `}
-              style={isSelected ? { boxShadow: `0 0 20px ${accentColor}66`, outline: `3px solid ${accentColor}` } as React.CSSProperties : undefined}
+              } bg-gray-800 hover:bg-gray-700`}
+              style={
+                isSelected
+                  ? ({
+                      boxShadow: `0 0 20px ${accentColor}66`,
+                      outline: `3px solid ${accentColor}`,
+                    } as React.CSSProperties)
+                  : undefined
+              }
             >
               {border.image ? (
                 <div className="relative flex h-full w-full items-center justify-center rounded-lg">
@@ -121,22 +153,35 @@ export default function BorderSelectionGrid() {
                   />
                 </div>
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-400 rounded-lg">
+                <div className="flex h-full w-full items-center justify-center rounded-lg text-gray-400">
                   <span className="text-lg">None</span>
                 </div>
               )}
 
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 pointer-events-none">
-                <p className={`text-sm font-medium text-center ${isSelected ? 'text-white' : 'text-white'}`}
-                   style={isSelected ? { color: accentColor } : undefined}>
+              <div className="pointer-events-none absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+                <p
+                  className={`text-center text-sm font-medium ${isSelected ? 'text-white' : 'text-white'}`}
+                  style={isSelected ? { color: accentColor } : undefined}
+                >
                   {border.displayName || border.name}
                 </p>
               </div>
-              
+
               {isSelected && (
-                <div className="absolute top-2 right-2 rounded-full p-1" style={{ backgroundColor: accentColor }}>
-                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                <div
+                  className="absolute top-2 right-2 rounded-full p-1"
+                  style={{ backgroundColor: accentColor }}
+                >
+                  <svg
+                    className="h-5 w-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clipRule="evenodd"
+                    />
                   </svg>
                 </div>
               )}

@@ -774,7 +774,12 @@ export default function SelectionBox({
   }
 
   return (
-    <group ref={groupRef} position={position} rotation={[0, 0, rotation]} visible={!screenshotMode}>
+    <group
+      ref={groupRef}
+      position={position}
+      rotation={[0, 0, rotation]}
+      visible={!screenshotMode}
+    >
       {/* Box outline */}
       {shouldShowOutline &&
         animatedSegments.map((segment, index) => (

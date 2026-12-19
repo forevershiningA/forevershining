@@ -48,8 +48,13 @@ export const createPricingSlice: StateCreator<
 
   motifCost: 0,
   calculateMotifCost: () => {
-    const { selectedMotifs, motifOffsets, motifPriceModel, catalog, productId } =
-      get();
+    const {
+      selectedMotifs,
+      motifOffsets,
+      motifPriceModel,
+      catalog,
+      productId,
+    } = get();
     const isLaser = catalog?.product.laser === '1';
     const totalCost = selectedMotifs.reduce((total, motif) => {
       const heightMm = motifOffsets[motif.id]?.heightMm ?? 100;
@@ -91,8 +96,7 @@ export const createPricingSlice: StateCreator<
         const width = sizeOption?.width ?? Math.round(image.widthMm || 0);
         const height = sizeOption?.height ?? Math.round(image.heightMm || 0);
         return (
-          total +
-          calculateImagePrice(product, width, height, image.colorMode)
+          total + calculateImagePrice(product, width, height, image.colorMode)
         );
       }, 0);
       set({ imageCost: totalCost });
@@ -104,6 +108,8 @@ export const createPricingSlice: StateCreator<
   additionCost: 0,
   calculateAdditionCost: () => {
     const { selectedAdditions, additionOffsets } = get();
-    set({ additionCost: calculateAdditionsPrice(selectedAdditions, additionOffsets) });
+    set({
+      additionCost: calculateAdditionsPrice(selectedAdditions, additionOffsets),
+    });
   },
 });

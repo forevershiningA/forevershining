@@ -149,9 +149,33 @@ it('restores a saved selection, clears it for legacy projects and on reset', asy
 });
 
 it('matches multi-word cemetery queries and curly apostrophes consistently', () => {
-  expect(matchesCemeteryQuery("queen's calgary", "Queen’s Park Cemetery", 'Calgary, Alberta')).toBe(true);
-  expect(matchesCemeteryQuery('madison forest', 'Forest Hill Cemetery', 'Madison, Wisconsin')).toBe(true);
-  expect(matchesCemeteryQuery('perth, wa', 'Pinnaroo Valley Memorial Park', 'Perth, Western Australia')).toBe(false);
-  expect(matchesCemeteryQuery('perth, australia', 'Pinnaroo Valley Memorial Park', 'Perth, Western Australia')).toBe(true);
+  expect(
+    matchesCemeteryQuery(
+      "queen's calgary",
+      'Queen’s Park Cemetery',
+      'Calgary, Alberta',
+    ),
+  ).toBe(true);
+  expect(
+    matchesCemeteryQuery(
+      'madison forest',
+      'Forest Hill Cemetery',
+      'Madison, Wisconsin',
+    ),
+  ).toBe(true);
+  expect(
+    matchesCemeteryQuery(
+      'perth, wa',
+      'Pinnaroo Valley Memorial Park',
+      'Perth, Western Australia',
+    ),
+  ).toBe(false);
+  expect(
+    matchesCemeteryQuery(
+      'perth, australia',
+      'Pinnaroo Valley Memorial Park',
+      'Perth, Western Australia',
+    ),
+  ).toBe(true);
   expect(matchesCemeteryQuery('   ', 'Any Cemetery', 'Anywhere')).toBe(true);
 });

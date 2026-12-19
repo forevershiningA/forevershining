@@ -1,4 +1,8 @@
-import { getPublishedDesigns, getPublishedPreviewIds, INDEXABLE_PRODUCT_SLUGS } from './design-publication';
+import {
+  getPublishedDesigns,
+  getPublishedPreviewIds,
+  INDEXABLE_PRODUCT_SLUGS,
+} from './design-publication';
 export { INDEXABLE_PRODUCT_SLUGS } from './design-publication';
 import {
   DESIGN_CATEGORIES,
@@ -32,11 +36,7 @@ type ProductSeoInfo = {
   description: string;
 };
 
-type CategorySeoCopy = {
-  description: string;
-  intro: string;
-  points: string[];
-};
+type CategorySeoCopy = { description: string; intro: string; points: string[] };
 
 const categorySeoCopy: Record<string, CategorySeoCopy> = {
   'teacher-memorial': {
@@ -188,13 +188,16 @@ const productSeoInfo: Record<string, ProductSeoInfo> = {
 };
 
 export function getProductSeoInfo(productSlug: string): ProductSeoInfo {
-  return productSeoInfo[productSlug] ?? {
-    name: formatSlug(productSlug),
-    shortName: formatSlug(productSlug),
-    kind: 'memorial',
-    finish: 'custom memorial',
-    description: 'Custom memorial designs with personalized inscriptions, motifs and live preview.',
-  };
+  return (
+    productSeoInfo[productSlug] ?? {
+      name: formatSlug(productSlug),
+      shortName: formatSlug(productSlug),
+      kind: 'memorial',
+      finish: 'custom memorial',
+      description:
+        'Custom memorial designs with personalized inscriptions, motifs and live preview.',
+    }
+  );
 }
 
 export function formatSlug(slug: string): string {
@@ -206,11 +209,14 @@ export function formatSlug(slug: string): string {
 
 export function getCategoryTitle(category: string): string {
   if (category === 'serpentine-top') return 'Serpentine Top';
-  return DESIGN_CATEGORIES[category as DesignCategory]?.name ?? formatSlug(category);
+  return (
+    DESIGN_CATEGORIES[category as DesignCategory]?.name ?? formatSlug(category)
+  );
 }
 
 export function getCategoryDescription(category: string): string {
-  if (category === 'serpentine-top') return 'Compare engraved granite headstones with a curved serpentine top. Explore floral, religious and portrait layouts to see how the lettering fits beneath the curve.';
+  if (category === 'serpentine-top')
+    return 'Compare engraved granite headstones with a curved serpentine top. Explore floral, religious and portrait layouts to see how the lettering fits beneath the curve.';
   return (
     categorySeoCopy[category]?.description ??
     DESIGN_CATEGORIES[category as DesignCategory]?.description ??
@@ -218,7 +224,9 @@ export function getCategoryDescription(category: string): string {
   );
 }
 
-export function getCategorySeoCopy(category: string): CategorySeoCopy | undefined {
+export function getCategorySeoCopy(
+  category: string,
+): CategorySeoCopy | undefined {
   return categorySeoCopy[category];
 }
 
@@ -253,12 +261,16 @@ export function groupDesignsByCategory(designs: SavedDesignMetadata[]) {
 }
 
 export function getListedCategoryGroups(designs: SavedDesignMetadata[]) {
-  return groupDesignsByCategory(designs).filter(([, group]) => isIndexableCategoryDesignSet(group));
+  return groupDesignsByCategory(designs).filter(([, group]) =>
+    isIndexableCategoryDesignSet(group),
+  );
 }
 
 export function isIndexableCategoryDesignSet(designs: SavedDesignMetadata[]) {
   const first = designs[0];
   if (!first || !INDEXABLE_PRODUCT_SLUGS.has(first.productSlug)) return false;
-  return designs.length >= MIN_INDEXABLE_CATEGORY_DESIGNS ||
-    SEARCH_VALIDATED_CATEGORIES.has(`${first.productSlug}/${first.category}`);
+  return (
+    designs.length >= MIN_INDEXABLE_CATEGORY_DESIGNS ||
+    SEARCH_VALIDATED_CATEGORIES.has(`${first.productSlug}/${first.category}`)
+  );
 }

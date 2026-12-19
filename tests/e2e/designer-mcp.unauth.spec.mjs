@@ -62,17 +62,22 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       state.setSelectedInscriptionId(null);
       state.setSelected('headstone');
     });
-    const visibleOutlines = () => page.evaluate(() => {
-      let count = 0;
-      window.__r3fScene?.traverse((object) => {
-        if (object.userData.outlineGeometry && object.visible) count++;
+    const visibleOutlines = () =>
+      page.evaluate(() => {
+        let count = 0;
+        window.__r3fScene?.traverse((object) => {
+          if (object.userData.outlineGeometry && object.visible) count++;
+        });
+        return count;
       });
-      return count;
-    });
     await expect.poll(visibleOutlines, { timeout: 15000 }).toBeGreaterThan(0);
-    await page.evaluate(() => window.__headstoneStore.getState().setScreenshotMode(true));
+    await page.evaluate(() =>
+      window.__headstoneStore.getState().setScreenshotMode(true),
+    );
     await expect.poll(visibleOutlines).toBe(0);
-    await page.evaluate(() => window.__headstoneStore.getState().setScreenshotMode(false));
+    await page.evaluate(() =>
+      window.__headstoneStore.getState().setScreenshotMode(false),
+    );
     await expect.poll(visibleOutlines).toBeGreaterThan(0);
     await page.evaluate(() => {
       const store = window.__headstoneStore;
@@ -247,25 +252,84 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       { timeout: 30000 },
     );
     expect(additionPreview.isError).not.toBe(true);
-    expect(JSON.parse(additionPreview.content[1].text).additionModelsReady).toBe(true);
-    expect(JSON.parse(additionPreview.content[1].text)).toMatchObject({shapeReady:true,headstoneMaterialReady:true,baseReady:true,structuralReadinessScope:'traditional-engraved-headstone',otherAssetsReady:'unverified'});
-    const baseLine = await client.callTool({name:'add_inscription',arguments:{target:'base',text:'NA ZAWSZE W PAMIĘCI',expectedRevision:'latest'}});
+    expect(
+      JSON.parse(additionPreview.content[1].text).additionModelsReady,
+    ).toBe(true);
+    expect(JSON.parse(additionPreview.content[1].text)).toMatchObject({
+      shapeReady: true,
+      headstoneMaterialReady: true,
+      baseReady: true,
+      structuralReadinessScope: 'traditional-engraved-headstone',
+      otherAssetsReady: 'unverified',
+    });
+    const baseLine = await client.callTool({
+      name: 'add_inscription',
+      arguments: {
+        target: 'base',
+        text: 'NA ZAWSZE W PAMIĘCI',
+        expectedRevision: 'latest',
+      },
+    });
     expect(baseLine.isError, JSON.stringify(baseLine.content)).not.toBe(true);
     const baseLineId = baseLine.structuredContent.id;
-    expect(baseLine.structuredContent.snapshot.inscriptions.find((line)=>line.id===baseLineId)).toMatchObject({target:'base',coordinateSpace:'mm-center',xPos:0,yPos:0});
-    const baseLineChanged = await client.callTool({name:'update_inscription',arguments:{id:baseLineId,patch:{sizeMm:20},expectedRevision:'latest'}});
+    expect(
+      baseLine.structuredContent.snapshot.inscriptions.find(
+        (line) => line.id === baseLineId,
+      ),
+    ).toMatchObject({
+      target: 'base',
+      coordinateSpace: 'mm-center',
+      xPos: 0,
+      yPos: 0,
+    });
+    const baseLineChanged = await client.callTool({
+      name: 'update_inscription',
+      arguments: {
+        id: baseLineId,
+        patch: { sizeMm: 20 },
+        expectedRevision: 'latest',
+      },
+    });
     expect(baseLineChanged.isError).not.toBe(true);
-    const basePreview = await client.callTool({name:'get_preview',arguments:{expectedRevision:'latest'}},undefined,{timeout:30000});
-    expect(basePreview.isError, JSON.stringify(basePreview.content.filter((item)=>item.type==='text'))).not.toBe(true);
-    await expect.poll(() => page.evaluate((id) => {
-      const scene=window.__r3fScene;scene?.updateMatrixWorld(true);let base,letter;
-      scene?.traverse((object)=>{if(object.name==='base'&&object.isMesh)base=object;if(object.userData.inscriptionId===id)letter=object;});
-      if(!base||!letter||!letter.visible)return false;
-      const b=base.matrixWorld.elements,l=letter.matrixWorld.elements;
-      const halfHeight=Math.abs(b[5])/2;
-      return Math.abs(l[12]-b[12])<0.01 && Math.abs(l[13]-b[13])<halfHeight*0.4 && l[14]>b[14]+Math.abs(b[10])/2;
-    },baseLineId),{timeout:15000}).toBe(true);
-    const deletedBaseLine = await client.callTool({name:'delete_inscription',arguments:{id:baseLineId,expectedRevision:'latest'}});
+    const basePreview = await client.callTool(
+      { name: 'get_preview', arguments: { expectedRevision: 'latest' } },
+      undefined,
+      { timeout: 30000 },
+    );
+    expect(
+      basePreview.isError,
+      JSON.stringify(
+        basePreview.content.filter((item) => item.type === 'text'),
+      ),
+    ).not.toBe(true);
+    await expect
+      .poll(
+        () =>
+          page.evaluate((id) => {
+            const scene = window.__r3fScene;
+            scene?.updateMatrixWorld(true);
+            let base, letter;
+            scene?.traverse((object) => {
+              if (object.name === 'base' && object.isMesh) base = object;
+              if (object.userData.inscriptionId === id) letter = object;
+            });
+            if (!base || !letter || !letter.visible) return false;
+            const b = base.matrixWorld.elements,
+              l = letter.matrixWorld.elements;
+            const halfHeight = Math.abs(b[5]) / 2;
+            return (
+              Math.abs(l[12] - b[12]) < 0.01 &&
+              Math.abs(l[13] - b[13]) < halfHeight * 0.4 &&
+              l[14] > b[14] + Math.abs(b[10]) / 2
+            );
+          }, baseLineId),
+        { timeout: 15000 },
+      )
+      .toBe(true);
+    const deletedBaseLine = await client.callTool({
+      name: 'delete_inscription',
+      arguments: { id: baseLineId, expectedRevision: 'latest' },
+    });
     expect(deletedBaseLine.isError).not.toBe(true);
     await page.evaluate(() => {
       const state = window.__headstoneStore.getState();
@@ -288,22 +352,46 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
     expect(configuration.productId).toBe('124');
     expect(configuration.shapes.length).toBeGreaterThan(0);
     expect(configuration.materials.length).toBeGreaterThan(0);
-    const namedMaterial = configuration.materials.find((item) => item.name && item.id !== item.name && item.url);
+    const namedMaterial = configuration.materials.find(
+      (item) => item.name && item.id !== item.name && item.url,
+    );
     expect(namedMaterial).toBeTruthy();
     const invalidMaterialName = await client.callTool({
       name: 'set_material',
-      arguments: { materialId: namedMaterial.name, target: 'headstone', expectedRevision: configuration.revision },
+      arguments: {
+        materialId: namedMaterial.name,
+        target: 'headstone',
+        expectedRevision: configuration.revision,
+      },
     });
-    const invalidMaterialError = JSON.parse(invalidMaterialName.content[0].text);
+    const invalidMaterialError = JSON.parse(
+      invalidMaterialName.content[0].text,
+    );
     expect(invalidMaterialError.code).toBe('NOT_FOUND');
     expect(invalidMaterialError.message).toContain('get_product_configuration');
-    expect((await client.callTool({ name: 'get_design', arguments: {} })).structuredContent.revision).toBe(configuration.revision);
-    const recoveredMaterial = await client.callTool({
-      name: 'set_material',
-      arguments: { materialId: namedMaterial.id, target: 'headstone', expectedRevision: 'latest' },
-    }, undefined, { timeout: 30000 });
+    expect(
+      (await client.callTool({ name: 'get_design', arguments: {} }))
+        .structuredContent.revision,
+    ).toBe(configuration.revision);
+    const recoveredMaterial = await client.callTool(
+      {
+        name: 'set_material',
+        arguments: {
+          materialId: namedMaterial.id,
+          target: 'headstone',
+          expectedRevision: 'latest',
+        },
+      },
+      undefined,
+      { timeout: 30000 },
+    );
     expect(recoveredMaterial.isError).not.toBe(true);
-    configuration = (await client.callTool({ name: 'get_product_configuration', arguments: {} })).structuredContent;
+    configuration = (
+      await client.callTool({
+        name: 'get_product_configuration',
+        arguments: {},
+      })
+    ).structuredContent;
     const invalidShape = await client.callTool({
       name: 'set_shape',
       arguments: {
@@ -312,30 +400,63 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       },
     });
     expect(JSON.parse(invalidShape.content[0].text).code).toBe('NOT_FOUND');
-    const initialShape = (await client.callTool({name:'get_design',arguments:{}})).structuredContent.snapshot.shapeUrl;
-    const delayedShape = configuration.shapes.find((item) => item.url !== initialShape && item.url.endsWith('.svg'));
+    const initialShape = (
+      await client.callTool({ name: 'get_design', arguments: {} })
+    ).structuredContent.snapshot.shapeUrl;
+    const delayedShape = configuration.shapes.find(
+      (item) => item.url !== initialShape && item.url.endsWith('.svg'),
+    );
     expect(delayedShape).toBeTruthy();
     let releaseShape;
     let shapeRequested;
-    const shapeGate = new Promise((resolve) => { releaseShape = resolve; });
-    const requestedShape = new Promise((resolve) => { shapeRequested = resolve; });
-    const delayedShapeUrl = (url) => url.pathname === new URL(delayedShape.url, baseURL).pathname;
+    const shapeGate = new Promise((resolve) => {
+      releaseShape = resolve;
+    });
+    const requestedShape = new Promise((resolve) => {
+      shapeRequested = resolve;
+    });
+    const delayedShapeUrl = (url) =>
+      url.pathname === new URL(delayedShape.url, baseURL).pathname;
     await page.route(delayedShapeUrl, async (route) => {
       shapeRequested();
       await shapeGate;
       await route.continue();
     });
-    const pendingShape = await client.callTool({name:'set_shape',arguments:{shapeId:delayedShape.id,expectedRevision:'latest'}});
+    const pendingShape = await client.callTool({
+      name: 'set_shape',
+      arguments: { shapeId: delayedShape.id, expectedRevision: 'latest' },
+    });
     expect(pendingShape.isError).not.toBe(true);
-    await Promise.race([requestedShape, new Promise((_,reject)=>setTimeout(()=>reject(new Error('Shape request was not intercepted')),10000))]);
+    await Promise.race([
+      requestedShape,
+      new Promise((_, reject) =>
+        setTimeout(
+          () => reject(new Error('Shape request was not intercepted')),
+          10000,
+        ),
+      ),
+    ]);
     let previewFinished = false;
-    const delayedPreview = client.callTool({name:'get_preview',arguments:{expectedRevision:'latest'}},undefined,{timeout:30000}).then((value)=>{previewFinished=true;return value;});
+    const delayedPreview = client
+      .callTool(
+        { name: 'get_preview', arguments: { expectedRevision: 'latest' } },
+        undefined,
+        { timeout: 30000 },
+      )
+      .then((value) => {
+        previewFinished = true;
+        return value;
+      });
     await page.waitForTimeout(500);
     expect(previewFinished).toBe(false);
     releaseShape();
     const afterShapeLoads = await delayedPreview;
-    if (afterShapeLoads.isError) expect(JSON.parse(afterShapeLoads.content[0].text).code).toBe('REVISION_CONFLICT');
-    else expect(JSON.parse(afterShapeLoads.content[1].text).shapeReady).toBe(true);
+    if (afterShapeLoads.isError)
+      expect(JSON.parse(afterShapeLoads.content[0].text).code).toBe(
+        'REVISION_CONFLICT',
+      );
+    else
+      expect(JSON.parse(afterShapeLoads.content[1].text).shapeReady).toBe(true);
     await page.unroute(delayedShapeUrl);
     const shaped = await client.callTool({
       name: 'set_shape',
@@ -352,13 +473,22 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       name: 'get_design',
       arguments: {},
     });
-    const delayedMaterial = configuration.materials.find((item) => item.url && item.url !== current.structuredContent.snapshot.headstoneMaterialUrl);
+    const delayedMaterial = configuration.materials.find(
+      (item) =>
+        item.url &&
+        item.url !== current.structuredContent.snapshot.headstoneMaterialUrl,
+    );
     expect(delayedMaterial).toBeTruthy();
     let releaseMaterial;
     let materialRequested;
-    const materialGate = new Promise((resolve) => { releaseMaterial = resolve; });
-    const requestedMaterial = new Promise((resolve) => { materialRequested = resolve; });
-    const delayedMaterialUrl = (url) => url.pathname === new URL(delayedMaterial.url, baseURL).pathname;
+    const materialGate = new Promise((resolve) => {
+      releaseMaterial = resolve;
+    });
+    const requestedMaterial = new Promise((resolve) => {
+      materialRequested = resolve;
+    });
+    const delayedMaterialUrl = (url) =>
+      url.pathname === new URL(delayedMaterial.url, baseURL).pathname;
     await page.route(delayedMaterialUrl, async (route) => {
       materialRequested();
       await materialGate;
@@ -366,19 +496,50 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
     });
     // UI changes can set the requested texture before the network finishes;
     // exercise that path as MCP's set_material itself preloads the texture.
-    await page.evaluate((url) => window.__headstoneStore.getState().setHeadstoneMaterialUrl(url), delayedMaterial.url);
-    await Promise.race([requestedMaterial, new Promise((_,reject)=>setTimeout(()=>reject(new Error('Material request was not intercepted')),10000))]);
+    await page.evaluate(
+      (url) => window.__headstoneStore.getState().setHeadstoneMaterialUrl(url),
+      delayedMaterial.url,
+    );
+    await Promise.race([
+      requestedMaterial,
+      new Promise((_, reject) =>
+        setTimeout(
+          () => reject(new Error('Material request was not intercepted')),
+          10000,
+        ),
+      ),
+    ]);
     let materialPreviewFinished = false;
-    const delayedMaterialPreview = client.callTool({name:'get_preview',arguments:{expectedRevision:'latest'}},undefined,{timeout:30000}).then((value)=>{materialPreviewFinished=true;return value;});
+    const delayedMaterialPreview = client
+      .callTool(
+        { name: 'get_preview', arguments: { expectedRevision: 'latest' } },
+        undefined,
+        { timeout: 30000 },
+      )
+      .then((value) => {
+        materialPreviewFinished = true;
+        return value;
+      });
     await page.waitForTimeout(500);
     expect(materialPreviewFinished).toBe(false);
     releaseMaterial();
     const afterMaterialLoads = await delayedMaterialPreview;
-    if (afterMaterialLoads.isError) expect(JSON.parse(afterMaterialLoads.content[0].text).code).toBe('REVISION_CONFLICT');
-    else expect(JSON.parse(afterMaterialLoads.content[1].text).headstoneMaterialReady).toBe(true);
+    if (afterMaterialLoads.isError)
+      expect(JSON.parse(afterMaterialLoads.content[0].text).code).toBe(
+        'REVISION_CONFLICT',
+      );
+    else
+      expect(
+        JSON.parse(afterMaterialLoads.content[1].text).headstoneMaterialReady,
+      ).toBe(true);
     await page.unroute(delayedMaterialUrl);
-    const material = await client.callTool({name:'get_design',arguments:{}});
-    expect(material.structuredContent.snapshot.headstoneMaterialUrl).toBe(delayedMaterial.url);
+    const material = await client.callTool({
+      name: 'get_design',
+      arguments: {},
+    });
+    expect(material.structuredContent.snapshot.headstoneMaterialUrl).toBe(
+      delayedMaterial.url,
+    );
     const limits = configuration.dimensions;
     const dimensions = await client.callTool({
       name: 'set_dimensions',
@@ -452,8 +613,18 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       (await client.callTool({ name: 'get_design', arguments: {} }))
         .structuredContent.quote,
     ).toMatchObject({ currency: 'AUD', authority: 'estimate' });
-    const noPreview = await client.callTool({name:'save_local_design',arguments:{title:'No preview',expectedRevision:'latest',previewId:'00000000-0000-4000-8000-000000000000',visuallyReviewed:true}});
-    expect(JSON.parse(noPreview.content[0].text).code).toBe('PREVIEW_REVIEW_REQUIRED');
+    const noPreview = await client.callTool({
+      name: 'save_local_design',
+      arguments: {
+        title: 'No preview',
+        expectedRevision: 'latest',
+        previewId: '00000000-0000-4000-8000-000000000000',
+        visuallyReviewed: true,
+      },
+    });
+    expect(JSON.parse(noPreview.content[0].text).code).toBe(
+      'PREVIEW_REVIEW_REQUIRED',
+    );
     const preview = await client.callTool(
       {
         name: 'get_preview',
@@ -471,10 +642,19 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       changed.structuredContent.revision,
     );
     const previewImage = sharp(Buffer.from(preview.content[0].data, 'base64'));
-    expect(await previewImage.metadata()).toMatchObject({ width: 1200, height: 900 });
-    const latestPreview = await client.callTool({ name: 'get_preview', arguments: { expectedRevision: 'latest' } }, undefined, { timeout: 30000 });
+    expect(await previewImage.metadata()).toMatchObject({
+      width: 1200,
+      height: 900,
+    });
+    const latestPreview = await client.callTool(
+      { name: 'get_preview', arguments: { expectedRevision: 'latest' } },
+      undefined,
+      { timeout: 30000 },
+    );
     expect(latestPreview.isError).not.toBe(true);
-    expect(JSON.parse(latestPreview.content[1].text).revision).toBe(changed.structuredContent.revision);
+    expect(JSON.parse(latestPreview.content[1].text).revision).toBe(
+      changed.structuredContent.revision,
+    );
     const localSave = await client.callTool(
       {
         name: 'save_local_design',
@@ -497,56 +677,181 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
     const localFile = JSON.parse(
       await readFile(localSave.structuredContent.filePath, 'utf8'),
     );
-    expect(localSave.structuredContent.motifLayout).toEqual(JSON.parse(latestPreview.content[1].text).motifLayout);
-    expect(localFile.motifLayout).toEqual(localSave.structuredContent.motifLayout);
+    expect(localSave.structuredContent.motifLayout).toEqual(
+      JSON.parse(latestPreview.content[1].text).motifLayout,
+    );
+    expect(localFile.motifLayout).toEqual(
+      localSave.structuredContent.motifLayout,
+    );
     expect(localFile.snapshot.inscriptions[0].text).toBe('ALEX MORGAN');
     expect(localFile.preview).toMatch(/^data:image\/jpeg;base64,/);
     const localPreview = await readFile(
       localSave.structuredContent.previewPath,
     );
     expect(localPreview.subarray(0, 3).toString('hex')).toBe('ffd8ff');
-    expect(localPreview.equals(Buffer.from(latestPreview.content[0].data, 'base64'))).toBe(true);
-    const invalidDraft = await client.callTool({name:'open_local_design', arguments:{id:'00000000-0000-4000-8000-000000000000'}});
-    expect(JSON.parse(invalidDraft.content[0].text).code).toBe('DRAFT_NOT_FOUND');
-    const reopened = await client.callTool({name:'open_local_design',arguments:{id:localSave.structuredContent.id}},undefined,{timeout:90000});
+    expect(
+      localPreview.equals(Buffer.from(latestPreview.content[0].data, 'base64')),
+    ).toBe(true);
+    const invalidDraft = await client.callTool({
+      name: 'open_local_design',
+      arguments: { id: '00000000-0000-4000-8000-000000000000' },
+    });
+    expect(JSON.parse(invalidDraft.content[0].text).code).toBe(
+      'DRAFT_NOT_FOUND',
+    );
+    const reopened = await client.callTool(
+      {
+        name: 'open_local_design',
+        arguments: { id: localSave.structuredContent.id },
+      },
+      undefined,
+      { timeout: 90000 },
+    );
     expect(reopened.isError, JSON.stringify(reopened.content)).not.toBe(true);
-    expect(reopened.structuredContent.restoredNormalized, JSON.stringify(reopened.structuredContent.warning)).toBe(true);
+    expect(
+      reopened.structuredContent.restoredNormalized,
+      JSON.stringify(reopened.structuredContent.warning),
+    ).toBe(true);
     expect(reopened.structuredContent.sourceRevision).toBe(localFile.revision);
-    expect(reopened.structuredContent.snapshot.inscriptions[0].text).toBe('ALEX MORGAN');
-    const reopenedPreview = await client.callTool({name:'get_preview',arguments:{expectedRevision:'latest'}},undefined,{timeout:30000});
-    expect(reopenedPreview.isError, JSON.stringify(reopenedPreview.content.filter(x=>x.type==='text'))).not.toBe(true);
-    const pixels = async (data) => sharp(data).resize(300,225).removeAlpha().raw().toBuffer();
+    expect(reopened.structuredContent.snapshot.inscriptions[0].text).toBe(
+      'ALEX MORGAN',
+    );
+    const reopenedPreview = await client.callTool(
+      { name: 'get_preview', arguments: { expectedRevision: 'latest' } },
+      undefined,
+      { timeout: 30000 },
+    );
+    expect(
+      reopenedPreview.isError,
+      JSON.stringify(reopenedPreview.content.filter((x) => x.type === 'text')),
+    ).not.toBe(true);
+    const pixels = async (data) =>
+      sharp(data).resize(300, 225).removeAlpha().raw().toBuffer();
     const originalPixels = await pixels(localPreview);
-    const restoredPixels = await pixels(Buffer.from(reopenedPreview.content[0].data,'base64'));
+    const restoredPixels = await pixels(
+      Buffer.from(reopenedPreview.content[0].data, 'base64'),
+    );
     let pixelDifference = 0;
-    for (let i = 0; i < originalPixels.length; i++) pixelDifference += Math.abs(originalPixels[i] - restoredPixels[i]);
+    for (let i = 0; i < originalPixels.length; i++)
+      pixelDifference += Math.abs(originalPixels[i] - restoredPixels[i]);
     expect(pixelDifference / originalPixels.length).toBeLessThan(5);
-    const sessionChange = await client.callTool({name:'update_inscription',arguments:{id,patch:{text:'SEPARATE SESSION'},expectedRevision:'latest'}});
+    const sessionChange = await client.callTool({
+      name: 'update_inscription',
+      arguments: {
+        id,
+        patch: { text: 'SEPARATE SESSION' },
+        expectedRevision: 'latest',
+      },
+    });
     expect(sessionChange.isError).not.toBe(true);
-    expect((await client.callTool({name:'select_local_session',arguments:{sessionId:'original'}})).isError).not.toBe(true);
-    const unchangedOriginal = (await client.callTool({name:'get_design',arguments:{}})).structuredContent;
+    expect(
+      (
+        await client.callTool({
+          name: 'select_local_session',
+          arguments: { sessionId: 'original' },
+        })
+      ).isError,
+    ).not.toBe(true);
+    const unchangedOriginal = (
+      await client.callTool({ name: 'get_design', arguments: {} })
+    ).structuredContent;
     expect(unchangedOriginal.revision).toBe(localFile.revision);
-    const freshSession = await client.callTool({name:'create_local_session',arguments:{productId:localFile.snapshot.productId}},undefined,{timeout:90000});
-    expect(freshSession.isError, JSON.stringify(freshSession.content)).not.toBe(true);
-    expect(freshSession.structuredContent.sessionId).not.toBe(reopened.structuredContent.sessionId);
-    const secondClient = new Client({name:'independent-connection',version:'1.0.0'});
-    await secondClient.connect(new StdioClientTransport({command:process.execPath,args:['scripts/designer-mcp.mjs'],env:{...process.env,DESIGNER_MCP_CDP_URL:`http://127.0.0.1:${port}`,DESIGNER_MCP_DRAFT_DIR:path.join(profile,'mcp-drafts')},stderr:'inherit'}));
+    const freshSession = await client.callTool(
+      {
+        name: 'create_local_session',
+        arguments: { productId: localFile.snapshot.productId },
+      },
+      undefined,
+      { timeout: 90000 },
+    );
+    expect(freshSession.isError, JSON.stringify(freshSession.content)).not.toBe(
+      true,
+    );
+    expect(freshSession.structuredContent.sessionId).not.toBe(
+      reopened.structuredContent.sessionId,
+    );
+    const secondClient = new Client({
+      name: 'independent-connection',
+      version: '1.0.0',
+    });
+    await secondClient.connect(
+      new StdioClientTransport({
+        command: process.execPath,
+        args: ['scripts/designer-mcp.mjs'],
+        env: {
+          ...process.env,
+          DESIGNER_MCP_CDP_URL: `http://127.0.0.1:${port}`,
+          DESIGNER_MCP_DRAFT_DIR: path.join(profile, 'mcp-drafts'),
+        },
+        stderr: 'inherit',
+      }),
+    );
     try {
-      const secondRead = await secondClient.callTool({name:'get_design',arguments:{}});
-      expect(secondRead.isError, JSON.stringify(secondRead.content)).not.toBe(true);
+      const secondRead = await secondClient.callTool({
+        name: 'get_design',
+        arguments: {},
+      });
+      expect(secondRead.isError, JSON.stringify(secondRead.content)).not.toBe(
+        true,
+      );
       expect(secondRead.structuredContent.revision).toBe(localFile.revision);
-    } finally { await secondClient.close(); }
-    expect((await client.callTool({name:'select_local_session',arguments:{sessionId:'original'}})).isError).not.toBe(true);
-    const corrupt = {...localFile, revision:'0'.repeat(64)};
-    await writeFile(localSave.structuredContent.filePath, JSON.stringify(corrupt));
-    const invalidChecksum = await client.callTool({name:'open_local_design',arguments:{id:localFile.id}});
-    expect(JSON.parse(invalidChecksum.content[0].text).code).toBe('INVALID_DRAFT');
-    await writeFile(localSave.structuredContent.filePath, JSON.stringify(localFile));
-    expect((await client.callTool({name:'close_local_session',arguments:{sessionId:freshSession.structuredContent.sessionId,discardUnsavedChanges:true}})).isError).not.toBe(true);
-    expect((await client.callTool({name:'close_local_session',arguments:{sessionId:reopened.structuredContent.sessionId,discardUnsavedChanges:true}})).isError).not.toBe(true);
+    } finally {
+      await secondClient.close();
+    }
+    expect(
+      (
+        await client.callTool({
+          name: 'select_local_session',
+          arguments: { sessionId: 'original' },
+        })
+      ).isError,
+    ).not.toBe(true);
+    const corrupt = { ...localFile, revision: '0'.repeat(64) };
+    await writeFile(
+      localSave.structuredContent.filePath,
+      JSON.stringify(corrupt),
+    );
+    const invalidChecksum = await client.callTool({
+      name: 'open_local_design',
+      arguments: { id: localFile.id },
+    });
+    expect(JSON.parse(invalidChecksum.content[0].text).code).toBe(
+      'INVALID_DRAFT',
+    );
+    await writeFile(
+      localSave.structuredContent.filePath,
+      JSON.stringify(localFile),
+    );
+    expect(
+      (
+        await client.callTool({
+          name: 'close_local_session',
+          arguments: {
+            sessionId: freshSession.structuredContent.sessionId,
+            discardUnsavedChanges: true,
+          },
+        })
+      ).isError,
+    ).not.toBe(true);
+    expect(
+      (
+        await client.callTool({
+          name: 'close_local_session',
+          arguments: {
+            sessionId: reopened.structuredContent.sessionId,
+            discardUnsavedChanges: true,
+          },
+        })
+      ).isError,
+    ).not.toBe(true);
     const staleLocalSave = await client.callTool({
       name: 'save_local_design',
-      arguments: { title: 'Stale', expectedRevision: before.revision, previewId: JSON.parse(latestPreview.content[1].text).previewId, visuallyReviewed:true },
+      arguments: {
+        title: 'Stale',
+        expectedRevision: before.revision,
+        previewId: JSON.parse(latestPreview.content[1].text).previewId,
+        visuallyReviewed: true,
+      },
     });
     expect(staleLocalSave.isError).toBe(true);
     await page.evaluate(() =>
@@ -557,8 +862,18 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
     const withMotif = (
       await client.callTool({ name: 'get_design', arguments: {} })
     ).structuredContent;
-    const stalePreviewSave = await client.callTool({name:'save_local_design',arguments:{title:'Changed',expectedRevision:'latest',previewId:JSON.parse(latestPreview.content[1].text).previewId,visuallyReviewed:true}});
-    expect(JSON.parse(stalePreviewSave.content[0].text).code).toBe('PREVIEW_REVIEW_REQUIRED');
+    const stalePreviewSave = await client.callTool({
+      name: 'save_local_design',
+      arguments: {
+        title: 'Changed',
+        expectedRevision: 'latest',
+        previewId: JSON.parse(latestPreview.content[1].text).previewId,
+        visuallyReviewed: true,
+      },
+    });
+    expect(JSON.parse(stalePreviewSave.content[0].text).code).toBe(
+      'PREVIEW_REVIEW_REQUIRED',
+    );
     const motifPreview = await client.callTool(
       {
         name: 'get_preview',
@@ -568,7 +883,9 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       { timeout: 30000 },
     );
     expect(motifPreview.isError).not.toBe(true);
-    expect(JSON.parse(motifPreview.content[1].text).motifTexturesReady).toBe(true);
+    expect(JSON.parse(motifPreview.content[1].text).motifTexturesReady).toBe(
+      true,
+    );
     await page.evaluate(() => {
       const state = window.__headstoneStore.getState();
       state.selectedMotifs.forEach((motif) => state.removeMotif(motif.id));
@@ -734,8 +1051,15 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       { timeout: 30000 },
     );
     expect(emblemPreview.isError).not.toBe(true);
-    expect(JSON.parse(emblemPreview.content[1].text).emblemTexturesReady).toBe(true);
-    expect(JSON.parse(emblemPreview.content[1].text)).toMatchObject({shapeReady:'unverified',headstoneMaterialReady:'unverified',baseReady:'unverified',structuralReadinessScope:'unsupported-product'});
+    expect(JSON.parse(emblemPreview.content[1].text).emblemTexturesReady).toBe(
+      true,
+    );
+    expect(JSON.parse(emblemPreview.content[1].text)).toMatchObject({
+      shapeReady: 'unverified',
+      headstoneMaterialReady: 'unverified',
+      baseReady: 'unverified',
+      structuralReadinessScope: 'unsupported-product',
+    });
     await page.evaluate(() => {
       const state = window.__headstoneStore.getState();
       state.selectedEmblems.forEach((emblem) => state.removeEmblem(emblem.id));
@@ -1068,27 +1392,115 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
     }
     // A real regression: a cross's rectangle extended below the upright and
     // was mostly obscured by the base even though its texture was ready.
-    const layoutSession = await client.callTool({name:'create_local_session',arguments:{productId:'124'}},undefined,{timeout:90000});
-    expect(layoutSession.isError, JSON.stringify(layoutSession.content)).not.toBe(true);
-    const layoutConfig = (await client.callTool({name:'get_product_configuration',arguments:{}})).structuredContent;
-    const squareShape = layoutConfig.shapes.find((shape)=>shape.url.endsWith('/square.svg'));
+    const layoutSession = await client.callTool(
+      { name: 'create_local_session', arguments: { productId: '124' } },
+      undefined,
+      { timeout: 90000 },
+    );
+    expect(
+      layoutSession.isError,
+      JSON.stringify(layoutSession.content),
+    ).not.toBe(true);
+    const layoutConfig = (
+      await client.callTool({
+        name: 'get_product_configuration',
+        arguments: {},
+      })
+    ).structuredContent;
+    const squareShape = layoutConfig.shapes.find((shape) =>
+      shape.url.endsWith('/square.svg'),
+    );
     expect(squareShape).toBeTruthy();
-    expect((await client.callTool({name:'set_shape',arguments:{shapeId:squareShape.id,expectedRevision:'latest'}})).isError).not.toBe(true);
-    expect((await client.callTool({name:'set_dimensions',arguments:{widthMm:600,heightMm:900,expectedRevision:'latest'}})).isError).not.toBe(true);
-    const cross = await client.callTool({name:'add_motif',arguments:{categoryId:'Religious',svgPath:'/shapes/motifs/cross_001.svg',expectedRevision:'latest'}});
+    expect(
+      (
+        await client.callTool({
+          name: 'set_shape',
+          arguments: { shapeId: squareShape.id, expectedRevision: 'latest' },
+        })
+      ).isError,
+    ).not.toBe(true);
+    expect(
+      (
+        await client.callTool({
+          name: 'set_dimensions',
+          arguments: {
+            widthMm: 600,
+            heightMm: 900,
+            expectedRevision: 'latest',
+          },
+        })
+      ).isError,
+    ).not.toBe(true);
+    const cross = await client.callTool({
+      name: 'add_motif',
+      arguments: {
+        categoryId: 'Religious',
+        svgPath: '/shapes/motifs/cross_001.svg',
+        expectedRevision: 'latest',
+      },
+    });
     expect(cross.isError, JSON.stringify(cross.content)).not.toBe(true);
     const crossId = cross.structuredContent.id;
-    expect((await client.callTool({name:'update_motif',arguments:{id:crossId,patch:{heightMm:45,yPos:300},expectedRevision:'latest'}})).isError).not.toBe(true);
-    const obscured = await client.callTool({name:'get_preview',arguments:{expectedRevision:'latest'}},undefined,{timeout:30000});
-    expect(obscured.isError, JSON.stringify(obscured.content.filter((x)=>x.type==='text'))).not.toBe(true);
-    const obscuredLayout=JSON.parse(obscured.content[1].text).motifLayout;
+    expect(
+      (
+        await client.callTool({
+          name: 'update_motif',
+          arguments: {
+            id: crossId,
+            patch: { heightMm: 45, yPos: 300 },
+            expectedRevision: 'latest',
+          },
+        })
+      ).isError,
+    ).not.toBe(true);
+    const obscured = await client.callTool(
+      { name: 'get_preview', arguments: { expectedRevision: 'latest' } },
+      undefined,
+      { timeout: 30000 },
+    );
+    expect(
+      obscured.isError,
+      JSON.stringify(obscured.content.filter((x) => x.type === 'text')),
+    ).not.toBe(true);
+    const obscuredLayout = JSON.parse(obscured.content[1].text).motifLayout;
     expect(obscuredLayout.checkedMotifIds).toContain(crossId);
-    expect(obscuredLayout.warnings.map((item)=>item.code)).toEqual(expect.arrayContaining(['MOTIF_OUTSIDE_HEADSTONE_BOUNDS','MOTIF_POSSIBLY_OCCLUDED_BY_BASE']));
-    expect((await client.callTool({name:'update_motif',arguments:{id:crossId,patch:{heightMm:100,yPos:100},expectedRevision:'latest'}})).isError).not.toBe(true);
-    const corrected = await client.callTool({name:'get_preview',arguments:{expectedRevision:'latest'}},undefined,{timeout:30000});
-    expect(corrected.isError, JSON.stringify(corrected.content.filter((x)=>x.type==='text'))).not.toBe(true);
-    expect(JSON.parse(corrected.content[1].text).motifLayout.warnings).toEqual([]);
-    await client.callTool({name:'close_local_session',arguments:{sessionId:layoutSession.structuredContent.sessionId,discardUnsavedChanges:true}});
+    expect(obscuredLayout.warnings.map((item) => item.code)).toEqual(
+      expect.arrayContaining([
+        'MOTIF_OUTSIDE_HEADSTONE_BOUNDS',
+        'MOTIF_POSSIBLY_OCCLUDED_BY_BASE',
+      ]),
+    );
+    expect(
+      (
+        await client.callTool({
+          name: 'update_motif',
+          arguments: {
+            id: crossId,
+            patch: { heightMm: 100, yPos: 100 },
+            expectedRevision: 'latest',
+          },
+        })
+      ).isError,
+    ).not.toBe(true);
+    const corrected = await client.callTool(
+      { name: 'get_preview', arguments: { expectedRevision: 'latest' } },
+      undefined,
+      { timeout: 30000 },
+    );
+    expect(
+      corrected.isError,
+      JSON.stringify(corrected.content.filter((x) => x.type === 'text')),
+    ).not.toBe(true);
+    expect(JSON.parse(corrected.content[1].text).motifLayout.warnings).toEqual(
+      [],
+    );
+    await client.callTool({
+      name: 'close_local_session',
+      arguments: {
+        sessionId: layoutSession.structuredContent.sessionId,
+        discardUnsavedChanges: true,
+      },
+    });
   } finally {
     await client?.close();
     await context.close();

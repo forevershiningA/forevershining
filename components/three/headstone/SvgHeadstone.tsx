@@ -21,7 +21,10 @@ import {
   createStainlessTextureSet,
   type StainlessFinish,
 } from '#/lib/stainless-texture';
-import { POLISHED_GRANITE_FINISH, POLISHED_GRANITE_TINT } from '#/lib/granite-material';
+import {
+  POLISHED_GRANITE_FINISH,
+  POLISHED_GRANITE_TINT,
+} from '#/lib/granite-material';
 import { useStudioGranite } from '../useStudioGranite';
 import { applyPlanarCapProjection } from '#/lib/planar-cap-projection';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
@@ -676,8 +679,14 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
     });
 
     // 2. Clone Textures (FIX: Enable Mipmaps and correct Filtering)
-    const activeFace = useStudioGranite(safeFaceTexture, blobFaceTexture ?? textures.face);
-    const activeSide = useStudioGranite(safeSideTexture, textures.side ?? textures.face);
+    const activeFace = useStudioGranite(
+      safeFaceTexture,
+      blobFaceTexture ?? textures.face,
+    );
+    const activeSide = useStudioGranite(
+      safeSideTexture,
+      textures.side ?? textures.face,
+    );
     const [
       clonedFaceMap,
       clonedSideMap,

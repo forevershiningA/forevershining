@@ -75,27 +75,28 @@ app/
 
 ### Key Directories
 
-| Directory | Purpose |
-|-----------|---------|
-| `components/` | React components — selectors, panels, loaders, 3D scene |
-| `components/three/` | React Three Fiber components (Scene, models, overlays) |
+| Directory                     | Purpose                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| `components/`                 | React components — selectors, panels, loaders, 3D scene                        |
+| `components/three/`           | React Three Fiber components (Scene, models, overlays)                         |
 | `components/three/headstone/` | Monument assembly (ShapeSwapper, HeadstoneBaseAuto, LedgerSlab, KerbsetBorder) |
-| `lib/` | Business logic, stores, utilities, pricing, design loading |
-| `lib/db/` | Drizzle schema and DB client |
-| `lib/auth/` | JWT session management |
-| `contexts/` | Single context: `NavigationContext` (mobile nav state) |
-| `ui/` | Low-level UI primitives (TailwindSlider, SegmentedControl) |
-| `scripts/` | Node.js batch converters, DB seeds, cache tools |
-| `public/` | Static assets (~1.2 GB): textures, SVG shapes, GLB models, motif PNGs, designs |
-| `createJS/` | **Archived** legacy Flash-era code (reference only, not imported) |
-| `haxe/` | **Archived** Haxe/Away3D code (reference only) |
-| `legacy/` | **Archived** PHP backend code (reference only) |
+| `lib/`                        | Business logic, stores, utilities, pricing, design loading                     |
+| `lib/db/`                     | Drizzle schema and DB client                                                   |
+| `lib/auth/`                   | JWT session management                                                         |
+| `contexts/`                   | Single context: `NavigationContext` (mobile nav state)                         |
+| `ui/`                         | Low-level UI primitives (TailwindSlider, SegmentedControl)                     |
+| `scripts/`                    | Node.js batch converters, DB seeds, cache tools                                |
+| `public/`                     | Static assets (~1.2 GB): textures, SVG shapes, GLB models, motif PNGs, designs |
+| `createJS/`                   | **Archived** legacy Flash-era code (reference only, not imported)              |
+| `haxe/`                       | **Archived** Haxe/Away3D code (reference only)                                 |
+| `legacy/`                     | **Archived** PHP backend code (reference only)                                 |
 
 ### 3D Scene Architecture
 
 The Three.js scene is mounted **once** at the root layout (`components/ConditionalCanvas.tsx` → `ThreeScene.tsx` → `Scene.tsx`) and persists across route navigation. Components react to Zustand store changes.
 
 Scene graph hierarchy:
+
 ```
 Scene.tsx
 ├── Lighting (Ambient + Hemisphere + 2 SpotLights)
@@ -126,6 +127,7 @@ No prop drilling for design state — everything goes through the Zustand store.
 ### Path Alias
 
 TypeScript path alias `#/*` maps to the project root:
+
 ```typescript
 import { calculatePrice } from '#/lib/xml-parser';
 import { data } from '#/app/_internal/_data';
@@ -135,12 +137,12 @@ import { data } from '#/app/_internal/_data';
 
 ### Product Types
 
-| Type | Description | Key Differences |
-|------|-------------|-----------------|
-| Headstone (upright) | Single stone with optional base | Standard flow |
-| Plaque | Wall-mounted memorial | No base, simplified |
-| Bronze Plaque | Metal surface with engravings | Has emblems, borders; no additions |
-| Full Monument | Headstone + base + ledger + kerbset | 4-part editing, complex camera |
+| Type                | Description                         | Key Differences                    |
+| ------------------- | ----------------------------------- | ---------------------------------- |
+| Headstone (upright) | Single stone with optional base     | Standard flow                      |
+| Plaque              | Wall-mounted memorial               | No base, simplified                |
+| Bronze Plaque       | Metal surface with engravings       | Has emblems, borders; no additions |
+| Full Monument       | Headstone + base + ledger + kerbset | 4-part editing, complex camera     |
 
 ### Coordinate System
 
@@ -152,6 +154,7 @@ import { data } from '#/app/_internal/_data';
 ### Pricing Engine
 
 Prices are computed from XML catalog formulas (`public/xml/en_EN/`), not hardcoded:
+
 - Formula pattern: `"base+rate($q-offset)"` with retail multiplier
 - Headstone/base priced by dimension quantity (Width+Height or Width)
 - Inscriptions by font height (mm), motifs by height (mm), images by Width+Height
@@ -164,12 +167,12 @@ The most complex part of the codebase. Three generations of saved designs must l
 
 ### Design Sources
 
-| Source | Format | Position Units |
-|--------|--------|---------------|
-| `forevershining` | Legacy JSON | Positions in DPR-scaled physical px from center; motif heights in mm (despite field name `height_px`) |
-| `headstonesdesigner` | Legacy JSON | Positions in DPR-scaled physical px; motif heights in design px (convert via `height_px × headstoneHeightMm / init_height`) |
-| `bronze-plaque` | Legacy JSON | Positions in mm (stored as `_mm` fields) |
-| P3D (haxe) | Binary `.p3d` → converted JSON | Positions in mm from surface center |
+| Source               | Format                         | Position Units                                                                                                              |
+| -------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `forevershining`     | Legacy JSON                    | Positions in DPR-scaled physical px from center; motif heights in mm (despite field name `height_px`)                       |
+| `headstonesdesigner` | Legacy JSON                    | Positions in DPR-scaled physical px; motif heights in design px (convert via `height_px × headstoneHeightMm / init_height`) |
+| `bronze-plaque`      | Legacy JSON                    | Positions in mm (stored as `_mm` fields)                                                                                    |
+| P3D (haxe)           | Binary `.p3d` → converted JSON | Positions in mm from surface center                                                                                         |
 
 ### Key Loading Pipeline Files
 
@@ -200,8 +203,12 @@ The most complex part of the codebase. Three generations of saved designs must l
   ```typescript
   useEffect(() => {
     let cancelled = false;
-    loadData().then((data) => { if (!cancelled) setState(data); });
-    return () => { cancelled = true; };
+    loadData().then((data) => {
+      if (!cancelled) setState(data);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [deps]);
   ```
 
@@ -227,6 +234,7 @@ The most complex part of the codebase. Three generations of saved designs must l
 ### Full Monument Dimension Sync Rules
 
 When one part changes, related parts auto-sync:
+
 - `kerbsetWidth = baseWidth` (same)
 - `ledgerWidth = baseWidth - 200mm`
 - `baseHeight = kerbHeight + 100mm`

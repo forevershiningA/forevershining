@@ -124,7 +124,9 @@ export function useDesignerSaveWorkflow() {
 
   const handleNewDesign = (event: React.MouseEvent) => {
     event.preventDefault();
-    router.push(getDesignerTemplateHref(useHeadstoneStore.getState().productId, true));
+    router.push(
+      getDesignerTemplateHref(useHeadstoneStore.getState().productId, true),
+    );
   };
 
   const handleGuestCheckoutSuccess = () => {

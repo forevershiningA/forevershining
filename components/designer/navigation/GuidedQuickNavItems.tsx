@@ -50,11 +50,14 @@ export function GuidedQuickNavItems({
           aria-current={isCurrent ? 'step' : undefined}
           className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 transition-all ${
             isCurrent
-              ? 'bg-[#c49a45] text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white'
-              : 'text-white/70 hover:bg-white/10 hover:text-white day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714]'
+              ? 'day:bg-[#9a742f] day:text-white bg-[#c49a45] text-[#121110] shadow-sm'
+              : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/10 hover:text-white'
           }`}
         >
-          <Icon className={`h-4 w-4 shrink-0 ${iconColour}`} aria-hidden="true" />
+          <Icon
+            className={`h-4 w-4 shrink-0 ${iconColour}`}
+            aria-hidden="true"
+          />
           <span className="w-full truncate text-[9px] leading-none font-semibold">
             {label}
           </span>
@@ -72,8 +75,8 @@ export function GuidedQuickNavItems({
         title={`Go to ${label}`}
         className={`group flex h-12 snap-start flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[10px] font-semibold transition-all ${
           isCurrent
-            ? 'bg-[#c49a45] text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white'
-            : 'text-white/60 hover:bg-white/10 hover:text-white day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714]'
+            ? 'day:bg-[#9a742f] day:text-white bg-[#c49a45] text-[#121110] shadow-sm'
+            : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/60 hover:bg-white/10 hover:text-white'
         }`}
       >
         <Icon className={`h-5 w-5 ${iconColour}`} aria-hidden="true" />

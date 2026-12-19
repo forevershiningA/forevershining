@@ -1,7 +1,5 @@
 {
   "installCommand": "npx --yes pnpm@9.6.0 install --frozen-lockfile",
   "buildCommand": "npx --yes pnpm@9.6.0 run build",
-  "crons": [
-    { "path": "/api/cron/creator-reports", "schedule": "0 3 * * *" }
-  ]
+  "crons": [{ "path": "/api/cron/creator-reports", "schedule": "0 3 * * *" }]
 }

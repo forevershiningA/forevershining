@@ -90,7 +90,9 @@ export default async function AdminDesignsPage({
               <thead className="bg-gray-50 text-left text-xs text-gray-500 uppercase dark:bg-gray-700/50 dark:text-gray-400">
                 <tr>
                   <th className="px-6 py-3 font-medium tracking-wide">Title</th>
-                  <th className="px-4 py-3 font-medium tracking-wide">Thumbnail</th>
+                  <th className="px-4 py-3 font-medium tracking-wide">
+                    Thumbnail
+                  </th>
                   <th className="px-6 py-3 font-medium tracking-wide">
                     Designer
                   </th>
@@ -120,7 +122,9 @@ export default async function AdminDesignsPage({
                         <div className="flex flex-col items-start gap-1">
                           <ThumbnailModal
                             src={design.thumbnailPath || design.screenshotPath!}
-                            fullSrc={design.screenshotPath || design.thumbnailPath!}
+                            fullSrc={
+                              design.screenshotPath || design.thumbnailPath!
+                            }
                             alt={design.title ?? 'Design preview'}
                             thumbSize="h-32 w-32"
                           />

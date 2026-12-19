@@ -20,11 +20,11 @@ type Props = {
   }) => void;
 };
 
-type HandleType = 
-  | 'topLeft' 
-  | 'topRight' 
-  | 'bottomLeft' 
-  | 'bottomRight' 
+type HandleType =
+  | 'topLeft'
+  | 'topRight'
+  | 'bottomLeft'
+  | 'bottomRight'
   | 'rotate';
 
 export default function InscriptionBoxSelection({
@@ -38,17 +38,19 @@ export default function InscriptionBoxSelection({
 }: Props) {
   const threeContext = useThree();
   const { camera, gl, controls } = threeContext;
-  
-  const [hoveredHandle, setHoveredHandle] = React.useState<HandleType | null>(null);
+
+  const [hoveredHandle, setHoveredHandle] = React.useState<HandleType | null>(
+    null,
+  );
   const [isDragging, setIsDragging] = React.useState(false);
   const [dragHandle, setDragHandle] = React.useState<HandleType | null>(null);
   const [keepVisible, setKeepVisible] = React.useState(true); // Always keep selection visible
   const wasDraggingRef = React.useRef(false); // Track if we just finished dragging
   const preventClickTimeoutRef = React.useRef<NodeJS.Timeout | null>(null); // Prevent clicks after drag
   const dragStartRef = React.useRef({
-    x: 0, 
-    y: 0, 
-    width: 0, 
+    x: 0,
+    y: 0,
+    width: 0,
     height: 0,
     centerX: 0,
     centerY: 0,
@@ -66,7 +68,7 @@ export default function InscriptionBoxSelection({
   const rotateHandleSize = bounds.height * 0.15 * 0.8; // 15% of text height (can scale) * 80%
   const rotateHandleOffset = bounds.height * 1.2; // 120% above text
   const lineThickness = bounds.height * 0.01; // Thin line
-  
+
   const outlineColor = 0x00ffff; // Cyan - no hover effect
   const handleColor = 0xffffff; // Always white - no hover effect
   const rotateColor = 0x404040; // Dark grey - no hover effect
@@ -89,18 +91,18 @@ export default function InscriptionBoxSelection({
   const handlePointerDown = React.useCallback(
     (e: any, handleType: HandleType) => {
       e.stopPropagation();
-      
+
       // Capture pointer to this element to prevent events going to headstone
       if (e.target && e.target.setPointerCapture) {
         e.target.setPointerCapture(e.pointerId);
       }
-      
+
       setIsDragging(true);
       setDragHandle(handleType);
       wasDraggingRef.current = true; // Mark that we started dragging
-      
+
       const rect = gl.domElement.getBoundingClientRect();
-      
+
       // Store initial values INCLUDING current size and target for pointer release
       dragStartRef.current = {
         x: e.clientX,
@@ -122,7 +124,7 @@ export default function InscriptionBoxSelection({
       if ((gl.domElement as any).orbitControls) {
         (gl.domElement as any).orbitControls.enabled = false;
       }
-      
+
       const cursorMap: Record<HandleType, string> = {
         topLeft: 'nwse-resize',
         topRight: 'nesw-resize',
@@ -130,23 +132,26 @@ export default function InscriptionBoxSelection({
         bottomRight: 'nwse-resize',
         rotate: 'grabbing',
       };
-      
+
       gl.domElement.style.cursor = cursorMap[handleType] || 'grab';
     },
-    [bounds, gl, currentSizeMm, controls]
+    [bounds, gl, currentSizeMm, controls],
   );
 
-  const handlePointerEnter = React.useCallback((handle: HandleType) => {
-    setHoveredHandle(handle);
-    const cursorMap: Record<HandleType, string> = {
-      topLeft: 'nwse-resize',
-      topRight: 'nesw-resize',
-      bottomLeft: 'nesw-resize',
-      bottomRight: 'nwse-resize',
-      rotate: 'grab',
-    };
-    gl.domElement.style.cursor = cursorMap[handle] || 'auto';
-  }, [gl]);
+  const handlePointerEnter = React.useCallback(
+    (handle: HandleType) => {
+      setHoveredHandle(handle);
+      const cursorMap: Record<HandleType, string> = {
+        topLeft: 'nwse-resize',
+        topRight: 'nesw-resize',
+        bottomLeft: 'nesw-resize',
+        bottomRight: 'nwse-resize',
+        rotate: 'grab',
+      };
+      gl.domElement.style.cursor = cursorMap[handle] || 'auto';
+    },
+    [gl],
+  );
 
   const handlePointerLeave = React.useCallback(() => {
     if (!isDragging) {
@@ -167,7 +172,7 @@ export default function InscriptionBoxSelection({
     const handleMove = (e: PointerEvent) => {
       e.preventDefault();
       e.stopPropagation(); // Stop event propagation
-      
+
       // Cancel any pending animation frame
       if (animationFrameId !== null) {
         cancelAnimationFrame(animationFrameId);
@@ -193,36 +198,41 @@ export default function InscriptionBoxSelection({
           case 'bottomLeft':
           case 'bottomRight': {
             // Corner resize - proportional scaling using average of both deltas
-            const factorX = (dragHandle === 'topLeft' || dragHandle === 'bottomLeft') ? -1 : 1;
-            const factorY = (dragHandle === 'topLeft' || dragHandle === 'topRight') ? -1 : 1;
-            
+            const factorX =
+              dragHandle === 'topLeft' || dragHandle === 'bottomLeft' ? -1 : 1;
+            const factorY =
+              dragHandle === 'topLeft' || dragHandle === 'topRight' ? -1 : 1;
+
             const scaleX = 1 + (deltaX * factorX) / sensitivity;
             const scaleY = 1 + (deltaY * factorY) / sensitivity;
             // Use average of both scales for proportional resize
             const scale = (scaleX + scaleY) / 2;
-            
+
             // Calculate NEW absolute size from INITIAL size
             const newSizeMm = dragStartRef.current.initialSizeMm * scale;
-            const clampedSize = Math.max(10, Math.min(newSizeMm, dragStartRef.current.initialSizeMm * 5)); // Cap at 5x initial
-            
+            const clampedSize = Math.max(
+              10,
+              Math.min(newSizeMm, dragStartRef.current.initialSizeMm * 5),
+            ); // Cap at 5x initial
+
             onUpdate?.({ sizeMm: clampedSize });
             break;
           }
-          
+
           case 'rotate': {
             // Calculate rotation angle relative to center
             const startAngle = Math.atan2(
               dragStartRef.current.y - dragStartRef.current.centerY,
-              dragStartRef.current.x - dragStartRef.current.centerX
+              dragStartRef.current.x - dragStartRef.current.centerX,
             );
             const currentAngle = Math.atan2(
               e.clientY - dragStartRef.current.centerY,
-              e.clientX - dragStartRef.current.centerX
+              e.clientX - dragStartRef.current.centerX,
             );
-            
+
             const deltaAngle = currentAngle - startAngle;
             const rotationDeg = (deltaAngle * 180) / Math.PI;
-            
+
             onUpdate?.({ rotationDeg });
             break;
           }
@@ -233,28 +243,33 @@ export default function InscriptionBoxSelection({
     const handleUp = (e: PointerEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      
+
       // Cancel any pending animation frame
       if (animationFrameId !== null) {
         cancelAnimationFrame(animationFrameId);
         animationFrameId = null;
       }
-      
+
       // Release pointer capture
-      if (dragStartRef.current.target && dragStartRef.current.target.releasePointerCapture) {
+      if (
+        dragStartRef.current.target &&
+        dragStartRef.current.target.releasePointerCapture
+      ) {
         try {
-          dragStartRef.current.target.releasePointerCapture(dragStartRef.current.pointerId);
+          dragStartRef.current.target.releasePointerCapture(
+            dragStartRef.current.pointerId,
+          );
         } catch (err) {
           // Ignore release errors
         }
       }
-      
+
       setIsDragging(false);
       setDragHandle(null);
       // KEEP selection visible - don't reset any visibility state
       setKeepVisible(true); // Ensure it stays visible
       gl.domElement.style.cursor = 'auto';
-      
+
       // RE-ENABLE orbit controls - try multiple methods
       if (controls) {
         (controls as any).enabled = true;
@@ -262,7 +277,7 @@ export default function InscriptionBoxSelection({
       if ((gl.domElement as any).orbitControls) {
         (gl.domElement as any).orbitControls.enabled = true;
       }
-      
+
       // Prevent any clicks on the scene for 200ms to avoid selecting headstone
       wasDraggingRef.current = true;
       if (preventClickTimeoutRef.current) {
@@ -272,7 +287,7 @@ export default function InscriptionBoxSelection({
         wasDraggingRef.current = false;
         preventClickTimeoutRef.current = null;
       }, 200);
-      
+
       // Add a temporary click blocker to the canvas
       const canvas = gl.domElement;
       const blockClick = (clickEvent: Event) => {
@@ -281,7 +296,7 @@ export default function InscriptionBoxSelection({
         canvas.removeEventListener('click', blockClick, true);
       };
       canvas.addEventListener('click', blockClick, true);
-      
+
       // Remove blocker after a short delay
       setTimeout(() => {
         canvas.removeEventListener('click', blockClick, true);
@@ -361,9 +376,11 @@ export default function InscriptionBoxSelection({
         onPointerEnter={() => handlePointerEnter('topLeft')}
         onPointerLeave={handlePointerLeave}
       >
-        <boxGeometry args={[fixedHandleSize, fixedHandleSize, handleThickness]} />
-        <meshBasicMaterial 
-          color={handleColor} 
+        <boxGeometry
+          args={[fixedHandleSize, fixedHandleSize, handleThickness]}
+        />
+        <meshBasicMaterial
+          color={handleColor}
           transparent={true}
           opacity={0.9}
           depthWrite={false}
@@ -380,9 +397,11 @@ export default function InscriptionBoxSelection({
         onPointerEnter={() => handlePointerEnter('topRight')}
         onPointerLeave={handlePointerLeave}
       >
-        <boxGeometry args={[fixedHandleSize, fixedHandleSize, handleThickness]} />
-        <meshBasicMaterial 
-          color={handleColor} 
+        <boxGeometry
+          args={[fixedHandleSize, fixedHandleSize, handleThickness]}
+        />
+        <meshBasicMaterial
+          color={handleColor}
           transparent={true}
           opacity={0.9}
           depthWrite={false}
@@ -399,9 +418,11 @@ export default function InscriptionBoxSelection({
         onPointerEnter={() => handlePointerEnter('bottomLeft')}
         onPointerLeave={handlePointerLeave}
       >
-        <boxGeometry args={[fixedHandleSize, fixedHandleSize, handleThickness]} />
-        <meshBasicMaterial 
-          color={handleColor} 
+        <boxGeometry
+          args={[fixedHandleSize, fixedHandleSize, handleThickness]}
+        />
+        <meshBasicMaterial
+          color={handleColor}
           transparent={true}
           opacity={0.9}
           depthWrite={false}
@@ -418,9 +439,11 @@ export default function InscriptionBoxSelection({
         onPointerEnter={() => handlePointerEnter('bottomRight')}
         onPointerLeave={handlePointerLeave}
       >
-        <boxGeometry args={[fixedHandleSize, fixedHandleSize, handleThickness]} />
-        <meshBasicMaterial 
-          color={handleColor} 
+        <boxGeometry
+          args={[fixedHandleSize, fixedHandleSize, handleThickness]}
+        />
+        <meshBasicMaterial
+          color={handleColor}
           transparent={true}
           opacity={0.9}
           depthWrite={false}
@@ -438,8 +461,8 @@ export default function InscriptionBoxSelection({
         onPointerLeave={handlePointerLeave}
       >
         <circleGeometry args={[rotateHandleSize, 32]} />
-        <meshBasicMaterial 
-          color={rotateColor} 
+        <meshBasicMaterial
+          color={rotateColor}
           transparent={true}
           opacity={0.9}
           depthWrite={false}
@@ -449,15 +472,15 @@ export default function InscriptionBoxSelection({
 
       {/* HTML overlay for rotation icon - ALWAYS VISIBLE */}
       <Html
-        position={[0, bounds.height / 2 + rotateHandleOffset, lineThickness * 3]}
+        position={[
+          0,
+          bounds.height / 2 + rotateHandleOffset,
+          lineThickness * 3,
+        ]}
         center
         distanceFactor={10}
         zIndexRange={[1000, 0]}
-        style={{ 
-          pointerEvents: 'none',
-          userSelect: 'none',
-          display: 'block',
-        }}
+        style={{ pointerEvents: 'none', userSelect: 'none', display: 'block' }}
       >
         <div
           style={{

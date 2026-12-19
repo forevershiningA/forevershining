@@ -50,7 +50,11 @@ function parseBackgroundsFromXml(): Array<{
 }
 
 // Discover color textures from the filesystem
-function discoverColors(): Array<{ id: string; name: string; sortOrder: number }> {
+function discoverColors(): Array<{
+  id: string;
+  name: string;
+  sortOrder: number;
+}> {
   const colorsDir = resolve(process.cwd(), 'public/jpg/backgrounds/colors/s');
   const entries: Array<{ id: string; name: string; sortOrder: number }> = [];
 
@@ -84,7 +88,10 @@ async function seedBackgrounds() {
     for (const bg of bgData) {
       const numericId = String(parseInt(bg.id, 10));
       const slug = `bg-${numericId}`;
-      const textureFile = resolve(process.cwd(), `public/jpg/backgrounds/forever/l/${numericId}.jpg`);
+      const textureFile = resolve(
+        process.cwd(),
+        `public/jpg/backgrounds/forever/l/${numericId}.jpg`,
+      );
       const isActive = existsSync(textureFile);
       const result = await db
         .insert(backgrounds)
@@ -122,10 +129,14 @@ async function seedBackgrounds() {
       insertedColors.push(result[0]);
     }
 
-    console.log(`✅ Successfully seeded ${insertedBg.length} backgrounds + ${insertedColors.length} colors!`);
+    console.log(
+      `✅ Successfully seeded ${insertedBg.length} backgrounds + ${insertedColors.length} colors!`,
+    );
     console.log('\n📋 Inserted backgrounds:');
     insertedBg.forEach((bg) => {
-      console.log(`  ${bg.sortOrder}. ${bg.name} (slug: ${bg.slug})${bg.isActive ? '' : ' [INACTIVE]'}`);
+      console.log(
+        `  ${bg.sortOrder}. ${bg.name} (slug: ${bg.slug})${bg.isActive ? '' : ' [INACTIVE]'}`,
+      );
     });
     console.log('\n📋 Inserted colors:');
     insertedColors.forEach((c) => {

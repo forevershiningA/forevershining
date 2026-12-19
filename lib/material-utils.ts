@@ -6,7 +6,9 @@ const LEGACY_MATERIAL_FILENAME_MAP: Record<string, string> = {
 
 const canonicalizeMaterialFilename = (filename: string) => {
   const normalizedExtension = filename.replace(/\.(jpe?g)$/i, '.webp');
-  return LEGACY_MATERIAL_FILENAME_MAP[normalizedExtension] ?? normalizedExtension;
+  return (
+    LEGACY_MATERIAL_FILENAME_MAP[normalizedExtension] ?? normalizedExtension
+  );
 };
 
 export const resolveMaterialAssetPath = (
@@ -59,7 +61,5 @@ export const getMaterialNameFromUrl = (url: string | null | undefined) => {
     return 'Brushed Stainless Steel';
   }
 
-  return filename
-    .replace(/\.(webp|png|jpe?g)$/i, '')
-    .replace(/-/g, ' ');
+  return filename.replace(/\.(webp|png|jpe?g)$/i, '').replace(/-/g, ' ');
 };

@@ -30,7 +30,12 @@ function preparePreviewContent(payload, formatText = demonstrationText) {
     payload.elements.photos = (payload.legacy?.raw ?? [])
       .filter((item) => item.type === 'Photo' || item.type === 'Picture')
       .map((item) => {
-        const size = resolveLegacyPhotoSize(item.size, item.productid, item.width, item.height);
+        const size = resolveLegacyPhotoSize(
+          item.size,
+          item.productid,
+          item.width,
+          item.height,
+        );
         return {
           id: `photo-${item.itemID ?? item.id ?? 0}`,
           typeId: typeof item.productid === 'number' ? item.productid : 7,
@@ -54,8 +59,7 @@ function preparePreviewContent(payload, formatText = demonstrationText) {
     if (item.type === 'Logo')
       throw new Error('A reviewed demonstration logo is required');
     for (const key of ['label', 'text'])
-      if (typeof item[key] === 'string')
-        item[key] = formatText(item[key]);
+      if (typeof item[key] === 'string') item[key] = formatText(item[key]);
     if (item.type === 'Photo' || item.type === 'Picture') {
       item.src = PORTRAIT_PATH;
       item.item = PORTRAIT_PATH;

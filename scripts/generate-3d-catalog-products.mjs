@@ -43,7 +43,7 @@ const PRODUCTS = [
     scale: 0.83,
     shadowOffset: [10, 28],
     shadowBlur: 26,
-    shadowOpacity: 0.40,
+    shadowOpacity: 0.4,
   },
   {
     pid: '32',
@@ -61,7 +61,7 @@ const PRODUCTS = [
     scale: 0.83,
     shadowOffset: [10, 30],
     shadowBlur: 26,
-    shadowOpacity: 0.40,
+    shadowOpacity: 0.4,
   },
   {
     pid: '52',
@@ -79,8 +79,20 @@ const PRODUCTS = [
     name: 'Stainless Steel Light Transmitting Headstone',
     route: '/stainless-steel-light-transmitting-headstone/select-size',
     inscriptions: [
-      { text: 'In Loving Memory', font: 'monotype-corsiva', sizeMm: 34, color: '#ffffff', yPos: 55 },
-      { text: 'THOMAS ANDERSON\n1945 - 2022', font: 'times-new-roman', sizeMm: 26, color: '#ffffff', yPos: -30 }
+      {
+        text: 'In Loving Memory',
+        font: 'monotype-corsiva',
+        sizeMm: 34,
+        color: '#ffffff',
+        yPos: 55,
+      },
+      {
+        text: 'THOMAS ANDERSON\n1945 - 2022',
+        font: 'times-new-roman',
+        sizeMm: 26,
+        color: '#ffffff',
+        yPos: -30,
+      },
     ],
     showBase: true,
     scale: 0.83,
@@ -96,7 +108,7 @@ const PRODUCTS = [
     scale: 0.83,
     shadowOffset: [0, 32],
     shadowBlur: 28,
-    shadowOpacity: 0.40,
+    shadowOpacity: 0.4,
   },
   {
     pid: '22',
@@ -106,15 +118,27 @@ const PRODUCTS = [
     scale: 0.83,
     shadowOffset: [0, 32],
     shadowBlur: 28,
-    shadowOpacity: 0.40,
+    shadowOpacity: 0.4,
   },
   {
     pid: '23',
     name: 'Stainless Steel Light Reflective Headstone',
     route: '/stainless-steel-light-reflective-headstone/select-size',
     inscriptions: [
-      { text: 'In Loving Memory', font: 'monotype-corsiva', sizeMm: 34, color: '#ffffff', yPos: 55 },
-      { text: 'ELIZABETH TAYLOR\n1952 - 2023', font: 'times-new-roman', sizeMm: 26, color: '#ffffff', yPos: -30 }
+      {
+        text: 'In Loving Memory',
+        font: 'monotype-corsiva',
+        sizeMm: 34,
+        color: '#ffffff',
+        yPos: 55,
+      },
+      {
+        text: 'ELIZABETH TAYLOR\n1952 - 2023',
+        font: 'times-new-roman',
+        sizeMm: 26,
+        color: '#ffffff',
+        yPos: -30,
+      },
     ],
     showBase: true,
     scale: 0.83,
@@ -130,7 +154,7 @@ const PRODUCTS = [
     scale: 0.83,
     shadowOffset: [0, 32],
     shadowBlur: 28,
-    shadowOpacity: 0.40,
+    shadowOpacity: 0.4,
   },
 
   // MONUMENTS
@@ -173,15 +197,25 @@ const PRODUCTS = [
     scale: 0.83,
     shadowOffset: [0, 30],
     shadowBlur: 26,
-    shadowOpacity: 0.40,
+    shadowOpacity: 0.4,
   },
   {
     pid: '9',
     name: 'Laser-Etched Pet Plaque',
     designId: '1738607735696',
     sanitizeInscriptions: [
-      { text: 'In Loving Memory', font: 'monotype-corsiva', sizeMm: 28, yPos: 40 },
-      { text: 'Forever In Our Hearts', font: 'times-new-roman', sizeMm: 20, yPos: -10 }
+      {
+        text: 'In Loving Memory',
+        font: 'monotype-corsiva',
+        sizeMm: 28,
+        yPos: 40,
+      },
+      {
+        text: 'Forever In Our Hearts',
+        font: 'times-new-roman',
+        sizeMm: 20,
+        yPos: -10,
+      },
     ],
     scale: 0.82,
     shadowOffset: [8, 26],
@@ -195,13 +229,15 @@ const PRODUCTS = [
     scale: 0.84,
     shadowOffset: [0, 32],
     shadowBlur: 28,
-    shadowOpacity: 0.40,
+    shadowOpacity: 0.4,
   },
 ];
 
 async function captureTransparent3D(page, item) {
-  const targetUrl = item.route ? `${BASE_URL}${item.route}` : `${BASE_URL}/select-size`;
-  
+  const targetUrl = item.route
+    ? `${BASE_URL}${item.route}`
+    : `${BASE_URL}/select-size`;
+
   if (item.route) {
     await page.goto(targetUrl, { waitUntil: 'networkidle', timeout: 30000 });
   }
@@ -216,10 +252,15 @@ async function captureTransparent3D(page, item) {
   }
 
   // Wait for loading to complete
-  await page.waitForFunction(() => {
-    const store = window.__headstoneStore?.getState?.();
-    return store && store.loading === false && store.baseSwapping === false;
-  }, { timeout: 15000 }).catch(() => {});
+  await page
+    .waitForFunction(
+      () => {
+        const store = window.__headstoneStore?.getState?.();
+        return store && store.loading === false && store.baseSwapping === false;
+      },
+      { timeout: 15000 },
+    )
+    .catch(() => {});
 
   await page.waitForTimeout(1500);
 
@@ -241,7 +282,7 @@ async function captureTransparent3D(page, item) {
           color: line.color || '#ffffff',
           xPos: 0,
           yPos: line.yPos || 0,
-          textAlign: 'center'
+          textAlign: 'center',
         });
       }
     }
@@ -272,24 +313,32 @@ async function captureTransparent3D(page, item) {
     scene.traverse((obj) => {
       if (obj.isMesh) {
         const geo = obj.geometry;
-        if (geo?.type === 'PlaneGeometry' && (geo.parameters?.width >= 4 || geo.parameters?.height >= 4)) {
+        if (
+          geo?.type === 'PlaneGeometry' &&
+          (geo.parameters?.width >= 4 || geo.parameters?.height >= 4)
+        ) {
           obj.visible = false;
         }
         if (geo?.type === 'SphereGeometry') obj.visible = false;
       }
-      if (obj.isLineSegments || obj.type === 'SelectionBox') obj.visible = false;
+      if (obj.isLineSegments || obj.type === 'SelectionBox')
+        obj.visible = false;
     });
 
     scene.background = null;
     gl.setClearColor(0x000000, 0);
     gl.render(scene, camera);
 
-    const w = canvas.width, h = canvas.height;
+    const w = canvas.width,
+      h = canvas.height;
     const glCtx = canvas.getContext('webgl2') || canvas.getContext('webgl');
     const pixels = new Uint8Array(w * h * 4);
     glCtx.readPixels(0, 0, w, h, glCtx.RGBA, glCtx.UNSIGNED_BYTE, pixels);
 
-    let minX = w, maxX = 0, minY = h, maxY = 0;
+    let minX = w,
+      maxX = 0,
+      minY = h,
+      maxY = 0;
     for (let glY = 0; glY < h; glY++) {
       const cy = h - 1 - glY;
       for (let x = 0; x < w; x++) {
@@ -304,11 +353,14 @@ async function captureTransparent3D(page, item) {
 
     if (maxX <= minX || maxY <= minY) return null;
 
-    const cropW = maxX - minX, cropH = maxY - minY;
+    const cropW = maxX - minX,
+      cropH = maxY - minY;
     const c2d = document.createElement('canvas');
     c2d.width = cropW;
     c2d.height = cropH;
-    c2d.getContext('2d').drawImage(canvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
+    c2d
+      .getContext('2d')
+      .drawImage(canvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
     return c2d.toDataURL('image/png').split(',')[1];
   });
 
@@ -317,18 +369,30 @@ async function captureTransparent3D(page, item) {
 
 async function main() {
   const isApply = process.argv.includes('--apply');
-  console.log(`=== 3D Catalog Products Renderer (Variant 2) [Apply: ${isApply}] ===`);
+  console.log(
+    `=== 3D Catalog Products Renderer (Variant 2) [Apply: ${isApply}] ===`,
+  );
 
   const browser = await chromium.launch({
     headless: true,
-    args: ['--use-gl=angle', '--use-angle=default', '--enable-webgl', '--enable-webgl2']
+    args: [
+      '--use-gl=angle',
+      '--use-angle=default',
+      '--enable-webgl',
+      '--enable-webgl2',
+    ],
   });
 
-  const page = await browser.newPage({ viewport: { width: 1280, height: 1280 } });
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 1280 },
+  });
 
   // Pre-load designer
   console.log('Initializing 3D configurator on local server...');
-  await page.goto(`${BASE_URL}/select-size`, { waitUntil: 'networkidle', timeout: 35000 });
+  await page.goto(`${BASE_URL}/select-size`, {
+    waitUntil: 'networkidle',
+    timeout: 35000,
+  });
   await page.waitForSelector('#scene-root canvas', { timeout: 20000 });
   await page.waitForTimeout(2000);
 
@@ -352,7 +416,9 @@ async function main() {
   }
 
   await browser.close();
-  console.log(`\nCaptured ${capturedList.length}/${PRODUCTS.length} 3D models.`);
+  console.log(
+    `\nCaptured ${capturedList.length}/${PRODUCTS.length} 3D models.`,
+  );
 
   // Composite step with Python Pillow
   console.log('\n--- Compositing onto Warm Minimal Studio background ---');
@@ -362,7 +428,7 @@ async function main() {
   console.log('\n=== All 3D Catalog Products Completed Successfully! ===');
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error('Fatal execution error:', err);
   process.exit(1);
 });

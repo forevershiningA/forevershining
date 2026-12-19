@@ -33,7 +33,10 @@ async function createLocalMcpClient() {
       DESIGNER_MCP_DISABLE_UPLOADS: '1',
     },
   });
-  const client = new Client({ name: 'virtual-designer-api', version: '1.0.0' }, { capabilities: {} });
+  const client = new Client(
+    { name: 'virtual-designer-api', version: '1.0.0' },
+    { capabilities: {} },
+  );
   await client.connect(transport);
   return { client, transport };
 }
@@ -50,7 +53,11 @@ export async function GET(req: NextRequest) {
 
     let snapshot = cached?.snapshot;
     if (!snapshot) {
-      const jsonPath = path.join(process.cwd(), 'output/mcp-local-drafts', `${safeId}.json`);
+      const jsonPath = path.join(
+        process.cwd(),
+        'output/mcp-local-drafts',
+        `${safeId}.json`,
+      );
       if (fs.existsSync(jsonPath)) {
         try {
           const content = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
@@ -63,11 +70,18 @@ export async function GET(req: NextRequest) {
       if (snapshot) {
         return NextResponse.json({ snapshot });
       }
-      return NextResponse.json({ error: 'Draft JSON not found' }, { status: 404 });
+      return NextResponse.json(
+        { error: 'Draft JSON not found' },
+        { status: 404 },
+      );
     }
 
     // Serve authentic 3D render JPG from the 3D configurator if available
-    const imgPath = path.join(process.cwd(), 'output/mcp-local-drafts', `${safeId}.jpg`);
+    const imgPath = path.join(
+      process.cwd(),
+      'output/mcp-local-drafts',
+      `${safeId}.jpg`,
+    );
     if (fs.existsSync(imgPath)) {
       const buffer = fs.readFileSync(imgPath);
       return new NextResponse(buffer, {
@@ -89,17 +103,25 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    return NextResponse.json({ error: '3D preview not found' }, { status: 404 });
+    return NextResponse.json(
+      { error: '3D preview not found' },
+      { status: 404 },
+    );
   }
 
   // 2. Otherwise dry-run parse command
   const command = searchParams.get('command') || '';
   if (!command.trim()) {
-    return NextResponse.json({ error: 'Missing ?command= or ?draftId= parameter' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Missing ?command= or ?draftId= parameter' },
+      { status: 400 },
+    );
   }
 
   const parsed = parseVirtualDesignerCommand(command);
-  const slug = parsed.productId ? PRODUCT_SLUGS[parsed.productId] || 'bronze-plaque' : 'bronze-plaque';
+  const slug = parsed.productId
+    ? PRODUCT_SLUGS[parsed.productId] || 'bronze-plaque'
+    : 'bronze-plaque';
 
   return NextResponse.json({
     mode: 'dry-run',
@@ -123,7 +145,9 @@ export async function POST(req: NextRequest) {
     }
 
     const parsed = parseVirtualDesignerCommand(command);
-    const slug = parsed.productId ? PRODUCT_SLUGS[parsed.productId] || 'bronze-plaque' : 'bronze-plaque';
+    const slug = parsed.productId
+      ? PRODUCT_SLUGS[parsed.productId] || 'bronze-plaque'
+      : 'bronze-plaque';
     const designerHref = `/${slug}/inscriptions`;
 
     if (dryRun) {
@@ -132,7 +156,8 @@ export async function POST(req: NextRequest) {
         dryRun: true,
         parsed,
         designerHref,
-        message: 'Design plan generated deterministically (zero external tokens).',
+        message:
+          'Design plan generated deterministically (zero external tokens).',
       });
     }
 
@@ -140,22 +165,26 @@ export async function POST(req: NextRequest) {
     // Tier 1: Local MCP 3D Configurator Engine (Three.js WebGL via Playwright/CDP)
     // Attempted when explicitly enabled via ENABLE_LOCAL_MCP=1 or when a dedicated CDP worker is connected.
     const allowMcp = Boolean(
-      process.env.DESIGNER_MCP_CDP_URL ||
-      process.env.ENABLE_LOCAL_MCP === '1'
+      process.env.DESIGNER_MCP_CDP_URL || process.env.ENABLE_LOCAL_MCP === '1',
     );
 
     if (allowMcp) {
       let mcpConn: { client: Client; transport: any } | null = null;
       try {
         mcpConn = await createLocalMcpClient();
-        const execution = await executeVirtualDesignerIntent(parsed, mcpConn.client);
+        const execution = await executeVirtualDesignerIntent(
+          parsed,
+          mcpConn.client,
+        );
 
         let snapshot = null;
         let imageData: string | null = null;
 
         if (execution.filePath && fs.existsSync(execution.filePath)) {
           try {
-            const draftContent = JSON.parse(fs.readFileSync(execution.filePath, 'utf8'));
+            const draftContent = JSON.parse(
+              fs.readFileSync(execution.filePath, 'utf8'),
+            );
             snapshot = draftContent.snapshot;
           } catch {}
         }
@@ -167,7 +196,9 @@ export async function POST(req: NextRequest) {
           } catch {}
         }
 
-        const previewUrl = execution.draftId ? `/api/virtual-assistant?draftId=${execution.draftId}` : null;
+        const previewUrl = execution.draftId
+          ? `/api/virtual-assistant?draftId=${execution.draftId}`
+          : null;
 
         if (execution.draftId && snapshot) {
           draftCache.set(execution.draftId, {
@@ -207,7 +238,10 @@ export async function POST(req: NextRequest) {
 
     // Persist to local filesystem only when explicitly enabled (e.g. CLI/pilot benchmarks),
     // avoiding unnecessary disk writes and watcher triggers during live interactive usage
-    if (process.env.PERSIST_MCP_DRAFTS === '1' || process.env.ENABLE_LOCAL_MCP === '1') {
+    if (
+      process.env.PERSIST_MCP_DRAFTS === '1' ||
+      process.env.ENABLE_LOCAL_MCP === '1'
+    ) {
       try {
         const dir = path.join(process.cwd(), 'output/mcp-local-drafts');
         if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -247,10 +281,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (err: any) {
     return NextResponse.json(
-      {
-        success: false,
-        error: err.message || String(err),
-      },
+      { success: false, error: err.message || String(err) },
       { status: 500 },
     );
   }

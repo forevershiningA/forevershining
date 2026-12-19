@@ -11,7 +11,12 @@ interface ThumbnailModalProps {
   thumbSize?: string;
 }
 
-export function ThumbnailModal({ src, fullSrc, alt = 'Design preview', thumbSize = 'h-32 w-32' }: ThumbnailModalProps) {
+export function ThumbnailModal({
+  src,
+  fullSrc,
+  alt = 'Design preview',
+  thumbSize = 'h-32 w-32',
+}: ThumbnailModalProps) {
   const modalSrc = fullSrc || src;
   const [open, setOpen] = useState(false);
 
@@ -26,13 +31,13 @@ export function ThumbnailModal({ src, fullSrc, alt = 'Design preview', thumbSize
     <>
       <button
         onClick={() => setOpen(true)}
-        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+        className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         aria-label="View full-size design"
       >
         <img
           src={src}
           alt={alt}
-          className={`${thumbSize} rounded object-contain bg-gray-100 dark:bg-gray-700 cursor-pointer hover:opacity-80 transition-opacity`}
+          className={`${thumbSize} cursor-pointer rounded bg-gray-100 object-contain transition-opacity hover:opacity-80 dark:bg-gray-700`}
         />
       </button>
 
@@ -45,12 +50,12 @@ export function ThumbnailModal({ src, fullSrc, alt = 'Design preview', thumbSize
           aria-label="Design preview"
         >
           <div
-            className="relative max-w-3xl w-full"
+            className="relative w-full max-w-3xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setOpen(false)}
-              className="absolute -top-8 right-0 text-white text-2xl font-bold leading-none hover:text-gray-300"
+              className="absolute -top-8 right-0 text-2xl leading-none font-bold text-white hover:text-gray-300"
               aria-label="Close"
             >
               ×
@@ -58,7 +63,7 @@ export function ThumbnailModal({ src, fullSrc, alt = 'Design preview', thumbSize
             <img
               src={modalSrc}
               alt={alt}
-              className="w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+              className="max-h-[80vh] w-full rounded-lg object-contain shadow-2xl"
             />
           </div>
         </div>

@@ -6,9 +6,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
     'Learn how Forever Shining collects, uses, stores, and protects personal information.',
-  alternates: {
-    canonical: 'https://forevershining.org/privacy',
-  },
+  alternates: { canonical: 'https://forevershining.org/privacy' },
 };
 
 const sections = [
@@ -16,11 +14,11 @@ const sections = [
     title: 'About this policy',
     content: (
       <p>
-        Stainless Steel Monument Company Pty Ltd operates ForeverShining.org.
-        We take privacy seriously and handle personal information for the
-        purposes described here and as required by applicable law. This policy
-        covers information collected through our website, account features,
-        design tools, and services.
+        Stainless Steel Monument Company Pty Ltd operates ForeverShining.org. We
+        take privacy seriously and handle personal information for the purposes
+        described here and as required by applicable law. This policy covers
+        information collected through our website, account features, design
+        tools, and services.
       </p>
     ),
   },
@@ -71,10 +69,10 @@ const sections = [
         We do not sell or rent customer lists. We may share the information
         needed to provide a service with trusted providers, including payment,
         hosting, database, email, delivery, and technical monitoring providers.
-        These providers may process information on our behalf or under their
-        own terms when you use their services. We may also disclose information
-        when required by law or when reasonably necessary to protect people,
-        the site, or our legal rights.
+        These providers may process information on our behalf or under their own
+        terms when you use their services. We may also disclose information when
+        required by law or when reasonably necessary to protect people, the
+        site, or our legal rights.
       </p>
     ),
   },
@@ -105,8 +103,8 @@ const sections = [
         account identifiers, cookies, request bodies, and URL query parameters
         in Sentry events. Sentry may process technical request information,
         including an IP address that can be used to infer an approximate
-        location. We use reasonable safeguards to protect information from
-        loss, misuse, and unauthorised access or disclosure.
+        location. We use reasonable safeguards to protect information from loss,
+        misuse, and unauthorised access or disclosure.
       </p>
     ),
   },
@@ -147,14 +145,14 @@ const sections = [
           contact us at{' '}
           <a
             href="mailto:admin@forevershining.com.au"
-            className="text-[#c49a45] underline decoration-[#c49a45]/40 underline-offset-2 transition hover:text-[#d5ad55] day:text-[#9a742f] day:decoration-[#9a742f]/40 day:hover:text-[#78541c]"
+            className="day:text-[#9a742f] day:decoration-[#9a742f]/40 day:hover:text-[#78541c] text-[#c49a45] underline decoration-[#c49a45]/40 underline-offset-2 transition hover:text-[#d5ad55]"
           >
             admin@forevershining.com.au
           </a>{' '}
           or call{' '}
           <a
             href="tel:+61861910396"
-            className="text-[#c49a45] underline decoration-[#c49a45]/40 underline-offset-2 transition hover:text-[#d5ad55] day:text-[#9a742f] day:decoration-[#9a742f]/40 day:hover:text-[#78541c]"
+            className="day:text-[#9a742f] day:decoration-[#9a742f]/40 day:hover:text-[#78541c] text-[#c49a45] underline decoration-[#c49a45]/40 underline-offset-2 transition hover:text-[#d5ad55]"
           >
             (08) 6191 0396
           </a>
@@ -167,26 +165,27 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#0c0b0a] text-white day:bg-[#f7f4ee] day:text-[#1a1714]">
+    <div className="day:bg-[#f7f4ee] day:text-[#1a1714] min-h-screen bg-[#0c0b0a] text-white">
       {/* Studio Header */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#161412] day:border-[#dfd7ca] day:bg-[#f5f1e8]">
-        <div className="absolute inset-0 bg-radial-gradient-to-r from-amber-500/5 via-transparent to-transparent pointer-events-none" />
+      <section className="day:border-[#dfd7ca] day:bg-[#f5f1e8] relative overflow-hidden border-b border-white/10 bg-[#161412]">
+        <div className="bg-radial-gradient-to-r pointer-events-none absolute inset-0 from-amber-500/5 via-transparent to-transparent" />
         <div className="relative mx-auto max-w-4xl px-4 py-8 md:px-6 md:py-10 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#c49a45]/35 bg-[#c49a45]/10 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#c49a45] uppercase day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#78541c]">
+              <div className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#78541c] mb-2 inline-flex items-center gap-2 rounded-full border border-[#c49a45]/35 bg-[#c49a45]/10 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#c49a45] uppercase">
                 Legal &amp; Compliance · Policy
               </div>
-              <h1 className="font-serif text-3xl font-normal tracking-tight text-white day:text-[#1a1714] sm:text-4xl lg:text-[40px]">
+              <h1 className="day:text-[#1a1714] font-serif text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[40px]">
                 Privacy Policy
               </h1>
-              <p className="mt-2 text-sm text-stone-300 day:text-[#5a5248]">
-                How Forever Shining collects, uses, and safeguards your personal data
+              <p className="day:text-[#5a5248] mt-2 text-sm text-stone-300">
+                How Forever Shining collects, uses, and safeguards your personal
+                data
               </p>
             </div>
             <Link
               href="/my-account"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10 day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2]"
+              className="day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
             >
               <ArrowLeftIcon className="h-4 w-4" />
               <span>Back to Account</span>
@@ -197,14 +196,17 @@ export default function PrivacyPage() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-4 pt-6 pb-20 md:px-6 md:pt-8 lg:px-8">
-        <article className="rounded-xl border border-white/10 bg-[#161412] p-6 day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] sm:p-10">
-          <div className="divide-y divide-white/10 day:divide-[#dfd7ca]">
+        <article className="day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] rounded-xl border border-white/10 bg-[#161412] p-6 sm:p-10">
+          <div className="day:divide-[#dfd7ca] divide-y divide-white/10">
             {sections.map(({ title, content }, index) => (
-              <section key={title} className={`py-6 ${index === 0 ? 'pt-0' : ''} last:pb-0`}>
-                <h2 className="font-serif text-lg font-normal text-[#c49a45] day:text-[#9a742f]">
+              <section
+                key={title}
+                className={`py-6 ${index === 0 ? 'pt-0' : ''} last:pb-0`}
+              >
+                <h2 className="day:text-[#9a742f] font-serif text-lg font-normal text-[#c49a45]">
                   {title}
                 </h2>
-                <div className="mt-2 text-sm leading-relaxed text-stone-300 day:text-[#5a5248]">
+                <div className="day:text-[#5a5248] mt-2 text-sm leading-relaxed text-stone-300">
                   {content}
                 </div>
               </section>

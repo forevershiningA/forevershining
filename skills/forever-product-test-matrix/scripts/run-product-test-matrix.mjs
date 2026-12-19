@@ -11,14 +11,18 @@ async function createMcpClient() {
     args: [path.resolve('scripts/designer-mcp.mjs')],
     env: { ...process.env, DESIGNER_MCP_CDP_URL: cdpUrl },
   });
-  const client = new Client({ name: 'matrix-tester', version: '1.0.0' }, { capabilities: {} });
+  const client = new Client(
+    { name: 'matrix-tester', version: '1.0.0' },
+    { capabilities: {} },
+  );
   await client.connect(transport);
   return { client, transport };
 }
 
 function parseRes(res, stepName = 'tool') {
   if (res.isError) {
-    const msg = res.content?.find((c) => c.type === 'text')?.text || 'Unknown MCP error';
+    const msg =
+      res.content?.find((c) => c.type === 'text')?.text || 'Unknown MCP error';
     throw new Error(`[${stepName}] ${msg}`);
   }
   const textItem = res.content?.find((c) => c.type === 'text');
@@ -35,7 +39,10 @@ async function getPreviewWithRetry(client, maxAttempts = 10, delayMs = 1200) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     await new Promise((r) => setTimeout(r, delayMs));
     try {
-      const prev = await client.callTool({ name: 'get_preview', arguments: { expectedRevision: 'latest' } });
+      const prev = await client.callTool({
+        name: 'get_preview',
+        arguments: { expectedRevision: 'latest' },
+      });
       const textItem = prev.content?.find((c) => c.type === 'text');
       if (textItem) {
         const parsed = JSON.parse(textItem.text);
@@ -48,19 +55,27 @@ async function getPreviewWithRetry(client, maxAttempts = 10, delayMs = 1200) {
       lastResult = { error: err.message || String(err) };
     }
   }
-  throw new Error(`get_preview failed to resolve previewId after ${maxAttempts} attempts: ${JSON.stringify(lastResult)}`);
+  throw new Error(
+    `get_preview failed to resolve previewId after ${maxAttempts} attempts: ${JSON.stringify(lastResult)}`,
+  );
 }
 
 // ---------------------------------------------------------
 // Helper for Standard Test Execution
 // ---------------------------------------------------------
-async function executeProductTest(client, { productId, variantTitle, configureFn }) {
+async function executeProductTest(
+  client,
+  { productId, variantTitle, configureFn },
+) {
   console.log(`\n▶ Starting test: Product ${productId} — ${variantTitle}...`);
   const t0 = Date.now();
   let sessionId = null;
 
   try {
-    const s = await client.callTool({ name: 'create_local_session', arguments: { productId } });
+    const s = await client.callTool({
+      name: 'create_local_session',
+      arguments: { productId },
+    });
     sessionId = parseRes(s, 'create_local_session').sessionId;
     await new Promise((r) => setTimeout(r, 600));
 
@@ -84,16 +99,26 @@ async function executeProductTest(client, { productId, variantTitle, configureFn
       productId,
       variant: variantTitle,
       status: prevData.previewId && saveData.id ? 'PASS' : 'FAIL',
-      warningsCount: (prevData.motifLayout?.warnings?.length || 0) + (prevData.inscriptionLayout?.warnings?.length || 0),
+      warningsCount:
+        (prevData.motifLayout?.warnings?.length || 0) +
+        (prevData.inscriptionLayout?.warnings?.length || 0),
       draftId: saveData.id,
       filePath: saveData.filePath,
       previewPath: saveData.previewPath,
-      previewSizeKb: saveData.previewPath && fs.existsSync(saveData.previewPath) ? Math.round(fs.statSync(saveData.previewPath).size / 1024) : 0,
+      previewSizeKb:
+        saveData.previewPath && fs.existsSync(saveData.previewPath)
+          ? Math.round(fs.statSync(saveData.previewPath).size / 1024)
+          : 0,
       durationMs,
     };
   } finally {
     if (sessionId) {
-      await client.callTool({ name: 'close_local_session', arguments: { sessionId, discardUnsavedChanges: true } }).catch(() => {});
+      await client
+        .callTool({
+          name: 'close_local_session',
+          arguments: { sessionId, discardUnsavedChanges: true },
+        })
+        .catch(() => {});
     }
   }
 }
@@ -106,9 +131,26 @@ async function testProduct124Companion(client) {
     productId: '124',
     variantTitle: 'Companion Headstone with Base Vases',
     configureFn: async (c) => {
-      await c.callTool({ name: 'set_dimensions', arguments: { widthMm: 850, heightMm: 900, expectedRevision: 'latest' } });
-      await c.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'headstone', expectedRevision: 'latest' } });
-      await c.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'base', expectedRevision: 'latest' } });
+      await c.callTool({
+        name: 'set_dimensions',
+        arguments: { widthMm: 850, heightMm: 900, expectedRevision: 'latest' },
+      });
+      await c.callTool({
+        name: 'set_material',
+        arguments: {
+          materialId: '1',
+          target: 'headstone',
+          expectedRevision: 'latest',
+        },
+      });
+      await c.callTool({
+        name: 'set_material',
+        arguments: {
+          materialId: '1',
+          target: 'base',
+          expectedRevision: 'latest',
+        },
+      });
 
       await c.callTool({
         name: 'compose_memorial_layout',
@@ -154,22 +196,36 @@ async function testProduct124Companion(client) {
       });
 
       await new Promise((r) => setTimeout(r, 400));
-      const v1 = await c.callTool({ name: 'add_addition', arguments: { catalogId: 'K2213', expectedRevision: 'latest' } });
+      const v1 = await c.callTool({
+        name: 'add_addition',
+        arguments: { catalogId: 'K2213', expectedRevision: 'latest' },
+      });
       const v1Data = parseRes(v1, 'add_addition');
       if (v1Data.id) {
         await c.callTool({
           name: 'update_addition',
-          arguments: { id: v1Data.id, patch: { targetSurface: 'base', xPos: -380, yPos: 0 }, expectedRevision: 'latest' },
+          arguments: {
+            id: v1Data.id,
+            patch: { targetSurface: 'base', xPos: -380, yPos: 0 },
+            expectedRevision: 'latest',
+          },
         });
       }
 
       await new Promise((r) => setTimeout(r, 400));
-      const v2 = await c.callTool({ name: 'add_addition', arguments: { catalogId: 'K2213', expectedRevision: 'latest' } });
+      const v2 = await c.callTool({
+        name: 'add_addition',
+        arguments: { catalogId: 'K2213', expectedRevision: 'latest' },
+      });
       const v2Data = parseRes(v2, 'add_addition');
       if (v2Data.id) {
         await c.callTool({
           name: 'update_addition',
-          arguments: { id: v2Data.id, patch: { targetSurface: 'base', xPos: 380, yPos: 0 }, expectedRevision: 'latest' },
+          arguments: {
+            id: v2Data.id,
+            patch: { targetSurface: 'base', xPos: 380, yPos: 0 },
+            expectedRevision: 'latest',
+          },
         });
       }
     },
@@ -184,9 +240,30 @@ async function testProduct101FullMonument(client) {
     productId: '101',
     variantTitle: 'Multi-Surface Full Monument (Stela, Cokół, Ledger)',
     configureFn: async (c) => {
-      await c.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'headstone', expectedRevision: 'latest' } });
-      await c.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'base', expectedRevision: 'latest' } });
-      await c.callTool({ name: 'set_material', arguments: { materialId: '1', target: 'ledger', expectedRevision: 'latest' } });
+      await c.callTool({
+        name: 'set_material',
+        arguments: {
+          materialId: '1',
+          target: 'headstone',
+          expectedRevision: 'latest',
+        },
+      });
+      await c.callTool({
+        name: 'set_material',
+        arguments: {
+          materialId: '1',
+          target: 'base',
+          expectedRevision: 'latest',
+        },
+      });
+      await c.callTool({
+        name: 'set_material',
+        arguments: {
+          materialId: '1',
+          target: 'ledger',
+          expectedRevision: 'latest',
+        },
+      });
 
       await c.callTool({
         name: 'compose_memorial_layout',
@@ -246,22 +323,36 @@ async function testProduct101FullMonument(client) {
       });
 
       await new Promise((r) => setTimeout(r, 400));
-      const v1 = await c.callTool({ name: 'add_addition', arguments: { catalogId: 'K2213', expectedRevision: 'latest' } });
+      const v1 = await c.callTool({
+        name: 'add_addition',
+        arguments: { catalogId: 'K2213', expectedRevision: 'latest' },
+      });
       const v1Data = parseRes(v1, 'add_addition');
       if (v1Data.id) {
         await c.callTool({
           name: 'update_addition',
-          arguments: { id: v1Data.id, patch: { targetSurface: 'base', xPos: -380, yPos: 0 }, expectedRevision: 'latest' },
+          arguments: {
+            id: v1Data.id,
+            patch: { targetSurface: 'base', xPos: -380, yPos: 0 },
+            expectedRevision: 'latest',
+          },
         });
       }
 
       await new Promise((r) => setTimeout(r, 400));
-      const v2 = await c.callTool({ name: 'add_addition', arguments: { catalogId: 'K2213', expectedRevision: 'latest' } });
+      const v2 = await c.callTool({
+        name: 'add_addition',
+        arguments: { catalogId: 'K2213', expectedRevision: 'latest' },
+      });
       const v2Data = parseRes(v2, 'add_addition');
       if (v2Data.id) {
         await c.callTool({
           name: 'update_addition',
-          arguments: { id: v2Data.id, patch: { targetSurface: 'base', xPos: 380, yPos: 0 }, expectedRevision: 'latest' },
+          arguments: {
+            id: v2Data.id,
+            patch: { targetSurface: 'base', xPos: 380, yPos: 0 },
+            expectedRevision: 'latest',
+          },
         });
       }
     },
@@ -379,8 +470,14 @@ async function testProduct5BronzePlaque(client) {
     productId: '5',
     variantTitle: 'Cast Bronze Plaque Landscape (Border 4, Lugs)',
     configureFn: async (c) => {
-      await c.callTool({ name: 'set_shape', arguments: { shapeId: '67', expectedRevision: 'latest' } });
-      await c.callTool({ name: 'set_dimensions', arguments: { widthMm: 450, heightMm: 300, expectedRevision: 'latest' } });
+      await c.callTool({
+        name: 'set_shape',
+        arguments: { shapeId: '67', expectedRevision: 'latest' },
+      });
+      await c.callTool({
+        name: 'set_dimensions',
+        arguments: { widthMm: 450, heightMm: 300, expectedRevision: 'latest' },
+      });
       await c.callTool({
         name: 'set_assembly_options',
         arguments: {
@@ -405,11 +502,46 @@ async function testProduct5BronzePlaque(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'PAMIĘCI', font: 'Garamond', sizeMm: 15, color: '#D4AF37', xPos: 0, yPos: 50 },
-            { text: 'PROF. JERZY NOWICKI', font: 'Garamond', sizeMm: 24, color: '#D4AF37', xPos: 0, yPos: 20 },
-            { text: 'WYBITNY NAUKOWIEC I PEDAGOG', font: 'Garamond', sizeMm: 13, color: '#D4AF37', xPos: 0, yPos: -12 },
-            { text: '1938 — 2019', font: 'Garamond', sizeMm: 14, color: '#D4AF37', xPos: 0, yPos: -42 },
-            { text: 'WDZIĘCZNI STUDENCI I WSPÓŁPRACOWNICY', font: 'Garamond', sizeMm: 11, color: '#D4AF37', xPos: 0, yPos: -74 },
+            {
+              text: 'PAMIĘCI',
+              font: 'Garamond',
+              sizeMm: 15,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: 50,
+            },
+            {
+              text: 'PROF. JERZY NOWICKI',
+              font: 'Garamond',
+              sizeMm: 24,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: 20,
+            },
+            {
+              text: 'WYBITNY NAUKOWIEC I PEDAGOG',
+              font: 'Garamond',
+              sizeMm: 13,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: -12,
+            },
+            {
+              text: '1938 — 2019',
+              font: 'Garamond',
+              sizeMm: 14,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: -42,
+            },
+            {
+              text: 'WDZIĘCZNI STUDENCI I WSPÓŁPRACOWNICY',
+              font: 'Garamond',
+              sizeMm: 11,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: -74,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -426,8 +558,14 @@ async function testProduct5BronzePlaqueZeroInvention(client) {
     productId: '5',
     variantTitle: 'Bronze Plaque Minimal (2-Line WWII Zero-Invention)',
     configureFn: async (c) => {
-      await c.callTool({ name: 'set_shape', arguments: { shapeId: '67', expectedRevision: 'latest' } });
-      await c.callTool({ name: 'set_dimensions', arguments: { widthMm: 450, heightMm: 300, expectedRevision: 'latest' } });
+      await c.callTool({
+        name: 'set_shape',
+        arguments: { shapeId: '67', expectedRevision: 'latest' },
+      });
+      await c.callTool({
+        name: 'set_dimensions',
+        arguments: { widthMm: 450, heightMm: 300, expectedRevision: 'latest' },
+      });
       await c.callTool({
         name: 'set_assembly_options',
         arguments: {
@@ -453,10 +591,7 @@ async function testProduct5BronzePlaqueZeroInvention(client) {
         arguments: {
           preset: 'bronze_plaque',
           headerText: 'IN MEMORY OF',
-          leftPerson: {
-            name: 'FALLEN WWII SOLDIERS',
-            font: 'Garamond',
-          },
+          leftPerson: { name: 'FALLEN WWII SOLDIERS', font: 'Garamond' },
           textColor: '#D4AF37',
           clearExisting: true,
           expectedRevision: 'latest',
@@ -474,7 +609,10 @@ async function testProduct4LaserEtched(client) {
     productId: '4',
     variantTitle: 'Laser-Etched Granite (Single Centered, Helen Davis)',
     configureFn: async (c) => {
-      await c.callTool({ name: 'set_dimensions', arguments: { widthMm: 700, heightMm: 800, expectedRevision: 'latest' } });
+      await c.callTool({
+        name: 'set_dimensions',
+        arguments: { widthMm: 700, heightMm: 800, expectedRevision: 'latest' },
+      });
       await c.callTool({
         name: 'compose_memorial_layout',
         arguments: {
@@ -511,15 +649,46 @@ async function testProduct1StainlessLightTransmitting(client) {
     productId: '1',
     variantTitle: 'Stainless Steel Light Transmitting Headstone',
     configureFn: async (c) => {
-      await c.callTool({ name: 'set_dimensions', arguments: { widthMm: 600, heightMm: 600, expectedRevision: 'latest' } });
+      await c.callTool({
+        name: 'set_dimensions',
+        arguments: { widthMm: 600, heightMm: 600, expectedRevision: 'latest' },
+      });
       await c.callTool({
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'IN LOVING MEMORY', font: 'Garamond', sizeMm: 24, color: '#FFFFFF', xPos: 0, yPos: 80 },
-            { text: 'JAMES R. CONNER', font: 'Garamond', sizeMm: 34, color: '#FFFFFF', xPos: 0, yPos: 20 },
-            { text: '1955 — 2022', font: 'Garamond', sizeMm: 20, color: '#FFFFFF', xPos: 0, yPos: -30 },
-            { text: 'Light Perpetual Shine Upon Him', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -80 },
+            {
+              text: 'IN LOVING MEMORY',
+              font: 'Garamond',
+              sizeMm: 24,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 80,
+            },
+            {
+              text: 'JAMES R. CONNER',
+              font: 'Garamond',
+              sizeMm: 34,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 20,
+            },
+            {
+              text: '1955 — 2022',
+              font: 'Garamond',
+              sizeMm: 20,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -30,
+            },
+            {
+              text: 'Light Perpetual Shine Upon Him',
+              font: 'Great Vibes',
+              sizeMm: 22,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -80,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -536,15 +705,46 @@ async function testProduct23StainlessLightReflective(client) {
     productId: '23',
     variantTitle: 'Stainless Steel Light Reflective Headstone',
     configureFn: async (c) => {
-      await c.callTool({ name: 'set_dimensions', arguments: { widthMm: 600, heightMm: 600, expectedRevision: 'latest' } });
+      await c.callTool({
+        name: 'set_dimensions',
+        arguments: { widthMm: 600, heightMm: 600, expectedRevision: 'latest' },
+      });
       await c.callTool({
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'REMEMBERED WITH LOVE', font: 'Garamond', sizeMm: 22, color: '#111111', xPos: 0, yPos: 80 },
-            { text: 'ROBERT TAYLOR', font: 'Garamond', sizeMm: 34, color: '#111111', xPos: 0, yPos: 20 },
-            { text: '1965 — 2021', font: 'Garamond', sizeMm: 20, color: '#111111', xPos: 0, yPos: -30 },
-            { text: 'Gone But Never Forgotten', font: 'Great Vibes', sizeMm: 22, color: '#111111', xPos: 0, yPos: -80 },
+            {
+              text: 'REMEMBERED WITH LOVE',
+              font: 'Garamond',
+              sizeMm: 22,
+              color: '#111111',
+              xPos: 0,
+              yPos: 80,
+            },
+            {
+              text: 'ROBERT TAYLOR',
+              font: 'Garamond',
+              sizeMm: 34,
+              color: '#111111',
+              xPos: 0,
+              yPos: 20,
+            },
+            {
+              text: '1965 — 2021',
+              font: 'Garamond',
+              sizeMm: 20,
+              color: '#111111',
+              xPos: 0,
+              yPos: -30,
+            },
+            {
+              text: 'Gone But Never Forgotten',
+              font: 'Great Vibes',
+              sizeMm: 22,
+              color: '#111111',
+              xPos: 0,
+              yPos: -80,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -565,10 +765,38 @@ async function testProduct8PetMiniHeadstone(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'OUR FAITHFUL FRIEND', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 60 },
-            { text: 'BUDDY', font: 'Garamond', sizeMm: 36, color: '#FFFFFF', xPos: 0, yPos: 10 },
-            { text: '2012 — 2024', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -35 },
-            { text: 'Forever Playing in the Stars', font: 'Great Vibes', sizeMm: 20, color: '#FFFFFF', xPos: 0, yPos: -75 },
+            {
+              text: 'OUR FAITHFUL FRIEND',
+              font: 'Garamond',
+              sizeMm: 18,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 60,
+            },
+            {
+              text: 'BUDDY',
+              font: 'Garamond',
+              sizeMm: 36,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 10,
+            },
+            {
+              text: '2012 — 2024',
+              font: 'Garamond',
+              sizeMm: 18,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -35,
+            },
+            {
+              text: 'Forever Playing in the Stars',
+              font: 'Great Vibes',
+              sizeMm: 20,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -75,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -589,10 +817,38 @@ async function testProduct9PetPlaque(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'IN LOVING MEMORY OF', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 45 },
-            { text: 'BELLA', font: 'Garamond', sizeMm: 32, color: '#FFFFFF', xPos: 0, yPos: 10 },
-            { text: '2015 — 2023', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: -25 },
-            { text: 'Forever in our hearts', font: 'Great Vibes', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -55 },
+            {
+              text: 'IN LOVING MEMORY OF',
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 45,
+            },
+            {
+              text: 'BELLA',
+              font: 'Garamond',
+              sizeMm: 32,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 10,
+            },
+            {
+              text: '2015 — 2023',
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -25,
+            },
+            {
+              text: 'Forever in our hearts',
+              font: 'Great Vibes',
+              sizeMm: 18,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -55,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -613,10 +869,38 @@ async function testProduct22GraniteMiniHeadstone(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'IN MEMORY OF', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 60 },
-            { text: 'MARIA KOWALSKA', font: 'Garamond', sizeMm: 28, color: '#FFFFFF', xPos: 0, yPos: 15 },
-            { text: '1930 — 2015', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -30 },
-            { text: 'Spoczywaj w pokoju', font: 'Great Vibes', sizeMm: 20, color: '#FFFFFF', xPos: 0, yPos: -70 },
+            {
+              text: 'IN MEMORY OF',
+              font: 'Garamond',
+              sizeMm: 18,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 60,
+            },
+            {
+              text: 'MARIA KOWALSKA',
+              font: 'Garamond',
+              sizeMm: 28,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 15,
+            },
+            {
+              text: '1930 — 2015',
+              font: 'Garamond',
+              sizeMm: 18,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -30,
+            },
+            {
+              text: 'Spoczywaj w pokoju',
+              font: 'Great Vibes',
+              sizeMm: 20,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -70,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -637,10 +921,38 @@ async function testProduct30GranitePlaque(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'IN LOVING MEMORY', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 45 },
-            { text: 'EDWARD WILSON', font: 'Garamond', sizeMm: 28, color: '#FFFFFF', xPos: 0, yPos: 10 },
-            { text: '1940 — 2018', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: -25 },
-            { text: 'Always Loved, Never Forgotten', font: 'Great Vibes', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -55 },
+            {
+              text: 'IN LOVING MEMORY',
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 45,
+            },
+            {
+              text: 'EDWARD WILSON',
+              font: 'Garamond',
+              sizeMm: 28,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 10,
+            },
+            {
+              text: '1940 — 2018',
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -25,
+            },
+            {
+              text: 'Always Loved, Never Forgotten',
+              font: 'Great Vibes',
+              sizeMm: 18,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -55,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -661,10 +973,38 @@ async function testProduct32FullColourPlaque(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'PAMIĘCI', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 45 },
-            { text: 'ANNA NOWAK', font: 'Garamond', sizeMm: 28, color: '#FFFFFF', xPos: 0, yPos: 10 },
-            { text: '1955 — 2020', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: -25 },
-            { text: 'Zawsze w naszych sercach', font: 'Great Vibes', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -55 },
+            {
+              text: 'PAMIĘCI',
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 45,
+            },
+            {
+              text: 'ANNA NOWAK',
+              font: 'Garamond',
+              sizeMm: 28,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 10,
+            },
+            {
+              text: '1955 — 2020',
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -25,
+            },
+            {
+              text: 'Zawsze w naszych sercach',
+              font: 'Great Vibes',
+              sizeMm: 18,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -55,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -685,10 +1025,38 @@ async function testProduct34TraditionalPlaque(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'IN GOD\'S CARE', font: 'Garamond', sizeMm: 16, color: '#D4AF37', xPos: 0, yPos: 45 },
-            { text: 'GEORGE WILLIAMS', font: 'Garamond', sizeMm: 28, color: '#D4AF37', xPos: 0, yPos: 10 },
-            { text: '1932 — 2016', font: 'Garamond', sizeMm: 16, color: '#D4AF37', xPos: 0, yPos: -25 },
-            { text: 'Rest in Peace', font: 'Great Vibes', sizeMm: 18, color: '#D4AF37', xPos: 0, yPos: -55 },
+            {
+              text: "IN GOD'S CARE",
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: 45,
+            },
+            {
+              text: 'GEORGE WILLIAMS',
+              font: 'Garamond',
+              sizeMm: 28,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: 10,
+            },
+            {
+              text: '1932 — 2016',
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: -25,
+            },
+            {
+              text: 'Rest in Peace',
+              font: 'Great Vibes',
+              sizeMm: 18,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: -55,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -709,10 +1077,38 @@ async function testProduct52YagStainlessPlaque(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'DEDICATED TO', font: 'Garamond', sizeMm: 15, color: '#1A1A1A', xPos: 0, yPos: 45 },
-            { text: 'THOMAS ATKINSON', font: 'Garamond', sizeMm: 26, color: '#1A1A1A', xPos: 0, yPos: 10 },
-            { text: '1945 — 2020', font: 'Garamond', sizeMm: 15, color: '#1A1A1A', xPos: 0, yPos: -25 },
-            { text: 'A Life Well Lived', font: 'Great Vibes', sizeMm: 18, color: '#1A1A1A', xPos: 0, yPos: -55 },
+            {
+              text: 'DEDICATED TO',
+              font: 'Garamond',
+              sizeMm: 15,
+              color: '#1A1A1A',
+              xPos: 0,
+              yPos: 45,
+            },
+            {
+              text: 'THOMAS ATKINSON',
+              font: 'Garamond',
+              sizeMm: 26,
+              color: '#1A1A1A',
+              xPos: 0,
+              yPos: 10,
+            },
+            {
+              text: '1945 — 2020',
+              font: 'Garamond',
+              sizeMm: 15,
+              color: '#1A1A1A',
+              xPos: 0,
+              yPos: -25,
+            },
+            {
+              text: 'A Life Well Lived',
+              font: 'Great Vibes',
+              sizeMm: 18,
+              color: '#1A1A1A',
+              xPos: 0,
+              yPos: -55,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -733,9 +1129,30 @@ async function testProduct135PetRock(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'LUNA', font: 'Garamond', sizeMm: 24, color: '#FFFFFF', xPos: 0, yPos: 15 },
-            { text: 'Always by our side', font: 'Great Vibes', sizeMm: 14, color: '#FFFFFF', xPos: 0, yPos: -15 },
-            { text: '2018 — 2024', font: 'Garamond', sizeMm: 12, color: '#FFFFFF', xPos: 0, yPos: -35 },
+            {
+              text: 'LUNA',
+              font: 'Garamond',
+              sizeMm: 24,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: 15,
+            },
+            {
+              text: 'Always by our side',
+              font: 'Great Vibes',
+              sizeMm: 14,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -15,
+            },
+            {
+              text: '2018 — 2024',
+              font: 'Garamond',
+              sizeMm: 12,
+              color: '#FFFFFF',
+              xPos: 0,
+              yPos: -35,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -756,9 +1173,30 @@ async function testProduct2350Urn(client) {
         name: 'add_inscriptions',
         arguments: {
           inscriptions: [
-            { text: 'FOREVER LOVED', font: 'Garamond', sizeMm: 18, color: '#D4AF37', xPos: 0, yPos: 40 },
-            { text: 'ALEXANDER BROWN', font: 'Garamond', sizeMm: 26, color: '#D4AF37', xPos: 0, yPos: 0 },
-            { text: '1952 — 2023', font: 'Garamond', sizeMm: 16, color: '#D4AF37', xPos: 0, yPos: -35 },
+            {
+              text: 'FOREVER LOVED',
+              font: 'Garamond',
+              sizeMm: 18,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: 40,
+            },
+            {
+              text: 'ALEXANDER BROWN',
+              font: 'Garamond',
+              sizeMm: 26,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: 0,
+            },
+            {
+              text: '1952 — 2023',
+              font: 'Garamond',
+              sizeMm: 16,
+              color: '#D4AF37',
+              xPos: 0,
+              yPos: -35,
+            },
           ],
           expectedRevision: 'latest',
         },
@@ -770,14 +1208,25 @@ async function testProduct2350Urn(client) {
 // ---------------------------------------------------------
 // HTML Report Builder
 // ---------------------------------------------------------
-function generateHtmlReport({ results, total, passed, successPct, totalDurationSec, timestamp }) {
+function generateHtmlReport({
+  results,
+  total,
+  passed,
+  successPct,
+  totalDurationSec,
+  timestamp,
+}) {
   const tableRows = results
     .map((r) => {
       const isPass = r.status === 'PASS';
       const badgeClass = isPass ? 'badge-pass' : 'badge-fail';
       const durationSec = (r.durationMs / 1000).toFixed(1);
-      const relativePreview = r.previewPath ? `../mcp-local-drafts/${path.basename(r.previewPath)}` : null;
-      const relativeJson = r.filePath ? `../mcp-local-drafts/${path.basename(r.filePath)}` : null;
+      const relativePreview = r.previewPath
+        ? `../mcp-local-drafts/${path.basename(r.previewPath)}`
+        : null;
+      const relativeJson = r.filePath
+        ? `../mcp-local-drafts/${path.basename(r.filePath)}`
+        : null;
 
       return `
       <tr class="test-row ${isPass ? 'row-pass' : 'row-fail'}" data-status="${r.status}" data-product="${r.productId}">
@@ -801,8 +1250,12 @@ function generateHtmlReport({ results, total, passed, successPct, totalDurationS
   const galleryCards = results
     .map((r) => {
       const isPass = r.status === 'PASS';
-      const relativePreview = r.previewPath ? `../mcp-local-drafts/${path.basename(r.previewPath)}` : '';
-      const relativeJson = r.filePath ? `../mcp-local-drafts/${path.basename(r.filePath)}` : '';
+      const relativePreview = r.previewPath
+        ? `../mcp-local-drafts/${path.basename(r.previewPath)}`
+        : '';
+      const relativeJson = r.filePath
+        ? `../mcp-local-drafts/${path.basename(r.filePath)}`
+        : '';
       const durationSec = (r.durationMs / 1000).toFixed(2);
 
       return `
@@ -1257,11 +1710,15 @@ async function main() {
   const results = [];
 
   const args = process.argv.slice(2);
-  const targetProduct = args.find((a) => a.startsWith('--product='))?.split('=')[1];
+  const targetProduct = args
+    .find((a) => a.startsWith('--product='))
+    ?.split('=')[1];
 
   console.log('====================================================');
   console.log('🏛️ FOREVER MEMORIAL FULL PRODUCT TEST MATRIX AUDIT');
-  console.log(`Target: ${targetProduct || 'ALL 18 configured products & variants'}`);
+  console.log(
+    `Target: ${targetProduct || 'ALL 18 configured products & variants'}`,
+  );
   console.log('====================================================');
 
   const suiteStartTime = Date.now();
@@ -1295,7 +1752,9 @@ async function main() {
       client = conn.client;
       const res = await test.fn(client);
       results.push(res);
-      console.log(`  ✓ Product ${res.productId} (${res.variant}): ${res.status} (${res.durationMs}ms, ${res.warningsCount} warnings)`);
+      console.log(
+        `  ✓ Product ${res.productId} (${res.variant}): ${res.status} (${res.durationMs}ms, ${res.warningsCount} warnings)`,
+      );
     } catch (err) {
       console.error(`  ✗ Test ${test.id} failed:`, err.message || err);
       results.push({
@@ -1348,8 +1807,10 @@ async function main() {
     md += `#### Product ${r.productId} — ${r.variant}\n`;
     md += `- **Status:** ${r.status === 'PASS' ? '✅ PASS' : '❌ FAIL'}\n`;
     md += `- **Draft ID:** \`${r.draftId}\`\n`;
-    if (r.filePath) md += `- **JSON File:** [${path.basename(r.filePath)}](file:///${r.filePath.replace(/\\/g, '/')})\n`;
-    if (r.previewPath) md += `- **JPG Preview:** [${path.basename(r.previewPath)}](file:///${r.previewPath.replace(/\\/g, '/')})\n`;
+    if (r.filePath)
+      md += `- **JSON File:** [${path.basename(r.filePath)}](file:///${r.filePath.replace(/\\/g, '/')})\n`;
+    if (r.previewPath)
+      md += `- **JPG Preview:** [${path.basename(r.previewPath)}](file:///${r.previewPath.replace(/\\/g, '/')})\n`;
     md += `- **Execution Time:** ${(r.durationMs / 1000).toFixed(2)} seconds\n`;
     if (r.error) md += `- **Error:** \`${r.error}\`\n`;
     md += `\n`;
@@ -1358,7 +1819,10 @@ async function main() {
   const reportsDir = path.resolve('output/reports');
   if (!fs.existsSync(reportsDir)) fs.mkdirSync(reportsDir, { recursive: true });
 
-  const mdReportFile = path.join(reportsDir, `product-test-matrix-${timestamp}.md`);
+  const mdReportFile = path.join(
+    reportsDir,
+    `product-test-matrix-${timestamp}.md`,
+  );
   fs.writeFileSync(mdReportFile, md, 'utf8');
 
   // 2. Generate HTML Report
@@ -1370,7 +1834,10 @@ async function main() {
     totalDurationSec,
     timestamp,
   });
-  const htmlReportFile = path.join(reportsDir, `product-test-matrix-${timestamp}.html`);
+  const htmlReportFile = path.join(
+    reportsDir,
+    `product-test-matrix-${timestamp}.html`,
+  );
   fs.writeFileSync(htmlReportFile, html, 'utf8');
 
   console.log('\n====================================================');

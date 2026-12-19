@@ -36,7 +36,7 @@ export default function RouterBinder() {
   const setInscriptionHeightLimits = useHeadstoneStore(
     (s) => s.setInscriptionHeightLimits,
   );
-  
+
   const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -60,9 +60,14 @@ export default function RouterBinder() {
 
   // Set product ID based on URL - only when no product has been selected yet
   useEffect(() => {
-    const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    const params =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search)
+        : null;
     const queryProductId = params?.get('productId');
-    const currentPath = pathname || (typeof window !== 'undefined' ? window.location.pathname : null);
+    const currentPath =
+      pathname ||
+      (typeof window !== 'undefined' ? window.location.pathname : null);
     const hasValidQueryProduct = Boolean(
       queryProductId && data.products.some((p) => p.id === queryProductId),
     );
@@ -79,11 +84,15 @@ export default function RouterBinder() {
         void (async () => {
           await setProductId(queryProductId);
           if (currentPath === '/select-product') {
-            router.replace(getDesignerProductStepHref('select-shape', queryProductId));
+            router.replace(
+              getDesignerProductStepHref('select-shape', queryProductId),
+            );
           }
         })();
       } else if (currentPath === '/select-product') {
-        router.replace(getDesignerProductStepHref('select-shape', queryProductId));
+        router.replace(
+          getDesignerProductStepHref('select-shape', queryProductId),
+        );
       }
       return;
     }
@@ -102,7 +111,7 @@ export default function RouterBinder() {
     if (!currentPath) {
       return;
     }
-    
+
     // Skip setting product if we're on a design page - it will be set by the design loader
     if (currentPath.startsWith('/designs/')) {
       return;
@@ -114,38 +123,38 @@ export default function RouterBinder() {
 
     // Check if URL contains a product category or product slug
     let productId = '124'; // Default headstone
-    
+
     // Try to match /select-product/[section]/[category] first
     let match = currentPath.match(/\/select-product\/[^/]+\/([^/]+)/);
-    
+
     // If not found, try /select-product/[slug]
     if (!match) {
       match = currentPath.match(/\/select-product\/([^/]+)/);
     }
-    
+
     if (match) {
       const slug = match[1];
-      
+
       // First try to find by category slug
-      const category = data.categories.find(c => c.slug === slug);
+      const category = data.categories.find((c) => c.slug === slug);
       if (category) {
-        const product = data.products.find(p => p.category === category.id);
+        const product = data.products.find((p) => p.category === category.id);
         if (product) {
           productId = product.id;
         }
       } else {
         // Try to find by product name converted to slug
-        const product = data.products.find(p => {
+        const product = data.products.find((p) => {
           const productSlug = p.name.toLowerCase().replace(/\s+/g, '-');
           return productSlug === slug;
         });
-        
+
         if (product) {
           productId = product.id;
         }
       }
     }
-    
+
     setProductId(productId);
   }, [pathname, currentProductId, router, setProductId]);
 
@@ -154,27 +163,27 @@ export default function RouterBinder() {
     const loadInscriptionData = async () => {
       try {
         const response = await fetch('/xml/au_EN/inscriptions.xml');
-        
+
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
-        
+
         const xmlText = await response.text();
-        
+
         // Basic validation
         if (xmlText.includes('<!ENTITY')) {
           throw new Error('Invalid XML: External entities detected');
         }
-        
+
         const parser = new DOMParser();
         const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-        
+
         // Check for parser errors
         const parserError = xmlDoc.querySelector('parsererror');
         if (parserError) {
           throw new Error('XML parsing failed: ' + parserError.textContent);
         }
-        
+
         const productEl = xmlDoc.querySelector('product[id="16"]'); // Free inscription
         if (productEl) {
           const initHeight = parseInt(
@@ -189,7 +198,7 @@ export default function RouterBinder() {
             productEl.getAttribute('max_height') || '1200',
             10,
           );
-          
+
           setInscriptionHeightLimits(minHeight, maxHeight);
           setInscriptions((inscriptions) =>
             inscriptions.map((line) => ({
@@ -198,10 +207,12 @@ export default function RouterBinder() {
               // Don't override font - preserve the font from initial setup
             })),
           );
-          
+
           setLoadError(null);
         } else {
-          console.warn('Product element not found in inscriptions XML, using defaults');
+          console.warn(
+            'Product element not found in inscriptions XML, using defaults',
+          );
           // Set sensible defaults
           setInscriptionHeightLimits(5, 1200);
         }
@@ -209,7 +220,7 @@ export default function RouterBinder() {
         const error = err as Error;
         defaultErrorHandler(error, 'RouterBinder:loadInscriptionData');
         setLoadError(error.message);
-        
+
         // Set sensible defaults even on error
         setInscriptionHeightLimits(5, 1200);
         setInscriptions((inscriptions) =>
@@ -221,7 +232,7 @@ export default function RouterBinder() {
         );
       }
     };
-    
+
     loadInscriptionData();
   }, [setInscriptions, setInscriptionHeightLimits]);
 
@@ -239,11 +250,11 @@ export default function RouterBinder() {
   // Check for panel to open from sessionStorage (set by design page edit buttons)
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    
+
     const openPanel = sessionStorage.getItem('openPanel');
     if (openPanel) {
       sessionStorage.removeItem('openPanel');
-      
+
       // Small delay to ensure design is loaded
       setTimeout(() => {
         const setActivePanel = useHeadstoneStore.getState().setActivePanel;

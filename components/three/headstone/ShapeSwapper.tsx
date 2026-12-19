@@ -777,343 +777,358 @@ export default function ShapeSwapper({
     if (!newBox) return;
     remapLayoutsBetweenBoxes(pending.oldBox, newBox);
     pendingRemapRef.current = null;
-  }, [visibleUrl, remapLayoutsBetweenBoxes, bboxVersion, loading, layoutRevision]);
+  }, [
+    visibleUrl,
+    remapLayoutsBetweenBoxes,
+    bboxVersion,
+    loading,
+    layoutRevision,
+  ]);
 
   const renderUnscaledDesign = (api: HeadstoneAPI) => (
-    <TabletDesign api={api} suppressInscriptionSelectionOutline={suppressInscriptionSelectionOutline} />
+    <TabletDesign
+      api={api}
+      suppressInscriptionSelectionOutline={suppressInscriptionSelectionOutline}
+    />
   );
 
   return (
     <>
       <group ref={tabletRef}>
         <React.Suspense fallback={null}>
-          <group userData={{
-            previewHeadstone: true,
-            previewShapeUrl: shapeUrl,
-            previewShapeReady: !shapeSwapping,
-            previewHeadstoneMaterialUrl: headstoneMaterialUrl,
-            previewHeadstoneMaterialReady: !textureTransitioning,
-          }}>
-          <SvgHeadstone
-            key={resolvedUrl}
-            url={resolvedUrl}
-            depth={headstoneDepth}
-            scale={0.01}
-            faceTexture={resolvedTex}
-            sideTexture={
-              isFullColourPlaque || isUrn || isStainlessSteel
-                ? null
-                : resolvedTex
-            }
-            stretchFace={isFullColourPlaque}
-            isFullColourPlaque={isFullColourPlaque}
-            isBronzePlaque={isBronzePlaque}
-            isUrn={isUrn}
-            isStainlessSteel={isStainlessSteel}
-            showStainlessRim={showStainlessRim}
-            ssFinish={ssFinish}
-            cornerRadius={isStainlessSteel && ssCorners === 'rounded' ? 25 : 0}
-            tileSize={GRANITE_TILE_SIZE_M}
-            sideTileSize={GRANITE_TILE_SIZE_M}
-            topTileSize={0.35}
-            targetHeight={targetHeightForShape}
-            targetWidth={targetWidthForShape}
-            // Uploaded SVGs are converted into the physical stone geometry by
-            // SvgHeadstone. Repainting the source on top duplicated it as a
-            // black, flat image.
-            sourceSvgOverlayUrl={bowlArtworkOverlayUrl}
-            showSvgEngraving={showSvgEngraving}
-            engravingColor={
-              isTraditionalEngravedHeadstone ? insetContourColor : undefined
-            }
-            engravingStrokeWidthMm={engravingStrokeWidthMm}
-            preserveTop={preserveTopForShape}
-            bevel={
-              isFixedHeadstoneAsset &&
-              // The sandblasted shape outline follows the SVG's outer contour.
-              // A bevel shrinks only the front cap, leaving a visible granite
-              // rim beyond the coloured line on curved and detailed shapes.
-              !showSvgEngraving &&
-              // The tank has a detailed, concave outline. A broad bevel pulls
-              // its front cap inward from the perimeter and makes the right
-              // wall look offset from the face.
-              currentShapeSlug !== 'war-tank.svg' &&
-              currentShapeSlug !== 'military-boot.svg' &&
-              currentShapeSlug !==
-                'palace-guards-with-machine-gun-variant.svg' &&
-              currentShapeSlug !== 'communications-soldier.svg' &&
-              currentShapeSlug !== 'paratrooper.svg' &&
-              currentShapeSlug !== 'pledge-soldier.svg' &&
-              currentShapeSlug !== 'soldier.svg' &&
-              currentShapeSlug !== 'soldier (1).svg' &&
-              currentShapeSlug !== 'firefighters.svg' &&
-              currentShapeSlug !== 'firemen.svg' &&
-              currentShapeSlug !== 'fire.svg' &&
-              currentShapeSlug !== 'first-aid-kit.svg' &&
-              currentShapeSlug !== 'helmet.svg' &&
-              currentShapeSlug !==
-                'medical-doctor-profession-specialist-medic.svg' &&
-              !isPlaque &&
-              !isUrn &&
-              !isStainlessSteel &&
-              headstoneStyle !== 'slant'
-            }
-            showEdges={false}
-            headstoneStyle={headstoneStyle}
-            slantThickness={slantThickness}
-            selectedAdditions={selectedAdditions}
-            unscaledChildren={renderUnscaledDesign}
-            meshProps={{
-              name: 'headstone',
-              onClick: (e) => {
-                logger.log(
-                  '[ShapeSwapper] Headstone onClick, event object:',
-                  e.object.name,
-                );
-                e.stopPropagation();
-
-                // Don't select headstone if clicking on an image
-                // Images have renderOrder 999, headstone has lower/default
-                if (e.object.renderOrder === 999) {
-                  logger.log(
-                    '[ShapeSwapper] Ignoring click - it was on an image',
-                  );
-                  return;
-                }
-
-                setSelectedInscriptionId(null);
-                setSelectedAdditionId(null);
-                setSelectedMotifId(null);
-                setSelectedImageId(null);
-                setSelectedEmblemId(null);
-                setActivePanel(null);
-                setEditingObject('headstone');
-                setSelected('headstone');
-              },
+          <group
+            userData={{
+              previewHeadstone: true,
+              previewShapeUrl: shapeUrl,
+              previewShapeReady: !shapeSwapping,
+              previewHeadstoneMaterialUrl: headstoneMaterialUrl,
+              previewHeadstoneMaterialReady: !textureTransitioning,
             }}
           >
-            {(api: HeadstoneAPI, _selectedAdditionIds: string[]) => {
-              if (resolvedHeadstoneMeshRef && api.mesh.current) {
-                (resolvedHeadstoneMeshRef as any).current = api.mesh.current;
+            <SvgHeadstone
+              key={resolvedUrl}
+              url={resolvedUrl}
+              depth={headstoneDepth}
+              scale={0.01}
+              faceTexture={resolvedTex}
+              sideTexture={
+                isFullColourPlaque || isUrn || isStainlessSteel
+                  ? null
+                  : resolvedTex
               }
+              stretchFace={isFullColourPlaque}
+              isFullColourPlaque={isFullColourPlaque}
+              isBronzePlaque={isBronzePlaque}
+              isUrn={isUrn}
+              isStainlessSteel={isStainlessSteel}
+              showStainlessRim={showStainlessRim}
+              ssFinish={ssFinish}
+              cornerRadius={
+                isStainlessSteel && ssCorners === 'rounded' ? 25 : 0
+              }
+              tileSize={GRANITE_TILE_SIZE_M}
+              sideTileSize={GRANITE_TILE_SIZE_M}
+              topTileSize={0.35}
+              targetHeight={targetHeightForShape}
+              targetWidth={targetWidthForShape}
+              // Uploaded SVGs are converted into the physical stone geometry by
+              // SvgHeadstone. Repainting the source on top duplicated it as a
+              // black, flat image.
+              sourceSvgOverlayUrl={bowlArtworkOverlayUrl}
+              showSvgEngraving={showSvgEngraving}
+              engravingColor={
+                isTraditionalEngravedHeadstone ? insetContourColor : undefined
+              }
+              engravingStrokeWidthMm={engravingStrokeWidthMm}
+              preserveTop={preserveTopForShape}
+              bevel={
+                isFixedHeadstoneAsset &&
+                // The sandblasted shape outline follows the SVG's outer contour.
+                // A bevel shrinks only the front cap, leaving a visible granite
+                // rim beyond the coloured line on curved and detailed shapes.
+                !showSvgEngraving &&
+                // The tank has a detailed, concave outline. A broad bevel pulls
+                // its front cap inward from the perimeter and makes the right
+                // wall look offset from the face.
+                currentShapeSlug !== 'war-tank.svg' &&
+                currentShapeSlug !== 'military-boot.svg' &&
+                currentShapeSlug !==
+                  'palace-guards-with-machine-gun-variant.svg' &&
+                currentShapeSlug !== 'communications-soldier.svg' &&
+                currentShapeSlug !== 'paratrooper.svg' &&
+                currentShapeSlug !== 'pledge-soldier.svg' &&
+                currentShapeSlug !== 'soldier.svg' &&
+                currentShapeSlug !== 'soldier (1).svg' &&
+                currentShapeSlug !== 'firefighters.svg' &&
+                currentShapeSlug !== 'firemen.svg' &&
+                currentShapeSlug !== 'fire.svg' &&
+                currentShapeSlug !== 'first-aid-kit.svg' &&
+                currentShapeSlug !== 'helmet.svg' &&
+                currentShapeSlug !==
+                  'medical-doctor-profession-specialist-medic.svg' &&
+                !isPlaque &&
+                !isUrn &&
+                !isStainlessSteel &&
+                headstoneStyle !== 'slant'
+              }
+              showEdges={false}
+              headstoneStyle={headstoneStyle}
+              slantThickness={slantThickness}
+              selectedAdditions={selectedAdditions}
+              unscaledChildren={renderUnscaledDesign}
+              meshProps={{
+                name: 'headstone',
+                onClick: (e) => {
+                  logger.log(
+                    '[ShapeSwapper] Headstone onClick, event object:',
+                    e.object.name,
+                  );
+                  e.stopPropagation();
 
-              return (
-                <>
-                  {/* Design content is rendered through unscaledChildren above.
+                  // Don't select headstone if clicking on an image
+                  // Images have renderOrder 999, headstone has lower/default
+                  if (e.object.renderOrder === 999) {
+                    logger.log(
+                      '[ShapeSwapper] Ignoring click - it was on an image',
+                    );
+                    return;
+                  }
+
+                  setSelectedInscriptionId(null);
+                  setSelectedAdditionId(null);
+                  setSelectedMotifId(null);
+                  setSelectedImageId(null);
+                  setSelectedEmblemId(null);
+                  setActivePanel(null);
+                  setEditingObject('headstone');
+                  setSelected('headstone');
+                },
+              }}
+            >
+              {(api: HeadstoneAPI, _selectedAdditionIds: string[]) => {
+                if (resolvedHeadstoneMeshRef && api.mesh.current) {
+                  (resolvedHeadstoneMeshRef as any).current = api.mesh.current;
+                }
+
+                return (
+                  <>
+                    {/* Design content is rendered through unscaledChildren above.
                       Keep surfaceScaleRef reserved for physical decorations. */}
-                  {false && (
-                    <>
-                      {headstoneInscriptions.map((line: Line, i: number) => {
-                        const zBump =
-                          (headstoneInscriptions.length - 1 - i) * 0.00005;
-                        const scaledX = line.xPos ?? 0;
-                        const scaledY = line.yPos ?? 0;
-                        return (
-                          <ErrorBoundary key={line.id}>
+                    {false && (
+                      <>
+                        {headstoneInscriptions.map((line: Line, i: number) => {
+                          const zBump =
+                            (headstoneInscriptions.length - 1 - i) * 0.00005;
+                          const scaledX = line.xPos ?? 0;
+                          const scaledY = line.yPos ?? 0;
+                          return (
+                            <ErrorBoundary key={line.id}>
+                              <React.Suspense fallback={null}>
+                                <HeadstoneInscription
+                                  ref={line.ref}
+                                  id={line.id}
+                                  headstone={api}
+                                  surface="headstone"
+                                  font={
+                                    FONT_MAP[line.font] ||
+                                    '/fonts/ebgaramond.woff2'
+                                  }
+                                  editable
+                                  selected={
+                                    !suppressInscriptionSelectionOutline &&
+                                    selectedInscriptionId === line.id
+                                  }
+                                  onSelectInscription={() => {
+                                    setSelected(null);
+                                    setSelectedMotifId(null); // Clear motif selection
+                                    setSelectedAdditionId(null); // Clear addition selection
+                                    setSelectedInscriptionId(line.id);
+
+                                    // Navigate to inscriptions if not already there
+                                    if (
+                                      getDesignerStepSlug(pathname) !==
+                                      'inscriptions'
+                                    ) {
+                                      router.push(
+                                        getDesignerProductStepHref(
+                                          'inscriptions',
+                                          productId,
+                                        ),
+                                      );
+                                    }
+
+                                    if (typeof window !== 'undefined') {
+                                      window.dispatchEvent(
+                                        new CustomEvent('openFullscreenPanel', {
+                                          detail: { panel: 'inscriptions' },
+                                        }),
+                                      );
+                                    }
+                                  }}
+                                  color={line.color}
+                                  lift={0.002}
+                                  xPos={scaledX}
+                                  yPos={scaledY}
+                                  coordinateSpace={line.coordinateSpace}
+                                  rotationDeg={line.rotationDeg}
+                                  height={line.sizeMm}
+                                  text={line.text}
+                                  textAlign={line.textAlign}
+                                  zBump={zBump}
+                                  layer={line.layer}
+                                />
+                              </React.Suspense>
+                            </ErrorBoundary>
+                          );
+                        })}
+
+                        {headstoneAdditionIds.map((additionId, i) => (
+                          <ErrorBoundary key={`${additionId}-${i}`}>
                             <React.Suspense fallback={null}>
-                              <HeadstoneInscription
-                                ref={line.ref}
-                                id={line.id}
+                              <AdditionModel
+                                id={additionId}
                                 headstone={api}
                                 surface="headstone"
-                                font={
-                                  FONT_MAP[line.font] ||
-                                  '/fonts/ebgaramond.woff2'
-                                }
-                                editable
-                                selected={
-                                  !suppressInscriptionSelectionOutline &&
-                                  selectedInscriptionId === line.id
-                                }
-                                onSelectInscription={() => {
-                                  setSelected(null);
-                                  setSelectedMotifId(null); // Clear motif selection
-                                  setSelectedAdditionId(null); // Clear addition selection
-                                  setSelectedInscriptionId(line.id);
-
-                                  // Navigate to inscriptions if not already there
-                                  if (
-                                    getDesignerStepSlug(pathname) !==
-                                    'inscriptions'
-                                  ) {
-                                    router.push(
-                                      getDesignerProductStepHref(
-                                        'inscriptions',
-                                        productId,
-                                      ),
-                                    );
-                                  }
-
-                                  if (typeof window !== 'undefined') {
-                                    window.dispatchEvent(
-                                      new CustomEvent('openFullscreenPanel', {
-                                        detail: { panel: 'inscriptions' },
-                                      }),
-                                    );
-                                  }
-                                }}
-                                color={line.color}
-                                lift={0.002}
-                                xPos={scaledX}
-                                yPos={scaledY}
-                                coordinateSpace={line.coordinateSpace}
-                                rotationDeg={line.rotationDeg}
-                                height={line.sizeMm}
-                                text={line.text}
-                                textAlign={line.textAlign}
-                                zBump={zBump}
-                                layer={line.layer}
+                                index={i}
                               />
                             </React.Suspense>
                           </ErrorBoundary>
-                        );
-                      })}
+                        ))}
 
-                      {headstoneAdditionIds.map((additionId, i) => (
-                        <ErrorBoundary key={`${additionId}-${i}`}>
-                          <React.Suspense fallback={null}>
-                            <AdditionModel
-                              id={additionId}
-                              headstone={api}
-                              surface="headstone"
-                              index={i}
-                            />
-                          </React.Suspense>
-                        </ErrorBoundary>
-                      ))}
+                        {headstoneMotifs.map((motif, i) => (
+                          <ErrorBoundary key={`${motif.id}-${i}`}>
+                            <React.Suspense fallback={null}>
+                              <MotifModel
+                                id={motif.id}
+                                svgPath={motif.svgPath}
+                                color={motif.color}
+                                headstone={api}
+                                surface="headstone"
+                                index={i}
+                                layer={motifOffsets[motif.id]?.layer}
+                              />
+                            </React.Suspense>
+                          </ErrorBoundary>
+                        ))}
 
-                      {headstoneMotifs.map((motif, i) => (
-                        <ErrorBoundary key={`${motif.id}-${i}`}>
-                          <React.Suspense fallback={null}>
-                            <MotifModel
-                              id={motif.id}
-                              svgPath={motif.svgPath}
-                              color={motif.color}
-                              headstone={api}
-                              surface="headstone"
-                              index={i}
-                              layer={motifOffsets[motif.id]?.layer}
-                            />
-                          </React.Suspense>
-                        </ErrorBoundary>
-                      ))}
+                        {headstoneImages.map((image, i) => (
+                          <ErrorBoundary key={`${image.id}-${i}`}>
+                            <React.Suspense fallback={null}>
+                              <ImageModel
+                                id={image.id}
+                                imageUrl={image.imageUrl}
+                                widthMm={image.widthMm}
+                                heightMm={image.heightMm}
+                                xPos={image.xPos}
+                                yPos={image.yPos}
+                                rotationZ={image.rotationZ}
+                                typeId={image.typeId}
+                                maskShape={image.maskShape}
+                                headstone={api}
+                                surface="headstone"
+                                index={i}
+                                coordinateSpace={image.coordinateSpace}
+                                layer={image.layer}
+                              />
+                            </React.Suspense>
+                          </ErrorBoundary>
+                        ))}
 
-                      {headstoneImages.map((image, i) => (
-                        <ErrorBoundary key={`${image.id}-${i}`}>
-                          <React.Suspense fallback={null}>
-                            <ImageModel
-                              id={image.id}
-                              imageUrl={image.imageUrl}
-                              widthMm={image.widthMm}
-                              heightMm={image.heightMm}
-                              xPos={image.xPos}
-                              yPos={image.yPos}
-                              rotationZ={image.rotationZ}
-                              typeId={image.typeId}
-                              maskShape={image.maskShape}
-                              headstone={api}
-                              surface="headstone"
-                              index={i}
-                              coordinateSpace={image.coordinateSpace}
-                              layer={image.layer}
-                            />
-                          </React.Suspense>
-                        </ErrorBoundary>
-                      ))}
+                        {headstoneEmblems.map((emblem, i) => (
+                          <ErrorBoundary key={`emblem-${emblem.id}-${i}`}>
+                            <React.Suspense fallback={null}>
+                              <EmblemModel
+                                id={emblem.id}
+                                emblemId={emblem.emblemId}
+                                imageUrl={emblem.imageUrl}
+                                headstone={api}
+                                surface="headstone"
+                                index={i}
+                              />
+                            </React.Suspense>
+                          </ErrorBoundary>
+                        ))}
+                      </>
+                    )}
 
-                      {headstoneEmblems.map((emblem, i) => (
-                        <ErrorBoundary key={`emblem-${emblem.id}-${i}`}>
-                          <React.Suspense fallback={null}>
-                            <EmblemModel
-                              id={emblem.id}
-                              emblemId={emblem.emblemId}
-                              imageUrl={emblem.imageUrl}
-                              headstone={api}
-                              surface="headstone"
-                              index={i}
-                            />
-                          </React.Suspense>
-                        </ErrorBoundary>
-                      ))}
-                    </>
-                  )}
+                    {/* Render border if set */}
+                    {borderName && isPlaque && (
+                      <ErrorBoundary>
+                        <React.Suspense fallback={null}>
+                          <BronzeBorder
+                            borderName={borderName}
+                            plaqueWidth={api.worldWidth}
+                            plaqueHeight={api.worldHeight}
+                            unitsPerMeter={api.unitsPerMeter}
+                            frontZ={api.frontZ}
+                            color={bronzeBorderColor}
+                            depth={headstoneDepth}
+                            isStainlessSteel={isFullColourPlaque}
+                            outlinePoints={api.outlinePoints}
+                            useShapeOutlineBorder={useShapeOutlineBorder}
+                            shapeUrl={shapeUrl}
+                            surfaceScaleX={
+                              widthM / Math.max(1e-6, api.worldWidth)
+                            }
+                            surfaceScaleY={
+                              heightM / Math.max(1e-6, api.worldHeight)
+                            }
+                          />
+                        </React.Suspense>
+                      </ErrorBoundary>
+                    )}
 
-                  {/* Render border if set */}
-                  {borderName && isPlaque && (
-                    <ErrorBoundary>
-                      <React.Suspense fallback={null}>
-                        <BronzeBorder
-                          borderName={borderName}
-                          plaqueWidth={api.worldWidth}
-                          plaqueHeight={api.worldHeight}
-                          unitsPerMeter={api.unitsPerMeter}
-                          frontZ={api.frontZ}
-                          color={bronzeBorderColor}
-                          depth={headstoneDepth}
-                          isStainlessSteel={isFullColourPlaque}
-                          outlinePoints={api.outlinePoints}
-                          useShapeOutlineBorder={useShapeOutlineBorder}
-                          shapeUrl={shapeUrl}
-                          surfaceScaleX={
-                            widthM / Math.max(1e-6, api.worldWidth)
-                          }
-                          surfaceScaleY={
-                            heightM / Math.max(1e-6, api.worldHeight)
-                          }
-                        />
-                      </React.Suspense>
-                    </ErrorBoundary>
-                  )}
-
-                  {isBronzePlaque && (
-                    <PlaqueFixings
-                      fixingType={fixingType}
-                      worldWidth={api.worldWidth}
-                      worldHeight={api.worldHeight}
-                      depth={headstoneDepth}
-                      unitsPerMeter={api.unitsPerMeter}
-                      depthUnitsPerMeter={api.depthUnitsPerMeter}
-                      surfaceScaleX={widthM / Math.max(1e-6, api.worldWidth)}
-                      surfaceScaleY={heightM / Math.max(1e-6, api.worldHeight)}
-                    />
-                  )}
-
-                  {/* Mounting holes for SS plaque (product 52) */}
-                  {isStainlessSteel && (
-                    <SsPlaqueHoles
-                      ssHoles={ssHoles}
-                      worldWidth={api.worldWidth}
-                      worldHeight={api.worldHeight}
-                      meshRef={api.mesh}
-                    />
-                  )}
-
-                  {/* Urn stainless steel border effect: vitreous enamel inlay in front of urn body */}
-                  {isUrn && (
-                    <UrnEnamelInlay
-                      api={api}
-                      textureUrl={urnInlayTexUrl}
-                      shapeUrl={shapeUrl}
-                    />
-                  )}
-
-                  {/* Render inset contour line for headstones */}
-                  {showInsetContour &&
-                    !isPlaque &&
-                    isContourSupported(shapeUrl) && (
-                      <InsetContourLine
-                        headstone={api}
-                        color={
-                          isTraditionalEngravedHeadstone
-                            ? insetContourColor
-                            : '#ffffff'
+                    {isBronzePlaque && (
+                      <PlaqueFixings
+                        fixingType={fixingType}
+                        worldWidth={api.worldWidth}
+                        worldHeight={api.worldHeight}
+                        depth={headstoneDepth}
+                        unitsPerMeter={api.unitsPerMeter}
+                        depthUnitsPerMeter={api.depthUnitsPerMeter}
+                        surfaceScaleX={widthM / Math.max(1e-6, api.worldWidth)}
+                        surfaceScaleY={
+                          heightM / Math.max(1e-6, api.worldHeight)
                         }
                       />
                     )}
-                </>
-              );
-            }}
-          </SvgHeadstone>
+
+                    {/* Mounting holes for SS plaque (product 52) */}
+                    {isStainlessSteel && (
+                      <SsPlaqueHoles
+                        ssHoles={ssHoles}
+                        worldWidth={api.worldWidth}
+                        worldHeight={api.worldHeight}
+                        meshRef={api.mesh}
+                      />
+                    )}
+
+                    {/* Urn stainless steel border effect: vitreous enamel inlay in front of urn body */}
+                    {isUrn && (
+                      <UrnEnamelInlay
+                        api={api}
+                        textureUrl={urnInlayTexUrl}
+                        shapeUrl={shapeUrl}
+                      />
+                    )}
+
+                    {/* Render inset contour line for headstones */}
+                    {showInsetContour &&
+                      !isPlaque &&
+                      isContourSupported(shapeUrl) && (
+                        <InsetContourLine
+                          headstone={api}
+                          color={
+                            isTraditionalEngravedHeadstone
+                              ? insetContourColor
+                              : '#ffffff'
+                          }
+                        />
+                      )}
+                  </>
+                );
+              }}
+            </SvgHeadstone>
           </group>
         </React.Suspense>
 
@@ -1172,23 +1187,35 @@ export default function ShapeSwapper({
   );
 }
 
-export function TabletDesign({api,suppressInscriptionSelectionOutline=false}:{api:HeadstoneAPI;suppressInscriptionSelectionOutline?:boolean}) {
- const pathname=usePathname();
- const router=useRouter();
- const productId=useHeadstoneStore(s=>s.productId);
-  const selectedInscriptionId=useHeadstoneStore(s=>s.selectedInscriptionId);
-  const setSelected=useHeadstoneStore(s=>s.setSelected);
-  const setSelectedMotifId=useHeadstoneStore(s=>s.setSelectedMotifId);
-  const setSelectedAdditionId=useHeadstoneStore(s=>s.setSelectedAdditionId);
-  const setSelectedInscriptionId=useHeadstoneStore(s=>s.setSelectedInscriptionId);
-  const motifOffsets=useHeadstoneStore(s=>s.motifOffsets);
-  const inscriptions=useHeadstoneStore(s=>s.inscriptions);
-  const selectedAdditions=useHeadstoneStore(s=>s.selectedAdditions);
-  const additionOffsets=useHeadstoneStore(s=>s.additionOffsets);
-  const selectedMotifs=useHeadstoneStore(s=>s.selectedMotifs);
-  const selectedImages=useHeadstoneStore(s=>s.selectedImages);
-  const selectedEmblems=useHeadstoneStore(s=>s.selectedEmblems);
-  const emblemOffsets=useHeadstoneStore(s=>s.emblemOffsets);
+export function TabletDesign({
+  api,
+  suppressInscriptionSelectionOutline = false,
+}: {
+  api: HeadstoneAPI;
+  suppressInscriptionSelectionOutline?: boolean;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const productId = useHeadstoneStore((s) => s.productId);
+  const selectedInscriptionId = useHeadstoneStore(
+    (s) => s.selectedInscriptionId,
+  );
+  const setSelected = useHeadstoneStore((s) => s.setSelected);
+  const setSelectedMotifId = useHeadstoneStore((s) => s.setSelectedMotifId);
+  const setSelectedAdditionId = useHeadstoneStore(
+    (s) => s.setSelectedAdditionId,
+  );
+  const setSelectedInscriptionId = useHeadstoneStore(
+    (s) => s.setSelectedInscriptionId,
+  );
+  const motifOffsets = useHeadstoneStore((s) => s.motifOffsets);
+  const inscriptions = useHeadstoneStore((s) => s.inscriptions);
+  const selectedAdditions = useHeadstoneStore((s) => s.selectedAdditions);
+  const additionOffsets = useHeadstoneStore((s) => s.additionOffsets);
+  const selectedMotifs = useHeadstoneStore((s) => s.selectedMotifs);
+  const selectedImages = useHeadstoneStore((s) => s.selectedImages);
+  const selectedEmblems = useHeadstoneStore((s) => s.selectedEmblems);
+  const emblemOffsets = useHeadstoneStore((s) => s.emblemOffsets);
   const headstoneInscriptions = React.useMemo(
     () =>
       inscriptions.filter(
@@ -1233,7 +1260,7 @@ export function TabletDesign({api,suppressInscriptionSelectionOutline=false}:{ap
     [selectedEmblems, emblemOffsets],
   );
 
- return (
+  return (
     <>
       {getDesignerStepSlug(pathname) === 'design-menu' && (
         <TemplatePhotoSlots
@@ -1360,5 +1387,4 @@ export function TabletDesign({api,suppressInscriptionSelectionOutline=false}:{ap
       ))}
     </>
   );
-
 }

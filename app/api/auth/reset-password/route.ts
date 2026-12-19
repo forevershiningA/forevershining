@@ -20,12 +20,17 @@ export async function POST(request: NextRequest) {
 
     if (String(password).length < MIN_PASSWORD_LENGTH) {
       return NextResponse.json(
-        { error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters` },
+        {
+          error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters`,
+        },
         { status: 400 },
       );
     }
 
-    const tokenHash = crypto.createHash('sha256').update(String(token)).digest('hex');
+    const tokenHash = crypto
+      .createHash('sha256')
+      .update(String(token))
+      .digest('hex');
 
     // Find valid, unconsumed reset token
     const resetRecord = await db.query.passwordResets.findFirst({

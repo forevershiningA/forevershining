@@ -1,7 +1,15 @@
 // Database access layer using Drizzle ORM
 // Replaces mock implementation with real PostgreSQL queries
 
-import { db, materials, shapes, borders, motifs, sizes, backgrounds } from '#/lib/db/index';
+import {
+  db,
+  materials,
+  shapes,
+  borders,
+  motifs,
+  sizes,
+  backgrounds,
+} from '#/lib/db/index';
 import { eq, and, sql } from 'drizzle-orm';
 
 // Type exports for catalog items
@@ -13,16 +21,36 @@ export type Size = typeof sizes.$inferSelect;
 export type Background = typeof backgrounds.$inferSelect;
 
 // Query options types
-type MaterialWhere = { id?: number; slug?: string; category?: string; isActive?: boolean };
+type MaterialWhere = {
+  id?: number;
+  slug?: string;
+  category?: string;
+  isActive?: boolean;
+};
 type MaterialFindOptions = { where?: MaterialWhere; limit?: number };
 
-type ShapeWhere = { id?: number; slug?: string; section?: string; isActive?: boolean };
+type ShapeWhere = {
+  id?: number;
+  slug?: string;
+  section?: string;
+  isActive?: boolean;
+};
 type ShapeFindOptions = { where?: ShapeWhere; limit?: number };
 
-type BorderWhere = { id?: number; slug?: string; category?: string; isActive?: boolean };
+type BorderWhere = {
+  id?: number;
+  slug?: string;
+  category?: string;
+  isActive?: boolean;
+};
 type BorderFindOptions = { where?: BorderWhere; limit?: number };
 
-type MotifWhere = { id?: number; sku?: string; category?: string; isActive?: boolean };
+type MotifWhere = {
+  id?: number;
+  sku?: string;
+  category?: string;
+  isActive?: boolean;
+};
 type MotifFindOptions = { where?: MotifWhere; limit?: number };
 
 type SizeWhere = { id?: number; productCode?: string; isActive?: boolean };
@@ -42,7 +70,7 @@ export const catalog = {
       }
 
       const conditions = [];
-      
+
       if (options.where?.id !== undefined) {
         conditions.push(eq(materials.id, options.where.id));
       }
@@ -66,14 +94,16 @@ export const catalog = {
     },
 
     // Find all materials matching criteria
-    findMany: async (options: MaterialFindOptions = {}): Promise<Material[]> => {
+    findMany: async (
+      options: MaterialFindOptions = {},
+    ): Promise<Material[]> => {
       if (!db) {
         console.error('Failed to load catalog data, using empty fallbacks');
         return [];
       }
 
       const conditions = [];
-      
+
       if (options.where?.category !== undefined) {
         conditions.push(eq(materials.category, options.where.category));
       }
@@ -103,7 +133,7 @@ export const catalog = {
       }
 
       const conditions = [];
-      
+
       if (options.where?.id !== undefined) {
         conditions.push(eq(shapes.id, options.where.id));
       }
@@ -134,7 +164,7 @@ export const catalog = {
       }
 
       const conditions = [];
-      
+
       if (options.where?.section !== undefined) {
         conditions.push(eq(shapes.section, options.where.section));
       }
@@ -164,7 +194,7 @@ export const catalog = {
       }
 
       const conditions = [];
-      
+
       if (options.where?.id !== undefined) {
         conditions.push(eq(borders.id, options.where.id));
       }
@@ -195,7 +225,7 @@ export const catalog = {
       }
 
       const conditions = [];
-      
+
       if (options.where?.category !== undefined) {
         conditions.push(eq(borders.category, options.where.category));
       }
@@ -225,7 +255,7 @@ export const catalog = {
       }
 
       const conditions = [];
-      
+
       if (options.where?.id !== undefined) {
         conditions.push(eq(motifs.id, options.where.id));
       }
@@ -256,14 +286,14 @@ export const catalog = {
       }
 
       const conditions = [];
-      
+
       if (options.where?.category !== undefined) {
         conditions.push(eq(motifs.category, options.where.category));
       }
       if (options.where?.isActive !== undefined) {
         conditions.push(eq(motifs.isActive, options.where.isActive));
       }
-      
+
       // Exclude category records (they have MOTIF-CAT- prefix)
       conditions.push(sql`${motifs.sku} NOT LIKE 'MOTIF-CAT-%'`);
 
@@ -333,7 +363,9 @@ export const catalog = {
   },
 
   backgrounds: {
-    findMany: async (options: BackgroundFindOptions = {}): Promise<Background[]> => {
+    findMany: async (
+      options: BackgroundFindOptions = {},
+    ): Promise<Background[]> => {
       if (!db) {
         console.error('Failed to load catalog data, using empty fallbacks');
         return [];

@@ -16,24 +16,15 @@ import type { SmtpConfig } from './types';
 
 function getSmtpConfig(countryCode: string): SmtpConfig {
   const prefix = `SMTP_${countryCode.toUpperCase()}`;
-  const host =
-    process.env[`${prefix}_HOST`] ?? process.env.SMTP_HOST ?? '';
+  const host = process.env[`${prefix}_HOST`] ?? process.env.SMTP_HOST ?? '';
   const port = parseInt(
     process.env[`${prefix}_PORT`] ?? process.env.SMTP_PORT ?? '587',
     10,
   );
-  const user =
-    process.env[`${prefix}_USER`] ?? process.env.SMTP_USER ?? '';
-  const pass =
-    process.env[`${prefix}_PASS`] ?? process.env.SMTP_PASS ?? '';
+  const user = process.env[`${prefix}_USER`] ?? process.env.SMTP_USER ?? '';
+  const pass = process.env[`${prefix}_PASS`] ?? process.env.SMTP_PASS ?? '';
 
-  return {
-    host,
-    port,
-    secure: port === 465,
-    user,
-    pass,
-  };
+  return { host, port, secure: port === 465, user, pass };
 }
 
 const transporterCache = new Map<string, Transporter>();
@@ -57,9 +48,7 @@ export function getTransporter(countryCode: string): Transporter {
       config.user && config.pass
         ? { user: config.user, pass: config.pass }
         : undefined,
-    tls: {
-      rejectUnauthorized: process.env.NODE_ENV === 'production',
-    },
+    tls: { rejectUnauthorized: process.env.NODE_ENV === 'production' },
   });
 
   transporterCache.set(key, transporter);
@@ -69,9 +58,7 @@ export function getTransporter(countryCode: string): Transporter {
 /**
  * Verify SMTP connection for a country. Useful for health checks.
  */
-export async function verifyTransport(
-  countryCode: string,
-): Promise<boolean> {
+export async function verifyTransport(countryCode: string): Promise<boolean> {
   try {
     const transporter = getTransporter(countryCode);
     await transporter.verify();

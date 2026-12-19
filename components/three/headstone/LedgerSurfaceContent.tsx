@@ -132,7 +132,9 @@ export default function LedgerSurfaceContent({ ledgerRef }: Props) {
                   setActivePanel('inscription');
 
                   if (getDesignerStepSlug(pathname) !== 'inscriptions') {
-                    router.push(getDesignerProductStepHref('inscriptions', productId));
+                    router.push(
+                      getDesignerProductStepHref('inscriptions', productId),
+                    );
                   }
 
                   if (typeof window !== 'undefined') {

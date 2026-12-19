@@ -121,7 +121,9 @@ export async function POST(request: NextRequest) {
       project.designState?.sourceDesignId,
     );
     const creatorDesign =
-      !isTestOrder && attribution && attribution.productId === project.designState?.productId
+      !isTestOrder &&
+      attribution &&
+      attribution.productId === project.designState?.productId
         ? attribution
         : null;
 

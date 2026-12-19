@@ -8,18 +8,22 @@ import type { DesignerSnapshot } from '#/lib/project-schemas';
 export const SNAPSHOT_VERSION = 1;
 
 const cloneRecord = <T extends object>(record: Record<string, T>) =>
-  Object.fromEntries(Object.entries(record || {}).map(([key, value]) => [key, { ...value } as T]));
+  Object.fromEntries(
+    Object.entries(record || {}).map(([key, value]) => [
+      key,
+      { ...value } as T,
+    ]),
+  );
 
-const cloneArray = <T extends object>(items: T[] = []) => items.map((item) => ({ ...item }));
+const cloneArray = <T extends object>(items: T[] = []) =>
+  items.map((item) => ({ ...item }));
 
 const serializeInscriptions = (inscriptions: Line[]) =>
   inscriptions.map(({ ref, ...rest }) => ({ ...rest }));
 
-const hydrateInscriptions = (inscriptions: DesignerSnapshot['inscriptions']): Line[] =>
-  inscriptions.map((line) => ({
-    ...line,
-    ref: createRef<Group>(),
-  }));
+const hydrateInscriptions = (
+  inscriptions: DesignerSnapshot['inscriptions'],
+): Line[] => inscriptions.map((line) => ({ ...line, ref: createRef<Group>() }));
 
 export function captureDesignSnapshot(): DesignerSnapshot {
   const state = useHeadstoneStore.getState();
@@ -81,7 +85,10 @@ export async function applyDesignSnapshot(snapshot: Partial<DesignerSnapshot>) {
     try {
       await store.setProductId(snapshot.productId);
     } catch (error) {
-      console.warn('[project-serializer] Failed to load product catalog for project', error);
+      console.warn(
+        '[project-serializer] Failed to load product catalog for project',
+        error,
+      );
     }
   }
 
@@ -96,7 +103,8 @@ export async function applyDesignSnapshot(snapshot: Partial<DesignerSnapshot>) {
     showInsetContour: snapshot.showInsetContour ?? false,
     insetContourColor: snapshot.insetContourColor ?? '#eeeeee',
     materialUrl: snapshot.materialUrl ?? store.materialUrl,
-    headstoneMaterialUrl: snapshot.headstoneMaterialUrl ?? store.headstoneMaterialUrl,
+    headstoneMaterialUrl:
+      snapshot.headstoneMaterialUrl ?? store.headstoneMaterialUrl,
     baseMaterialUrl: snapshot.baseMaterialUrl ?? store.baseMaterialUrl,
     ledgerMaterialUrl: snapshot.ledgerMaterialUrl ?? store.ledgerMaterialUrl,
     kerbsetMaterialUrl: snapshot.kerbsetMaterialUrl ?? store.kerbsetMaterialUrl,

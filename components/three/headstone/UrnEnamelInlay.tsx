@@ -36,17 +36,15 @@ type Props = {
  *                             (e.g. bottom V-tip and lobe tips).
  * 4. Normal convex:           standard miter.
  */
-function insetPolygon(
-  pts: THREE.Vector2[],
-  dist: number,
-): THREE.Vector2[] {
+function insetPolygon(pts: THREE.Vector2[], dist: number): THREE.Vector2[] {
   const n = pts.length;
   if (n < 3) return pts;
 
   // Signed area: positive → CCW (Y-up); negative → CW
   let area2 = 0;
   for (let i = 0; i < n; i++) {
-    const a = pts[i], b = pts[(i + 1) % n];
+    const a = pts[i],
+      b = pts[(i + 1) % n];
     area2 += a.x * b.y - b.x * a.y;
   }
   // CCW: inward normal = (-ey, ex); CW: inward normal = (ey, -ex)
@@ -58,9 +56,14 @@ function insetPolygon(
   // heart when many intermediate SVG points are skipped).  Pushing toward the
   // centroid is always inward, preventing the vertex from being ejected outside
   // the outer shape.
-  let cx = 0, cy = 0;
-  for (const p of pts) { cx += p.x; cy += p.y; }
-  cx /= n; cy /= n;
+  let cx = 0,
+    cy = 0;
+  for (const p of pts) {
+    cx += p.x;
+    cy += p.y;
+  }
+  cx /= n;
+  cy /= n;
 
   const out: THREE.Vector2[] = [];
   for (let i = 0; i < n; i++) {
@@ -68,35 +71,49 @@ function insetPolygon(
     const curr = pts[i];
     const next = pts[(i + 1) % n];
 
-    const ax = curr.x - prev.x, ay = curr.y - prev.y;
+    const ax = curr.x - prev.x,
+      ay = curr.y - prev.y;
     const la = Math.sqrt(ax * ax + ay * ay);
-    const eax = la > 1e-9 ? ax / la : 1, eay = la > 1e-9 ? ay / la : 0;
+    const eax = la > 1e-9 ? ax / la : 1,
+      eay = la > 1e-9 ? ay / la : 0;
 
-    const bx = next.x - curr.x, by = next.y - curr.y;
+    const bx = next.x - curr.x,
+      by = next.y - curr.y;
     const lb = Math.sqrt(bx * bx + by * by);
-    const ebx = lb > 1e-9 ? bx / lb : 1, eby = lb > 1e-9 ? by / lb : 0;
+    const ebx = lb > 1e-9 ? bx / lb : 1,
+      eby = lb > 1e-9 ? by / lb : 0;
 
-    const n1x = -s * eay, n1y = s * eax;
-    const n2x = -s * eby, n2y = s * ebx;
+    const n1x = -s * eay,
+      n1y = s * eax;
+    const n2x = -s * eby,
+      n2y = s * ebx;
 
-    const sx = n1x + n2x, sy = n1y + n2y;
+    const sx = n1x + n2x,
+      sy = n1y + n2y;
     const sl = Math.sqrt(sx * sx + sy * sy);
 
     if (sl < 0.1) {
       // n1 ≈ −n2: adjacent edges are nearly anti-parallel (hairpin vertex from
       // downsampling a tight curve). Push toward the polygon centroid — always
       // inward — rather than along n1 which may point outward at these vertices.
-      const tcx = cx - curr.x, tcy = cy - curr.y;
+      const tcx = cx - curr.x,
+        tcy = cy - curr.y;
       const tc = Math.sqrt(tcx * tcx + tcy * tcy);
       if (tc > 1e-9) {
-        out.push(new THREE.Vector2(curr.x + tcx / tc * dist, curr.y + tcy / tc * dist));
+        out.push(
+          new THREE.Vector2(
+            curr.x + (tcx / tc) * dist,
+            curr.y + (tcy / tc) * dist,
+          ),
+        );
       } else {
         out.push(new THREE.Vector2(curr.x + n1x * dist, curr.y + n1y * dist));
       }
       continue;
     }
 
-    const nx = sx / sl, ny = sy / sl;
+    const nx = sx / sl,
+      ny = sy / sl;
     const cosH = nx * n1x + ny * n1y;
 
     if (cosH <= 0) {
@@ -122,14 +139,19 @@ function insetPolygon(
  * or null if they are parallel or do not cross within both segments.
  */
 function segIntersect(
-  p1: THREE.Vector2, p2: THREE.Vector2,
-  p3: THREE.Vector2, p4: THREE.Vector2,
+  p1: THREE.Vector2,
+  p2: THREE.Vector2,
+  p3: THREE.Vector2,
+  p4: THREE.Vector2,
 ): THREE.Vector2 | null {
-  const d1x = p2.x - p1.x, d1y = p2.y - p1.y;
-  const d2x = p4.x - p3.x, d2y = p4.y - p3.y;
+  const d1x = p2.x - p1.x,
+    d1y = p2.y - p1.y;
+  const d2x = p4.x - p3.x,
+    d2y = p4.y - p3.y;
   const denom = d1x * d2y - d1y * d2x;
   if (Math.abs(denom) < 1e-12) return null;
-  const dx = p3.x - p1.x, dy = p3.y - p1.y;
+  const dx = p3.x - p1.x,
+    dy = p3.y - p1.y;
   const t = (dx * d2y - dy * d2x) / denom;
   const u = (dx * d1y - dy * d1x) / denom;
   const eps = 1e-6;
@@ -143,7 +165,8 @@ function segIntersect(
 function polygonArea2(p: THREE.Vector2[]): number {
   let a = 0;
   for (let i = 0; i < p.length; i++) {
-    const ai = p[i], bi = p[(i + 1) % p.length];
+    const ai = p[i],
+      bi = p[(i + 1) % p.length];
     a += ai.x * bi.y - bi.x * ai.y;
   }
   return Math.abs(a);
@@ -174,7 +197,8 @@ function removeLoops(pts: THREE.Vector2[]): THREE.Vector2[] {
   for (let iter = 0; iter < 20; iter++) {
     const n = cur.length;
 
-    let bestI = -1, bestJ = -1;
+    let bestI = -1,
+      bestJ = -1;
     let bestIx: THREE.Vector2 | null = null;
     let bestDist = Infinity;
 
@@ -230,7 +254,10 @@ export default function UrnEnamelInlay({ api, textureUrl, shapeUrl }: Props) {
     const pts = api.outlinePoints;
     if (!pts || pts.length < 3) return null;
 
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    let minX = Infinity,
+      maxX = -Infinity,
+      minY = Infinity,
+      maxY = -Infinity;
     for (const p of pts) {
       if (p.x < minX) minX = p.x;
       if (p.x > maxX) maxX = p.x;
@@ -240,7 +267,7 @@ export default function UrnEnamelInlay({ api, textureUrl, shapeUrl }: Props) {
     const outH = maxY - minY;
     const cy = outH / 2; // centre of urn face in children-group Y
 
-    const borderPU = BORDER_MM * api.unitsPerMeter / 1000; // mm → pre-meshScale units
+    const borderPU = (BORDER_MM * api.unitsPerMeter) / 1000; // mm → pre-meshScale units
 
     // Strip trailing seam-duplicate(s) before downsampling.
     //
@@ -255,26 +282,27 @@ export default function UrnEnamelInlay({ api, textureUrl, shapeUrl }: Props) {
     // units of pts[0]; the nearest real perimeter neighbour is always ≥ 4 units away.
     let unique = pts.length;
     while (unique > 3) {
-      const dx = pts[unique - 1].x - pts[0].x, dy = pts[unique - 1].y - pts[0].y;
+      const dx = pts[unique - 1].x - pts[0].x,
+        dy = pts[unique - 1].y - pts[0].y;
       if (dx * dx + dy * dy > 0.01) break; // > 0.1 SVG units → not a seam duplicate
       unique--;
     }
     const step = Math.max(1, Math.floor(unique / 256));
     const sampled: THREE.Vector2[] = [];
     for (let i = 0; i < unique; i += step) {
-      sampled.push(new THREE.Vector2(
-        pts[i].x,
-        pts[i].y - minY - cy, // centre Y at 0
-      ));
+      sampled.push(
+        new THREE.Vector2(
+          pts[i].x,
+          pts[i].y - minY - cy, // centre Y at 0
+        ),
+      );
     }
 
     const isHeart = shapeUrl?.toLowerCase().endsWith('/heart.svg');
     const inset = isHeart
-      ? heartUrnEnamelOutline.map(([x, y]) =>
-          new THREE.Vector2(
-            (minX + maxX) / 2 + x * (maxX - minX),
-            y * outH,
-          ),
+      ? heartUrnEnamelOutline.map(
+          ([x, y]) =>
+            new THREE.Vector2((minX + maxX) / 2 + x * (maxX - minX), y * outH),
         )
       : removeLoops(insetPolygon(sampled, borderPU));
 
@@ -315,7 +343,10 @@ export default function UrnEnamelInlay({ api, textureUrl, shapeUrl }: Props) {
     loader.load(
       textureUrl,
       (loaded) => {
-        if (cancelled) { loaded.dispose(); return; }
+        if (cancelled) {
+          loaded.dispose();
+          return;
+        }
         loaded.colorSpace = THREE.SRGBColorSpace;
 
         // Aspect-ratio correction: CSS "cover" semantics.
@@ -341,13 +372,20 @@ export default function UrnEnamelInlay({ api, textureUrl, shapeUrl }: Props) {
           }
         }
 
-        setTex(prev => { prev?.dispose(); return loaded; });
+        setTex((prev) => {
+          prev?.dispose();
+          return loaded;
+        });
       },
       undefined,
-      () => { if (!cancelled) setTex(null); },
+      () => {
+        if (!cancelled) setTex(null);
+      },
     );
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [textureUrl, geomData]);
 
   const material = React.useMemo(
@@ -390,4 +428,3 @@ export default function UrnEnamelInlay({ api, textureUrl, shapeUrl }: Props) {
     />
   );
 }
-

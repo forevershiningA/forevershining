@@ -16,8 +16,8 @@ import { installDesignerAgentBridge } from '#/lib/designer-agent-bridge';
 const CanvasLoadingFallback = (
   <div className="flex min-h-[400px] items-center justify-center">
     <div className="flex flex-col items-center gap-4">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-white/30 border-t-white day:border-black/30 day:border-t-black" />
-      <p className="text-sm text-white day:text-black">Loading scene...</p>
+      <div className="day:border-black/30 day:border-t-black h-12 w-12 animate-spin rounded-full border-4 border-white/30 border-t-white" />
+      <p className="day:text-black text-sm text-white">Loading scene...</p>
     </div>
   </div>
 );
@@ -34,16 +34,24 @@ const CropCanvas = dynamic(
 
 export default function ConditionalCanvas() {
   useEffect(() => {
-    if (process.env.NODE_ENV !== 'production') return installDesignerAgentBridge();
+    if (process.env.NODE_ENV !== 'production')
+      return installDesignerAgentBridge();
     if (process.env.NEXT_PUBLIC_DESIGNER_MCP_LIVE_TEST !== '1') return;
     const controller = new AbortController();
     let uninstall: (() => void) | undefined;
-    void fetch('/api/admin/designer-mcp', { cache: 'no-store', signal: controller.signal })
+    void fetch('/api/admin/designer-mcp', {
+      cache: 'no-store',
+      signal: controller.signal,
+    })
       .then((response) => {
-        if (response.ok && !controller.signal.aborted) uninstall = installDesignerAgentBridge(true);
+        if (response.ok && !controller.signal.aborted)
+          uninstall = installDesignerAgentBridge(true);
       })
       .catch(() => {});
-    return () => { controller.abort(); uninstall?.(); };
+    return () => {
+      controller.abort();
+      uninstall?.();
+    };
   }, []);
   const pathname = usePathname();
   const designerStepSlug = getDesignerStepSlug(pathname);
@@ -71,7 +79,8 @@ export default function ConditionalCanvas() {
 
   // Hide canvas on full-page selection galleries.
   const isSelectionGallery =
-    designerStepSlug === 'select-shape' || designerStepSlug === 'select-template';
+    designerStepSlug === 'select-shape' ||
+    designerStepSlug === 'select-template';
 
   // Show canvas on select-material page (used in sidebar flow)
   const isSelectMaterialPage = designerStepSlug === 'select-material';

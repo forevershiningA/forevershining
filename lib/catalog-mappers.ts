@@ -43,9 +43,15 @@ export const mapMaterialRecord = (material: any): MaterialOption => {
     id: material.slug,
     name: material.name,
     category: material.category,
-    image: (attrs.image as string | undefined) ?? fallbackImage ?? filenameFromPath(material.thumbnailUrl),
+    image:
+      (attrs.image as string | undefined) ??
+      fallbackImage ??
+      filenameFromPath(material.thumbnailUrl),
     textureUrl: (attrs.textureUrl as string | undefined) ?? null,
-    thumbnailUrl: (attrs.thumbnailUrl as string | undefined) ?? material.thumbnailUrl ?? null,
+    thumbnailUrl:
+      (attrs.thumbnailUrl as string | undefined) ??
+      material.thumbnailUrl ??
+      null,
   };
 };
 
@@ -55,8 +61,12 @@ export const mapShapeRecord = (shape: any): ShapeOption => {
     id: shape.slug,
     name: shape.name,
     category: shape.section,
-    image: (attrs.image as string | undefined) ?? SHAPE_IMAGE_FALLBACKS[shape.slug] ?? filenameFromPath(shape.previewUrl),
-    previewUrl: shape.previewUrl ?? (attrs.previewUrl as string | undefined) ?? null,
+    image:
+      (attrs.image as string | undefined) ??
+      SHAPE_IMAGE_FALLBACKS[shape.slug] ??
+      filenameFromPath(shape.previewUrl),
+    previewUrl:
+      shape.previewUrl ?? (attrs.previewUrl as string | undefined) ?? null,
     maskKey: shape.maskKey,
   };
 };
@@ -67,7 +77,10 @@ export const mapBorderRecord = (border: any): BorderOption => {
     id: border.slug,
     name: border.name,
     category: border.category,
-    image: (attrs.image as string | undefined) ?? BORDER_IMAGE_FALLBACKS[border.slug] ?? filenameFromPath(border.svgUrl),
+    image:
+      (attrs.image as string | undefined) ??
+      BORDER_IMAGE_FALLBACKS[border.slug] ??
+      filenameFromPath(border.svgUrl),
     svgUrl: border.svgUrl ?? (attrs.svgUrl as string | undefined) ?? null,
   };
 };
@@ -75,14 +88,16 @@ export const mapBorderRecord = (border: any): BorderOption => {
 export const mapMotifRecord = (motif: any): MotifCatalogItem => {
   const attrs = toRecord(motif.attributes);
   const fallbackSvg = MOTIF_SVG_FALLBACKS[motif.sku];
-  const svgUrl = motif.svgUrl ?? (attrs.svgUrl as string | undefined) ?? fallbackSvg ?? null;
+  const svgUrl =
+    motif.svgUrl ?? (attrs.svgUrl as string | undefined) ?? fallbackSvg ?? null;
   return {
     id: motif.sku,
     name: motif.name,
     category: motif.category,
     categoryName: motif.categoryName ?? motif.name,
     svgUrl,
-    previewUrl: motif.previewUrl ?? (attrs.previewUrl as string | undefined) ?? svgUrl,
+    previewUrl:
+      motif.previewUrl ?? (attrs.previewUrl as string | undefined) ?? svgUrl,
     priceCents: motif.priceCents ?? null,
   };
 };

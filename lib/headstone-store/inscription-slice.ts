@@ -115,9 +115,7 @@ export const createInscriptionSlice: StateCreator<
       target,
       coordinateSpace:
         patch.coordinateSpace ??
-        (target === 'base' || target === 'headstone'
-          ? 'mm-center'
-          : undefined),
+        (target === 'base' || target === 'headstone' ? 'mm-center' : undefined),
       textAlign: patch.textAlign ?? 'center',
       layer: getNextDesignLayer(state),
       ref: React.createRef<Group>(),

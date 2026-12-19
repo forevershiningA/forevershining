@@ -45,7 +45,7 @@ export function QuickEnquiryButton() {
       <button
         type="button"
         onClick={handleOpen}
-        className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
       >
         <PlusIcon className="h-4 w-4" />
         Quick Enquiry
@@ -72,7 +72,11 @@ export function QuickEnquiryButton() {
             </div>
 
             {/* Form */}
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 px-5 py-5">
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              className="space-y-4 px-5 py-5"
+            >
               {done ? (
                 <p className="rounded-lg bg-green-50 px-4 py-3 text-sm font-medium text-green-700 dark:bg-green-900/30 dark:text-green-400">
                   ✓ Enquiry logged successfully.
@@ -130,7 +134,9 @@ export function QuickEnquiryButton() {
                   </div>
 
                   {error && (
-                    <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                    <p className="text-sm text-red-600 dark:text-red-400">
+                      {error}
+                    </p>
                   )}
 
                   <div className="flex justify-end gap-3 pt-1">

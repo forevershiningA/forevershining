@@ -4,7 +4,11 @@ import { useState } from 'react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import type { CategoryFaq } from '#/lib/memorial-category-details';
 
-export default function MemorialFaqAccordion({ faqs }: { faqs: CategoryFaq[] }) {
+export default function MemorialFaqAccordion({
+  faqs,
+}: {
+  faqs: CategoryFaq[];
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (index: number) => {

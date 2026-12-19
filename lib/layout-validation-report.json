@@ -4,13 +4,8 @@
     "validDesigns": 3107,
     "designsWithIssues": 7,
     "designsFixed": 7,
-    "issueTypes": {
-      "overflow-left": 7
-    },
-    "fixTypes": {
-      "Moved": 7,
-      "Reduced": 7
-    }
+    "issueTypes": { "overflow-left": 7 },
+    "fixTypes": { "Moved": 7, "Reduced": 7 }
   },
   "samplesWithIssues": [
     {
@@ -27,10 +22,7 @@
             "element": 0,
             "type": "inscription",
             "problems": [
-              {
-                "type": "overflow-left",
-                "amount": 2.7755575615628914e-17
-              }
+              { "type": "overflow-left", "amount": 2.7755575615628914e-17 }
             ]
           }
         ],
@@ -58,10 +50,7 @@
               "height": 0.08,
               "originalY": 0.2
             },
-            "changes": [
-              "Moved right 0.0%",
-              "Reduced font size to 80px"
-            ]
+            "changes": ["Moved right 0.0%", "Reduced font size to 80px"]
           }
         ],
         "fixedElements": [
@@ -92,10 +81,7 @@
             "element": 0,
             "type": "inscription",
             "problems": [
-              {
-                "type": "overflow-left",
-                "amount": 2.7755575615628914e-17
-              }
+              { "type": "overflow-left", "amount": 2.7755575615628914e-17 }
             ]
           }
         ],
@@ -123,10 +109,7 @@
               "height": 0.032,
               "originalY": 0.2
             },
-            "changes": [
-              "Moved right 0.0%",
-              "Reduced font size to 32px"
-            ]
+            "changes": ["Moved right 0.0%", "Reduced font size to 32px"]
           }
         ],
         "fixedElements": [
@@ -157,10 +140,7 @@
             "element": 0,
             "type": "inscription",
             "problems": [
-              {
-                "type": "overflow-left",
-                "amount": 2.7755575615628914e-17
-              }
+              { "type": "overflow-left", "amount": 2.7755575615628914e-17 }
             ]
           }
         ],
@@ -188,10 +168,7 @@
               "height": 0.048,
               "originalY": 0.2
             },
-            "changes": [
-              "Moved right 0.0%",
-              "Reduced font size to 48px"
-            ]
+            "changes": ["Moved right 0.0%", "Reduced font size to 48px"]
           }
         ],
         "fixedElements": [
@@ -222,10 +199,7 @@
             "element": 0,
             "type": "inscription",
             "problems": [
-              {
-                "type": "overflow-left",
-                "amount": 2.7755575615628914e-17
-              }
+              { "type": "overflow-left", "amount": 2.7755575615628914e-17 }
             ]
           }
         ],
@@ -253,10 +227,7 @@
               "height": 0.048,
               "originalY": 0.2
             },
-            "changes": [
-              "Moved right 0.0%",
-              "Reduced font size to 48px"
-            ]
+            "changes": ["Moved right 0.0%", "Reduced font size to 48px"]
           }
         ],
         "fixedElements": [
@@ -287,10 +258,7 @@
             "element": 0,
             "type": "inscription",
             "problems": [
-              {
-                "type": "overflow-left",
-                "amount": 2.7755575615628914e-17
-              }
+              { "type": "overflow-left", "amount": 2.7755575615628914e-17 }
             ]
           }
         ],
@@ -318,10 +286,7 @@
               "height": 0.032,
               "originalY": 0.2
             },
-            "changes": [
-              "Moved right 0.0%",
-              "Reduced font size to 32px"
-            ]
+            "changes": ["Moved right 0.0%", "Reduced font size to 32px"]
           }
         ],
         "fixedElements": [
@@ -352,10 +317,7 @@
             "element": 0,
             "type": "inscription",
             "problems": [
-              {
-                "type": "overflow-left",
-                "amount": 2.7755575615628914e-17
-              }
+              { "type": "overflow-left", "amount": 2.7755575615628914e-17 }
             ]
           }
         ],
@@ -383,10 +345,7 @@
               "height": 0.032,
               "originalY": 0.2
             },
-            "changes": [
-              "Moved right 0.0%",
-              "Reduced font size to 32px"
-            ]
+            "changes": ["Moved right 0.0%", "Reduced font size to 32px"]
           }
         ],
         "fixedElements": [
@@ -417,10 +376,7 @@
             "element": 0,
             "type": "inscription",
             "problems": [
-              {
-                "type": "overflow-left",
-                "amount": 2.7755575615628914e-17
-              }
+              { "type": "overflow-left", "amount": 2.7755575615628914e-17 }
             ]
           }
         ],
@@ -448,10 +404,7 @@
               "height": 0.032,
               "originalY": 0.2
             },
-            "changes": [
-              "Moved right 0.0%",
-              "Reduced font size to 32px"
-            ]
+            "changes": ["Moved right 0.0%", "Reduced font size to 32px"]
           }
         ],
         "fixedElements": [

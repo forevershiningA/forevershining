@@ -10,7 +10,10 @@ export async function POST(request: NextRequest) {
     const { email, password } = await request.json();
 
     if (!email || !password) {
-      return NextResponse.json({ error: 'Email and password are required' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Email and password are required' },
+        { status: 400 },
+      );
     }
 
     const account = await db.query.accounts.findFirst({
@@ -18,11 +21,17 @@ export async function POST(request: NextRequest) {
     });
 
     if (!account || !(await bcrypt.compare(password, account.passwordHash))) {
-      return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
+      return NextResponse.json(
+        { error: 'Invalid email or password' },
+        { status: 401 },
+      );
     }
 
     if (account.status !== 'active') {
-      return NextResponse.json({ error: 'Account is not active' }, { status: 403 });
+      return NextResponse.json(
+        { error: 'Account is not active' },
+        { status: 403 },
+      );
     }
 
     const token = await createSessionToken({

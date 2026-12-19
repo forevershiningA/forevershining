@@ -9,14 +9,13 @@ import {
   getImageSizeOptions,
   isFlexibleImageType,
 } from '#/lib/image-size-config';
-import { getMaskAspectRatio, getMaskUrl, type MaskShape } from '#/lib/image-mask';
+import {
+  getMaskAspectRatio,
+  getMaskUrl,
+  type MaskShape,
+} from '#/lib/image-mask';
 
-export type CropArea = {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-};
+export type CropArea = { x: number; y: number; width: number; height: number };
 
 const DEFAULT_CROP_AREA: CropArea = { x: 26, y: 20, width: 48, height: 60 };
 
@@ -145,7 +144,13 @@ export function useImageCropState() {
     const portraitPreferred = maskAspect < 1;
     const baseHeight = portraitPreferred ? 60 : 50;
     centerCrop(baseHeight * maskAspect, baseHeight);
-  }, [selectedMask, imageDimensions, hasFixedSizes, maskMetrics, isGraniteImage]);
+  }, [
+    selectedMask,
+    imageDimensions,
+    hasFixedSizes,
+    maskMetrics,
+    isGraniteImage,
+  ]);
 
   useEffect(() => {
     if (!hasFixedSizes || !availableSizes?.length) {
@@ -162,7 +167,9 @@ export function useImageCropState() {
       ? Math.min(selectedSizeIndex, availableSizes.length - 1)
       : 0;
   const activeSize =
-    hasFixedSizes && availableSizes?.length ? availableSizes[activeSizeIndex] : null;
+    hasFixedSizes && availableSizes?.length
+      ? availableSizes[activeSizeIndex]
+      : null;
 
   const resetCropState = () => {
     setUploadedImage(null);
@@ -176,7 +183,10 @@ export function useImageCropState() {
     setCropArea(DEFAULT_CROP_AREA);
   };
 
-  const openUploadForImage = (imageUrl: string, dimensions: { width: number; height: number }) => {
+  const openUploadForImage = (
+    imageUrl: string,
+    dimensions: { width: number; height: number },
+  ) => {
     setImageDimensions(dimensions);
     setUploadedImage(imageUrl);
     setShowCropSection(true);

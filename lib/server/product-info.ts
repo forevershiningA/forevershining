@@ -4,17 +4,20 @@
  */
 
 // Cache product catalog data for 24 hours
-export async function getProductCatalog(catalogId: string, locale: string = 'us_EN') {
+export async function getProductCatalog(
+  catalogId: string,
+  locale: string = 'us_EN',
+) {
   try {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL || ''}/xml/${locale}/catalog-id-${catalogId}.xml`;
-    const response = await fetch(url, { 
-      next: { revalidate: 86400 } // 24 hours
+    const response = await fetch(url, {
+      next: { revalidate: 86400 }, // 24 hours
     });
-    
+
     if (!response.ok) {
       throw new Error(`Failed to fetch catalog: ${response.status}`);
     }
-    
+
     const xmlText = await response.text();
     return xmlText;
   } catch (error) {
@@ -27,14 +30,12 @@ export async function getProductCatalog(catalogId: string, locale: string = 'us_
 export async function getLanguagesData(locale: string = 'us_EN') {
   try {
     const url = `${process.env.NEXT_PUBLIC_BASE_URL || ''}/xml/${locale}/languages24.xml`;
-    const response = await fetch(url, {
-      next: { revalidate: 86400 }
-    });
-    
+    const response = await fetch(url, { next: { revalidate: 86400 } });
+
     if (!response.ok) {
       throw new Error(`Failed to fetch languages: ${response.status}`);
     }
-    
+
     const xmlText = await response.text();
     return xmlText;
   } catch (error) {

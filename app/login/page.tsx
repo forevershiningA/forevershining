@@ -66,38 +66,47 @@ export default function LoginPage() {
   const isReset = mode === 'reset';
 
   return (
-    <div className="min-h-screen bg-[#050301] flex items-center justify-center px-6">
+    <div className="flex min-h-screen items-center justify-center bg-[#050301] px-6">
       <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
+        <div className="mb-8 text-center">
           <Link href="/">
-            <img src="/ico/forever-transparent-logo.png" alt="Forever Shining" className="h-12 mx-auto mb-6 opacity-90" />
+            <img
+              src="/ico/forever-transparent-logo.png"
+              alt="Forever Shining"
+              className="mx-auto mb-6 h-12 opacity-90"
+            />
           </Link>
-          <h1 className="text-2xl font-serif text-white">
+          <h1 className="font-serif text-2xl text-white">
             {isReset ? 'Reset Password' : 'Sign in'}
           </h1>
-          <p className="text-white/40 text-sm mt-1">Forever Shining Memorial Designs</p>
+          <p className="mt-1 text-sm text-white/40">
+            Forever Shining Memorial Designs
+          </p>
         </div>
 
         {isReset && (
-          <div className="mb-5 space-y-3 text-sm text-white/60 leading-relaxed">
+          <div className="mb-5 space-y-3 text-sm leading-relaxed text-white/60">
             <p>
-              If you have lost your password and cannot login, enter your login email
-              address into the form below and click the Reset button.
+              If you have lost your password and cannot login, enter your login
+              email address into the form below and click the Reset button.
             </p>
             <p>
-              You will be sent an email with instructions on how to reset your login
-              password.
+              You will be sent an email with instructions on how to reset your
+              login password.
             </p>
             <p className="italic">
-              If you do not know your login email, unfortunately we will not be able
-              to recover your account. You will need to{' '}
-              <Link href="/register" className="underline text-[#D4A84F]/80 hover:text-[#D4A84F]">
+              If you do not know your login email, unfortunately we will not be
+              able to recover your account. You will need to{' '}
+              <Link
+                href="/register"
+                className="text-[#D4A84F]/80 underline hover:text-[#D4A84F]"
+              >
                 Register again
               </Link>
               . Please{' '}
               <a
                 href="mailto:admin@forevershining.com.au"
-                className="underline text-[#D4A84F]/80 hover:text-[#D4A84F]"
+                className="text-[#D4A84F]/80 underline hover:text-[#D4A84F]"
               >
                 Contact Us
               </a>{' '}
@@ -108,13 +117,15 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">Email</label>
+            <label className="mb-1.5 block text-xs tracking-wider text-white/50 uppercase">
+              Email
+            </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg bg-white/5 border border-white/15 px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4A84F]/60 focus:ring-1 focus:ring-[#D4A84F]/30 transition-colors"
+              className="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/25 transition-colors focus:border-[#D4A84F]/60 focus:ring-1 focus:ring-[#D4A84F]/30 focus:outline-none"
               placeholder="you@example.com"
               autoComplete="email"
             />
@@ -122,13 +133,15 @@ export default function LoginPage() {
 
           {!isReset && (
             <div>
-              <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">Password</label>
+              <label className="mb-1.5 block text-xs tracking-wider text-white/50 uppercase">
+                Password
+              </label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg bg-white/5 border border-white/15 px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4A84F]/60 focus:ring-1 focus:ring-[#D4A84F]/30 transition-colors"
+                className="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/25 transition-colors focus:border-[#D4A84F]/60 focus:ring-1 focus:ring-[#D4A84F]/30 focus:outline-none"
                 placeholder="••••••••"
                 autoComplete="current-password"
               />
@@ -136,13 +149,13 @@ export default function LoginPage() {
           )}
 
           {error && (
-            <p className="text-red-400/80 text-sm bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-2.5">
+            <p className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-sm text-red-400/80">
               {error}
             </p>
           )}
 
           {info && (
-            <p className="text-emerald-300/90 text-sm bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-4 py-2.5">
+            <p className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-300/90">
               {info}
             </p>
           )}
@@ -150,7 +163,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-lg bg-[#D4A84F] text-[#1a0f05] font-semibold text-sm hover:bg-[#e8bc5e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors mt-2 cursor-pointer"
+            className="mt-2 w-full cursor-pointer rounded-lg bg-[#D4A84F] py-3 text-sm font-semibold text-[#1a0f05] transition-colors hover:bg-[#e8bc5e] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading
               ? isReset
@@ -161,12 +174,12 @@ export default function LoginPage() {
                 : 'Sign in'}
           </button>
 
-          <div className="text-center pt-1">
+          <div className="pt-1 text-center">
             {isReset ? (
               <button
                 type="button"
                 onClick={() => switchMode('signin')}
-                className="text-xs text-white/50 hover:text-[#D4A84F] transition-colors cursor-pointer"
+                className="cursor-pointer text-xs text-white/50 transition-colors hover:text-[#D4A84F]"
               >
                 ← Login to an account
               </button>
@@ -174,7 +187,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => switchMode('reset')}
-                className="text-xs text-white/50 hover:text-[#D4A84F] transition-colors cursor-pointer"
+                className="cursor-pointer text-xs text-white/50 transition-colors hover:text-[#D4A84F]"
               >
                 Forgot your password? Reset it
               </button>
@@ -182,9 +195,12 @@ export default function LoginPage() {
           </div>
         </form>
 
-        <p className="text-center text-white/30 text-xs mt-8">
+        <p className="mt-8 text-center text-xs text-white/30">
           Need access?{' '}
-          <a href="mailto:admin@forevershining.com.au" className="text-[#D4A84F]/70 hover:text-[#D4A84F]">
+          <a
+            href="mailto:admin@forevershining.com.au"
+            className="text-[#D4A84F]/70 hover:text-[#D4A84F]"
+          >
             Contact support
           </a>
         </p>

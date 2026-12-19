@@ -43,7 +43,10 @@ export default function StartSavedDesignButton({
         return;
       }
 
-      const destination = getDesignerProductStepHref('select-size', result.productId);
+      const destination = getDesignerProductStepHref(
+        'select-size',
+        result.productId,
+      );
       markReadyDesignStart(designId, destination);
       router.push(destination);
     } catch (err) {

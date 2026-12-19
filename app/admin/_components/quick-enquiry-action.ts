@@ -19,13 +19,15 @@ export async function createQuickEnquiry(formData: FormData) {
     .values({ email, phone, message, status: 'new' })
     .returning({ id: enquiries.id });
 
-  await db.insert(auditLog).values({
-    accountId: session.accountId,
-    action: 'admin.enquiry_created',
-    targetType: 'enquiry',
-    targetId: row.id,
-    metadata: { email },
-  });
+  await db
+    .insert(auditLog)
+    .values({
+      accountId: session.accountId,
+      action: 'admin.enquiry_created',
+      targetType: 'enquiry',
+      targetId: row.id,
+      metadata: { email },
+    });
 
   revalidatePath('/admin/enquiries');
   revalidatePath('/admin');

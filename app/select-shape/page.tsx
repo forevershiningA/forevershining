@@ -4,11 +4,7 @@ import ShapeSelectionGrid from './_ui/ShapeSelectionGrid';
 import db from '#/lib/db';
 import { buildSelectShapeMetadata } from '#/lib/designer-product-routes';
 
-type SelectShapePageProps = {
-  searchParams?: Promise<{
-    productId?: string;
-  }>;
-};
+type SelectShapePageProps = { searchParams?: Promise<{ productId?: string }> };
 
 export async function generateMetadata({
   searchParams,

@@ -7,6 +7,10 @@ export async function GET() {
     return NextResponse.json({ session: null }, { status: 401 });
   }
   return NextResponse.json({
-    session: { accountId: session.accountId, email: session.email, role: session.role },
+    session: {
+      accountId: session.accountId,
+      email: session.email,
+      role: session.role,
+    },
   });
 }

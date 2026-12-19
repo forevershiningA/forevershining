@@ -14,11 +14,19 @@ function run() {
   const args = process.argv.slice(2);
   const summaryPath = path.resolve(
     ROOT,
-    getArgValue(args, '--summary', 'database-exports/rollout-full-summary-20260324-190828.json'),
+    getArgValue(
+      args,
+      '--summary',
+      'database-exports/rollout-full-summary-20260324-190828.json',
+    ),
   );
   const skippedPath = path.resolve(
     ROOT,
-    getArgValue(args, '--skipped', 'database-exports/rollout-full-skipped-ids-20260324-190828.json'),
+    getArgValue(
+      args,
+      '--skipped',
+      'database-exports/rollout-full-skipped-ids-20260324-190828.json',
+    ),
   );
 
   if (!fs.existsSync(summaryPath)) {
@@ -34,8 +42,10 @@ function run() {
   const skipHistogram = skipped.skipHistogram || {};
 
   const intentionalSkipCount =
-    Number(skipHistogram['test-inscription'] || 0) + Number(skipHistogram['single-image-only'] || 0);
-  const potentialRecoveryCount = Number(skipped.totalSkipped || 0) - intentionalSkipCount;
+    Number(skipHistogram['test-inscription'] || 0) +
+    Number(skipHistogram['single-image-only'] || 0);
+  const potentialRecoveryCount =
+    Number(skipped.totalSkipped || 0) - intentionalSkipCount;
 
   const outlierId = '1578016189116';
   const outlierInSkipped = Array.isArray(skipped.skipped)

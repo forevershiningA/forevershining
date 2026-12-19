@@ -33,10 +33,7 @@ let pricingCache: ImagePricingMap | null = null;
 let pricingPromise: Promise<ImagePricingMap> | null = null;
 
 type DomParserInstance = {
-  parseFromString: (
-    xml: string,
-    mimeType: DOMParserSupportedType,
-  ) => Document;
+  parseFromString: (xml: string, mimeType: DOMParserSupportedType) => Document;
 };
 type DomParserConstructor = new () => DomParserInstance;
 
@@ -49,7 +46,13 @@ async function loadImagesXml(locale: string): Promise<string> {
       import('fs/promises'),
       import('path'),
     ]);
-    const xmlPath = pathModule.join(process.cwd(), 'public', 'xml', locale, 'images.xml');
+    const xmlPath = pathModule.join(
+      process.cwd(),
+      'public',
+      'xml',
+      locale,
+      'images.xml',
+    );
     return readFile(xmlPath, 'utf-8');
   }
 
@@ -95,7 +98,9 @@ function extractImagePricingMap(xmlDoc: Document): ImagePricingMap {
       model: priceEl.getAttribute('model') || '0',
       startQuantity: parseFloat(priceEl.getAttribute('start_quantity') || '0'),
       endQuantity: parseFloat(priceEl.getAttribute('end_quantity') || '0'),
-      retailMultiplier: parseFloat(priceEl.getAttribute('retail_multiplier') || '1'),
+      retailMultiplier: parseFloat(
+        priceEl.getAttribute('retail_multiplier') || '1',
+      ),
       note: (priceEl.getAttribute('note') || '').toLowerCase(),
     }));
 
@@ -108,7 +113,8 @@ function extractImagePricingMap(xmlDoc: Document): ImagePricingMap {
         code: priceModelEl.getAttribute('code') || '',
         name: priceModelEl.getAttribute('name') || '',
         currency: priceModelEl.getAttribute('currency') || 'USD',
-        quantityType: priceModelEl.getAttribute('quantity_type') || 'Width + Height',
+        quantityType:
+          priceModelEl.getAttribute('quantity_type') || 'Width + Height',
         prices,
       },
     };
@@ -157,7 +163,11 @@ function evaluatePriceFormula(formula: string, value: number): number {
   }
 }
 
-function resolveQuantity(quantityType: string, widthMm: number, heightMm: number): number {
+function resolveQuantity(
+  quantityType: string,
+  widthMm: number,
+  heightMm: number,
+): number {
   switch (quantityType) {
     case 'Width + Height':
       return widthMm + heightMm;
@@ -178,7 +188,7 @@ function normalizeColorNote(colorMode?: 'full' | 'bw' | 'sepia'): string {
 function findApplicableTier(
   prices: ImagePriceTier[],
   quantity: number,
-  notePreference: string
+  notePreference: string,
 ): ImagePriceTier | null {
   if (!prices.length) return null;
 
@@ -186,21 +196,23 @@ function findApplicableTier(
     (price) =>
       quantity >= price.startQuantity &&
       (price.endQuantity === 0 || quantity <= price.endQuantity) &&
-      price.note.toLowerCase() === notePreference
+      price.note.toLowerCase() === notePreference,
   );
   if (noteMatch) return noteMatch;
 
   const rangeMatch = prices.find(
     (price) =>
       quantity >= price.startQuantity &&
-      (price.endQuantity === 0 || quantity <= price.endQuantity)
+      (price.endQuantity === 0 || quantity <= price.endQuantity),
   );
   if (rangeMatch) return rangeMatch;
 
   return prices[prices.length - 1];
 }
 
-export async function fetchImagePricing(locale: string = DEFAULT_LOCALE): Promise<ImagePricingMap> {
+export async function fetchImagePricing(
+  locale: string = DEFAULT_LOCALE,
+): Promise<ImagePricingMap> {
   if (pricingCache) return pricingCache;
   if (pricingPromise) return pricingPromise;
 
@@ -222,7 +234,7 @@ export function calculateImagePrice(
   product: ImageProduct | undefined,
   widthMm: number,
   heightMm: number,
-  colorMode?: 'full' | 'bw' | 'sepia'
+  colorMode?: 'full' | 'bw' | 'sepia',
 ): number {
   if (!product) return 0;
   if (product.code === 'Granite-Image' || product.id === '21') return 0;
@@ -232,7 +244,9 @@ export function calculateImagePrice(
 
   const quantity = resolveQuantity(priceModel.quantityType, widthMm, heightMm);
   const notePref = normalizeColorNote(colorMode);
-  const tier = findApplicableTier(priceModel.prices, quantity, notePref) || priceModel.prices[0];
+  const tier =
+    findApplicableTier(priceModel.prices, quantity, notePref) ||
+    priceModel.prices[0];
 
   const basePrice = evaluatePriceFormula(tier.model, quantity);
   const finalPrice = basePrice * (tier.retailMultiplier || 1);

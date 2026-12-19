@@ -85,17 +85,17 @@ function isLegacySavedDesignUpload(imageUrl: string) {
   return /\/ml\/[^/]+\/saved-designs\/upload\//i.test(imageUrl);
 }
 
-export default function ImageModel({ 
-  id, 
-  imageUrl, 
-  widthMm, 
-  heightMm, 
-  xPos, 
-  yPos, 
+export default function ImageModel({
+  id,
+  imageUrl,
+  widthMm,
+  heightMm,
+  xPos,
+  yPos,
   rotationZ,
   typeId,
   maskShape = 'oval_horizontal',
-  headstone, 
+  headstone,
   index = 0,
   surface = 'headstone',
   coordinateSpace,
@@ -104,7 +104,7 @@ export default function ImageModel({
   const { gl, camera, controls } = useThree();
   const router = useRouter();
   const pathname = usePathname();
-  
+
   const selectedImages = useHeadstoneStore((s) => s.selectedImages);
   const setSelectedImageId = useHeadstoneStore((s) => s.setSelectedImageId);
   const selectedImageId = useHeadstoneStore((s) => s.selectedImageId);
@@ -113,30 +113,44 @@ export default function ImageModel({
   const updateImagePosition = useHeadstoneStore((s) => s.updateImagePosition);
   const updateImageTarget = useHeadstoneStore((s) => s.updateImageTarget);
   const updateImageSize = useHeadstoneStore((s) => s.updateImageSize);
-  const updateImageSizeVariant = useHeadstoneStore((s) => s.updateImageSizeVariant);
+  const updateImageSizeVariant = useHeadstoneStore(
+    (s) => s.updateImageSizeVariant,
+  );
   const updateImageRotation = useHeadstoneStore((s) => s.updateImageRotation);
   const removeImage = useHeadstoneStore((s) => s.removeImage);
   const ledgerWidthMm = useHeadstoneStore((s) => s.ledgerWidthMm);
   const ledgerDepthMm = useHeadstoneStore((s) => s.ledgerDepthMm);
-  
+
   const ref = React.useRef<THREE.Group>(null!);
   const [dragging, setDragging] = React.useState(false);
   const [showCenterGuide, setShowCenterGuide] = React.useState(false);
-  const [showHorizontalCenterGuide, setShowHorizontalCenterGuide] = React.useState(false);
+  const [showHorizontalCenterGuide, setShowHorizontalCenterGuide] =
+    React.useState(false);
   const centerGuideProgressRef = React.useRef(0);
   const horizontalGuideProgressRef = React.useRef(0);
   const [centerGuideProgress, setCenterGuideProgress] = React.useState(0);
-  const [horizontalGuideProgress, setHorizontalGuideProgress] = React.useState(0);
+  const [horizontalGuideProgress, setHorizontalGuideProgress] =
+    React.useState(0);
   const selected = selectedImageId === id;
-  const dragPositionRef = React.useRef<{ xPos: number; yPos: number } | null>(null);
+  const dragPositionRef = React.useRef<{ xPos: number; yPos: number } | null>(
+    null,
+  );
   const animationFrameRef = React.useRef<number | null>(null);
   const transferringRef = React.useRef(false);
   const pointerCaptureTargetRef = React.useRef<HTMLElement | null>(null);
-  
-  const dragPlane = React.useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), []);
-  const ledgerPlane = React.useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), []);
+
+  const dragPlane = React.useMemo(
+    () => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0),
+    [],
+  );
+  const ledgerPlane = React.useMemo(
+    () => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0),
+    [],
+  );
   const fallbackIntersection = React.useMemo(() => new THREE.Vector3(), []);
-  const [textureInfo, setTextureInfo] = React.useState<ImageTextureInfo | null>(null);
+  const [textureInfo, setTextureInfo] = React.useState<ImageTextureInfo | null>(
+    null,
+  );
   const [ceramicBaseData, setCeramicBaseData] = React.useState<{
     geometry: THREE.ExtrudeGeometry;
     flatGeometry: THREE.ShapeGeometry | null;
@@ -202,16 +216,25 @@ export default function ImageModel({
       try {
         const loader = new THREE.TextureLoader();
         loader.crossOrigin = 'anonymous';
-        const shouldUsePlaceholderImmediately = isLegacySavedDesignUpload(imageUrl);
+        const shouldUsePlaceholderImmediately =
+          isLegacySavedDesignUpload(imageUrl);
         const candidates = shouldUsePlaceholderImmediately
           ? []
-          : Array.from(new Set([
-              imageUrl,
-              imageUrl.replace(/\/([^/]+)$/, '/$1'),
-              imageUrl
-                .replace(/\/saved-designs\/upload\/(\d{4})\/(\d{2})\/([^/]+)$/i, '/saved-designs/upload/$3')
-                .replace(/\/saved-designs\/upload\/([^/]+)$/i, '/saved-designs/upload/$1'),
-            ])).filter(Boolean);
+          : Array.from(
+              new Set([
+                imageUrl,
+                imageUrl.replace(/\/([^/]+)$/, '/$1'),
+                imageUrl
+                  .replace(
+                    /\/saved-designs\/upload\/(\d{4})\/(\d{2})\/([^/]+)$/i,
+                    '/saved-designs/upload/$3',
+                  )
+                  .replace(
+                    /\/saved-designs\/upload\/([^/]+)$/i,
+                    '/saved-designs/upload/$1',
+                  ),
+              ]),
+            ).filter(Boolean);
         let loaded: THREE.Texture | null = null;
         for (const candidate of candidates) {
           try {
@@ -232,7 +255,11 @@ export default function ImageModel({
         activeTexture = texture;
         setTextureInfo({ texture, isPlaceholder, sourceUrl: imageUrl });
       } catch (error) {
-        console.error('[ImageModel] Failed to load image texture', imageUrl, error);
+        console.error(
+          '[ImageModel] Failed to load image texture',
+          imageUrl,
+          error,
+        );
       }
     }
 
@@ -262,7 +289,7 @@ export default function ImageModel({
         const svgPath = `/shapes/masks/${maskShape}.svg`;
         const response = await fetch(svgPath);
         const svgText = await response.text();
-        
+
         if (disposed) return;
 
         const loader = new SVGLoader();
@@ -281,20 +308,20 @@ export default function ImageModel({
         const extrudeSettings = {
           depth: 2,
           bevelEnabled: true,
-          bevelThickness: 0.3,  // Increased for smoother bevels
-          bevelSize: 0.3,       // Increased for smoother bevels
-          bevelSegments: 8,     // Much higher for smooth curves (was 1)
-          curveSegments: 64,    // Much higher for smooth SVG curves (default is 12)
+          bevelThickness: 0.3, // Increased for smoother bevels
+          bevelSize: 0.3, // Increased for smoother bevels
+          bevelSegments: 8, // Much higher for smooth curves (was 1)
+          curveSegments: 64, // Much higher for smooth SVG curves (default is 12)
         };
 
         geometry = new THREE.ExtrudeGeometry(shapes, extrudeSettings);
-        
+
         // Get SVG dimensions BEFORE centering
         geometry.computeBoundingBox();
         const bbox = geometry.boundingBox!;
         const svgWidth = bbox.max.x - bbox.min.x;
         const svgHeight = bbox.max.y - bbox.min.y;
-        
+
         // Center the geometry
         const centerX = (bbox.min.x + bbox.max.x) / 2;
         const centerY = (bbox.min.y + bbox.max.y) / 2;
@@ -311,7 +338,9 @@ export default function ImageModel({
           // Remap UVs to [0,1] so the photo texture fills the shape
           // Use (1 - normalizedY) because the geometry is rendered with negative Y scale (SVG flip)
           const uvs = flatGeometry.getAttribute('uv') as THREE.BufferAttribute;
-          const pos = flatGeometry.getAttribute('position') as THREE.BufferAttribute;
+          const pos = flatGeometry.getAttribute(
+            'position',
+          ) as THREE.BufferAttribute;
           for (let i = 0; i < pos.count; i++) {
             uvs.setXY(
               i,
@@ -374,7 +403,8 @@ export default function ImageModel({
 
       const localPt = targetMesh.worldToLocal(worldPoint);
 
-      if (!targetMesh.geometry.boundingBox) targetMesh.geometry.computeBoundingBox();
+      if (!targetMesh.geometry.boundingBox)
+        targetMesh.geometry.computeBoundingBox();
       const bbox = targetMesh.geometry.boundingBox!;
 
       const inset = 0.01;
@@ -385,7 +415,12 @@ export default function ImageModel({
       const maxY = bbox.max.y - inset;
 
       // Transfer headstone → base / ledger when image dragged below stone bottom
-      if (!isBaseSurface && !isLedgerSurface && !transferringRef.current && localPt.y < minY) {
+      if (
+        !isBaseSurface &&
+        !isLedgerSurface &&
+        !transferringRef.current &&
+        localPt.y < minY
+      ) {
         transferringRef.current = true;
         if (animationFrameRef.current !== null) {
           cancelAnimationFrame(animationFrameRef.current);
@@ -494,7 +529,8 @@ export default function ImageModel({
       if (!hit) return;
 
       const localPt = targetMesh.worldToLocal(hit.point.clone());
-      if (!targetMesh.geometry.boundingBox) targetMesh.geometry.computeBoundingBox();
+      if (!targetMesh.geometry.boundingBox)
+        targetMesh.geometry.computeBoundingBox();
       const bbox = targetMesh.geometry.boundingBox!;
       const centerX = (bbox.min.x + bbox.max.x) / 2;
       const centerZ = (bbox.min.z + bbox.max.z) / 2;
@@ -587,7 +623,9 @@ export default function ImageModel({
       // which prevents the panel-closure guard from immediately closing the panel.
       if (typeof window !== 'undefined') {
         window.dispatchEvent(
-          new CustomEvent('openFullscreenPanel', { detail: { panel: 'select-images' } }),
+          new CustomEvent('openFullscreenPanel', {
+            detail: { panel: 'select-images' },
+          }),
         );
       }
 
@@ -646,7 +684,9 @@ export default function ImageModel({
       }
 
       if (pointerCaptureTargetRef.current && event.pointerId !== undefined) {
-        pointerCaptureTargetRef.current.releasePointerCapture?.(event.pointerId);
+        pointerCaptureTargetRef.current.releasePointerCapture?.(
+          event.pointerId,
+        );
         pointerCaptureTargetRef.current = null;
       }
     };
@@ -682,9 +722,11 @@ export default function ImageModel({
   const width = widthMm * mmToLocalUnits;
   const height = heightMm * mmToLocalUnits;
   const placeholderSize = 55 * mmToLocalUnits;
-  const displayWidth = isPlaceholder ? Math.min(width, height, placeholderSize) : width;
+  const displayWidth = isPlaceholder
+    ? Math.min(width, height, placeholderSize)
+    : width;
   const displayHeight = isPlaceholder ? displayWidth : height;
-  
+
   // Get headstone frontZ position (same as motifs/inscriptions)
   const frontZ = headstone?.frontZ ?? 0;
   const layerLift = layer * 0.2 * mmToLocalDepth;
@@ -692,33 +734,35 @@ export default function ImageModel({
   const frontSurfaceLift = 0.05 * mmToLocalDepth;
   const stackOffset = (index ?? 0) * 0.02 * mmToLocalDepth;
   const groupZ = frontZ + frontSurfaceLift + layerLift + stackOffset;
-  
+
   // Determine if this image needs a ceramic/enamel base
   // Granite Image (21), YAG Laser (135), and Free Image (137) are flat — no ceramic base
-  const needsCeramicBase = !isPlaceholder && typeId !== 21 && typeId !== 135 && typeId !== 137;
-  
+  const needsCeramicBase =
+    !isPlaceholder && typeId !== 21 && typeId !== 135 && typeId !== 137;
+
   // Ceramic base parameters
   const ceramicDepthMm = 1; // Very thin ceramic layer - just 1mm depth
   const borderPercentage = 0.05; // 5% border around photo
   const ceramicDepthUnits = ceramicDepthMm * mmToLocalDepth;
-  
+
   // Calculate correct scale for ceramic base to match image dimensions
   let ceramicScaleX = 1;
   let ceramicScaleY = 1;
   let ceramicScaleZ = 1;
-  
+
   if (ceramicBaseData) {
     // Scale ceramic to be LARGER than the photo to create visible border
     // Ceramic = photo size + border
-    ceramicScaleX = (displayWidth * (1 + borderPercentage)) / ceramicBaseData.svgWidth;
-    ceramicScaleY = (displayHeight * (1 + borderPercentage)) / ceramicBaseData.svgHeight;
-    
+    ceramicScaleX =
+      (displayWidth * (1 + borderPercentage)) / ceramicBaseData.svgWidth;
+    ceramicScaleY =
+      (displayHeight * (1 + borderPercentage)) / ceramicBaseData.svgHeight;
+
     // XY photo size must not change the physical thickness. SVG wrappers can
     // have different XY/Z scales, so use the API's depth conversion explicitly.
     const bounds = ceramicBaseData.geometry.boundingBox;
     const sourceDepth = bounds ? bounds.max.z - bounds.min.z : 0;
     ceramicScaleZ = sourceDepth > 0 ? ceramicDepthUnits / sourceDepth : 1;
-    
   }
 
   const stone = headstone?.mesh?.current as THREE.Mesh | null;
@@ -754,7 +798,11 @@ export default function ImageModel({
     const absX = stone.position.x + safeX * stone.scale.x;
     const absY = stone.position.y + safeY * stone.scale.y;
     const baseFrontZ = stone.position.z + stone.scale.z / 2;
-    groupPosition = [absX, absY, baseFrontZ + frontSurfaceLift + layerLift + (index ?? 0) * 0.00002];
+    groupPosition = [
+      absX,
+      absY,
+      baseFrontZ + frontSurfaceLift + layerLift + (index ?? 0) * 0.00002,
+    ];
     groupRotation = [0, 0, rotationZ];
   } else if (coordinateSpace === 'mm-center') {
     // Loaded design: mm offsets from center, positive Y = above center
@@ -768,8 +816,10 @@ export default function ImageModel({
   }
 
   const ceramicBackOffset = ceramicBaseData?.geometry.boundingBox
-    ? -ceramicBaseData.geometry.boundingBox.min.z * ceramicScaleZ : 0;
-  const photoZ = (needsCeramicBase ? ceramicDepthUnits : 0) + 0.05 * mmToLocalDepth;
+    ? -ceramicBaseData.geometry.boundingBox.min.z * ceramicScaleZ
+    : 0;
+  const photoZ =
+    (needsCeramicBase ? ceramicDepthUnits : 0) + 0.05 * mmToLocalDepth;
   const selectionZ = photoZ + 0.05 * mmToLocalDepth;
   const guideBounds = isBaseSurface
     ? {
@@ -790,21 +840,37 @@ export default function ImageModel({
       };
 
   return (
-    <group ref={ref} name={`image-${id}`} position={groupPosition} rotation={groupRotation}
-      userData={{ previewImageId: id, previewImageUrl: textureInfo.sourceUrl, previewImagePlaceholder: isPlaceholder, studioAttachmentSurface: surface }}>
+    <group
+      ref={ref}
+      name={`image-${id}`}
+      position={groupPosition}
+      rotation={groupRotation}
+      userData={{
+        previewImageId: id,
+        previewImageUrl: textureInfo.sourceUrl,
+        previewImagePlaceholder: isPlaceholder,
+        studioAttachmentSurface: surface,
+      }}
+    >
       {!isLedgerSurface && centerGuideProgress > 0.01 && (
         <Line
           points={[
             new THREE.Vector3(
               guideBounds.centerX - groupPosition[0],
-              guideBounds.centerY - groupPosition[1] -
-                (guideBounds.maxY - guideBounds.minY) * 0.48 * centerGuideProgress,
+              guideBounds.centerY -
+                groupPosition[1] -
+                (guideBounds.maxY - guideBounds.minY) *
+                  0.48 *
+                  centerGuideProgress,
               selectionZ,
             ),
             new THREE.Vector3(
               guideBounds.centerX - groupPosition[0],
-              guideBounds.centerY - groupPosition[1] +
-                (guideBounds.maxY - guideBounds.minY) * 0.48 * centerGuideProgress,
+              guideBounds.centerY -
+                groupPosition[1] +
+                (guideBounds.maxY - guideBounds.minY) *
+                  0.48 *
+                  centerGuideProgress,
               selectionZ,
             ),
           ]}
@@ -820,14 +886,20 @@ export default function ImageModel({
         <Line
           points={[
             new THREE.Vector3(
-              guideBounds.centerX - groupPosition[0] -
-                (guideBounds.maxX - guideBounds.minX) * 0.48 * horizontalGuideProgress,
+              guideBounds.centerX -
+                groupPosition[0] -
+                (guideBounds.maxX - guideBounds.minX) *
+                  0.48 *
+                  horizontalGuideProgress,
               guideBounds.centerY - groupPosition[1],
               selectionZ,
             ),
             new THREE.Vector3(
-              guideBounds.centerX - groupPosition[0] +
-                (guideBounds.maxX - guideBounds.minX) * 0.48 * horizontalGuideProgress,
+              guideBounds.centerX -
+                groupPosition[0] +
+                (guideBounds.maxX - guideBounds.minX) *
+                  0.48 *
+                  horizontalGuideProgress,
               guideBounds.centerY - groupPosition[1],
               selectionZ,
             ),
@@ -840,7 +912,7 @@ export default function ImageModel({
           depthWrite={false}
         />
       )}
-      
+
       {/* White ceramic/enamel base - 3D extruded SVG shape with smooth edges */}
       {needsCeramicBase && ceramicBaseData && (
         <mesh
@@ -850,7 +922,7 @@ export default function ImageModel({
           rotation={[0, 0, 0]}
           renderOrder={elementRenderOrder - 1}
         >
-          <meshStandardMaterial 
+          <meshStandardMaterial
             color="#ffffff"
             roughness={0.2}
             metalness={0.05}
@@ -860,7 +932,7 @@ export default function ImageModel({
           />
         </mesh>
       )}
-      
+
       {/* Photo texture — masked to SVG shape when available, else rectangular plane */}
       <mesh
         onPointerDown={handlePointerDown}
@@ -876,17 +948,25 @@ export default function ImageModel({
           e.stopPropagation();
         }}
         position={[0, 0, photoZ]}
-        geometry={!isPlaceholder && ceramicBaseData?.flatGeometry ? ceramicBaseData.flatGeometry : planeGeometry}
+        geometry={
+          !isPlaceholder && ceramicBaseData?.flatGeometry
+            ? ceramicBaseData.flatGeometry
+            : planeGeometry
+        }
         scale={
           !isPlaceholder && ceramicBaseData?.flatGeometry
-            ? [displayWidth / ceramicBaseData.svgWidth, -displayHeight / ceramicBaseData.svgHeight, 1]
+            ? [
+                displayWidth / ceramicBaseData.svgWidth,
+                -displayHeight / ceramicBaseData.svgHeight,
+                1,
+              ]
             : [displayWidth, displayHeight, 1]
         }
         renderOrder={elementRenderOrder}
         visible={true}
       >
-        <meshBasicMaterial 
-          map={texture} 
+        <meshBasicMaterial
+          map={texture}
           transparent={true}
           side={THREE.FrontSide}
           opacity={1.0}
@@ -894,7 +974,7 @@ export default function ImageModel({
           depthWrite={false}
         />
       </mesh>
-      
+
       {selected && (
         <SelectionBox
           objectId={id}
@@ -923,7 +1003,9 @@ export default function ImageModel({
                 const nextIndex = fixedSizeOptions.reduce(
                   (closestIndex, option, optionIndex) =>
                     Math.abs(option.height - data.sizeMm!) <
-                    Math.abs(fixedSizeOptions[closestIndex].height - data.sizeMm!)
+                    Math.abs(
+                      fixedSizeOptions[closestIndex].height - data.sizeMm!,
+                    )
                       ? optionIndex
                       : closestIndex,
                   0,
@@ -948,11 +1030,7 @@ export default function ImageModel({
                     flexibleSizeBounds?.maxHeight ?? data.sizeMm,
                   ),
                 );
-                updateImageSize(
-                  id,
-                  nextHeight * imageAspectRatio,
-                  nextHeight,
-                );
+                updateImageSize(id, nextHeight * imageAspectRatio, nextHeight);
               }
             }
             if (data.xPos !== undefined && data.yPos !== undefined) {

@@ -44,7 +44,8 @@ function remapBufferViews(value, remap) {
   for (const [key, child] of Object.entries(value)) {
     if (key === 'bufferView' && Number.isInteger(child)) {
       const next = remap.get(child);
-      if (next === undefined) throw new Error(`Referenced texture buffer view ${child}.`);
+      if (next === undefined)
+        throw new Error(`Referenced texture buffer view ${child}.`);
       value[key] = next;
     } else {
       remapBufferViews(child, remap);
@@ -74,7 +75,9 @@ function createGlb(json, binary) {
 
 const [inputPath, outputPath] = process.argv.slice(2);
 if (!inputPath || !outputPath) {
-  throw new Error('Usage: node strip-addition-embedded-textures.mjs <input.glb> <output.glb>');
+  throw new Error(
+    'Usage: node strip-addition-embedded-textures.mjs <input.glb> <output.glb>',
+  );
 }
 
 const input = await readFile(inputPath);

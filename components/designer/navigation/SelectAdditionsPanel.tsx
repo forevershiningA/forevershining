@@ -13,7 +13,10 @@ import { useHeadstoneStore } from '#/lib/headstone-store';
 import { normalizeAdditionBaseId } from '#/lib/addition-utils';
 
 function getAdditionDisplayName(name?: string) {
-  return name?.replace(/^Applicazione\s+Preghiera/i, 'Praying Hands Motif') ?? 'Addition';
+  return (
+    name?.replace(/^Applicazione\s+Preghiera/i, 'Praying Hands Motif') ??
+    'Addition'
+  );
 }
 
 type SelectAdditionsPanelProps = {
@@ -57,7 +60,8 @@ export default function SelectAdditionsPanel({
 
   // Find the addition type to determine if rotation should be enabled
   // Extract base ID from instance ID (e.g., "K0096_177030562074Z" -> "K0096")
-  const baseAdditionId = selectedAdditionId && normalizeAdditionBaseId(selectedAdditionId);
+  const baseAdditionId =
+    selectedAdditionId && normalizeAdditionBaseId(selectedAdditionId);
   const activeAddition = baseAdditionId
     ? additionsList.find((a) => a.id === baseAdditionId)
     : null;
@@ -69,19 +73,24 @@ export default function SelectAdditionsPanel({
   );
   const isStatueOrVase =
     activeAddition?.type === 'statue' || activeAddition?.type === 'vase';
-  const activeAdditionDisplayName = getAdditionDisplayName(activeAddition?.name);
+  const activeAdditionDisplayName = getAdditionDisplayName(
+    activeAddition?.name,
+  );
 
   const additionRotation =
     ((activeAdditionOffset?.rotationZ ?? 0) * 180) / Math.PI;
   const showAdditionCatalog =
-    isBrowsing || forceAdditionCatalog ||
+    isBrowsing ||
+    forceAdditionCatalog ||
     panelSource === 'menu' ||
     (panelSource === null && isSelectAdditionsPage);
   const browseAdditions = () => {
     setIsBrowsing(true);
     setSelectedAdditionId(null);
     setActivePanel(null);
-    requestAnimationFrame(() => panelRef.current?.scrollIntoView({ block: 'start' }));
+    requestAnimationFrame(() =>
+      panelRef.current?.scrollIntoView({ block: 'start' }),
+    );
   };
 
   const nudgeSteps = [
@@ -104,7 +113,8 @@ export default function SelectAdditionsPanel({
 
   const sectionCardClass =
     'rounded-xl border border-white/10 bg-[#161412] p-3 shadow-sm day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)] md:p-3.5';
-  const labelClass = 'font-serif text-sm font-normal text-white day:text-[#1a1714]';
+  const labelClass =
+    'font-serif text-sm font-normal text-white day:text-[#1a1714]';
   const controlButtonClass =
     'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f] day:shadow-sm';
   const numberInputClass =
@@ -115,11 +125,15 @@ export default function SelectAdditionsPanel({
     'mt-1.5 flex w-full justify-between font-sans text-[11px] font-medium tabular-nums text-white/50 day:text-[#786e61]';
 
   return (
-    <div ref={panelRef} data-testid="designer-additions-panel" className="flex min-h-0 flex-col gap-2 md:gap-3">
+    <div
+      ref={panelRef}
+      data-testid="designer-additions-panel"
+      className="flex min-h-0 flex-col gap-2 md:gap-3"
+    >
       {hasActiveAddition && (
         <>
           <div className="flex items-center justify-between gap-2 px-1">
-            <p className="min-w-0 flex-1 truncate font-serif text-base text-white day:text-[#1a1714]">
+            <p className="day:text-[#1a1714] min-w-0 flex-1 truncate font-serif text-base text-white">
               {activeAdditionDisplayName}
             </p>
             <DesignerOptionButton
@@ -134,7 +148,10 @@ export default function SelectAdditionsPanel({
             </DesignerOptionButton>
           </div>
           {(maxSize > 0 || !isStatueOrVase) && (
-            <section className={sectionCardClass} aria-label={isStatueOrVase ? 'Size' : 'Size & Rotation'}>
+            <section
+              className={sectionCardClass}
+              aria-label={isStatueOrVase ? 'Size' : 'Size & Rotation'}
+            >
               {maxSize > 1 ? (
                 <div className="space-y-2">
                   <p className={labelClass}>Size</p>
@@ -149,7 +166,7 @@ export default function SelectAdditionsPanel({
                         scale: 1,
                       });
                     }}
-                    className="w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-sans text-xs font-semibold text-white transition-colors outline-none focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] day:focus:border-[#9a742f] day:shadow-sm [&>option]:bg-white [&>option]:text-gray-900"
+                    className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] day:focus:border-[#9a742f] day:shadow-sm w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-sans text-xs font-semibold text-white transition-colors outline-none focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 [&>option]:bg-white [&>option]:text-gray-900"
                   >
                     {additionSizes.map((size, index) => (
                       <option
@@ -166,23 +183,37 @@ export default function SelectAdditionsPanel({
                     ))}
                   </select>
                 </div>
-              ) : additionSizes[0] && (
-                <div className="flex items-center justify-between gap-2">
-                  <p className={labelClass}>Size</p>
-                  <span className="text-sm text-white/70 day:text-[#6a6156]">
-                    {formatDimensionTriplet(additionSizes[0].width, additionSizes[0].height, additionSizes[0].depth, unitSystem)}
-                  </span>
-                </div>
+              ) : (
+                additionSizes[0] && (
+                  <div className="flex items-center justify-between gap-2">
+                    <p className={labelClass}>Size</p>
+                    <span className="day:text-[#6a6156] text-sm text-white/70">
+                      {formatDimensionTriplet(
+                        additionSizes[0].width,
+                        additionSizes[0].height,
+                        additionSizes[0].depth,
+                        unitSystem,
+                      )}
+                    </span>
+                  </div>
+                )
               )}
               {!isStatueOrVase && (
-                <div className={maxSize > 0 ? 'mt-3 border-t border-white/10 pt-3 day:border-[#dfd7ca]' : undefined}>
+                <div
+                  className={
+                    maxSize > 0
+                      ? 'day:border-[#dfd7ca] mt-3 border-t border-white/10 pt-3'
+                      : undefined
+                  }
+                >
                   <div className="flex items-center justify-between gap-2">
                     <p className={labelClass}>Rotation</p>
                     <div className="flex items-center justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => {
-                          if (!selectedAdditionId || !activeAdditionOffset) return;
+                          if (!selectedAdditionId || !activeAdditionOffset)
+                            return;
                           const newVal = Math.max(-180, additionRotation - 1);
                           setAdditionOffset(selectedAdditionId, {
                             ...activeAdditionOffset,
@@ -214,14 +245,16 @@ export default function SelectAdditionsPanel({
                         aria-label="Rotation in degrees"
                         value={Math.round(additionRotation)}
                         onChange={(e) => {
-                          if (!selectedAdditionId || !activeAdditionOffset) return;
+                          if (!selectedAdditionId || !activeAdditionOffset)
+                            return;
                           setAdditionOffset(selectedAdditionId, {
                             ...activeAdditionOffset,
                             rotationZ: (Number(e.target.value) * Math.PI) / 180,
                           });
                         }}
                         onBlur={(e) => {
-                          if (!selectedAdditionId || !activeAdditionOffset) return;
+                          if (!selectedAdditionId || !activeAdditionOffset)
+                            return;
                           const val = Number(e.target.value);
                           if (val < -180) {
                             setAdditionOffset(selectedAdditionId, {
@@ -240,7 +273,8 @@ export default function SelectAdditionsPanel({
                       <button
                         type="button"
                         onClick={() => {
-                          if (!selectedAdditionId || !activeAdditionOffset) return;
+                          if (!selectedAdditionId || !activeAdditionOffset)
+                            return;
                           const newVal = Math.min(180, additionRotation + 1);
                           setAdditionOffset(selectedAdditionId, {
                             ...activeAdditionOffset,
@@ -264,11 +298,10 @@ export default function SelectAdditionsPanel({
                           />
                         </svg>
                       </button>
-                      <span className="font-sans text-xs text-white/70 day:text-[#6a6156]">
+                      <span className="day:text-[#6a6156] font-sans text-xs text-white/70">
                         °
                       </span>
                     </div>
-
                   </div>
                   <div className="relative mt-3">
                     <DesignerRangeInput
@@ -293,13 +326,14 @@ export default function SelectAdditionsPanel({
                         <button
                           type="button"
                           onClick={() => {
-                            if (!selectedAdditionId || !activeAdditionOffset) return;
+                            if (!selectedAdditionId || !activeAdditionOffset)
+                              return;
                             setAdditionOffset(selectedAdditionId, {
                               ...activeAdditionOffset,
                               rotationZ: 0,
                             });
                           }}
-                          className="rounded border border-[#c49a45]/50 px-2 py-0.5 text-xs font-semibold text-[#f0d89f] transition-colors hover:bg-[#c49a45]/15 day:border-[#9a742f]/40 day:text-[#9a742f] day:hover:bg-[#9a742f]/10"
+                          className="day:border-[#9a742f]/40 day:text-[#9a742f] day:hover:bg-[#9a742f]/10 rounded border border-[#c49a45]/50 px-2 py-0.5 text-xs font-semibold text-[#f0d89f] transition-colors hover:bg-[#c49a45]/15"
                         >
                           Reset 0°
                         </button>
@@ -314,12 +348,16 @@ export default function SelectAdditionsPanel({
             </section>
           )}
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" className="cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40 day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm" onClick={() => duplicateAddition(selectedAdditionId)}>
+            <button
+              type="button"
+              className="day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => duplicateAddition(selectedAdditionId)}
+            >
               Duplicate
             </button>
             <button
               type="button"
-              className="cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40 day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm"
+              className="day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40"
               onClick={() => {
                 removeAddition(selectedAdditionId);
                 browseAdditions();
@@ -335,7 +373,7 @@ export default function SelectAdditionsPanel({
               onClick={() =>
                 updateAdditionPosition(0, activeAdditionOffset.yPos ?? 0)
               }
-              className="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:text-[#1a1714]"
+              className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:text-[#1a1714] mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f]"
             >
               <span aria-hidden="true">↔</span>
               Center Horizontally
@@ -398,7 +436,7 @@ export default function SelectAdditionsPanel({
                 onClick={() =>
                   setNudgeStepIndex((index) => (index + 1) % nudgeSteps.length)
                 }
-                className="rounded px-2 py-1 text-xs font-semibold text-[#f0d89f] transition-colors hover:bg-[#c49a45]/15 day:text-[#9a742f]"
+                className="day:text-[#9a742f] rounded px-2 py-1 text-xs font-semibold text-[#f0d89f] transition-colors hover:bg-[#c49a45]/15"
               >
                 {nudgeStep.label}
               </button>
@@ -465,18 +503,33 @@ export default function SelectAdditionsPanel({
         </div>
       )}
       {selectedAdditions.length > 0 && (
-        <section className={sectionCardClass} aria-label="Additions on your design">
+        <section
+          className={sectionCardClass}
+          aria-label="Additions on your design"
+        >
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <p className={labelClass}>Additions on your design ({selectedAdditions.length})</p>
+            <p className={labelClass}>
+              Additions on your design ({selectedAdditions.length})
+            </p>
             {hasActiveAddition && (
-              <DesignerOptionButton selected={false} onClick={browseAdditions} className="px-2.5 py-1.5 text-xs font-semibold">
+              <DesignerOptionButton
+                selected={false}
+                onClick={browseAdditions}
+                className="px-2.5 py-1.5 text-xs font-semibold"
+              >
                 <span aria-hidden="true">+ </span>New Addition
               </DesignerOptionButton>
             )}
           </div>
-          <div role="group" aria-label="Select an addition" className="flex max-h-44 flex-col gap-1 overflow-y-auto">
+          <div
+            role="group"
+            aria-label="Select an addition"
+            className="flex max-h-44 flex-col gap-1 overflow-y-auto"
+          >
             {selectedAdditions.map((id, index) => {
-              const addition = additionsList.find((item) => item.id === normalizeAdditionBaseId(id));
+              const addition = additionsList.find(
+                (item) => item.id === normalizeAdditionBaseId(id),
+              );
               const name = getAdditionDisplayName(addition?.name);
               return (
                 <DesignerOptionButton
@@ -485,13 +538,21 @@ export default function SelectAdditionsPanel({
                   aria-label={`Edit addition ${index + 1}: ${name}`}
                   onClick={() => {
                     setSelectedAdditionId(id);
-                    requestAnimationFrame(() => panelRef.current?.scrollIntoView({ block: 'start' }));
+                    requestAnimationFrame(() =>
+                      panelRef.current?.scrollIntoView({ block: 'start' }),
+                    );
                   }}
                   className="flex min-w-0 items-center gap-2 px-2 py-1.5 text-left"
                 >
                   {addition?.image && (
-                    <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-[#0c0b0a] day:bg-[#f4efe6]">
-                      <Image src={`/additions/${addition.file?.split('/')[0] ?? ''}/${addition.image}`} alt="" fill sizes="32px" className="object-contain p-1" />
+                    <span className="day:bg-[#f4efe6] relative size-8 shrink-0 overflow-hidden rounded-md bg-[#0c0b0a]">
+                      <Image
+                        src={`/additions/${addition.file?.split('/')[0] ?? ''}/${addition.image}`}
+                        alt=""
+                        fill
+                        sizes="32px"
+                        className="object-contain p-1"
+                      />
                     </span>
                   )}
                   <span className="min-w-0 flex-1 truncate">{name}</span>

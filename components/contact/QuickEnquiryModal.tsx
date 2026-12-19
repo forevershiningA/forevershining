@@ -2,7 +2,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { XMarkIcon, ChatBubbleLeftEllipsisIcon } from '@heroicons/react/24/outline';
+import {
+  XMarkIcon,
+  ChatBubbleLeftEllipsisIcon,
+} from '@heroicons/react/24/outline';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 
 interface QuickEnquiryModalProps {
@@ -70,7 +73,9 @@ export default function QuickEnquiryModal({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error((data as { error?: string }).error ?? 'Submission failed');
+        throw new Error(
+          (data as { error?: string }).error ?? 'Submission failed',
+        );
       }
       setDone(true);
       setTimeout(onClose, 1500);
@@ -86,15 +91,15 @@ export default function QuickEnquiryModal({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4 day:bg-black/40"
+      className="day:bg-black/40 fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div       className="relative w-full max-w-md rounded-2xl border border-white/20 bg-gradient-to-br from-[#1a1410] to-[#0f0a07] p-6 shadow-2xl day:border-gray-200 day:bg-none day:bg-white">
+      <div className="day:border-gray-200 day:bg-none day:bg-white relative w-full max-w-md rounded-2xl border border-white/20 bg-gradient-to-br from-[#1a1410] to-[#0f0a07] p-6 shadow-2xl">
         {/* Close */}
         <button
           onClick={onClose}
           disabled={submitting}
-          className="absolute right-4 top-4 rounded-lg p-1 text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50 day:text-gray-400 day:hover:bg-gray-100 day:hover:text-gray-900"
+          className="day:text-gray-400 day:hover:bg-gray-100 day:hover:text-gray-900 absolute top-4 right-4 rounded-lg p-1 text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
           aria-label="Close"
         >
           <XMarkIcon className="h-5 w-5" />
@@ -102,32 +107,50 @@ export default function QuickEnquiryModal({
 
         {/* Header */}
         <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/40 bg-primary/10">
-            <ChatBubbleLeftEllipsisIcon className="h-5 w-5 text-primary" />
+          <div className="border-primary/40 bg-primary/10 flex h-9 w-9 items-center justify-center rounded-full border">
+            <ChatBubbleLeftEllipsisIcon className="text-primary h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-playfair-display text-lg font-semibold text-white day:text-gray-900">
+            <h2 className="font-playfair-display day:text-gray-900 text-lg font-semibold text-white">
               Quick Enquiry
             </h2>
-            <p className="text-xs text-white/40 day:text-gray-500">We&apos;ll get back to you shortly</p>
+            <p className="day:text-gray-500 text-xs text-white/40">
+              We&apos;ll get back to you shortly
+            </p>
           </div>
         </div>
 
         {done ? (
           <div className="flex flex-col items-center gap-3 py-6 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-500/15">
-              <svg className="h-6 w-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              <svg
+                className="h-6 w-6 text-green-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
               </svg>
             </div>
-            <p className="text-sm font-medium text-green-400">Enquiry sent successfully!</p>
-            <p className="text-xs text-white/40 day:text-gray-500">We&apos;ll be in touch soon.</p>
+            <p className="text-sm font-medium text-green-400">
+              Enquiry sent successfully!
+            </p>
+            <p className="day:text-gray-500 text-xs text-white/40">
+              We&apos;ll be in touch soon.
+            </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-white/60 day:text-gray-600">Name</label>
+                <label className="day:text-gray-600 mb-1.5 block text-xs font-medium text-white/60">
+                  Name
+                </label>
                 <input
                   type="text"
                   value={name}
@@ -137,7 +160,7 @@ export default function QuickEnquiryModal({
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-white/60 day:text-gray-600">
+                <label className="day:text-gray-600 mb-1.5 block text-xs font-medium text-white/60">
                   Email <span className="text-primary">*</span>
                 </label>
                 <input
@@ -153,7 +176,9 @@ export default function QuickEnquiryModal({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-white/60 day:text-gray-600">Phone</label>
+              <label className="day:text-gray-600 mb-1.5 block text-xs font-medium text-white/60">
+                Phone
+              </label>
               <input
                 type="tel"
                 value={phone}
@@ -164,7 +189,7 @@ export default function QuickEnquiryModal({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-white/60 day:text-gray-600">
+              <label className="day:text-gray-600 mb-1.5 block text-xs font-medium text-white/60">
                 Message <span className="text-primary">*</span>
               </label>
               <textarea
@@ -177,23 +202,21 @@ export default function QuickEnquiryModal({
               />
             </div>
 
-            {error && (
-              <p className="text-xs text-red-400">{error}</p>
-            )}
+            {error && <p className="text-xs text-red-400">{error}</p>}
 
             <div className="flex gap-3 pt-1">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="flex-1 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-white/70 transition-colors hover:border-white/25 hover:bg-white/5 disabled:opacity-50 day:border-gray-200 day:text-gray-600 day:hover:border-gray-300 day:hover:bg-gray-50"
+                className="day:border-gray-200 day:text-gray-600 day:hover:border-gray-300 day:hover:bg-gray-50 flex-1 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-white/70 transition-colors hover:border-white/25 hover:bg-white/5 disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 rounded-lg border border-primary/50 bg-primary/20 px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/30 disabled:opacity-50"
+                className="border-primary/50 bg-primary/20 text-primary hover:bg-primary/30 flex-1 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50"
               >
                 {submitting ? 'Sending…' : 'Send enquiry'}
               </button>

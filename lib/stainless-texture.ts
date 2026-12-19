@@ -40,11 +40,13 @@ function createStainlessCanvas(
 
   for (let y = 0; y < canvas.height; y += 1) {
     const rowNoise = seededNoise(0, y, isPolished ? 19 : 7);
-    const brushBand = Math.sin(y * (isPolished ? 0.09 : 0.42)) * (isPolished ? 2 : 10);
+    const brushBand =
+      Math.sin(y * (isPolished ? 0.09 : 0.42)) * (isPolished ? 2 : 10);
 
     for (let x = 0; x < canvas.width; x += 1) {
       const idx = (y * canvas.width + x) * 4;
-      const longScratch = seededNoise(Math.floor(x / 42), y, 31) > (isPolished ? 0.992 : 0.978);
+      const longScratch =
+        seededNoise(Math.floor(x / 42), y, 31) > (isPolished ? 0.992 : 0.978);
       const fineNoise = seededNoise(x, y, isPolished ? 43 : 13) - 0.5;
       const crossNoise = seededNoise(x, Math.floor(y / 4), 23) - 0.5;
 
@@ -61,7 +63,11 @@ function createStainlessCanvas(
 
       if (kind === 'roughness') {
         const base = isPolished ? 205 : 176;
-        const value = base + fineNoise * (isPolished ? 18 : 34) + brushBand + (longScratch ? 18 : 0);
+        const value =
+          base +
+          fineNoise * (isPolished ? 18 : 34) +
+          brushBand +
+          (longScratch ? 18 : 0);
         const clamped = Math.max(105, Math.min(240, value));
         data[idx] = clamped;
         data[idx + 1] = clamped;
@@ -72,7 +78,11 @@ function createStainlessCanvas(
 
       const base = isPolished ? 242 : 232;
       const warmTint = isPolished ? 1 : 3;
-      const value = base + fineNoise * (isPolished ? 5 : 10) + rowNoise * (isPolished ? 3 : 7) + brushBand * 0.35;
+      const value =
+        base +
+        fineNoise * (isPolished ? 5 : 10) +
+        rowNoise * (isPolished ? 3 : 7) +
+        brushBand * 0.35;
       data[idx] = Math.max(210, Math.min(255, value + warmTint));
       data[idx + 1] = Math.max(210, Math.min(255, value + warmTint));
       data[idx + 2] = Math.max(216, Math.min(255, value + 5));
@@ -84,7 +94,9 @@ function createStainlessCanvas(
   return canvas;
 }
 
-export function createStainlessTextureSet(finish: StainlessFinish): StainlessTextureSet | null {
+export function createStainlessTextureSet(
+  finish: StainlessFinish,
+): StainlessTextureSet | null {
   const cached = textureSetCache.get(finish);
   if (cached) return cached;
 
@@ -101,7 +113,10 @@ export function createStainlessTextureSet(finish: StainlessFinish): StainlessTex
   [colorMap, roughnessMap, normalMap].forEach((texture) => {
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(finish === 'polished' ? 3 : 5, finish === 'polished' ? 8 : 16);
+    texture.repeat.set(
+      finish === 'polished' ? 3 : 5,
+      finish === 'polished' ? 8 : 16,
+    );
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.magFilter = THREE.LinearFilter;
     texture.anisotropy = 8;

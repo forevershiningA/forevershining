@@ -283,7 +283,9 @@ export const creatorPublications = pgTable('creator_publications', {
     .references(() => projects.id, { onDelete: 'cascade' }),
   title: text('title').notNull(),
   preview: jsonb('preview').$type<CreatorPublicationArtworkData>().notNull(),
-  publishedAt: timestamp('published_at', { withTimezone: true }).notNull().defaultNow(),
+  publishedAt: timestamp('published_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });
 
 export const projectAssets = pgTable(

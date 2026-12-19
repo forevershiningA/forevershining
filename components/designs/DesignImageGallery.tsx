@@ -1,6 +1,12 @@
 'use client';
 
-import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { DesignDetailImage } from './DesignDetailHeader';
 
 const views = [
@@ -20,7 +26,11 @@ const serverSnapshot = () => false;
 
 export function DesignImageSelection({ children }: { children: ReactNode }) {
   const [selected, select] = useState<View>('main');
-  return <Selection.Provider value={{ selected, select }}>{children}</Selection.Provider>;
+  return (
+    <Selection.Provider value={{ selected, select }}>
+      {children}
+    </Selection.Provider>
+  );
 }
 
 export default function DesignImageGallery({
@@ -31,8 +41,13 @@ export default function DesignImageGallery({
   title: string;
 }) {
   const selection = useContext(Selection);
-  const interactive = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
-  if (!selection) throw new Error('DesignImageGallery requires DesignImageSelection');
+  const interactive = useSyncExternalStore(
+    subscribeToHydration,
+    clientSnapshot,
+    serverSnapshot,
+  );
+  if (!selection)
+    throw new Error('DesignImageGallery requires DesignImageSelection');
   const { selected, select } = selection;
   const src = images[selected];
 

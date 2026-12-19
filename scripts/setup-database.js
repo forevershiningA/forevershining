@@ -2,7 +2,7 @@
 
 /**
  * Automated Database Setup Script for Vercel Postgres
- * 
+ *
  * This script will:
  * 1. Connect to your Vercel Postgres database
  * 2. Run schema creation
@@ -19,21 +19,21 @@ async function setupDatabase() {
 
   // Check for required environment variables
   const requiredEnvVars = ['POSTGRES_URL'];
-  const missingEnvVars = requiredEnvVars.filter(v => !process.env[v]);
-  
+  const missingEnvVars = requiredEnvVars.filter((v) => !process.env[v]);
+
   if (missingEnvVars.length > 0) {
     console.error('❌ Error: Missing required environment variables:');
-    missingEnvVars.forEach(v => console.error(`   - ${v}`));
-    console.error('\nPlease create a .env.local file with your Vercel Postgres credentials.');
+    missingEnvVars.forEach((v) => console.error(`   - ${v}`));
+    console.error(
+      '\nPlease create a .env.local file with your Vercel Postgres credentials.',
+    );
     console.error('See VERCEL_DATABASE_SETUP.md for instructions.\n');
     process.exit(1);
   }
 
   const client = new Client({
     connectionString: process.env.POSTGRES_URL,
-    ssl: {
-      rejectUnauthorized: false
-    }
+    ssl: { rejectUnauthorized: false },
   });
 
   try {
@@ -53,7 +53,7 @@ async function setupDatabase() {
     console.log('   - Creating tables (accounts, projects, materials, etc.)');
     console.log('   - Setting up constraints and indexes');
     console.log('   - Inserting seed data');
-    
+
     await client.query(schema);
     console.log('✅ Schema created successfully!\n');
 
@@ -69,7 +69,7 @@ async function setupDatabase() {
     `);
 
     console.log('📊 Tables created:');
-    tablesResult.rows.forEach(row => {
+    tablesResult.rows.forEach((row) => {
       console.log(`   ✓ ${row.table_name}`);
     });
 
@@ -90,17 +90,20 @@ async function setupDatabase() {
     console.log('1. Run "npm run dev" to start the development server');
     console.log('2. Visit http://localhost:3000/my-account');
     console.log('3. Try saving a design to test the database\n');
-
   } catch (error) {
     console.error('\n❌ Error during setup:');
     console.error(error.message);
-    
+
     if (error.message.includes('already exists')) {
       console.log('\n💡 Note: Some objects already exist in the database.');
-      console.log('This is usually fine - the database may have been set up previously.');
+      console.log(
+        'This is usually fine - the database may have been set up previously.',
+      );
       console.log('Run "npm run db:verify" to check the current state.\n');
     } else {
-      console.error('\nSee VERCEL_DATABASE_SETUP.md for troubleshooting help.\n');
+      console.error(
+        '\nSee VERCEL_DATABASE_SETUP.md for troubleshooting help.\n',
+      );
       process.exit(1);
     }
   } finally {
@@ -109,7 +112,7 @@ async function setupDatabase() {
 }
 
 // Run setup
-setupDatabase().catch(error => {
+setupDatabase().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });

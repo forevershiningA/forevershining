@@ -23,7 +23,10 @@ export function generateShareAccessCode(): string {
   return String(randomInt(0, 1_000_000)).padStart(6, '0');
 }
 
-export function createShareAccessCookie(response: NextResponse, shareToken: string): void {
+export function createShareAccessCookie(
+  response: NextResponse,
+  shareToken: string,
+): void {
   const expiresAt = Math.floor(Date.now() / 1000) + ACCESS_MAX_AGE_SECONDS;
   const payload = `${shareToken}.${expiresAt}`;
   response.cookies.set(cookieName(shareToken), `${payload}.${sign(payload)}`, {
@@ -43,10 +46,14 @@ export function hasValidShareAccessCookie(
   if (!raw) return false;
 
   const [token, expiresAtRaw, signature] = raw.split('.');
-  if (!token || !expiresAtRaw || !signature || token !== shareToken) return false;
+  if (!token || !expiresAtRaw || !signature || token !== shareToken)
+    return false;
 
   const expiresAt = Number.parseInt(expiresAtRaw, 10);
-  if (!Number.isFinite(expiresAt) || expiresAt < Math.floor(Date.now() / 1000)) {
+  if (
+    !Number.isFinite(expiresAt) ||
+    expiresAt < Math.floor(Date.now() / 1000)
+  ) {
     return false;
   }
 

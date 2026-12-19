@@ -127,7 +127,7 @@ export default function NewCustomerPage() {
   return (
     <div className="space-y-8 px-6 py-8 md:px-8">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 pb-6">
+      <div className="flex items-center justify-between border-b border-gray-200 pb-6 dark:border-gray-700">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
             New Customer
@@ -138,17 +138,16 @@ export default function NewCustomerPage() {
         </div>
         <Link
           href="/admin/customers"
-          className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+          className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
         >
           ← Back to Customers
         </Link>
       </div>
 
       <form onSubmit={handleSubmit} className="max-w-2xl space-y-8">
-
         {/* Account */}
         <section>
-          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2">
+          <h2 className="mb-4 border-b border-gray-200 pb-2 text-base font-semibold text-gray-900 dark:border-gray-700 dark:text-gray-100">
             Account
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -200,7 +199,7 @@ export default function NewCustomerPage() {
 
         {/* Personal Details */}
         <section>
-          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2">
+          <h2 className="mb-4 border-b border-gray-200 pb-2 text-base font-semibold text-gray-900 dark:border-gray-700 dark:text-gray-100">
             Personal Details
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -248,7 +247,7 @@ export default function NewCustomerPage() {
 
         {/* Business Details */}
         <section>
-          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2">
+          <h2 className="mb-4 border-b border-gray-200 pb-2 text-base font-semibold text-gray-900 dark:border-gray-700 dark:text-gray-100">
             Business Details
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -319,7 +318,7 @@ export default function NewCustomerPage() {
 
         {/* Address */}
         <section>
-          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2">
+          <h2 className="mb-4 border-b border-gray-200 pb-2 text-base font-semibold text-gray-900 dark:border-gray-700 dark:text-gray-100">
             Address
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -393,7 +392,7 @@ export default function NewCustomerPage() {
         </section>
 
         {error && (
-          <p className="rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 px-4 py-3 text-sm text-red-700 dark:text-red-400">
+          <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-700 dark:bg-red-900/30 dark:text-red-400">
             {error}
           </p>
         )}
@@ -402,13 +401,13 @@ export default function NewCustomerPage() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
           >
             {loading ? 'Creating…' : 'Create Customer'}
           </button>
           <Link
             href="/admin/customers"
-            className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+            className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
           >
             Cancel
           </Link>

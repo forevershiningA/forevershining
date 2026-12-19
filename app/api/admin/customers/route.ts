@@ -73,30 +73,27 @@ export async function POST(request: NextRequest) {
 
     const [account] = await db
       .insert(accounts)
-      .values({
-        email: normalizedEmail,
-        passwordHash,
-        role,
-        status: 'active',
-      })
+      .values({ email: normalizedEmail, passwordHash, role, status: 'active' })
       .returning({ id: accounts.id });
 
-    await db.insert(profiles).values({
-      accountId: account.id,
-      firstName: firstName ?? null,
-      lastName: lastName ?? null,
-      phone: phone ?? null,
-      organization: organization ?? null,
-      businessName: businessName ?? null,
-      tradingName: tradingName ?? null,
-      taxId: taxId ?? null,
-      website: website ?? null,
-      address: address ?? null,
-      city: city ?? null,
-      state: state ?? null,
-      postcode: postcode ?? null,
-      country,
-    });
+    await db
+      .insert(profiles)
+      .values({
+        accountId: account.id,
+        firstName: firstName ?? null,
+        lastName: lastName ?? null,
+        phone: phone ?? null,
+        organization: organization ?? null,
+        businessName: businessName ?? null,
+        tradingName: tradingName ?? null,
+        taxId: taxId ?? null,
+        website: website ?? null,
+        address: address ?? null,
+        city: city ?? null,
+        state: state ?? null,
+        postcode: postcode ?? null,
+        country,
+      });
 
     return NextResponse.json({ id: account.id }, { status: 201 });
   } catch (error) {

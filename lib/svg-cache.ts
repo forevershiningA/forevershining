@@ -1,14 +1,14 @@
 /**
  * SVG Cache System for Saved Designs
- * 
+ *
  * Generates and caches SVG files to avoid re-generation on every page visit.
- * 
+ *
  * Cache Strategy:
  * 1. On first visit: Generate SVG and save to /ml/forevershining/saved-designs/svg/{year}/{month}/{designId}.svg
  * 2. On subsequent visits: Serve cached SVG file
  * 3. Cache expiration: 24 hours (check file modification time)
  * 4. Cache invalidation: Delete cached file if older than 24 hours
- * 
+ *
  * File structure:
  * /ml/forevershining/saved-designs/svg/
  *   2024/
@@ -45,8 +45,14 @@ function getCachePath(designId: string): string {
   const date = new Date(timestamp);
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
-  
-  return path.join(process.cwd(), CACHE_DIR, String(year), month, `${designId}.svg`);
+
+  return path.join(
+    process.cwd(),
+    CACHE_DIR,
+    String(year),
+    month,
+    `${designId}.svg`,
+  );
 }
 
 /**
@@ -84,10 +90,10 @@ async function saveSVGToCache(cachePath: string, svg: string): Promise<void> {
     // Ensure directory exists
     const dir = path.dirname(cachePath);
     await fs.mkdir(dir, { recursive: true });
-    
+
     // Write SVG file
     await fs.writeFile(cachePath, svg, 'utf-8');
-    
+
     console.log(`✅ Cached SVG saved: ${cachePath}`);
   } catch (error) {
     console.error('Failed to save SVG to cache:', error);
@@ -109,9 +115,9 @@ async function deleteExpiredCache(cachePath: string): Promise<void> {
 
 /**
  * Get SVG for design (from cache or generate new)
- * 
+ *
  * This is the main function to use from components:
- * 
+ *
  * @example
  * const svg = await getOrGenerateSVG({
  *   designId: '1721009360757',
@@ -123,15 +129,17 @@ async function deleteExpiredCache(cachePath: string): Promise<void> {
  *   isLaserEtched: false
  * });
  */
-export async function getOrGenerateSVG(options: CachedSVGOptions): Promise<string> {
+export async function getOrGenerateSVG(
+  options: CachedSVGOptions,
+): Promise<string> {
   const { designId } = options;
   const cachePath = getCachePath(designId);
-  
+
   console.log(`🔍 Checking SVG cache for design ${designId}...`);
-  
+
   // Check if cache exists and is fresh
   const isFresh = await isCacheFresh(cachePath);
-  
+
   if (isFresh) {
     console.log(`✅ Using cached SVG (fresh)`);
     const cachedSVG = await readCachedSVG(cachePath);
@@ -142,7 +150,7 @@ export async function getOrGenerateSVG(options: CachedSVGOptions): Promise<strin
     // Delete expired cache
     await deleteExpiredCache(cachePath);
   }
-  
+
   // Generate new SVG
   console.log(`🎨 Generating new SVG...`);
   const svg = await generateDesignSVG({
@@ -151,28 +159,28 @@ export async function getOrGenerateSVG(options: CachedSVGOptions): Promise<strin
     initHeight: options.initHeight,
     shapeImagePath: options.shapeImagePath,
     textureData: options.textureData,
-    isLaserEtched: options.isLaserEtched
+    isLaserEtched: options.isLaserEtched,
   });
-  
+
   // Save to cache (async, don't wait)
-  saveSVGToCache(cachePath, svg).catch(err => {
+  saveSVGToCache(cachePath, svg).catch((err) => {
     console.error('Cache save failed (non-fatal):', err);
   });
-  
+
   return svg;
 }
 
 /**
  * API route handler for SVG generation
- * 
+ *
  * Usage in API route:
- * 
+ *
  * @example
  * // pages/api/designs/[designId]/svg.ts
  * export default async function handler(req, res) {
  *   const { designId } = req.query;
  *   const design = await loadDesign(designId);
- *   
+ *
  *   const svg = await handleSVGRequest({
  *     designId,
  *     designData: design.data,
@@ -180,21 +188,23 @@ export async function getOrGenerateSVG(options: CachedSVGOptions): Promise<strin
  *     initHeight: design.height,
  *     ...
  *   });
- *   
+ *
  *   res.setHeader('Content-Type', 'image/svg+xml');
  *   res.setHeader('Cache-Control', 'public, max-age=86400'); // 24 hours
  *   res.send(svg);
  * }
  */
-export async function handleSVGRequest(options: CachedSVGOptions): Promise<string> {
+export async function handleSVGRequest(
+  options: CachedSVGOptions,
+): Promise<string> {
   return getOrGenerateSVG(options);
 }
 
 /**
  * Clear all expired cache files
- * 
+ *
  * Can be run as a cron job or manually:
- * 
+ *
  * @example
  * // scripts/clear-svg-cache.ts
  * import { clearExpiredCache } from '@/lib/svg-cache';
@@ -202,9 +212,9 @@ export async function handleSVGRequest(options: CachedSVGOptions): Promise<strin
  */
 export async function clearExpiredCache(): Promise<void> {
   console.log('🧹 Clearing expired SVG cache...');
-  
+
   const baseDir = path.join(process.cwd(), CACHE_DIR);
-  
+
   try {
     // Recursively scan cache directory
     await scanAndDeleteExpired(baseDir);
@@ -220,10 +230,10 @@ export async function clearExpiredCache(): Promise<void> {
 async function scanAndDeleteExpired(dir: string): Promise<void> {
   try {
     const entries = await fs.readdir(dir, { withFileTypes: true });
-    
+
     for (const entry of entries) {
       const fullPath = path.join(dir, entry.name);
-      
+
       if (entry.isDirectory()) {
         await scanAndDeleteExpired(fullPath);
       } else if (entry.isFile() && entry.name.endsWith('.svg')) {
@@ -252,21 +262,21 @@ export async function getCacheStats(): Promise<{
   let freshFiles = 0;
   let expiredFiles = 0;
   let totalSize = 0;
-  
+
   async function scan(dir: string): Promise<void> {
     try {
       const entries = await fs.readdir(dir, { withFileTypes: true });
-      
+
       for (const entry of entries) {
         const fullPath = path.join(dir, entry.name);
-        
+
         if (entry.isDirectory()) {
           await scan(fullPath);
         } else if (entry.isFile() && entry.name.endsWith('.svg')) {
           totalFiles++;
           const stats = await fs.stat(fullPath);
           totalSize += stats.size;
-          
+
           const isFresh = await isCacheFresh(fullPath);
           if (isFresh) {
             freshFiles++;
@@ -279,8 +289,8 @@ export async function getCacheStats(): Promise<{
       // Ignore
     }
   }
-  
+
   await scan(baseDir);
-  
+
   return { totalFiles, freshFiles, expiredFiles, totalSize };
 }

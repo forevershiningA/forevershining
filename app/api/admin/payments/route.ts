@@ -11,7 +11,15 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { orderId, provider, providerRef, amountCents, currency, status, receivedAt } = body as {
+    const {
+      orderId,
+      provider,
+      providerRef,
+      amountCents,
+      currency,
+      status,
+      receivedAt,
+    } = body as {
       orderId: string;
       provider: string;
       providerRef?: string | null;
@@ -21,8 +29,13 @@ export async function POST(request: NextRequest) {
       receivedAt?: string | null;
     };
 
-    if (!orderId) return NextResponse.json({ error: 'orderId is required' }, { status: 400 });
-    if (!amountCents || amountCents <= 0) return NextResponse.json({ error: 'Invalid amount' }, { status: 400 });
+    if (!orderId)
+      return NextResponse.json(
+        { error: 'orderId is required' },
+        { status: 400 },
+      );
+    if (!amountCents || amountCents <= 0)
+      return NextResponse.json({ error: 'Invalid amount' }, { status: 400 });
 
     const [payment] = await db!
       .insert(payments)

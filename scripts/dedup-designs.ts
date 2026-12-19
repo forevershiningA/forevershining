@@ -20,7 +20,10 @@
  * Usage:  npx tsx scripts/dedup-designs.ts [--dry-run]
  */
 
-import { SAVED_DESIGNS, type SavedDesignMetadata } from '../lib/saved-designs-data';
+import {
+  SAVED_DESIGNS,
+  type SavedDesignMetadata,
+} from '../lib/saved-designs-data';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -70,7 +73,10 @@ function richness(d: SavedDesignMetadata): number {
  * Decide whether `older` is a draft that evolved into `newer`.
  * Returns true when older's content is largely contained in newer.
  */
-function isDraftOf(older: SavedDesignMetadata, newer: SavedDesignMetadata): boolean {
+function isDraftOf(
+  older: SavedDesignMetadata,
+  newer: SavedDesignMetadata,
+): boolean {
   const olderWords = wordBag(older.inscriptions);
   const newerWords = wordBag(newer.inscriptions);
 
@@ -111,7 +117,9 @@ for (const d of all) {
 
 // Only consider groups with >1 design
 const candidateGroups = Object.entries(groups).filter(([, v]) => v.length > 1);
-console.log(`\nCandidate groups (shape+source, size>1): ${candidateGroups.length}`);
+console.log(
+  `\nCandidate groups (shape+source, size>1): ${candidateGroups.length}`,
+);
 
 let chainCount = 0;
 
@@ -147,7 +155,9 @@ for (const [hidden, kept] of keptOver) {
   if (!keptGroups[kept]) keptGroups[kept] = [];
   keptGroups[kept].push(hidden);
 }
-const chainEntries = Object.entries(keptGroups).sort((a, b) => b[1].length - a[1].length);
+const chainEntries = Object.entries(keptGroups).sort(
+  (a, b) => b[1].length - a[1].length,
+);
 console.log(`Unique final designs with drafts: ${chainEntries.length}`);
 for (const [kept, drafts] of chainEntries.slice(0, 30)) {
   const kd = SAVED_DESIGNS[kept];
@@ -158,7 +168,8 @@ for (const [kept, drafts] of chainEntries.slice(0, 30)) {
     `  KEEP ${kept} (${shape}, ${insc} insc, ${motifs} motifs) ← drafts: ${drafts.join(', ')}`,
   );
 }
-if (chainEntries.length > 30) console.log(`  ... and ${chainEntries.length - 30} more chains`);
+if (chainEntries.length > 30)
+  console.log(`  ... and ${chainEntries.length - 30} more chains`);
 
 // ── 1b. Sibling detection ───────────────────────────────────────────────────
 // Catches "same family" designs where the customer simplified text in later saves,

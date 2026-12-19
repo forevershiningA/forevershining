@@ -44,12 +44,22 @@ function parseArgs(argv) {
 }
 
 function loadLegacyData({ designId, mlDir }, canonicalPath) {
-  const legacyPath = path.join(process.cwd(), 'public', 'ml', mlDir, 'saved-designs', 'json', `${designId}.json`);
+  const legacyPath = path.join(
+    process.cwd(),
+    'public',
+    'ml',
+    mlDir,
+    'saved-designs',
+    'json',
+    `${designId}.json`,
+  );
   if (fs.existsSync(legacyPath)) {
     return JSON.parse(fs.readFileSync(legacyPath, 'utf8'));
   }
 
-  throw new Error(`Unable to locate legacy data for design ${designId}. Tried ${legacyPath}`);
+  throw new Error(
+    `Unable to locate legacy data for design ${designId}. Tried ${legacyPath}`,
+  );
 }
 
 function normalizeDpr(rawDpr = 1, device = 'desktop') {
@@ -58,7 +68,10 @@ function normalizeDpr(rawDpr = 1, device = 'desktop') {
   }
   const standards = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4];
   return standards.reduce(
-    (closest, candidate) => (Math.abs(candidate - rawDpr) < Math.abs(closest - rawDpr) ? candidate : closest),
+    (closest, candidate) =>
+      Math.abs(candidate - rawDpr) < Math.abs(closest - rawDpr)
+        ? candidate
+        : closest,
     standards[0],
   );
 }
@@ -71,7 +84,8 @@ function detectPhysicalCoordinates(legacyData, initW, initH) {
   let sampleCount = 0;
 
   for (const item of legacyData) {
-    if (!item || (item.type !== 'Inscription' && item.type !== 'Motif')) continue;
+    if (!item || (item.type !== 'Inscription' && item.type !== 'Motif'))
+      continue;
     sampleCount += 1;
     const rawX = item.x ?? item.cx ?? 0;
     const rawY = item.y ?? item.cy ?? 0;
@@ -100,9 +114,16 @@ function computeMetrics(legacyData) {
   const productWidth = Math.max(headstoneWidth, baseWidth, 1);
   const productHeight = headstoneHeight;
 
-  const navMatch = typeof headstone.navigator === 'string' ? headstone.navigator.match(/(\d+)x(\d+)/i) : null;
-  const viewportWidth = navMatch ? parseInt(navMatch[1], 10) : Math.round(headstone.init_width || 1000);
-  const viewportHeight = navMatch ? parseInt(navMatch[2], 10) : Math.round(headstone.init_height || 600);
+  const navMatch =
+    typeof headstone.navigator === 'string'
+      ? headstone.navigator.match(/(\d+)x(\d+)/i)
+      : null;
+  const viewportWidth = navMatch
+    ? parseInt(navMatch[1], 10)
+    : Math.round(headstone.init_width || 1000);
+  const viewportHeight = navMatch
+    ? parseInt(navMatch[2], 10)
+    : Math.round(headstone.init_height || 600);
 
   const rawDpr = headstone.dpr || 1;
   const designDpr = normalizeDpr(rawDpr, headstone.device || 'desktop');
@@ -112,7 +133,8 @@ function computeMetrics(legacyData) {
 
   const pixelsPerMmX = designCanvasWidth / Math.max(productWidth, 1);
   const pixelsPerMmY = designCanvasHeight / Math.max(productHeight, 1);
-  const stagePixelsPerMmY = designCanvasHeight / Math.max(stageHeight || productHeight, 1);
+  const stagePixelsPerMmY =
+    designCanvasHeight / Math.max(stageHeight || productHeight, 1);
 
   return {
     productWidth,
@@ -128,7 +150,11 @@ function computeMetrics(legacyData) {
     pixelsPerMmY,
     canvasWidthPx: designCanvasWidth,
     canvasHeightPx: designCanvasHeight,
-    usesPhysicalCoords: detectPhysicalCoordinates(legacyData, designCanvasWidth, designCanvasHeight),
+    usesPhysicalCoords: detectPhysicalCoordinates(
+      legacyData,
+      designCanvasWidth,
+      designCanvasHeight,
+    ),
   };
 }
 
@@ -144,17 +170,18 @@ function buildCoordinateSystem(mlDir, stageCssPx, dpr) {
   return {
     positionMode: 'legacy-stage-px',
     coordinateSpace: 'css-stage',
-    stageCssPx: {
-      width: cssWidth,
-      height: cssHeight,
-    },
+    stageCssPx: { width: cssWidth, height: cssHeight },
     bufferPx: {
       width: Math.max(1, Math.round(cssWidth * safeDpr)),
       height: Math.max(1, Math.round(cssHeight * safeDpr)),
     },
-    headstonePlacement: normalizedMlDir === 'forevershining' ? 'auto-center' : 'legacy-stage-offset',
+    headstonePlacement:
+      normalizedMlDir === 'forevershining'
+        ? 'auto-center'
+        : 'legacy-stage-offset',
     flipMode:
-      normalizedMlDir === 'headstonesdesigner' || normalizedMlDir === 'bronze-plaque'
+      normalizedMlDir === 'headstonesdesigner' ||
+      normalizedMlDir === 'bronze-plaque'
         ? 'invert-legacy-bools'
         : 'preserve',
   };
@@ -173,7 +200,11 @@ function buildSanitizedLookup(existingCanonical) {
   const map = new Map();
   if (!existingCanonical?.elements?.inscriptions) return map;
   for (const inscription of existingCanonical.elements.inscriptions) {
-    if (inscription?.originalText && inscription?.text && inscription.originalText !== inscription.text) {
+    if (
+      inscription?.originalText &&
+      inscription?.text &&
+      inscription.originalText !== inscription.text
+    ) {
       map.set(inscription.originalText, inscription.text);
     }
   }
@@ -215,27 +246,36 @@ function computeCanvasInfo(legacyData, metrics) {
   const rawDpr = headstone.dpr || 1;
   const device = headstone.device || 'desktop';
   const designDpr = normalizeDpr(rawDpr, device);
-  const usesPhysicalCoords = detectPhysicalCoordinates(legacyData, initW, initH);
+  const usesPhysicalCoords = detectPhysicalCoordinates(
+    legacyData,
+    initW,
+    initH,
+  );
 
   const headstoneWidthMm = headstone.width || metrics.productWidth || 600;
   const headstoneHeightMm = headstone.height || metrics.productHeight || 400;
   const baseWidthMm = base.width || headstoneWidthMm;
   const baseHeightMm = base.height || metrics.baseHeight || 100;
 
-  const fallbackPxPerMmX = metrics.pixelsPerMmX || (initW / Math.max(headstoneWidthMm, 1));
-  const fallbackPxPerMmY = metrics.pixelsPerMmY || (initH / Math.max(headstoneHeightMm, 1));
+  const fallbackPxPerMmX =
+    metrics.pixelsPerMmX || initW / Math.max(headstoneWidthMm, 1);
+  const fallbackPxPerMmY =
+    metrics.pixelsPerMmY || initH / Math.max(headstoneHeightMm, 1);
 
-  const mmPerPxXHeadstone = headstoneWidthMm && initW ? headstoneWidthMm / initW : 1 / fallbackPxPerMmX;
-  
+  const mmPerPxXHeadstone =
+    headstoneWidthMm && initW ? headstoneWidthMm / initW : 1 / fallbackPxPerMmX;
+
   // CRITICAL: Legacy getRatio() uses TOTAL canvas height when base exists
   // Calculate base canvas height and total mm-per-px ratio
-  const pxPerMmY = headstoneHeightMm && initH ? initH / headstoneHeightMm : fallbackPxPerMmY;
+  const pxPerMmY =
+    headstoneHeightMm && initH ? initH / headstoneHeightMm : fallbackPxPerMmY;
   const baseCanvasHeightPx = baseHeightMm * pxPerMmY;
   const totalCanvasHeightPx = initH + baseCanvasHeightPx;
   const totalHeightMm = headstoneHeightMm + baseHeightMm;
   const mmPerPxYHeadstone = totalHeightMm / totalCanvasHeightPx;
-  
-  const mmPerPxXBase = baseWidthMm && initW ? baseWidthMm / initW : mmPerPxXHeadstone;
+
+  const mmPerPxXBase =
+    baseWidthMm && initW ? baseWidthMm / initW : mmPerPxXHeadstone;
   const mmPerPxYBase = mmPerPxYHeadstone; // Use same total ratio for base
 
   return {
@@ -250,23 +290,41 @@ function computeCanvasInfo(legacyData, metrics) {
   };
 }
 
-function convertInscriptions(legacyData, metrics, canvasInfo, sanitizedLookup, options = {}, category = '') {
+function convertInscriptions(
+  legacyData,
+  metrics,
+  canvasInfo,
+  sanitizedLookup,
+  options = {},
+  category = '',
+) {
   const { optimizeLayout = false } = options;
-  const inscriptions = legacyData.filter((item) => item.type === 'Inscription' && item.label);
-  
+  const inscriptions = legacyData.filter(
+    (item) => item.type === 'Inscription' && item.label,
+  );
+
   let counter = 1;
   return inscriptions.map((item) => {
     const fontPx = parseFontPixelValue(item);
-    const targetSurface = item.part?.toLowerCase() === 'base' ? 'base/front' : 'headstone/front';
+    const targetSurface =
+      item.part?.toLowerCase() === 'base' ? 'base/front' : 'headstone/front';
     const surfaceIsBase = targetSurface.startsWith('base');
 
     const rawX = item.x || 0;
     const rawY = item.y || 0;
-    const canvasX = canvasInfo.usesPhysicalCoords ? rawX / canvasInfo.designDpr : rawX;
-    const canvasY = canvasInfo.usesPhysicalCoords ? rawY / canvasInfo.designDpr : rawY;
+    const canvasX = canvasInfo.usesPhysicalCoords
+      ? rawX / canvasInfo.designDpr
+      : rawX;
+    const canvasY = canvasInfo.usesPhysicalCoords
+      ? rawY / canvasInfo.designDpr
+      : rawY;
 
-    const mmPerPxX = surfaceIsBase ? canvasInfo.mmPerPxXBase || 1 : canvasInfo.mmPerPxXHeadstone || 1;
-    const mmPerPxY = surfaceIsBase ? canvasInfo.mmPerPxYBase || 1 : canvasInfo.mmPerPxYHeadstone || 1;
+    const mmPerPxX = surfaceIsBase
+      ? canvasInfo.mmPerPxXBase || 1
+      : canvasInfo.mmPerPxXHeadstone || 1;
+    const mmPerPxY = surfaceIsBase
+      ? canvasInfo.mmPerPxYBase || 1
+      : canvasInfo.mmPerPxYHeadstone || 1;
 
     const stageXMm = round(canvasX * mmPerPxX);
     const stageYMm = round(-canvasY * mmPerPxY);
@@ -278,7 +336,9 @@ function convertInscriptions(legacyData, metrics, canvasInfo, sanitizedLookup, o
     let sizeMm = item.font_size || 10;
     if (!item.font_size || item.font_size <= 0) {
       // Fallback: calculate from canvas pixels only if font_size is missing
-      const canvasFontPx = canvasInfo.usesPhysicalCoords ? fontPx / canvasInfo.designDpr : fontPx;
+      const canvasFontPx = canvasInfo.usesPhysicalCoords
+        ? fontPx / canvasInfo.designDpr
+        : fontPx;
       sizeMm = round(canvasFontPx * mmPerPxY);
     }
     sizeMm = Math.max(1, sizeMm);
@@ -305,7 +365,7 @@ function convertInscriptions(legacyData, metrics, canvasInfo, sanitizedLookup, o
         const sign = xMm < 0 ? -1 : 1;
         xMm = sign * 100;
       }
-      
+
       // Compress vertical spacing for person info blocks (move UP significantly)
       if (yMm < -20 && yMm > -200 && Math.abs(xMm) > 80) {
         yMm = yMm + 130;
@@ -314,26 +374,30 @@ function convertInscriptions(legacyData, metrics, canvasInfo, sanitizedLookup, o
 
     const stageXMmFinal = xMm;
     const stageYMmFinal = yMm;
-    const xPxFinal = mmPerPxX ? round(stageXMmFinal / mmPerPxX) : round(canvasX);
-    const yPxFinal = mmPerPxY ? round(-stageYMmFinal / mmPerPxY) : round(canvasY);
-    const sizePxFinal = mmPerPxY ? round(sizeMm / mmPerPxY) : round(canvasFontPx);
+    const xPxFinal = mmPerPxX
+      ? round(stageXMmFinal / mmPerPxX)
+      : round(canvasX);
+    const yPxFinal = mmPerPxY
+      ? round(-stageYMmFinal / mmPerPxY)
+      : round(canvasY);
+    const sizePxFinal = mmPerPxY
+      ? round(sizeMm / mmPerPxY)
+      : round(canvasFontPx);
 
     return {
       id: `insc-${counter++}`,
       text: sanitized,
       font: {
-        family: item.font_family || item.font?.replace(/[\d.]+px\s*/i, '')?.trim() || 'Garamond',
-        size_mm: Math.max(1, sizeMm),        // CRITICAL: Store mm for 3D loader
-        size_px: Math.max(1, sizePxFinal),   // Keep px for legacy fallback
+        family:
+          item.font_family ||
+          item.font?.replace(/[\d.]+px\s*/i, '')?.trim() ||
+          'Garamond',
+        size_mm: Math.max(1, sizeMm), // CRITICAL: Store mm for 3D loader
+        size_px: Math.max(1, sizePxFinal), // Keep px for legacy fallback
         weight: 400,
       },
-      position: {
-        x_px: xPxFinal,
-        y_px: yPxFinal,
-      },
-      rotation: {
-        z_deg: item.rotation || 0,
-      },
+      position: { x_px: xPxFinal, y_px: yPxFinal },
+      rotation: { z_deg: item.rotation || 0 },
       color: item.color || '#000000',
       align: item.align || 'center',
       surface: targetSurface,
@@ -343,48 +407,63 @@ function convertInscriptions(legacyData, metrics, canvasInfo, sanitizedLookup, o
 
 function convertMotifs(legacyData, metrics, canvasInfo, options = {}) {
   const { optimizeLayout = false } = options;
-  const motifs = legacyData.filter((item) => item.type === 'Motif' && (item.src || item.item));
-  
+  const motifs = legacyData.filter(
+    (item) => item.type === 'Motif' && (item.src || item.item),
+  );
+
   let counter = 1;
   return motifs.map((motif) => {
     const id = motif.itemID ? `motif-${motif.itemID}` : `motif-${counter++}`;
     const asset = (motif.src || motif.item || `motif-${counter}`).trim();
-    const surface = motif.part?.toLowerCase() === 'base' ? 'base/front' : 'headstone/front';
+    const surface =
+      motif.part?.toLowerCase() === 'base' ? 'base/front' : 'headstone/front';
     const surfaceIsBase = surface.startsWith('base');
 
     const rawX = motif.x || 0;
     const rawY = motif.y || 0;
-    const canvasX = canvasInfo.usesPhysicalCoords ? rawX / canvasInfo.designDpr : rawX;
-    const canvasY = canvasInfo.usesPhysicalCoords ? rawY / canvasInfo.designDpr : rawY;
+    const canvasX = canvasInfo.usesPhysicalCoords
+      ? rawX / canvasInfo.designDpr
+      : rawX;
+    const canvasY = canvasInfo.usesPhysicalCoords
+      ? rawY / canvasInfo.designDpr
+      : rawY;
 
-    const mmPerPxX = surfaceIsBase ? canvasInfo.mmPerPxXBase || 1 : canvasInfo.mmPerPxXHeadstone || 1;
-    const mmPerPxY = surfaceIsBase ? canvasInfo.mmPerPxYBase || 1 : canvasInfo.mmPerPxYHeadstone || 1;
+    const mmPerPxX = surfaceIsBase
+      ? canvasInfo.mmPerPxXBase || 1
+      : canvasInfo.mmPerPxXHeadstone || 1;
+    const mmPerPxY = surfaceIsBase
+      ? canvasInfo.mmPerPxYBase || 1
+      : canvasInfo.mmPerPxYHeadstone || 1;
 
     const stageXMm = round(canvasX * mmPerPxX);
     const stageYMm = round(-canvasY * mmPerPxY);
     let xMm = stageXMm;
     let yMm = stageYMm;
-    
+
     let heightMm = 100;
-    
+
     // CRITICAL: Use 'height' when available (it's the actual display size in canvas pixels)
     // The 'ratio' parameter appears to be aspect ratio or scaling metadata, not the primary size
     // Priority: height first, then fall back to ratio calculation
-    
+
     if (typeof motif.height === 'number' && motif.height > 0) {
       // Convert canvas height pixels to mm
-      const canvasHeight = canvasInfo.usesPhysicalCoords ? motif.height / canvasInfo.designDpr : motif.height;
+      const canvasHeight = canvasInfo.usesPhysicalCoords
+        ? motif.height / canvasInfo.designDpr
+        : motif.height;
       heightMm = round(canvasHeight * mmPerPxY);
     } else if (typeof motif.ratio === 'number' && motif.ratio > 0) {
       // Fallback: use ratio as scale factor (legacy used 100px * ratio)
       const basePx = 100;
       const canvasHeight = basePx * motif.ratio;
-      const logicalHeight = canvasInfo.usesPhysicalCoords ? canvasHeight / canvasInfo.designDpr : canvasHeight;
+      const logicalHeight = canvasInfo.usesPhysicalCoords
+        ? canvasHeight / canvasInfo.designDpr
+        : canvasHeight;
       heightMm = round(logicalHeight * mmPerPxY);
     }
 
     let heightClamped = Math.max(20, Math.min(800, heightMm));
-    
+
     if (optimizeLayout) {
       // Apply intelligent sizing based on motif size and position
       if (heightClamped > 120) {
@@ -396,12 +475,12 @@ function convertMotifs(legacyData, metrics, canvasInfo, options = {}) {
       } else {
         heightClamped = Math.max(30, heightClamped);
       }
-      
+
       // Adjust positions for better visual balance
       if (Math.abs(xMm) < 50 && heightClamped > 100) {
         yMm = yMm + 100;
       }
-      
+
       if (yMm < -250) {
         yMm = yMm + 100;
       }
@@ -409,30 +488,28 @@ function convertMotifs(legacyData, metrics, canvasInfo, options = {}) {
 
     const stageXMmFinal = xMm;
     const stageYMmFinal = yMm;
-    const xPxFinal = mmPerPxX ? round(stageXMmFinal / mmPerPxX) : round(canvasX);
-    const yPxFinal = mmPerPxY ? round(-stageYMmFinal / mmPerPxY) : round(canvasY);
-    const heightPxFinal = mmPerPxY ? round(heightClamped / mmPerPxY) : Math.max(20, round(heightMm));
+    const xPxFinal = mmPerPxX
+      ? round(stageXMmFinal / mmPerPxX)
+      : round(canvasX);
+    const yPxFinal = mmPerPxY
+      ? round(-stageYMmFinal / mmPerPxY)
+      : round(canvasY);
+    const heightPxFinal = mmPerPxY
+      ? round(heightClamped / mmPerPxY)
+      : Math.max(20, round(heightMm));
 
     const flipX = motif.flipx === 1 || motif.flipx === true;
     const flipY = motif.flipy === 1 || motif.flipy === true;
-    
+
     return {
       id,
       asset,
-      position: {
-        x_px: xPxFinal,
-        y_px: yPxFinal,
-      },
-      height_mm: Math.max(1, heightClamped),  // CRITICAL: Store mm for 3D loader
-      height_px: Math.max(1, heightPxFinal),  // Keep px for legacy fallback
-      rotation: {
-        z_deg: motif.rotation || 0,
-      },
+      position: { x_px: xPxFinal, y_px: yPxFinal },
+      height_mm: Math.max(1, heightClamped), // CRITICAL: Store mm for 3D loader
+      height_px: Math.max(1, heightPxFinal), // Keep px for legacy fallback
+      rotation: { z_deg: motif.rotation || 0 },
       color: motif.color || '#000000',
-      flip: {
-        x: flipX,
-        y: flipY,
-      },
+      flip: { x: flipX, y: flipY },
       surface,
     };
   });
@@ -440,20 +517,20 @@ function convertMotifs(legacyData, metrics, canvasInfo, options = {}) {
 
 function mapTexture(texturePath) {
   if (!texturePath || typeof texturePath !== 'string') return null;
-  
+
   // Mapping from old numbered texture paths to new named material files
   const textureMapping = {
     'forever2/l/17.jpg': 'Glory-Black-1.webp',
     'forever2/l/18.jpg': 'Glory-Black-2.webp',
   };
-  
+
   // Try to match the texture path with our mapping
   for (const [oldPath, newImage] of Object.entries(textureMapping)) {
     if (texturePath.includes(oldPath)) {
       return `/textures/forever/l/${newImage}`;
     }
   }
-  
+
   // Fallback: extract filename, strip dimension suffixes, and convert extension
   const file = texturePath.split(/[\\/]/).pop();
   if (!file) return null;
@@ -467,9 +544,11 @@ function buildComponents(legacyData, existingCanonical) {
     components.headstone = {
       width_mm: headstone.width || components.headstone?.width_mm || 600,
       height_mm: headstone.height || components.headstone?.height_mm || 400,
-      thickness_mm: headstone._length || components.headstone?.thickness_mm || 80,
+      thickness_mm:
+        headstone._length || components.headstone?.thickness_mm || 80,
       surface: 'front',
-      texture: mapTexture(headstone.texture) || components.headstone?.texture || null,
+      texture:
+        mapTexture(headstone.texture) || components.headstone?.texture || null,
     };
   }
 
@@ -499,10 +578,7 @@ function buildScene(metrics, mlDir) {
       height: metrics.viewportHeight,
       dpr: metrics.designDpr,
     },
-    surface: {
-      origin: [0, 0, 0],
-      normal: [0, 0, 1],
-    },
+    surface: { origin: [0, 0, 0], normal: [0, 0, 1] },
     coordinateSystem: buildCoordinateSystem(
       mlDir,
       { width: metrics.viewportWidth, height: metrics.viewportHeight },
@@ -517,12 +593,22 @@ function buildAssets(motifs) {
   for (const motif of motifs) {
     if (!motif.asset || seen.has(motif.asset)) continue;
     seen.add(motif.asset);
-    motifAssets.push({ id: motif.asset, path: `/shapes/motifs/${motif.asset}.svg` });
+    motifAssets.push({
+      id: motif.asset,
+      path: `/shapes/motifs/${motif.asset}.svg`,
+    });
   }
   return { motifs: motifAssets };
 }
 
-function buildDefaultCanonical(designId, mlDir, legacyData, components, scene, specVersion) {
+function buildDefaultCanonical(
+  designId,
+  mlDir,
+  legacyData,
+  components,
+  scene,
+  specVersion,
+) {
   const headstone = legacyData.find((item) => item.type === 'Headstone') || {};
   return {
     version: specVersion,
@@ -557,20 +643,25 @@ function buildDefaultCanonical(designId, mlDir, legacyData, components, scene, s
       logos: [],
       additions: [],
     },
-    assets: {
-      motifs: [],
-    },
+    assets: { motifs: [] },
   };
 }
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.designId) {
-    console.error('Usage: node scripts/convert-legacy-design.js <designId> [--mlDir=dir] [--version=v2026] [--spec=2026.01]');
+    console.error(
+      'Usage: node scripts/convert-legacy-design.js <designId> [--mlDir=dir] [--version=v2026] [--spec=2026.01]',
+    );
     process.exit(1);
   }
 
-  const canonicalDir = path.join(process.cwd(), 'public', 'canonical-designs', args.folderVersion);
+  const canonicalDir = path.join(
+    process.cwd(),
+    'public',
+    'canonical-designs',
+    args.folderVersion,
+  );
   fs.mkdirSync(canonicalDir, { recursive: true });
   const canonicalPath = path.join(canonicalDir, `${args.designId}.json`);
 
@@ -583,11 +674,19 @@ function main() {
     : null;
 
   const sanitizedLookup = buildSanitizedLookup(existingCanonical);
-  const legacyCategory = legacyData.find((item) => typeof item?.category === 'string')?.category;
-  const productCategory = existingCanonical?.product?.category || legacyCategory || '';
-  const inscriptions = convertInscriptions(legacyData, metrics, canvasInfo, sanitizedLookup, {
-    optimizeLayout: args.optimizeLayout,
-  }, productCategory);
+  const legacyCategory = legacyData.find(
+    (item) => typeof item?.category === 'string',
+  )?.category;
+  const productCategory =
+    existingCanonical?.product?.category || legacyCategory || '';
+  const inscriptions = convertInscriptions(
+    legacyData,
+    metrics,
+    canvasInfo,
+    sanitizedLookup,
+    { optimizeLayout: args.optimizeLayout },
+    productCategory,
+  );
   const motifs = convertMotifs(legacyData, metrics, canvasInfo, {
     optimizeLayout: args.optimizeLayout,
   });
@@ -597,7 +696,14 @@ function main() {
 
   const canonical = existingCanonical
     ? { ...existingCanonical }
-    : buildDefaultCanonical(args.designId, args.mlDir, legacyData, components, scene, args.specVersion);
+    : buildDefaultCanonical(
+        args.designId,
+        args.mlDir,
+        legacyData,
+        components,
+        scene,
+        args.specVersion,
+      );
   delete canonical.legacy;
 
   const previousElements = canonical.elements || {};

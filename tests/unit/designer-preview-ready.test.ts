@@ -12,25 +12,81 @@ import {
 describe('traditional headstone structural readiness', () => {
   it('waits for the requested shape, texture and visible base, and rejects stale assets', () => {
     const scene = new Object3D();
-    const snapshot = {productId:'124',shapeUrl:'/shape.svg',headstoneMaterialUrl:'/stone.webp',baseMaterialUrl:'/base.webp',showBase:true};
+    const snapshot = {
+      productId: '124',
+      shapeUrl: '/shape.svg',
+      headstoneMaterialUrl: '/stone.webp',
+      baseMaterialUrl: '/base.webp',
+      showBase: true,
+    };
     const stone = new Object3D();
-    stone.userData = {previewHeadstone:true,previewShapeUrl:'/old.svg',previewShapeReady:true,previewHeadstoneMaterialUrl:'/stone.webp',previewHeadstoneMaterialReady:true};
+    stone.userData = {
+      previewHeadstone: true,
+      previewShapeUrl: '/old.svg',
+      previewShapeReady: true,
+      previewHeadstoneMaterialUrl: '/stone.webp',
+      previewHeadstoneMaterialReady: true,
+    };
     const texture = new Texture();
-    texture.image = {width:10,height:10,complete:true};
-    const mesh = new Mesh(new BoxGeometry(),new MeshBasicMaterial({map:texture}));
-    mesh.name='headstone';stone.add(mesh);scene.add(stone);
-    const base = new Object3D();base.userData={previewBase:true,previewBaseMaterialUrl:'/base.webp',previewBaseMaterialReady:false};
-    const baseMesh = new Mesh(new BoxGeometry(),new MeshBasicMaterial({map:texture}));baseMesh.name='base';base.add(baseMesh);scene.add(base);
-    expect(getTraditionalHeadstoneReadiness(scene,snapshot)).toEqual({supported:true,shapeReady:false,headstoneMaterialReady:false,baseReady:false});
-    stone.userData.previewShapeUrl='/shape.svg';stone.userData.previewHeadstoneMaterialReady=false;
-    expect(getTraditionalHeadstoneReadiness(scene,snapshot)).toMatchObject({shapeReady:true,headstoneMaterialReady:false,baseReady:false});
-    stone.userData.previewHeadstoneMaterialReady=true;base.userData.previewBaseMaterialReady=true;texture.image.complete=false;
-    expect(getTraditionalHeadstoneReadiness(scene,snapshot)).toMatchObject({shapeReady:true,headstoneMaterialReady:false,baseReady:false});
-    texture.image.complete=true;
-    expect(getTraditionalHeadstoneReadiness(scene,snapshot)).toEqual({supported:true,shapeReady:true,headstoneMaterialReady:true,baseReady:true});
-    base.visible=false;
-    expect(getTraditionalHeadstoneReadiness(scene,snapshot)).toMatchObject({baseReady:false});
-    expect(getTraditionalHeadstoneReadiness(scene,{...snapshot,productId:'other'})).toEqual({supported:false});
+    texture.image = { width: 10, height: 10, complete: true };
+    const mesh = new Mesh(
+      new BoxGeometry(),
+      new MeshBasicMaterial({ map: texture }),
+    );
+    mesh.name = 'headstone';
+    stone.add(mesh);
+    scene.add(stone);
+    const base = new Object3D();
+    base.userData = {
+      previewBase: true,
+      previewBaseMaterialUrl: '/base.webp',
+      previewBaseMaterialReady: false,
+    };
+    const baseMesh = new Mesh(
+      new BoxGeometry(),
+      new MeshBasicMaterial({ map: texture }),
+    );
+    baseMesh.name = 'base';
+    base.add(baseMesh);
+    scene.add(base);
+    expect(getTraditionalHeadstoneReadiness(scene, snapshot)).toEqual({
+      supported: true,
+      shapeReady: false,
+      headstoneMaterialReady: false,
+      baseReady: false,
+    });
+    stone.userData.previewShapeUrl = '/shape.svg';
+    stone.userData.previewHeadstoneMaterialReady = false;
+    expect(getTraditionalHeadstoneReadiness(scene, snapshot)).toMatchObject({
+      shapeReady: true,
+      headstoneMaterialReady: false,
+      baseReady: false,
+    });
+    stone.userData.previewHeadstoneMaterialReady = true;
+    base.userData.previewBaseMaterialReady = true;
+    texture.image.complete = false;
+    expect(getTraditionalHeadstoneReadiness(scene, snapshot)).toMatchObject({
+      shapeReady: true,
+      headstoneMaterialReady: false,
+      baseReady: false,
+    });
+    texture.image.complete = true;
+    expect(getTraditionalHeadstoneReadiness(scene, snapshot)).toEqual({
+      supported: true,
+      shapeReady: true,
+      headstoneMaterialReady: true,
+      baseReady: true,
+    });
+    base.visible = false;
+    expect(getTraditionalHeadstoneReadiness(scene, snapshot)).toMatchObject({
+      baseReady: false,
+    });
+    expect(
+      getTraditionalHeadstoneReadiness(scene, {
+        ...snapshot,
+        productId: 'other',
+      }),
+    ).toEqual({ supported: false });
   });
 });
 

@@ -6,9 +6,7 @@ import { useHeadstoneStore } from '#/lib/headstone-store';
 import type { Addition } from '#/app/_internal/_data';
 import { normalizeAdditionBaseId } from '#/lib/addition-utils';
 
-type AdditionCardProps = {
-  addition: Addition;
-};
+type AdditionCardProps = { addition: Addition };
 
 export default function AdditionCard({ addition }: AdditionCardProps) {
   const selectedAdditions = useHeadstoneStore((s) => s.selectedAdditions);
@@ -17,7 +15,7 @@ export default function AdditionCard({ addition }: AdditionCardProps) {
   const [imgError, setImgError] = useState(false);
 
   // Check if this addition type is selected (check base ID in any instance)
-  const isSelected = selectedAdditions.some(id => {
+  const isSelected = selectedAdditions.some((id) => {
     return normalizeAdditionBaseId(id) === addition.id;
   });
 
@@ -41,9 +39,10 @@ export default function AdditionCard({ addition }: AdditionCardProps) {
       imagePath = `/additions/${dirNum}/${addition.image}`;
     } else {
       // Try thumbnail first
-      const ext = addition.image.lastIndexOf('.') > 0 
-        ? addition.image.substring(0, addition.image.lastIndexOf('.'))
-        : addition.image;
+      const ext =
+        addition.image.lastIndexOf('.') > 0
+          ? addition.image.substring(0, addition.image.lastIndexOf('.'))
+          : addition.image;
       const thumbnailName = `${ext}_thumb.jpg`;
       imagePath = `/additions/${dirNum}/${thumbnailName}`;
     }
@@ -60,11 +59,11 @@ export default function AdditionCard({ addition }: AdditionCardProps) {
         addAddition(addition.id);
       }}
     >
-      <div className={`relative overflow-hidden p-4 ${
-        isSelected 
-          ? 'bg-gray-800' 
-          : 'bg-gray-900/50 group-hover:bg-gray-900'
-      }`}>
+      <div
+        className={`relative overflow-hidden p-4 ${
+          isSelected ? 'bg-gray-800' : 'bg-gray-900/50 group-hover:bg-gray-900'
+        }`}
+      >
         <Image
           className="pointer"
           src={imagePath}

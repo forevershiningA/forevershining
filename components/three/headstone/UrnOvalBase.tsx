@@ -16,7 +16,7 @@ const UrnOvalBase = forwardRef<THREE.Mesh, UrnOvalBaseProps>(
     const widthMm = useHeadstoneStore((s) => s.widthMm);
 
     // Oval base: slightly wider than the urn, landscape oval (depth = 60% of width)
-    const halfW = ((widthMm + 40) / 1000) / 2;  // metres, +40mm padding
+    const halfW = (widthMm + 40) / 1000 / 2; // metres, +40mm padding
     const halfD = halfW * 0.6;
 
     const geometry = useMemo(() => {
@@ -28,14 +28,18 @@ const UrnOvalBase = forwardRef<THREE.Mesh, UrnOvalBaseProps>(
       return geom;
     }, [halfW, halfD, height]);
 
-    const material = useMemo(() => new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0xe8e8e8),
-      roughness: 0.18,
-      metalness: 0.98,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.1,
-      envMapIntensity: 2.0,
-    }), []);
+    const material = useMemo(
+      () =>
+        new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(0xe8e8e8),
+          roughness: 0.18,
+          metalness: 0.98,
+          clearcoat: 0.9,
+          clearcoatRoughness: 0.1,
+          envMapIntensity: 2.0,
+        }),
+      [],
+    );
 
     useEffect(() => {
       return () => {

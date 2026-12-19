@@ -245,119 +245,35 @@
     }
   },
   "topCategories": [
-    {
-      "category": "memorial/memorial",
-      "count": 339
-    },
-    {
-      "category": "laser-etched-headstone/serpentine-religious",
-      "count": 223
-    },
-    {
-      "category": "bronze-plaque/flowers",
-      "count": 176
-    },
-    {
-      "category": "bronze-plaque/religious",
-      "count": 164
-    },
-    {
-      "category": "laser-etched-headstone/serpentine-flowers",
-      "count": 151
-    },
-    {
-      "category": "laser-etched-headstone/serpentine-birds",
-      "count": 67
-    },
-    {
-      "category": "laser-etched-headstone/square-religious",
-      "count": 66
-    },
-    {
-      "category": "bronze-plaque/islander",
-      "count": 54
-    },
-    {
-      "category": "traditional-headstone/serpentine-religious",
-      "count": 52
-    },
-    {
-      "category": "laser-etched-headstone/serpentine-islander",
-      "count": 49
-    },
-    {
-      "category": "laser-etched-headstone/curved-top-religious",
-      "count": 46
-    },
-    {
-      "category": "laser-etched-headstone/serpentine-hearts",
-      "count": 45
-    },
-    {
-      "category": "laser-etched-headstone/serpentine-borders",
-      "count": 40
-    },
-    {
-      "category": "bronze-plaque/aquatic",
-      "count": 37
-    },
-    {
-      "category": "laser-etched-headstone/left-wave-religious",
-      "count": 35
-    },
-    {
-      "category": "memorial-plaque/landscape-flowers",
-      "count": 35
-    },
-    {
-      "category": "granite-plaque/landscape-religious",
-      "count": 34
-    },
-    {
-      "category": "bronze-plaque/birds",
-      "count": 32
-    },
-    {
-      "category": "bronze-plaque/hearts",
-      "count": 32
-    },
-    {
-      "category": "memorial-plaque/landscape-religious",
-      "count": 32
-    }
+    { "category": "memorial/memorial", "count": 339 },
+    { "category": "laser-etched-headstone/serpentine-religious", "count": 223 },
+    { "category": "bronze-plaque/flowers", "count": 176 },
+    { "category": "bronze-plaque/religious", "count": 164 },
+    { "category": "laser-etched-headstone/serpentine-flowers", "count": 151 },
+    { "category": "laser-etched-headstone/serpentine-birds", "count": 67 },
+    { "category": "laser-etched-headstone/square-religious", "count": 66 },
+    { "category": "bronze-plaque/islander", "count": 54 },
+    { "category": "traditional-headstone/serpentine-religious", "count": 52 },
+    { "category": "laser-etched-headstone/serpentine-islander", "count": 49 },
+    { "category": "laser-etched-headstone/curved-top-religious", "count": 46 },
+    { "category": "laser-etched-headstone/serpentine-hearts", "count": 45 },
+    { "category": "laser-etched-headstone/serpentine-borders", "count": 40 },
+    { "category": "bronze-plaque/aquatic", "count": 37 },
+    { "category": "laser-etched-headstone/left-wave-religious", "count": 35 },
+    { "category": "memorial-plaque/landscape-flowers", "count": 35 },
+    { "category": "granite-plaque/landscape-religious", "count": 34 },
+    { "category": "bronze-plaque/birds", "count": 32 },
+    { "category": "bronze-plaque/hearts", "count": 32 },
+    { "category": "memorial-plaque/landscape-religious", "count": 32 }
   ],
   "productTypeBreakdown": [
-    {
-      "type": "laser-etched-headstone",
-      "count": 1955
-    },
-    {
-      "type": "bronze-plaque",
-      "count": 851
-    },
-    {
-      "type": "traditional-headstone",
-      "count": 457
-    },
-    {
-      "type": "memorial",
-      "count": 339
-    },
-    {
-      "type": "memorial-plaque",
-      "count": 235
-    },
-    {
-      "type": "granite-plaque",
-      "count": 211
-    },
-    {
-      "type": "headstone",
-      "count": 67
-    },
-    {
-      "type": "memorial-urn",
-      "count": 3
-    }
+    { "type": "laser-etched-headstone", "count": 1955 },
+    { "type": "bronze-plaque", "count": 851 },
+    { "type": "traditional-headstone", "count": 457 },
+    { "type": "memorial", "count": 339 },
+    { "type": "memorial-plaque", "count": 235 },
+    { "type": "granite-plaque", "count": 211 },
+    { "type": "headstone", "count": 67 },
+    { "type": "memorial-urn", "count": 3 }
   ]
 }

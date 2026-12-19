@@ -6,12 +6,29 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const VERSION = '2026.01';
 
-const femaleNames = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'json', 'firstnames_f_small.json'), 'utf8'));
-const maleNames = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'json', 'firstnames_m_small.json'), 'utf8'));
-const surnameList = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'json', 'surnames_small.json'), 'utf8'));
+const femaleNames = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'public', 'json', 'firstnames_f_small.json'),
+    'utf8',
+  ),
+);
+const maleNames = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'public', 'json', 'firstnames_m_small.json'),
+    'utf8',
+  ),
+);
+const surnameList = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'public', 'json', 'surnames_small.json'),
+    'utf8',
+  ),
+);
 
 const nameDb = {
-  firstNames: new Set([...femaleNames, ...maleNames].map((n) => n.toUpperCase())),
+  firstNames: new Set(
+    [...femaleNames, ...maleNames].map((n) => n.toUpperCase()),
+  ),
   surnames: new Set(surnameList.map((n) => n.toUpperCase())),
   femaleNames,
   maleNames,
@@ -20,7 +37,7 @@ const nameDb = {
 };
 
 const metadataById = {
-  '1725769905504': {
+  1725769905504: {
     slug: 'curved-gable-may-heavens-eternal-happiness-be-thine',
     productId: '124',
     productName: 'Traditional Engraved Headstone',
@@ -29,9 +46,10 @@ const metadataById = {
     category: 'biblical-memorial',
     title: 'Biblical Memorial',
     mlDir: 'headstonesdesigner',
-    preview: '/ml/headstonesdesigner/saved-designs/screenshots/2024/09/1725769905504.jpg',
+    preview:
+      '/ml/headstonesdesigner/saved-designs/screenshots/2024/09/1725769905504.jpg',
   },
-  '1578016189116': {
+  1578016189116: {
     slug: 'curved-gable-gods-garden',
     productId: '124',
     productName: 'Traditional Engraved Headstone',
@@ -48,7 +66,7 @@ function hashString(str) {
   let hash = 0;
   for (let i = 0; i < str.length; i += 1) {
     const char = str.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
+    hash = (hash << 5) - hash + char;
     hash |= 0;
   }
   return Math.abs(hash);
@@ -56,10 +74,18 @@ function hashString(str) {
 
 function getGenderFromCategory(category) {
   const lower = (category || '').toLowerCase();
-  if (/(mother|daughter|wife|sister|grandmother|nanna|grandma|aunt|woman|lady|girl)/.test(lower)) {
+  if (
+    /(mother|daughter|wife|sister|grandmother|nanna|grandma|aunt|woman|lady|girl)/.test(
+      lower,
+    )
+  ) {
     return 'female';
   }
-  if (/(father|son|husband|brother|grandfather|papa|grandpa|uncle|man|gentleman|boy|dad)/.test(lower)) {
+  if (
+    /(father|son|husband|brother|grandfather|papa|grandpa|uncle|man|gentleman|boy|dad)/.test(
+      lower,
+    )
+  ) {
     return 'male';
   }
   return 'neutral';
@@ -78,7 +104,8 @@ function getRandomName(seed, category) {
   }
   const seedVal = seed ? hashString(seed) : Math.floor(Math.random() * 10000);
   const first = pool[seedVal % pool.length];
-  const surname = nameDb.surnamesArray[(seedVal + 1) % nameDb.surnamesArray.length];
+  const surname =
+    nameDb.surnamesArray[(seedVal + 1) % nameDb.surnamesArray.length];
   return `${first} ${surname}`;
 }
 
@@ -104,40 +131,97 @@ function getRandomFirstName(seed, category) {
 function sanitizeInscription(text, category) {
   if (!text) return text;
   const commonPhrases = [
-    'IN LOVING MEMORY', 'OF', 'LOVING', 'SON', 'DAUGHTER', 'BROTHER', 'SISTER', 'MOTHER', 'FATHER',
-    'WIFE', 'HUSBAND', 'FOREVER', 'REST IN PEACE', 'RIP', 'R.I.P', 'R.I.P.', 'BELOVED', 'CHERISHED',
-    'ALWAYS', 'REMEMBERED',
+    'IN LOVING MEMORY',
+    'OF',
+    'LOVING',
+    'SON',
+    'DAUGHTER',
+    'BROTHER',
+    'SISTER',
+    'MOTHER',
+    'FATHER',
+    'WIFE',
+    'HUSBAND',
+    'FOREVER',
+    'REST IN PEACE',
+    'RIP',
+    'R.I.P',
+    'R.I.P.',
+    'BELOVED',
+    'CHERISHED',
+    'ALWAYS',
+    'REMEMBERED',
   ];
   const memorialPhrases = [
-    'WILL ALWAYS BE IN OUR HEARTS', 'FOREVER IN OUR HEARTS', 'ALWAYS IN OUR HEARTS', 'IN OUR HEARTS FOREVER',
-    'GONE BUT NOT FORGOTTEN', 'FOREVER LOVED', 'ALWAYS LOVED', 'DEARLY LOVED', 'FOREVER MISSED',
-    'DEEPLY MISSED', 'GREATLY MISSED', 'YOUR LIFE WAS A BLESSING', 'YOUR MEMORY A TREASURE',
-    'SHE MADE BROKEN LOOK BEAUTIFUL', 'UNIVERSE ON HER SHOULDERS', 'BELOVED MOTHER', 'BELOVED FATHER',
-    'BELOVED GRANDMOTHER', 'BELOVED GRANDFATHER', 'BELOVED WIFE', 'BELOVED HUSBAND', 'LOVING MOTHER',
-    'LOVING FATHER', 'DEVOTED MOTHER', 'DEVOTED FATHER', 'A LIFE LIVED WITH PASSION',
-    'A LOVE THAT NEVER FADED', 'A LIFE LIVED WITH PASSION, A LOVE THAT NEVER FADED',
+    'WILL ALWAYS BE IN OUR HEARTS',
+    'FOREVER IN OUR HEARTS',
+    'ALWAYS IN OUR HEARTS',
+    'IN OUR HEARTS FOREVER',
+    'GONE BUT NOT FORGOTTEN',
+    'FOREVER LOVED',
+    'ALWAYS LOVED',
+    'DEARLY LOVED',
+    'FOREVER MISSED',
+    'DEEPLY MISSED',
+    'GREATLY MISSED',
+    'YOUR LIFE WAS A BLESSING',
+    'YOUR MEMORY A TREASURE',
+    'SHE MADE BROKEN LOOK BEAUTIFUL',
+    'UNIVERSE ON HER SHOULDERS',
+    'BELOVED MOTHER',
+    'BELOVED FATHER',
+    'BELOVED GRANDMOTHER',
+    'BELOVED GRANDFATHER',
+    'BELOVED WIFE',
+    'BELOVED HUSBAND',
+    'LOVING MOTHER',
+    'LOVING FATHER',
+    'DEVOTED MOTHER',
+    'DEVOTED FATHER',
+    'A LIFE LIVED WITH PASSION',
+    'A LOVE THAT NEVER FADED',
+    'A LIFE LIVED WITH PASSION, A LOVE THAT NEVER FADED',
   ];
 
   const upper = text.toUpperCase().trim();
   const upperNoPunc = upper.replace(/[.,!?;:'"]/g, '');
-  if (memorialPhrases.some((phrase) => upper === phrase || upper.includes(phrase))) return text;
-  if (commonPhrases.includes(upper) || commonPhrases.includes(upperNoPunc)) return text;
-  if ((text.startsWith('"') && text.endsWith('"')) || (text.startsWith('\'') && text.endsWith('\'')) || text.includes('"FOREVER') || text.includes('"#')) {
+  if (
+    memorialPhrases.some((phrase) => upper === phrase || upper.includes(phrase))
+  )
+    return text;
+  if (commonPhrases.includes(upper) || commonPhrases.includes(upperNoPunc))
+    return text;
+  if (
+    (text.startsWith('"') && text.endsWith('"')) ||
+    (text.startsWith("'") && text.endsWith("'")) ||
+    text.includes('"FOREVER') ||
+    text.includes('"#')
+  ) {
     return text;
   }
 
-  const relationshipWords = /(beloved|loving|cherished|dear|dearest|devoted|precious|adored|treasured|father|mother|son|daughter|brother|sister|grandfather|grandmother|uncle|aunt|wife|husband|grandson|granddaughter|great-grandfather|great-grandmother|friend)/i;
-  if (relationshipWords.test(text.toLowerCase()) && /\b(to|of)\s*$/i.test(text)) {
+  const relationshipWords =
+    /(beloved|loving|cherished|dear|dearest|devoted|precious|adored|treasured|father|mother|son|daughter|brother|sister|grandfather|grandmother|uncle|aunt|wife|husband|grandson|granddaughter|great-grandfather|great-grandmother|friend)/i;
+  if (
+    relationshipWords.test(text.toLowerCase()) &&
+    /\b(to|of)\s*$/i.test(text)
+  ) {
     return text;
   }
 
-  const hasDatePattern = /(\d{1,2}[,\/\-\s]+\d{1,4})|(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)|\d{4}\s*-\s*\d{4}|\d{2}\/\d{2}\/\d{4}/i.test(text);
+  const hasDatePattern =
+    /(\d{1,2}[,\/\-\s]+\d{1,4})|(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)|\d{4}\s*-\s*\d{4}|\d{2}\/\d{2}\/\d{4}/i.test(
+      text,
+    );
   if (hasDatePattern) {
     const stripped = text
       .replace(/\d{4}\s*-\s*\d{4}/g, '')
       .replace(/\d{1,2}[,\/\-\s]+\d{1,4}/g, '')
       .replace(/\d{2}\/\d{2}\/\d{4}/g, '')
-      .replace(/(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)/gi, '')
+      .replace(
+        /(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)/gi,
+        '',
+      )
       .replace(/\s+/g, ' ')
       .trim();
     if (!stripped || stripped === '-') {
@@ -153,23 +237,33 @@ function sanitizeInscription(text, category) {
   if (nameDb && words.length >= 1) {
     if (hasFirstName && words.length === 1 && !hasDatePattern) {
       const replacement = getRandomFirstName(text, category);
-      return text === text.toUpperCase() ? replacement.toUpperCase() : replacement;
+      return text === text.toUpperCase()
+        ? replacement.toUpperCase()
+        : replacement;
     }
 
     if (hasSurname && !hasFirstName && words.length === 1 && !hasDatePattern) {
       const replacement = getRandomSurname(text);
-      return text === text.toUpperCase() ? replacement.toUpperCase() : replacement;
+      return text === text.toUpperCase()
+        ? replacement.toUpperCase()
+        : replacement;
     }
 
-    const sentenceRegex = /(the|you|me|my|your|when|feel|know|am|are|is|see|being|part|of|and|or|not|lost|may|be|thine|thy|thee|heaven|eternal|happiness|shall|will|has|had|was|were|would|could|should|our|their|us|we)/i;
+    const sentenceRegex =
+      /(the|you|me|my|your|when|feel|know|am|are|is|see|being|part|of|and|or|not|lost|may|be|thine|thy|thee|heaven|eternal|happiness|shall|will|has|had|was|were|would|could|should|our|their|us|we)/i;
     const looksLikeSentence = sentenceRegex.test(text);
 
     if ((hasFirstName && hasSurname) || (hasFirstName && words.length >= 2)) {
       if (!looksLikeSentence) {
         if (hasDatePattern) {
           const replacementName = getRandomName(text, category);
-          const finalName = text === text.toUpperCase() ? replacementName.toUpperCase() : replacementName;
-          const dateMatch = text.match(/(\d{4}\s*-\s*\d{4}|\d{1,2}[,\/\-\s]+\d{1,4}|\d{2}\/\d{2}\/\d{4})/);
+          const finalName =
+            text === text.toUpperCase()
+              ? replacementName.toUpperCase()
+              : replacementName;
+          const dateMatch = text.match(
+            /(\d{4}\s*-\s*\d{4}|\d{1,2}[,\/\-\s]+\d{1,4}|\d{2}\/\d{2}\/\d{4})/,
+          );
           if (dateMatch) {
             const suffix = text.substring(text.indexOf(dateMatch[0]));
             return `${finalName} ${suffix}`.trim();
@@ -177,19 +271,43 @@ function sanitizeInscription(text, category) {
           return finalName;
         }
         const replacementName = getRandomName(text, category);
-        return text === text.toUpperCase() ? replacementName.toUpperCase() : replacementName;
+        return text === text.toUpperCase()
+          ? replacementName.toUpperCase()
+          : replacementName;
       }
     }
   }
 
-  const titleCase = words.length >= 2 && words.every((word) => /^[A-Z][a-z]+$/.test(word)) && !['The', 'When', 'You', 'Feel', 'Know', 'See', 'Being', 'Part', 'And', 'Or', 'Am', 'Are', 'Is', 'Not', 'Lost'].some((stop) => words.includes(stop));
+  const titleCase =
+    words.length >= 2 &&
+    words.every((word) => /^[A-Z][a-z]+$/.test(word)) &&
+    ![
+      'The',
+      'When',
+      'You',
+      'Feel',
+      'Know',
+      'See',
+      'Being',
+      'Part',
+      'And',
+      'Or',
+      'Am',
+      'Are',
+      'Is',
+      'Not',
+      'Lost',
+    ].some((stop) => words.includes(stop));
   if (titleCase) {
     return getRandomName(text, category);
   }
 
   const hasLowerCase = /[a-z]/.test(text);
   const shortPhrase = words.length <= 8;
-  const sentenceWords = /(the|you|me|my|your|when|feel|know|am|are|is|see|being|part|of|and|or|not|lost)/i.test(text);
+  const sentenceWords =
+    /(the|you|me|my|your|when|feel|know|am|are|is|see|being|part|of|and|or|not|lost)/i.test(
+      text,
+    );
   if (hasLowerCase && shortPhrase && sentenceWords) {
     return text;
   }
@@ -239,13 +357,23 @@ function mapTexture(texturePath, productId) {
   if (!texturePath) return '';
   const lower = texturePath.toLowerCase();
   if (productId === '5' && texturePath.includes('phoenix')) {
-    const match = texturePath.match(/phoenix[\\/](l|s)[\\/](\d+)\.(jpg|webp)$/i);
+    const match = texturePath.match(
+      /phoenix[\\/](l|s)[\\/](\d+)\.(jpg|webp)$/i,
+    );
     if (match) return `/textures/phoenix/${match[1]}/${match[2]}.webp`;
   }
-  if (lower.includes('/17.jpg') || lower.includes('glory-gold-spots') || lower.includes('glory gold spots')) {
+  if (
+    lower.includes('/17.jpg') ||
+    lower.includes('glory-gold-spots') ||
+    lower.includes('glory gold spots')
+  ) {
     return MATERIAL_TEXTURES['glory-gold-spots'];
   }
-  if (lower.includes('/18.jpg') || lower.includes('/19.jpg') || lower.includes('glory-black')) {
+  if (
+    lower.includes('/18.jpg') ||
+    lower.includes('/19.jpg') ||
+    lower.includes('glory-black')
+  ) {
     return MATERIAL_TEXTURES['glory-black'];
   }
   if (lower.includes('blue-pearl') || lower.includes('bluepearl')) {
@@ -270,7 +398,10 @@ function round(value) {
 }
 
 function hashJson(value) {
-  return crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  return crypto
+    .createHash('sha256')
+    .update(JSON.stringify(value))
+    .digest('hex');
 }
 
 function buildCoordinateSystem(mlDir, stageCssPx, dpr) {
@@ -281,17 +412,18 @@ function buildCoordinateSystem(mlDir, stageCssPx, dpr) {
   return {
     positionMode: 'legacy-stage-px',
     coordinateSpace: 'css-stage',
-    stageCssPx: {
-      width: cssWidth,
-      height: cssHeight,
-    },
+    stageCssPx: { width: cssWidth, height: cssHeight },
     bufferPx: {
       width: Math.max(1, Math.round(cssWidth * safeDpr)),
       height: Math.max(1, Math.round(cssHeight * safeDpr)),
     },
-    headstonePlacement: normalizedMlDir === 'forevershining' ? 'auto-center' : 'legacy-stage-offset',
+    headstonePlacement:
+      normalizedMlDir === 'forevershining'
+        ? 'auto-center'
+        : 'legacy-stage-offset',
     flipMode:
-      normalizedMlDir === 'headstonesdesigner' || normalizedMlDir === 'bronze-plaque'
+      normalizedMlDir === 'headstonesdesigner' ||
+      normalizedMlDir === 'bronze-plaque'
         ? 'invert-legacy-bools'
         : 'preserve',
   };
@@ -306,22 +438,25 @@ function buildInscription(item, _pxPerMmX, _pxPerMmY, category, isMmCompanion) {
   if (!fontPx && item.font_size) {
     fontPx = Number(item.font_size);
   }
-  const fontFamily = item.font_family || (typeof item.font === 'string' ? item.font.split(' ').slice(1).join(' ') : 'Arial');
+  const fontFamily =
+    item.font_family ||
+    (typeof item.font === 'string'
+      ? item.font.split(' ').slice(1).join(' ')
+      : 'Arial');
   const sanitized = sanitizeInscription(item.label || '', category);
   const pos = isMmCompanion
     ? { x_mm: round(item.x || 0), y_mm: round(-(item.y || 0)) }
     : { x_px: round(item.x || 0), y_px: round(item.y || 0) };
-  const fontSize = isMmCompanion && fontPx
-    ? { size_mm: round(fontPx) }
-    : (fontPx ? { size_px: round(fontPx) } : {});
+  const fontSize =
+    isMmCompanion && fontPx
+      ? { size_mm: round(fontPx) }
+      : fontPx
+        ? { size_px: round(fontPx) }
+        : {};
   return {
     id: `insc-${item.itemID || item.id || Math.random().toString(36).slice(2, 8)}`,
     text: sanitized,
-    font: {
-      family: fontFamily.trim() || 'Arial',
-      ...fontSize,
-      weight: 400,
-    },
+    font: { family: fontFamily.trim() || 'Arial', ...fontSize, weight: 400 },
     position: pos,
     rotation: { z_deg: item.rotation || 0 },
     color: item.color || '#000000',
@@ -334,9 +469,12 @@ function buildMotif(item, _pxPerMmX, _pxPerMmY, isMmCompanion) {
   const pos = isMmCompanion
     ? { x_mm: round(item.x || 0), y_mm: round(-(item.y || 0)) }
     : { x_px: round(item.x || 0), y_px: round(item.y || 0) };
-  const heightField = isMmCompanion && item.height
-    ? { height_mm: round(Number(item.height)) }
-    : (item.height ? { height_px: round(Number(item.height)) } : {});
+  const heightField =
+    isMmCompanion && item.height
+      ? { height_mm: round(Number(item.height)) }
+      : item.height
+        ? { height_px: round(Number(item.height)) }
+        : {};
   return {
     id: `motif-${item.itemID || item.id || Math.random().toString(36).slice(2, 8)}`,
     asset: item.src || item.item || 'motif',
@@ -344,10 +482,7 @@ function buildMotif(item, _pxPerMmX, _pxPerMmY, isMmCompanion) {
     ...heightField,
     rotation: { z_deg: item.rotation || 0 },
     color: item.color || '#000000',
-    flip: {
-      x: Number(item.flipx) === -1,
-      y: Number(item.flipy) === -1,
-    },
+    flip: { x: Number(item.flipx) === -1, y: Number(item.flipy) === -1 },
     surface: `${String(item.part || 'Headstone').toLowerCase()}/${(item.side || 'front').toLowerCase()}`,
   };
 }
@@ -360,7 +495,15 @@ function convertDesign(designId) {
     return;
   }
 
-  const legacyPath = path.join(ROOT, 'public', 'ml', meta.mlDir, 'saved-designs', 'json', `${designId}.json`);
+  const legacyPath = path.join(
+    ROOT,
+    'public',
+    'ml',
+    meta.mlDir,
+    'saved-designs',
+    'json',
+    `${designId}.json`,
+  );
   if (!fs.existsSync(legacyPath)) {
     console.error(`Legacy file not found: ${legacyPath}`);
     process.exitCode = 1;
@@ -369,7 +512,9 @@ function convertDesign(designId) {
 
   const saved = JSON.parse(fs.readFileSync(legacyPath, 'utf8'));
   const conversionWarnings = [];
-  const headstone = saved.find((item) => item.type === 'Headstone' || item.type === 'Plaque');
+  const headstone = saved.find(
+    (item) => item.type === 'Headstone' || item.type === 'Plaque',
+  );
   if (!headstone) {
     console.error(`Design ${designId} missing headstone data`);
     process.exitCode = 1;
@@ -384,7 +529,10 @@ function convertDesign(designId) {
   }
   if (!headstone.device) conversionWarnings.push('missing-device');
   if (headstone.dpr == null) conversionWarnings.push('missing-dpr');
-  if (!headstone.navigator && (!headstone.init_width || !headstone.init_height)) {
+  if (
+    !headstone.navigator &&
+    (!headstone.init_width || !headstone.init_height)
+  ) {
     conversionWarnings.push('missing-viewport-metadata');
   }
 
@@ -394,12 +542,19 @@ function convertDesign(designId) {
   const heightMm = headstone.height || headstone.init_height || 600;
   const pxPerMmX = canvasPxW / widthMm;
   const pxPerMmY = canvasPxH / heightMm;
-  const isMmCompanion = String(meta.mlDir || '').toLowerCase() === 'bronze-plaque';
+  const isMmCompanion =
+    String(meta.mlDir || '').toLowerCase() === 'bronze-plaque';
 
   const inscriptions = saved
     .filter((item) => item.type === 'Inscription' && (item.label || '').trim())
-    .map((item) => buildInscription(item, pxPerMmX, pxPerMmY, meta.category, isMmCompanion))
-    .sort((a, b) => (b.position.y_px ?? b.position.y_mm ?? 0) - (a.position.y_px ?? a.position.y_mm ?? 0));
+    .map((item) =>
+      buildInscription(item, pxPerMmX, pxPerMmY, meta.category, isMmCompanion),
+    )
+    .sort(
+      (a, b) =>
+        (b.position.y_px ?? b.position.y_mm ?? 0) -
+        (a.position.y_px ?? a.position.y_mm ?? 0),
+    );
 
   const motifs = saved
     .filter((item) => item.type === 'Motif' && item.src)
@@ -409,11 +564,7 @@ function convertDesign(designId) {
     .filter((item) => item.type === 'Photo' || item.type === 'Picture')
     .map((item) => ({
       id: `photo-${item.itemID || item.id || Math.random().toString(36).slice(2, 8)}`,
-      position: {
-        x_px: round(item.x || 0),
-        y_px: round(item.y || 0),
-        z_px: 0,
-      },
+      position: { x_px: round(item.x || 0), y_px: round(item.y || 0), z_px: 0 },
       width_px: item.width ? round(item.width) : undefined,
       height_px: item.height ? round(item.height) : undefined,
       rotation: { z_deg: item.rotation || 0 },
@@ -467,23 +618,19 @@ function convertDesign(designId) {
               width_mm: base.width || 0,
               height_mm: base.height || 0,
               depth_mm: base._length || base.depth || 0,
-              texture: mapTexture(base.texture || '', String(base.productid || meta.productId)),
+              texture: mapTexture(
+                base.texture || '',
+                String(base.productid || meta.productId),
+              ),
             },
           }
         : {}),
     },
-    elements: {
-      inscriptions,
-      motifs,
-      photos,
-      logos: [],
-      additions: [],
-    },
+    elements: { inscriptions, motifs, photos, logos: [], additions: [] },
     assets: {
-      motifs: Array.from(new Set(motifs.map((motif) => motif.asset))).map((asset) => ({
-        id: asset,
-        path: `/shapes/motifs/${asset}.svg`,
-      })),
+      motifs: Array.from(new Set(motifs.map((motif) => motif.asset))).map(
+        (asset) => ({ id: asset, path: `/shapes/motifs/${asset}.svg` }),
+      ),
     },
     migration: {
       pipeline: 'legacy2d-to-canonical3d',
@@ -495,9 +642,7 @@ function convertDesign(designId) {
       confidence: conversionWarnings.length ? 'medium' : 'high',
       migratedAt: new Date().toISOString(),
     },
-    legacy: {
-      raw: saved,
-    },
+    legacy: { raw: saved },
   };
 
   const outDir = path.join(ROOT, 'public', 'designs', 'v2026');
@@ -509,7 +654,9 @@ function convertDesign(designId) {
 
 const ids = process.argv.slice(2);
 if (!ids.length) {
-  console.error('Usage: node scripts/convert-saved-design.js <designId> [designId...]');
+  console.error(
+    'Usage: node scripts/convert-saved-design.js <designId> [designId...]',
+  );
   process.exit(1);
 }
 

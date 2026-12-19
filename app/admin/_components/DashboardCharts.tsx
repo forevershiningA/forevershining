@@ -82,22 +82,28 @@ function ChartWrapper({
 
 // ── Revenue & Orders area chart ────────────────────────────────────────────────
 
-function revenueTooltipFormatter(value: TooltipValue | undefined, name: TooltipName | undefined) {
+function revenueTooltipFormatter(
+  value: TooltipValue | undefined,
+  name: TooltipName | undefined,
+) {
   const v = value as number;
-  if (name === 'revenueAud') return [`$${v.toLocaleString('en-AU')}`, 'Revenue (AUD)'] as [string, string];
+  if (name === 'revenueAud')
+    return [`$${v.toLocaleString('en-AU')}`, 'Revenue (AUD)'] as [
+      string,
+      string,
+    ];
   if (name === 'orders') return [v, 'Orders'] as [number, string];
   return [v, String(name ?? '')] as [number, string];
 }
 
-export function RevenueOrdersChart({
-  data,
-}: {
-  data: MonthlyDataPoint[];
-}) {
+export function RevenueOrdersChart({ data }: { data: MonthlyDataPoint[] }) {
   return (
     <ChartWrapper title="Revenue & Orders — last 12 months">
       <ResponsiveContainer width="100%" height={240}>
-        <AreaChart data={data} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
+        <AreaChart
+          data={data}
+          margin={{ top: 4, right: 8, left: -16, bottom: 0 }}
+        >
           <defs>
             <linearGradient id="gradRevenue" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor={GOLD} stopOpacity={0.35} />
@@ -108,7 +114,11 @@ export function RevenueOrdersChart({
               <stop offset="95%" stopColor={BLUE} stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="currentColor" strokeOpacity={0.08} />
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="currentColor"
+            strokeOpacity={0.08}
+          />
           <XAxis
             dataKey="month"
             tick={{ fontSize: 11, fill: 'currentColor', opacity: 0.6 }}
@@ -121,7 +131,9 @@ export function RevenueOrdersChart({
             tick={{ fontSize: 11, fill: 'currentColor', opacity: 0.6 }}
             axisLine={false}
             tickLine={false}
-            tickFormatter={(v: number) => `$${v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}`}
+            tickFormatter={(v: number) =>
+              `$${v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}`
+            }
           />
           <YAxis
             yAxisId="cnt"
@@ -174,7 +186,16 @@ function statusLabel(s: string) {
 }
 
 export function OrderStatusChart({ data }: { data: StatusBreakdown[] }) {
-  const FALLBACK_COLORS = [GOLD, BLUE, EMERALD, VIOLET, AMBER, ROSE, CYAN, SLATE];
+  const FALLBACK_COLORS = [
+    GOLD,
+    BLUE,
+    EMERALD,
+    VIOLET,
+    AMBER,
+    ROSE,
+    CYAN,
+    SLATE,
+  ];
 
   return (
     <ChartWrapper title="Orders by status">
@@ -201,12 +222,18 @@ export function OrderStatusChart({ data }: { data: StatusBreakdown[] }) {
             {data.map((entry, i) => (
               <Cell
                 key={entry.status}
-                fill={STATUS_COLORS[entry.status] ?? FALLBACK_COLORS[i % FALLBACK_COLORS.length]}
+                fill={
+                  STATUS_COLORS[entry.status] ??
+                  FALLBACK_COLORS[i % FALLBACK_COLORS.length]
+                }
               />
             ))}
           </Pie>
           <Tooltip
-            formatter={(value: TooltipValue | undefined, name: TooltipName | undefined) =>
+            formatter={(
+              value: TooltipValue | undefined,
+              name: TooltipName | undefined,
+            ) =>
               [value, statusLabel(String(name ?? ''))] as [TooltipValue, string]
             }
             contentStyle={{ borderRadius: '8px', fontSize: 12 }}
@@ -223,8 +250,16 @@ export function CustomersChart({ data }: { data: MonthlyDataPoint[] }) {
   return (
     <ChartWrapper title="New customers — last 12 months">
       <ResponsiveContainer width="100%" height={200}>
-        <BarChart data={data} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="currentColor" strokeOpacity={0.08} vertical={false} />
+        <BarChart
+          data={data}
+          margin={{ top: 4, right: 8, left: -20, bottom: 0 }}
+        >
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="currentColor"
+            strokeOpacity={0.08}
+            vertical={false}
+          />
           <XAxis
             dataKey="month"
             tick={{ fontSize: 11, fill: 'currentColor', opacity: 0.6 }}
@@ -243,7 +278,12 @@ export function CustomersChart({ data }: { data: MonthlyDataPoint[] }) {
             }
             contentStyle={{ borderRadius: '8px', fontSize: 12 }}
           />
-          <Bar dataKey="customers" fill={EMERALD} radius={[4, 4, 0, 0]} maxBarSize={32} />
+          <Bar
+            dataKey="customers"
+            fill={EMERALD}
+            radius={[4, 4, 0, 0]}
+            maxBarSize={32}
+          />
         </BarChart>
       </ResponsiveContainer>
     </ChartWrapper>
@@ -256,8 +296,16 @@ export function DesignsChart({ data }: { data: MonthlyDataPoint[] }) {
   return (
     <ChartWrapper title="New designs — last 12 months">
       <ResponsiveContainer width="100%" height={200}>
-        <BarChart data={data} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="currentColor" strokeOpacity={0.08} vertical={false} />
+        <BarChart
+          data={data}
+          margin={{ top: 4, right: 8, left: -20, bottom: 0 }}
+        >
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="currentColor"
+            strokeOpacity={0.08}
+            vertical={false}
+          />
           <XAxis
             dataKey="month"
             tick={{ fontSize: 11, fill: 'currentColor', opacity: 0.6 }}
@@ -276,7 +324,12 @@ export function DesignsChart({ data }: { data: MonthlyDataPoint[] }) {
             }
             contentStyle={{ borderRadius: '8px', fontSize: 12 }}
           />
-          <Bar dataKey="designs" fill={VIOLET} radius={[4, 4, 0, 0]} maxBarSize={32} />
+          <Bar
+            dataKey="designs"
+            fill={VIOLET}
+            radius={[4, 4, 0, 0]}
+            maxBarSize={32}
+          />
         </BarChart>
       </ResponsiveContainer>
     </ChartWrapper>

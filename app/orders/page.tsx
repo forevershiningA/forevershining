@@ -44,10 +44,9 @@ type Payment = {
 };
 
 const formatCurrency = (cents: number, currency: string = 'AUD') =>
-  new Intl.NumberFormat('en-AU', {
-    style: 'currency',
-    currency,
-  }).format(cents / 100);
+  new Intl.NumberFormat('en-AU', { style: 'currency', currency }).format(
+    cents / 100,
+  );
 
 const formatDate = (dateString: string) =>
   new Date(dateString).toLocaleDateString('en-AU', {
@@ -122,33 +121,35 @@ export default function OrdersPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0c0b0a] text-white day:bg-[#f7f4ee] day:text-[#1a1714]">
+    <div className="day:bg-[#f7f4ee] day:text-[#1a1714] min-h-screen bg-[#0c0b0a] text-white">
       {/* Studio Header */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#161412] day:border-[#dfd7ca] day:bg-[#f5f1e8]">
-        <div className="absolute inset-0 bg-radial-gradient-to-r from-amber-500/5 via-transparent to-transparent pointer-events-none" />
+      <section className="day:border-[#dfd7ca] day:bg-[#f5f1e8] relative overflow-hidden border-b border-white/10 bg-[#161412]">
+        <div className="bg-radial-gradient-to-r pointer-events-none absolute inset-0 from-amber-500/5 via-transparent to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-10 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#c49a45]/35 bg-[#c49a45]/10 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#c49a45] uppercase day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#78541c]">
+              <div className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#78541c] mb-2 inline-flex items-center gap-2 rounded-full border border-[#c49a45]/35 bg-[#c49a45]/10 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#c49a45] uppercase">
                 Customer Portal · Order History
               </div>
-              <h1 className="font-serif text-3xl font-normal tracking-tight text-white day:text-[#1a1714] sm:text-4xl lg:text-[40px]">
+              <h1 className="day:text-[#1a1714] font-serif text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[40px]">
                 Your Orders
               </h1>
-              <p className="mt-2 text-sm text-stone-300 day:text-[#5a5248]">
-                {sessionEmail ? `Signed in as ${sessionEmail}` : 'View and track your completed and pending memorial orders'}
+              <p className="day:text-[#5a5248] mt-2 text-sm text-stone-300">
+                {sessionEmail
+                  ? `Signed in as ${sessionEmail}`
+                  : 'View and track your completed and pending memorial orders'}
               </p>
             </div>
             <div className="flex items-center gap-3">
               <Link
                 href="/my-account"
-                className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10 day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2]"
+                className="day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2] inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
               >
                 Saved Designs
               </Link>
               <Link
                 href="/select-shape"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2.5 text-xs font-semibold text-[#121110] transition hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325]"
+                className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] inline-flex items-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2.5 text-xs font-semibold text-[#121110] transition hover:bg-[#d5ad55]"
               >
                 <SparklesIcon className="h-4 w-4" />
                 <span>New Design</span>
@@ -161,27 +162,33 @@ export default function OrdersPage() {
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 pt-6 pb-20 md:px-6 md:pt-8 lg:px-8">
         {loading && (
-          <div className="rounded-xl border border-white/10 bg-[#161412] p-12 text-center day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)]">
-            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#c49a45] border-t-transparent day:border-[#9a742f]" />
-            <p className="mt-4 text-sm text-stone-300 day:text-[#5a5248]">Loading your orders…</p>
+          <div className="day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] rounded-xl border border-white/10 bg-[#161412] p-12 text-center">
+            <div className="day:border-[#9a742f] mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#c49a45] border-t-transparent" />
+            <p className="day:text-[#5a5248] mt-4 text-sm text-stone-300">
+              Loading your orders…
+            </p>
           </div>
         )}
 
         {!loading && orders.length === 0 && (
-          <div className="rounded-xl border border-white/10 bg-[#161412] p-12 text-center day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)]">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#c49a45]/30 bg-[#c49a45]/10 day:border-[#9a742f]/30 day:bg-[#9a742f]/10">
-              <ShoppingBagIcon className="h-8 w-8 text-[#c49a45] day:text-[#9a742f]" aria-hidden />
+          <div className="day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] rounded-xl border border-white/10 bg-[#161412] p-12 text-center">
+            <div className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#c49a45]/30 bg-[#c49a45]/10">
+              <ShoppingBagIcon
+                className="day:text-[#9a742f] h-8 w-8 text-[#c49a45]"
+                aria-hidden
+              />
             </div>
-            <h2 className="mt-5 font-serif text-2xl font-normal text-white day:text-[#1a1714]">
+            <h2 className="day:text-[#1a1714] mt-5 font-serif text-2xl font-normal text-white">
               No orders yet
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-stone-300 day:text-[#5a5248]">
-              Your order history will appear here once you place a quote or finalize a memorial order.
+            <p className="day:text-[#5a5248] mx-auto mt-2 max-w-md text-sm text-stone-300">
+              Your order history will appear here once you place a quote or
+              finalize a memorial order.
             </p>
             <div className="mt-6 flex justify-center gap-3">
               <Link
                 href="/select-shape"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-5 py-2.5 text-xs font-semibold text-[#121110] transition hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325]"
+                className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] inline-flex items-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-5 py-2.5 text-xs font-semibold text-[#121110] transition hover:bg-[#d5ad55]"
               >
                 <SparklesIcon className="h-4 w-4" />
                 <span>Start Designing</span>
@@ -193,12 +200,18 @@ export default function OrdersPage() {
         {!loading && orders.length > 0 && (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {orders.map((order) => {
-              const title = order.invoiceNumber || `Order #${order.id.slice(0, 8)}`;
-              const priceLabel = formatCurrency(order.totalCents, order.currency);
+              const title =
+                order.invoiceNumber || `Order #${order.id.slice(0, 8)}`;
+              const priceLabel = formatCurrency(
+                order.totalCents,
+                order.currency,
+              );
               const description = order.items.length
                 ? order.items
                     .map((item) =>
-                      item.quantity > 1 ? `${item.description} ×${item.quantity}` : item.description
+                      item.quantity > 1
+                        ? `${item.description} ×${item.quantity}`
+                        : item.description,
                     )
                     .join(' · ')
                 : 'No items recorded for this order.';
@@ -206,18 +219,21 @@ export default function OrdersPage() {
               return (
                 <article
                   key={order.id}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] transition-all hover:border-[#c49a45]/40 day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f]/40"
+                  className="group day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f]/40 relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] transition-all hover:border-[#c49a45]/40"
                 >
                   {/* Preview tile */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-[#1c1a17] to-[#141210] day:from-[#f8f5ee] day:to-[#ede6d8]">
-                    <div className="absolute inset-0 bg-radial-gradient-to-t from-black/40 via-transparent to-transparent day:from-stone-900/10" />
+                  <div className="day:from-[#f8f5ee] day:to-[#ede6d8] relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-[#1c1a17] to-[#141210]">
+                    <div className="bg-radial-gradient-to-t day:from-stone-900/10 absolute inset-0 from-black/40 via-transparent to-transparent" />
                     <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#c49a45]/30 bg-[#c49a45]/10 day:border-[#9a742f]/30 day:bg-[#9a742f]/10">
-                        <ShoppingBagIcon className="h-7 w-7 text-[#c49a45] day:text-[#9a742f]" aria-hidden />
+                      <div className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 flex h-14 w-14 items-center justify-center rounded-full border border-[#c49a45]/30 bg-[#c49a45]/10">
+                        <ShoppingBagIcon
+                          className="day:text-[#9a742f] h-7 w-7 text-[#c49a45]"
+                          aria-hidden
+                        />
                       </div>
                       <span
                         className={`mt-3 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wider uppercase ${statusBadgeClasses(
-                          order.status
+                          order.status,
                         )}`}
                       >
                         {statusLabel(order.status)}
@@ -228,28 +244,28 @@ export default function OrdersPage() {
                   {/* Card Header & Content */}
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-serif text-lg font-normal text-white day:text-[#1a1714]">
+                      <h3 className="day:text-[#1a1714] font-serif text-lg font-normal text-white">
                         {title}
                       </h3>
-                      <span className="text-xs text-stone-400 day:text-[#786e61]">
+                      <span className="day:text-[#786e61] text-xs text-stone-400">
                         {relativeFromNow(order.createdAt)}
                       </span>
                     </div>
 
-                    <div className="mt-2 text-lg font-serif font-medium text-[#c49a45] day:text-[#9a742f]">
+                    <div className="day:text-[#9a742f] mt-2 font-serif text-lg font-medium text-[#c49a45]">
                       {priceLabel}
                     </div>
 
-                    <p className="mt-3 flex-1 text-sm text-stone-300 day:text-[#5a5248] line-clamp-2">
+                    <p className="day:text-[#5a5248] mt-3 line-clamp-2 flex-1 text-sm text-stone-300">
                       {description}
                     </p>
 
                     {/* Action Buttons */}
-                    <div className="mt-5 flex flex-wrap items-center gap-2 pt-4 border-t border-white/10 day:border-[#dfd7ca]">
+                    <div className="day:border-[#dfd7ca] mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
                       <button
                         type="button"
                         onClick={() => setSelectedOrder(order)}
-                        className="inline-flex items-center justify-center rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2 text-xs font-semibold text-[#121110] transition hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] cursor-pointer"
+                        className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] inline-flex cursor-pointer items-center justify-center rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2 text-xs font-semibold text-[#121110] transition hover:bg-[#d5ad55]"
                       >
                         Order Details
                       </button>
@@ -258,17 +274,18 @@ export default function OrdersPage() {
                         <button
                           type="button"
                           onClick={() => alert('Invoice download coming soon')}
-                          className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/10 day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2] cursor-pointer"
+                          className="day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2] inline-flex cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/10"
                         >
                           Invoice
                         </button>
                       )}
 
-                      {(order.status === 'processing' || order.status === 'in-production') && (
+                      {(order.status === 'processing' ||
+                        order.status === 'in-production') && (
                         <button
                           type="button"
                           onClick={() => alert('Order tracking coming soon')}
-                          className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/10 day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2] cursor-pointer"
+                          className="day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2] inline-flex cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/10"
                         >
                           Track
                         </button>
@@ -284,25 +301,26 @@ export default function OrdersPage() {
 
       {/* Order Details Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 day:bg-black/50 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-2xl rounded-2xl border border-white/15 bg-[#161412] p-6 shadow-2xl day:border-[#dfd7ca] day:bg-[#fbf9f5] day:shadow-xl sm:p-8">
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5 day:border-[#dfd7ca]">
+        <div className="day:bg-black/50 fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+          <div className="day:border-[#dfd7ca] day:bg-[#fbf9f5] day:shadow-xl relative w-full max-w-2xl rounded-2xl border border-white/15 bg-[#161412] p-6 shadow-2xl sm:p-8">
+            <div className="day:border-[#dfd7ca] flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div>
                 <span
                   className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase ${statusBadgeClasses(
-                    selectedOrder.status
+                    selectedOrder.status,
                   )}`}
                 >
                   {statusLabel(selectedOrder.status)}
                 </span>
-                <h3 className="mt-2 font-serif text-2xl font-normal text-white day:text-[#1a1714]">
-                  {selectedOrder.invoiceNumber || `Order #${selectedOrder.id.slice(0, 8)}`}
+                <h3 className="day:text-[#1a1714] mt-2 font-serif text-2xl font-normal text-white">
+                  {selectedOrder.invoiceNumber ||
+                    `Order #${selectedOrder.id.slice(0, 8)}`}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
-                className="rounded-lg border border-white/15 bg-white/[0.04] p-1.5 text-stone-400 transition hover:bg-white/10 hover:text-white day:border-[#dfd7ca] day:bg-white day:text-[#786e61] day:hover:text-[#1a1714]"
+                className="day:border-[#dfd7ca] day:bg-white day:text-[#786e61] day:hover:text-[#1a1714] rounded-lg border border-white/15 bg-white/[0.04] p-1.5 text-stone-400 transition hover:bg-white/10 hover:text-white"
                 aria-label="Close modal"
               >
                 <XMarkIcon className="h-5 w-5" />
@@ -311,32 +329,40 @@ export default function OrdersPage() {
 
             <div className="mt-6 max-h-[60vh] space-y-4 overflow-y-auto pr-1">
               {/* Order Info */}
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4.5 day:border-[#dfd7ca] day:bg-white">
-                <h4 className="font-serif text-sm font-medium text-white/90 day:text-[#1a1714]">
+              <div className="day:border-[#dfd7ca] day:bg-white rounded-xl border border-white/10 bg-white/[0.03] p-4.5">
+                <h4 className="day:text-[#1a1714] font-serif text-sm font-medium text-white/90">
                   Order Information
                 </h4>
                 <dl className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                   <div className="flex justify-between sm:block">
-                    <dt className="text-xs text-stone-400 day:text-[#786e61]">Status</dt>
-                    <dd className="font-medium text-white day:text-[#1a1714]">
+                    <dt className="day:text-[#786e61] text-xs text-stone-400">
+                      Status
+                    </dt>
+                    <dd className="day:text-[#1a1714] font-medium text-white">
                       {statusLabel(selectedOrder.status)}
                     </dd>
                   </div>
                   <div className="flex justify-between sm:block">
-                    <dt className="text-xs text-stone-400 day:text-[#786e61]">Date Placed</dt>
-                    <dd className="font-medium text-white day:text-[#1a1714]">
+                    <dt className="day:text-[#786e61] text-xs text-stone-400">
+                      Date Placed
+                    </dt>
+                    <dd className="day:text-[#1a1714] font-medium text-white">
                       {formatDate(selectedOrder.createdAt)}
                     </dd>
                   </div>
                   <div className="flex justify-between sm:block">
-                    <dt className="text-xs text-stone-400 day:text-[#786e61]">Last Updated</dt>
-                    <dd className="font-medium text-white day:text-[#1a1714]">
+                    <dt className="day:text-[#786e61] text-xs text-stone-400">
+                      Last Updated
+                    </dt>
+                    <dd className="day:text-[#1a1714] font-medium text-white">
                       {formatDate(selectedOrder.updatedAt)}
                     </dd>
                   </div>
                   <div className="flex justify-between sm:block">
-                    <dt className="text-xs text-stone-400 day:text-[#786e61]">Invoice Ref</dt>
-                    <dd className="font-medium text-[#c49a45] day:text-[#9a742f]">
+                    <dt className="day:text-[#786e61] text-xs text-stone-400">
+                      Invoice Ref
+                    </dt>
+                    <dd className="day:text-[#9a742f] font-medium text-[#c49a45]">
                       {selectedOrder.invoiceNumber || 'Pending'}
                     </dd>
                   </div>
@@ -344,19 +370,29 @@ export default function OrdersPage() {
               </div>
 
               {/* Items */}
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4.5 day:border-[#dfd7ca] day:bg-white">
-                <h4 className="font-serif text-sm font-medium text-white/90 day:text-[#1a1714]">
+              <div className="day:border-[#dfd7ca] day:bg-white rounded-xl border border-white/10 bg-white/[0.03] p-4.5">
+                <h4 className="day:text-[#1a1714] font-serif text-sm font-medium text-white/90">
                   Order Items
                 </h4>
-                <div className="mt-3 divide-y divide-white/10 day:divide-[#dfd7ca]">
+                <div className="day:divide-[#dfd7ca] mt-3 divide-y divide-white/10">
                   {selectedOrder.items.map((item) => (
-                    <div key={item.id} className="flex justify-between py-2.5 text-sm first:pt-0 last:pb-0">
+                    <div
+                      key={item.id}
+                      className="flex justify-between py-2.5 text-sm first:pt-0 last:pb-0"
+                    >
                       <div>
-                        <p className="font-medium text-white day:text-[#1a1714]">{item.description}</p>
-                        <p className="text-xs text-stone-400 day:text-[#786e61]">Qty: {item.quantity}</p>
+                        <p className="day:text-[#1a1714] font-medium text-white">
+                          {item.description}
+                        </p>
+                        <p className="day:text-[#786e61] text-xs text-stone-400">
+                          Qty: {item.quantity}
+                        </p>
                       </div>
-                      <p className="font-serif font-medium text-[#c49a45] day:text-[#9a742f]">
-                        {formatCurrency(item.unitPriceCents * item.quantity, selectedOrder.currency)}
+                      <p className="day:text-[#9a742f] font-serif font-medium text-[#c49a45]">
+                        {formatCurrency(
+                          item.unitPriceCents * item.quantity,
+                          selectedOrder.currency,
+                        )}
                       </p>
                     </div>
                   ))}
@@ -365,26 +401,30 @@ export default function OrdersPage() {
 
               {/* Payments */}
               {selectedOrder.payments.length > 0 && (
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4.5 day:border-[#dfd7ca] day:bg-white">
-                  <h4 className="font-serif text-sm font-medium text-white/90 day:text-[#1a1714]">
+                <div className="day:border-[#dfd7ca] day:bg-white rounded-xl border border-white/10 bg-white/[0.03] p-4.5">
+                  <h4 className="day:text-[#1a1714] font-serif text-sm font-medium text-white/90">
                     Payments
                   </h4>
                   <div className="mt-3 space-y-2">
                     {selectedOrder.payments.map((payment) => (
-                      <div key={payment.id} className="flex items-center justify-between text-sm">
+                      <div
+                        key={payment.id}
+                        className="flex items-center justify-between text-sm"
+                      >
                         <div>
-                          <p className="font-medium text-white day:text-[#1a1714]">
-                            {payment.provider.charAt(0).toUpperCase() + payment.provider.slice(1)}
+                          <p className="day:text-[#1a1714] font-medium text-white">
+                            {payment.provider.charAt(0).toUpperCase() +
+                              payment.provider.slice(1)}
                           </p>
                           {payment.receivedAt && (
-                            <p className="text-xs text-stone-400 day:text-[#786e61]">
+                            <p className="day:text-[#786e61] text-xs text-stone-400">
                               Received: {formatDate(payment.receivedAt)}
                             </p>
                           )}
                         </div>
                         <span
                           className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase ${statusBadgeClasses(
-                            payment.status
+                            payment.status,
                           )}`}
                         >
                           {payment.status}
@@ -396,24 +436,37 @@ export default function OrdersPage() {
               )}
 
               {/* Totals */}
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4.5 day:border-[#dfd7ca] day:bg-white">
+              <div className="day:border-[#dfd7ca] day:bg-white rounded-xl border border-white/10 bg-white/[0.03] p-4.5">
                 <div className="space-y-1.5 text-sm">
                   <p className="flex justify-between">
-                    <span className="text-stone-400 day:text-[#786e61]">Subtotal</span>
-                    <span className="text-white day:text-[#1a1714]">
-                      {formatCurrency(selectedOrder.subtotalCents, selectedOrder.currency)}
+                    <span className="day:text-[#786e61] text-stone-400">
+                      Subtotal
+                    </span>
+                    <span className="day:text-[#1a1714] text-white">
+                      {formatCurrency(
+                        selectedOrder.subtotalCents,
+                        selectedOrder.currency,
+                      )}
                     </span>
                   </p>
                   <p className="flex justify-between">
-                    <span className="text-stone-400 day:text-[#786e61]">Tax (GST)</span>
-                    <span className="text-white day:text-[#1a1714]">
-                      {formatCurrency(selectedOrder.taxCents, selectedOrder.currency)}
+                    <span className="day:text-[#786e61] text-stone-400">
+                      Tax (GST)
+                    </span>
+                    <span className="day:text-[#1a1714] text-white">
+                      {formatCurrency(
+                        selectedOrder.taxCents,
+                        selectedOrder.currency,
+                      )}
                     </span>
                   </p>
-                  <p className="flex justify-between border-t border-white/10 pt-2 font-serif text-base font-semibold day:border-[#dfd7ca]">
-                    <span className="text-white day:text-[#1a1714]">Total</span>
-                    <span className="text-[#c49a45] day:text-[#9a742f]">
-                      {formatCurrency(selectedOrder.totalCents, selectedOrder.currency)}
+                  <p className="day:border-[#dfd7ca] flex justify-between border-t border-white/10 pt-2 font-serif text-base font-semibold">
+                    <span className="day:text-[#1a1714] text-white">Total</span>
+                    <span className="day:text-[#9a742f] text-[#c49a45]">
+                      {formatCurrency(
+                        selectedOrder.totalCents,
+                        selectedOrder.currency,
+                      )}
                     </span>
                   </p>
                 </div>
@@ -424,7 +477,7 @@ export default function OrdersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
-                className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10 day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2]"
+                className="day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2] inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
               >
                 Close
               </button>

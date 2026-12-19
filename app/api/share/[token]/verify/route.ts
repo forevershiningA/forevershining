@@ -9,16 +9,19 @@ import { createShareAccessCookie } from '#/lib/share-access';
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
 
-type Params = {
-  params: Promise<{ token: string }>;
-};
+type Params = { params: Promise<{ token: string }> };
 
 export async function POST(request: NextRequest, { params }: Params) {
   const { token } = await params;
-  const { code } = (await request.json().catch(() => ({}))) as { code?: string };
+  const { code } = (await request.json().catch(() => ({}))) as {
+    code?: string;
+  };
 
   if (!/^\d{6}$/.test(code ?? '')) {
-    return NextResponse.json({ error: 'Enter the 6-digit access code' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Enter the 6-digit access code' },
+      { status: 400 },
+    );
   }
 
   const share = await db.query.sharedDesigns.findFirst({
@@ -26,11 +29,17 @@ export async function POST(request: NextRequest, { params }: Params) {
   });
 
   if (!share || (share.expiresAt && share.expiresAt < new Date())) {
-    return NextResponse.json({ error: 'Shared design not found' }, { status: 404 });
+    return NextResponse.json(
+      { error: 'Shared design not found' },
+      { status: 404 },
+    );
   }
 
   if (!share.accessCodeHash) {
-    return NextResponse.json({ error: 'Shared design not found' }, { status: 404 });
+    return NextResponse.json(
+      { error: 'Shared design not found' },
+      { status: 404 },
+    );
   }
 
   if (share.lockedUntil && share.lockedUntil > new Date()) {
@@ -52,7 +61,12 @@ export async function POST(request: NextRequest, { params }: Params) {
     await db
       .update(sharedDesigns)
       .set({ failedAccessAttempts, lockedUntil })
-      .where(and(eq(sharedDesigns.id, share.id), eq(sharedDesigns.shareToken, token)));
+      .where(
+        and(
+          eq(sharedDesigns.id, share.id),
+          eq(sharedDesigns.shareToken, token),
+        ),
+      );
 
     return NextResponse.json({ error: 'Invalid access code' }, { status: 401 });
   }
@@ -60,7 +74,9 @@ export async function POST(request: NextRequest, { params }: Params) {
   await db
     .update(sharedDesigns)
     .set({ failedAccessAttempts: 0, lockedUntil: null })
-    .where(and(eq(sharedDesigns.id, share.id), eq(sharedDesigns.shareToken, token)));
+    .where(
+      and(eq(sharedDesigns.id, share.id), eq(sharedDesigns.shareToken, token)),
+    );
 
   const response = NextResponse.json({ success: true });
   createShareAccessCookie(response, token);

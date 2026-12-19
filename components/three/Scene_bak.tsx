@@ -1,5 +1,10 @@
 'use client';
-import { OrbitControls, Environment, ContactShadows, useTexture } from '@react-three/drei';
+import {
+  OrbitControls,
+  Environment,
+  ContactShadows,
+  useTexture,
+} from '@react-three/drei';
 // REMOVED: EffectComposer & DepthOfField (Causing artifacts)
 import * as THREE from 'three';
 import HeadstoneAssembly from './headstone/HeadstoneAssembly';
@@ -11,7 +16,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useRef, Suspense, useEffect } from 'react';
 
 // --- CONFIGURATION ---
-const GRASS_COLOR = '#5a7f3c'; 
+const GRASS_COLOR = '#5a7f3c';
 
 // UPDATED: Soft peach/gold horizon color for peaceful, sunlit meadow
 const HORIZON_COLOR = '#e3cba5'; // Soft Peach/Gold - creates seamless infinite field
@@ -58,7 +63,7 @@ const GradientBackground = () => {
 
 function GrassFloor() {
   const gl = useThree((state) => state.gl);
-  
+
   const props = useTexture({
     map: '/textures/three/grass/grass_color.webp',
     normalMap: '/textures/three/grass/grass_normal.webp',
@@ -68,7 +73,7 @@ function GrassFloor() {
   // --- CONFIGURATION ---
   const FLOOR_SIZE = 1000; // Massive floor - fog hides corners at 90 units
   // CRITICAL: High repeat (300) makes texture tiny and sharp - no pixelation
-  const REPEAT_COUNT = 300; 
+  const REPEAT_COUNT = 300;
 
   useEffect(() => {
     const maxAnisotropy = gl.capabilities.getMaxAnisotropy();
@@ -78,11 +83,11 @@ function GrassFloor() {
         tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
         tex.repeat.set(REPEAT_COUNT, REPEAT_COUNT);
         tex.colorSpace = THREE.SRGBColorSpace;
-        
+
         // Ensure filters are set for maximum sharpness
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
-        
+
         tex.anisotropy = maxAnisotropy;
         tex.needsUpdate = true;
       }
@@ -94,7 +99,7 @@ function GrassFloor() {
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         {/* PlaneGeometry for perfect texture tiling (no UV warping like Circle) */}
         <planeGeometry args={[FLOOR_SIZE, FLOOR_SIZE]} />
-        <meshStandardMaterial 
+        <meshStandardMaterial
           map={props.map}
           normalMap={props.normalMap}
           aoMap={props.aoMap}
@@ -106,24 +111,24 @@ function GrassFloor() {
           fog={true}
         />
       </mesh>
-      
+
       {/* Contact Shadows: Anchor the headstone */}
-      <ContactShadows 
-        position={[0, 0.02, 0]} 
-        scale={8} 
-        blur={2} 
-        opacity={0.7} 
-        far={0.25} 
-        color="#000000" 
-        resolution={256} 
-        frames={1} 
+      <ContactShadows
+        position={[0, 0.02, 0]}
+        scale={8}
+        blur={2}
+        opacity={0.7}
+        far={0.25}
+        color="#000000"
+        resolution={256}
+        frames={1}
       />
-      <ContactShadows 
-        position={[0, 0.02, 0]} 
-        scale={15} 
-        blur={2.5} 
-        opacity={0.5} 
-        far={1.5} 
+      <ContactShadows
+        position={[0, 0.02, 0]}
+        scale={15}
+        blur={2.5}
+        opacity={0.5}
+        far={1.5}
         color="#001100"
         resolution={256}
         frames={1}
@@ -138,7 +143,7 @@ function SimpleGrassFloor() {
     <group position={[0, -0.01, 0]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[1000, 1000]} />
-        <meshStandardMaterial 
+        <meshStandardMaterial
           color="#355c18"
           roughness={1}
           metalness={0}
@@ -146,34 +151,34 @@ function SimpleGrassFloor() {
           fog={true}
         />
       </mesh>
-      <ContactShadows 
-        position={[0, 0.02, 0]} 
-        scale={8} 
-        blur={2} 
-        opacity={0.7} 
-        far={0.25} 
-        color="#000000" 
-        resolution={256} 
-        frames={1} 
+      <ContactShadows
+        position={[0, 0.02, 0]}
+        scale={8}
+        blur={2}
+        opacity={0.7}
+        far={0.25}
+        color="#000000"
+        resolution={256}
+        frames={1}
       />
-      <ContactShadows 
-        position={[0, 0.02, 0]} 
-        scale={15} 
-        blur={2.5} 
-        opacity={0.5} 
-        far={1.5} 
-        color="#001100" 
-        resolution={256} 
-        frames={1} 
+      <ContactShadows
+        position={[0, 0.02, 0]}
+        scale={15}
+        blur={2.5}
+        opacity={0.5}
+        far={1.5}
+        color="#001100"
+        resolution={256}
+        frames={1}
       />
     </group>
   );
 }
 
-export default function Scene({ 
+export default function Scene({
   targetRotation = 0,
-  currentRotation
-}: { 
+  currentRotation,
+}: {
   targetRotation?: number;
   currentRotation?: React.MutableRefObject<number>;
 }) {
@@ -182,12 +187,16 @@ export default function Scene({
   const baseSwapping = useHeadstoneStore((s) => s.baseSwapping);
   const setSelected = useHeadstoneStore((s) => s.setSelected);
   const setEditingObject = useHeadstoneStore((s) => s.setEditingObject);
-  const setSelectedInscriptionId = useHeadstoneStore((s) => s.setSelectedInscriptionId);
-  const setSelectedAdditionId = useHeadstoneStore((s) => s.setSelectedAdditionId);
+  const setSelectedInscriptionId = useHeadstoneStore(
+    (s) => s.setSelectedInscriptionId,
+  );
+  const setSelectedAdditionId = useHeadstoneStore(
+    (s) => s.setSelectedAdditionId,
+  );
   const setSelectedMotifId = useHeadstoneStore((s) => s.setSelectedMotifId);
   const viewportWidth = useThree((state) => state.size.width);
   const isMobileViewport = viewportWidth < 1024;
-  
+
   // UPDATED: Optimized fog for 500-radius circular floor
   // Floor extends to 500 units, fog reaches 100% at 90 units
   // This ensures world fades to solid color long before floor edge
@@ -202,7 +211,7 @@ export default function Scene({
     if (groupRef.current && currentRotation) {
       const diff = targetRotation - currentRotation.current;
       const delta = diff * 0.1; // Lerp factor (adjust for speed)
-      
+
       if (Math.abs(diff) > 0.001) {
         currentRotation.current += delta;
         groupRef.current.rotation.y = currentRotation.current;
@@ -227,7 +236,7 @@ export default function Scene({
           Scene now always renders at full quality for crisp grass textures */}
 
       {!is2DMode && <color attach="background" args={['#A8C9E6']} />}
-      
+
       {/* 
         PERFECT FOG SETTINGS:
         Circular floor radius: 500 units
@@ -235,8 +244,13 @@ export default function Scene({
         Result: World fades to horizon color long before geometry ends
         No sharp edges ever visible - truly infinite field
       */}
-      {!is2DMode && <fog attach="fog" args={[HORIZON_COLOR, fogSettings.near, fogSettings.far]} />}
-      
+      {!is2DMode && (
+        <fog
+          attach="fog"
+          args={[HORIZON_COLOR, fogSettings.near, fogSettings.far]}
+        />
+      )}
+
       <mesh
         position={[0, 0, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
@@ -245,36 +259,33 @@ export default function Scene({
         <planeGeometry args={[200, 200]} />
         <meshBasicMaterial transparent opacity={0} side={THREE.DoubleSide} />
       </mesh>
-      
+
       {!is2DMode && <SunRays />}
 
       {/* REMOVED: Sparkles (dust particles) for cleaner, professional look.
           Floating particles can look like visual noise or glitches in a product configurator. */}
-      
+
       {/* --- LIGHTING (Studio Setup) --- */}
-      
+
       {/* 
          1. AMBIENT: Lowered to 0.3 to create depth and shadows.
          This allows crevices to be dark and makes the stone look 3D instead of flat.
          Higher ambient (1.0) was making everything look like a 2D sticker.
       */}
       <ambientLight intensity={0.3} color="#ffffff" />
-      
+
       {/* 
          2. HEMISPHERE: Strong bounce.
          Reflects light from the "ground" up onto the vertical face.
       */}
-      <hemisphereLight
-        args={['#fff8e7', '#dcdcdc']}
-        intensity={0.8}
-      />
-      
+      <hemisphereLight args={['#fff8e7', '#dcdcdc']} intensity={0.8} />
+
       {/* 
          3. KEY LIGHT (Sun):
          Warmer sun color (#fff5d1) and increased intensity (2.5).
          Moved Higher (Y=12) and Left (X=-10) to keep specular glow away from text.
       */}
-      <spotLight 
+      <spotLight
         color="#fff5d1"
         intensity={2.5}
         angle={0.6}
@@ -292,24 +303,35 @@ export default function Scene({
       */}
 
       {/* Rim light (Back Right) - Separates stone from background */}
-      <spotLight color="#ffffff" intensity={2} position={[5, 5, -5]} distance={30} />
+      <spotLight
+        color="#ffffff"
+        intensity={2}
+        position={[5, 5, -5]}
+        distance={30}
+      />
 
       {/* 
         ENVIRONMENT: Increased intensity to 0.8 for better reflections on polished stone.
         This makes the gold engraving pop and the granite look more realistic.
       */}
-      
-      <Environment files="/hdri/spring.hdr" background={false} blur={1.0} resolution={256} environmentIntensity={0.8} />
+
+      <Environment
+        files="/hdri/spring.hdr"
+        background={false}
+        blur={1.0}
+        resolution={256}
+        environmentIntensity={0.8}
+      />
 
       <group ref={groupRef}>
         <HeadstoneAssembly />
-        
+
         {/* TEXTURED FLOOR with fallback for slow connections */}
         <Suspense fallback={<SimpleGrassFloor />}>
           <GrassFloor />
         </Suspense>
       </group>
-      
+
       {!is2DMode && (
         <Suspense fallback={null}>
           <AtmosphericSky showDome={false} />

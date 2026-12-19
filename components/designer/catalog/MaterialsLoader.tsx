@@ -3,7 +3,11 @@
 import { useEffect } from 'react';
 import { useHeadstoneStore, type Material } from '#/lib/headstone-store';
 
-export default function MaterialsLoader({ materials }: { materials: Material[] }) {
+export default function MaterialsLoader({
+  materials,
+}: {
+  materials: Material[];
+}) {
   const setMaterials = useHeadstoneStore((s) => s.setMaterials);
 
   useEffect(() => {

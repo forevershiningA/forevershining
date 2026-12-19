@@ -17,9 +17,10 @@ console.log(`📊 Generating TypeScript file from ${analyzed.length} designs...`
 const byCategory = {};
 const byProductSlug = {};
 
-analyzed.forEach(design => {
+analyzed.forEach((design) => {
   byCategory[design.category] = (byCategory[design.category] || 0) + 1;
-  byProductSlug[design.productSlug] = (byProductSlug[design.productSlug] || 0) + 1;
+  byProductSlug[design.productSlug] =
+    (byProductSlug[design.productSlug] || 0) + 1;
 });
 
 const savedDesigns = analyzed.reduce((acc, design) => {
@@ -40,7 +41,9 @@ const content = `/**
  */
 
 export type DesignCategory = 
-${Object.keys(byCategory).map(cat => `  | '${cat}'`).join('\n')};
+${Object.keys(byCategory)
+  .map((cat) => `  | '${cat}'`)
+  .join('\n')};
 
 export interface SavedDesignMetadata {
   id: string;              // Design ID (timestamp)
@@ -74,29 +77,39 @@ export interface CategoryInfo {
  * Design categories with display information
  */
 export const DESIGN_CATEGORIES: Record<DesignCategory, CategoryInfo> = {
-${Object.keys(byCategory).sort((a, b) => byCategory[b] - byCategory[a]).map(cat => {
-  // Generate friendly name and description for each category
-  const name = cat.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-  let description = '';
-  
-  if (cat.includes('memorial')) {
-    const type = cat.replace('-memorial', '').split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-    description = 'Memorial designs for ' + type.toLowerCase();
-  } else if (cat === 'rest-in-peace') {
-    description = 'Rest in peace memorial designs';
-  } else if (cat === 'dedication') {
-    description = 'Dedication plaques and commemorative designs';
-  } else if (cat === 'commemorative') {
-    description = 'Commemorative memorial designs';
-  } else {
-    description = name + ' designs';
-  }
-  
-  return `  '${cat}': {
+${Object.keys(byCategory)
+  .sort((a, b) => byCategory[b] - byCategory[a])
+  .map((cat) => {
+    // Generate friendly name and description for each category
+    const name = cat
+      .split('-')
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+    let description = '';
+
+    if (cat.includes('memorial')) {
+      const type = cat
+        .replace('-memorial', '')
+        .split('-')
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
+      description = 'Memorial designs for ' + type.toLowerCase();
+    } else if (cat === 'rest-in-peace') {
+      description = 'Rest in peace memorial designs';
+    } else if (cat === 'dedication') {
+      description = 'Dedication plaques and commemorative designs';
+    } else if (cat === 'commemorative') {
+      description = 'Commemorative memorial designs';
+    } else {
+      description = name + ' designs';
+    }
+
+    return `  '${cat}': {
     name: '${name}',
     description: '${description}',
   }`;
-}).join(',\n')},
+  })
+  .join(',\n')},
 };
 
 /**
@@ -270,10 +283,14 @@ console.log(`✅ Generated ${dataOutputPath}`);
 console.log(`\n📊 Statistics:`);
 console.log(`   Total designs: ${analyzed.length}`);
 console.log(`\n🏷️  By Category:`);
-Object.entries(byCategory).sort((a, b) => b[1] - a[1]).forEach(([cat, count]) => {
-  console.log(`   ${cat}: ${count}`);
-});
+Object.entries(byCategory)
+  .sort((a, b) => b[1] - a[1])
+  .forEach(([cat, count]) => {
+    console.log(`   ${cat}: ${count}`);
+  });
 console.log(`\n📦 By Product:`);
-Object.entries(byProductSlug).sort((a, b) => b[1] - a[1]).forEach(([slug, count]) => {
-  console.log(`   ${slug}: ${count}`);
-});
+Object.entries(byProductSlug)
+  .sort((a, b) => b[1] - a[1])
+  .forEach(([slug, count]) => {
+    console.log(`   ${slug}: ${count}`);
+  });

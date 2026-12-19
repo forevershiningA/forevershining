@@ -55,30 +55,37 @@ async function seedAdditions() {
   // Insert additions in batches
   let inserted = 0;
   for (const addition of parsedAdditions) {
-    await db.insert(additions).values({
-      id: addition.id,
-      name: addition.name,
-      type: addition.type,
-      categoryId: addition.category_id,
-      categoryName: addition.category_name,
-      thumbnailUrl: addition.thumbnail_url,
-      model3dUrl: addition.model_3d_url,
-      sizes: addition.sizes as any,
-      isActive: true,
-    });
+    await db
+      .insert(additions)
+      .values({
+        id: addition.id,
+        name: addition.name,
+        type: addition.type,
+        categoryId: addition.category_id,
+        categoryName: addition.category_name,
+        thumbnailUrl: addition.thumbnail_url,
+        model3dUrl: addition.model_3d_url,
+        sizes: addition.sizes as any,
+        isActive: true,
+      });
     inserted++;
     if (inserted % 10 === 0) {
-      process.stdout.write(`\r✨ Inserted ${inserted}/${parsedAdditions.length} additions...`);
+      process.stdout.write(
+        `\r✨ Inserted ${inserted}/${parsedAdditions.length} additions...`,
+      );
     }
   }
 
   console.log(`\n✅ Successfully seeded ${inserted} additions!\n`);
 
   // Print summary
-  const categoryCounts = parsedAdditions.reduce((acc, add) => {
-    acc[add.category_name] = (acc[add.category_name] || 0) + 1;
-    return acc;
-  }, {} as Record<string, number>);
+  const categoryCounts = parsedAdditions.reduce(
+    (acc, add) => {
+      acc[add.category_name] = (acc[add.category_name] || 0) + 1;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
 
   console.log('📊 Summary by category:');
   Object.entries(categoryCounts).forEach(([cat, count]) => {
@@ -86,13 +93,9 @@ async function seedAdditions() {
   });
 
   // Print size variant statistics
-  const sizeStats = {
-    single: 0,
-    multiple: 0,
-    max: 0,
-  };
+  const sizeStats = { single: 0, multiple: 0, max: 0 };
 
-  parsedAdditions.forEach(add => {
+  parsedAdditions.forEach((add) => {
     if (add.sizes.length === 1) {
       sizeStats.single++;
     } else {

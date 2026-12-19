@@ -3,9 +3,7 @@
 import { useEffect } from 'react';
 import { useHeadstoneStore, type BorderOption } from '#/lib/headstone-store';
 
-type BordersLoaderProps = {
-  borders: BorderOption[];
-};
+type BordersLoaderProps = { borders: BorderOption[] };
 
 // Stores the full DB border set as a fallback but doesn't overwrite
 // product-specific borders set by setProductId

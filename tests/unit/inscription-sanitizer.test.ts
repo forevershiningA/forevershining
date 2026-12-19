@@ -73,8 +73,12 @@ describe('sanitizeInscription', () => {
 
   describe('preserved texts', () => {
     it('preserves common memorial phrases', () => {
-      expect(sanitizeInscription('IN LOVING MEMORY', db, 'headstone')).toBe('IN LOVING MEMORY');
-      expect(sanitizeInscription('REST IN PEACE', db, 'headstone')).toBe('REST IN PEACE');
+      expect(sanitizeInscription('IN LOVING MEMORY', db, 'headstone')).toBe(
+        'IN LOVING MEMORY',
+      );
+      expect(sanitizeInscription('REST IN PEACE', db, 'headstone')).toBe(
+        'REST IN PEACE',
+      );
       expect(sanitizeInscription('RIP', db, 'headstone')).toBe('RIP');
       expect(sanitizeInscription('BELOVED', db, 'headstone')).toBe('BELOVED');
     });
@@ -91,8 +95,12 @@ describe('sanitizeInscription', () => {
     });
 
     it('preserves date-only text', () => {
-      expect(sanitizeInscription('1940 - 2020', db, 'headstone')).toBe('1940 - 2020');
-      expect(sanitizeInscription('01/06/1990', db, 'headstone')).toBe('01/06/1990');
+      expect(sanitizeInscription('1940 - 2020', db, 'headstone')).toBe(
+        '1940 - 2020',
+      );
+      expect(sanitizeInscription('01/06/1990', db, 'headstone')).toBe(
+        '01/06/1990',
+      );
     });
 
     it('preserves sentences with common words', () => {

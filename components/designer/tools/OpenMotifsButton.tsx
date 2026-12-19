@@ -17,7 +17,7 @@ export function OpenMotifsButton() {
   return (
     <button
       onClick={handleClick}
-      className="rounded-lg bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2"
+      className="rounded-lg bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-700 focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:outline-none"
     >
       Select Motifs
     </button>

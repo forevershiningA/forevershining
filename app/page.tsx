@@ -25,11 +25,9 @@ const homeGalleryCategories: GalleryCategory[] = visibleGalleryGroups.map(
   (group) => ({
     id: group.id,
     name: group.name,
-    images: group.images.slice(0, 12).map(({ src, thumbnail, alt }) => ({
-      src,
-      thumbnail,
-      alt,
-    })),
+    images: group.images
+      .slice(0, 12)
+      .map(({ src, thumbnail, alt }) => ({ src, thumbnail, alt })),
   }),
 );
 

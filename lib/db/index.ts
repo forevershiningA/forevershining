@@ -6,7 +6,9 @@ const connectionString = process.env.DATABASE_URL || '';
 
 // Warn if not configured
 if (!connectionString && process.env.NODE_ENV !== 'production') {
-  console.warn('DATABASE_URL is not set. Database features will be unavailable.');
+  console.warn(
+    'DATABASE_URL is not set. Database features will be unavailable.',
+  );
 }
 
 // Singleton to prevent connection pool exhaustion during Next.js hot-reloads in dev

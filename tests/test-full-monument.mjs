@@ -8,11 +8,17 @@ async function main() {
     args: [path.resolve('scripts/designer-mcp.mjs')],
     env: { ...process.env, DESIGNER_MCP_CDP_URL: 'http://127.0.0.1:9222' },
   });
-  const client = new Client({ name: 'test-agent', version: '1.0.0' }, { capabilities: {} });
+  const client = new Client(
+    { name: 'test-agent', version: '1.0.0' },
+    { capabilities: {} },
+  );
   await client.connect(transport);
 
   // 1. Ensure we are in a session for Product 101 (or select product 101)
-  const currentSnap = await client.callTool({ name: 'get_design', arguments: {} });
+  const currentSnap = await client.callTool({
+    name: 'get_design',
+    arguments: {},
+  });
   const currData = JSON.parse(currentSnap.content[0].text);
   console.log('Current productId:', currData.snapshot?.productId);
 
@@ -29,7 +35,11 @@ async function main() {
   // In Product 101, material 1 is African Black
   await client.callTool({
     name: 'set_material',
-    arguments: { materialId: '1', target: 'headstone', expectedRevision: 'latest' },
+    arguments: {
+      materialId: '1',
+      target: 'headstone',
+      expectedRevision: 'latest',
+    },
   });
   await client.callTool({
     name: 'set_material',
@@ -37,7 +47,11 @@ async function main() {
   });
   await client.callTool({
     name: 'set_material',
-    arguments: { materialId: '1', target: 'ledger', expectedRevision: 'latest' },
+    arguments: {
+      materialId: '1',
+      target: 'ledger',
+      expectedRevision: 'latest',
+    },
   });
 
   // 3. Compose headstone inscriptions & cross
@@ -69,7 +83,10 @@ async function main() {
       expectedRevision: 'latest',
     },
   });
-  console.log('Compose applied:', JSON.parse(composeRes.content[0].text).applied);
+  console.log(
+    'Compose applied:',
+    JSON.parse(composeRes.content[0].text).applied,
+  );
 
   // 4. Inscription on Base: RODZINA KOWALSKICH
   await client.callTool({

@@ -52,19 +52,13 @@ function createLedgerMaterials(
     height / GRANITE_TILE_SIZE_M,
   );
 
-  const horizontal = createPolishedGraniteMaterial({
-    texture: topTexture,
-  });
-  const side = createPolishedGraniteMaterial({
-    texture: sideTexture,
-  });
+  const horizontal = createPolishedGraniteMaterial({ texture: topTexture });
+  const side = createPolishedGraniteMaterial({ texture: sideTexture });
   side.emissive.set(0xffffff);
   side.emissiveMap = sideTexture;
   side.emissiveIntensity = 0.85;
 
-  const face = createPolishedGraniteMaterial({
-    texture: faceTexture,
-  });
+  const face = createPolishedGraniteMaterial({ texture: faceTexture });
   face.emissive.set(0xffffff);
   face.emissiveMap = faceTexture;
   face.emissiveIntensity = 0.85;

@@ -18,7 +18,8 @@ export function isStainlessHeadstoneProduct(
   const productName = catalog?.product.name.toLowerCase() ?? '';
   return (
     catalog?.product.type === 'headstone' &&
-    (productName.includes('stainless steel') || catalog.product.formula === 'Steel')
+    (productName.includes('stainless steel') ||
+      catalog.product.formula === 'Steel')
   );
 }
 

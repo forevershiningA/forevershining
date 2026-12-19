@@ -60,12 +60,7 @@ export default async function MemorialGalleryPage({
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
         itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: baseUrl,
-          },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
           {
             '@type': 'ListItem',
             position: 2,

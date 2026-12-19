@@ -141,7 +141,7 @@ export default function ShapeSelector({
                     src={previewPath}
                     alt={catalogShape.name}
                     fill
-                    className="object-contain day:brightness-0"
+                    className="day:brightness-0 object-contain"
                     sizes="100px"
                   />
                   {isSelected && (
@@ -271,7 +271,7 @@ export default function ShapeSelector({
                   src={coverSrc}
                   alt={shape.name}
                   fill
-                  className="object-contain day:brightness-0"
+                  className="day:brightness-0 object-contain"
                   sizes="100px"
                 />
                 {isSelected && (

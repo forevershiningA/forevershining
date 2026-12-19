@@ -74,7 +74,10 @@ type BridgeMaskShader = THREE.WebGLProgramParametersWithUniforms & {
 };
 
 function createEmptyBridgeMaskUniforms() {
-  return Array.from({ length: MAX_STAINLESS_BRIDGE_MASKS }, () => new THREE.Vector4());
+  return Array.from(
+    { length: MAX_STAINLESS_BRIDGE_MASKS },
+    () => new THREE.Vector4(),
+  );
 }
 
 function updateBridgeMaskUniforms(
@@ -141,14 +144,32 @@ void main() {`,
   }`,
     );
   };
-  material.customProgramCacheKey = () => `stainless-inscription-bridges-${maskCount}`;
+  material.customProgramCacheKey = () =>
+    `stainless-inscription-bridges-${maskCount}`;
   material.needsUpdate = true;
 }
 
 const STENCIL_BRIDGE_CHARS = new Set([
-  '0', '4', '6', '8', '9',
-  'A', 'B', 'D', 'O', 'P', 'Q', 'R',
-  'a', 'b', 'd', 'e', 'g', 'o', 'p', 'q',
+  '0',
+  '4',
+  '6',
+  '8',
+  '9',
+  'A',
+  'B',
+  'D',
+  'O',
+  'P',
+  'Q',
+  'R',
+  'a',
+  'b',
+  'd',
+  'e',
+  'g',
+  'o',
+  'p',
+  'q',
 ]);
 
 function getStainlessBridgeRect(
@@ -207,7 +228,10 @@ function getStainlessBridgeRect(
   };
 }
 
-function buildStainlessBridgeMasks(text: string, sprite: TroikaTextMesh): StainlessBridgeMask[] {
+function buildStainlessBridgeMasks(
+  text: string,
+  sprite: TroikaTextMesh,
+): StainlessBridgeMask[] {
   const caretPositions = sprite.textRenderInfo?.caretPositions;
   if (!caretPositions) return [];
 
@@ -248,10 +272,7 @@ function buildStainlessBridgeMasks(text: string, sprite: TroikaTextMesh): Stainl
     const minY = hasGlyphBounds ? glyphMinY! : bottomY;
     const maxY = hasGlyphBounds ? glyphMaxY! : topY;
     const bridge = getStainlessBridgeRect(char, minX, minY, maxX, maxY);
-    masks.push({
-      id: `${index}-${char}`,
-      ...bridge,
-    });
+    masks.push({ id: `${index}-${char}`, ...bridge });
   });
 
   return masks;
@@ -297,11 +318,14 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
       requestedFontRef.current = font;
     }, [font]);
 
-    const commitPreloadedFont = React.useCallback((loadedFont: string | undefined) => {
-      if (requestedFontRef.current === loadedFont) {
-        setVisibleFont(loadedFont);
-      }
-    }, []);
+    const commitPreloadedFont = React.useCallback(
+      (loadedFont: string | undefined) => {
+        if (requestedFontRef.current === loadedFont) {
+          setVisibleFont(loadedFont);
+        }
+      },
+      [],
+    );
 
     // Check if this is a Traditional Engraved product (sandblasted effect)
     const productId = useHeadstoneStore((s) => s.productId);
@@ -310,20 +334,25 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
     const ledgerDepthMm = useHeadstoneStore((s) => s.ledgerDepthMm);
     const product = React.useMemo(() => {
       if (!productId) return null;
-      return data.products.find(p => p.id === productId);
+      return data.products.find((p) => p.id === productId);
     }, [productId]);
     const productName = product?.name ?? catalog?.product.name ?? '';
     const productNameLower = productName.toLowerCase();
     const isTraditionalEngraved = productName.includes('Traditional Engraved');
-    const isPlaque = catalog?.product.type === 'plaque' || productNameLower.includes('plaque');
+    const isPlaque =
+      catalog?.product.type === 'plaque' || productNameLower.includes('plaque');
     const isBronzePlaque = isPlaque && productNameLower.includes('bronze');
     const isStainlessSteelHeadstone =
       catalog?.product.type === 'headstone' &&
-      (productId === '1' || productId === '23' || catalog.product.formula === 'Steel');
+      (productId === '1' ||
+        productId === '23' ||
+        catalog.product.formula === 'Steel');
     const isStainlessSteelUrn =
       catalog?.product.type === 'urn' &&
       (productId === '2350' || productNameLower.includes('stainless steel'));
-    const isStencilFont = Boolean(font?.includes('/stencil/') || font?.includes('_stencil'));
+    const isStencilFont = Boolean(
+      font?.includes('/stencil/') || font?.includes('_stencil'),
+    );
     const isLedgerSurface = surface === 'ledger';
     const isBaseSurface = surface === 'base';
 
@@ -345,7 +374,8 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
       maxZ: number;
       topY: number;
     };
-    const [surfaceBounds, setSurfaceBounds] = React.useState<SurfaceBounds | null>(null);
+    const [surfaceBounds, setSurfaceBounds] =
+      React.useState<SurfaceBounds | null>(null);
 
     // tools reused during pointer placement - memoized to prevent recreating
     const raycaster = React.useMemo(() => new THREE.Raycaster(), []);
@@ -383,21 +413,36 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
     const [showCenterGuide, setShowCenterGuide] = React.useState(false);
     const guideProgressRef = React.useRef(0);
     const [guideProgress, setGuideProgress] = React.useState(0);
-    const [showHorizontalCenterGuide, setShowHorizontalCenterGuide] = React.useState(false);
+    const [showHorizontalCenterGuide, setShowHorizontalCenterGuide] =
+      React.useState(false);
     const horizontalGuideProgressRef = React.useRef(0);
-    const [horizontalGuideProgress, setHorizontalGuideProgress] = React.useState(0);
+    const [horizontalGuideProgress, setHorizontalGuideProgress] =
+      React.useState(0);
     const [dragOffset, setDragOffset] = React.useState(new THREE.Vector3());
     const [textBounds, setTextBounds] = React.useState({ width: 0, height: 0 });
-    const [stainlessBridgeMasks, setStainlessBridgeMasks] = React.useState<StainlessBridgeMask[]>([]);
-    const bridgeMaskUniforms = React.useMemo(() => createEmptyBridgeMaskUniforms(), []);
-    const stainlessTextMaterial = React.useMemo(() => new THREE.MeshStandardMaterial({ transparent: true }), []);
+    const [stainlessBridgeMasks, setStainlessBridgeMasks] = React.useState<
+      StainlessBridgeMask[]
+    >([]);
+    const bridgeMaskUniforms = React.useMemo(
+      () => createEmptyBridgeMaskUniforms(),
+      [],
+    );
+    const stainlessTextMaterial = React.useMemo(
+      () => new THREE.MeshStandardMaterial({ transparent: true }),
+      [],
+    );
     const textMeshRef = React.useRef<THREE.Mesh | null>(null);
     // Prevents double-fire when transferring surface mid-drag (component unmounts asynchronously)
     const transferringRef = React.useRef(false);
 
     useFrame((state, delta) => {
       const target = dragging && showCenterGuide ? 1 : 0;
-      const next = THREE.MathUtils.damp(guideProgressRef.current, target, 16, delta);
+      const next = THREE.MathUtils.damp(
+        guideProgressRef.current,
+        target,
+        16,
+        delta,
+      );
       if (Math.abs(next - guideProgressRef.current) > 0.001) {
         guideProgressRef.current = next;
         setGuideProgress(next);
@@ -407,7 +452,12 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
 
     useFrame((state, delta) => {
       const target = dragging && showHorizontalCenterGuide ? 1 : 0;
-      const next = THREE.MathUtils.damp(horizontalGuideProgressRef.current, target, 16, delta);
+      const next = THREE.MathUtils.damp(
+        horizontalGuideProgressRef.current,
+        target,
+        16,
+        delta,
+      );
       if (Math.abs(next - horizontalGuideProgressRef.current) > 0.001) {
         horizontalGuideProgressRef.current = next;
         setHorizontalGuideProgress(next);
@@ -457,11 +507,13 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
         if (isLedgerSurface) {
           // For ledger: use stone.position/scale for real monument-local anchor.
           // The geometry bbox gives ±0.5 (unit cube) but the mesh has position+scale applied.
-          setPos(new THREE.Vector3(
-            stone.position.x,
-            stone.position.y + stone.scale.y / 2 + liftLocal,
-            stone.position.z,
-          ));
+          setPos(
+            new THREE.Vector3(
+              stone.position.x,
+              stone.position.y + stone.scale.y / 2 + liftLocal,
+              stone.position.z,
+            ),
+          );
         } else if (isBaseSurface && coordinateSpace === 'mm-center') {
           // Base inscription: position computed at render time from mesh ref
           // (same pattern as MotifModel). No coordinate conversion needed —
@@ -471,16 +523,41 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
           // Positive yPos = above center → higher Y in geometry space.
           const absX = bounds.centerX + (xPos ?? 0) * mmToLocalUnits;
           const absY = bounds.centerY + (yPos ?? 0) * mmToLocalUnits;
-          updateLineStore(id, { xPos: absX, yPos: absY, coordinateSpace: undefined });
+          updateLineStore(id, {
+            xPos: absX,
+            yPos: absY,
+            coordinateSpace: undefined,
+          });
           setPos(new THREE.Vector3(0, 0, headstone.frontZ + liftLocal));
         } else if (xPos === 0 && yPos === 0) {
-          setPos(new THREE.Vector3(bounds.centerX, bounds.centerY, headstone.frontZ + liftLocal));
+          setPos(
+            new THREE.Vector3(
+              bounds.centerX,
+              bounds.centerY,
+              headstone.frontZ + liftLocal,
+            ),
+          );
         }
       };
 
       rafId = requestAnimationFrame(trySetup);
-      return () => { cancelled = true; cancelAnimationFrame(rafId); };
-    }, [headstone.mesh, headstone.frontZ, isLedgerSurface, isBaseSurface, liftLocal, xPos, yPos, coordinateSpace, mmToLocalUnits, id, updateLineStore]);
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(rafId);
+      };
+    }, [
+      headstone.mesh,
+      headstone.frontZ,
+      isLedgerSurface,
+      isBaseSurface,
+      liftLocal,
+      xPos,
+      yPos,
+      coordinateSpace,
+      mmToLocalUnits,
+      id,
+      updateLineStore,
+    ]);
 
     React.useEffect(() => {
       return () => {
@@ -510,7 +587,10 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
           // Use the real monument-local top Y (stone.position.y + stone.scale.y/2)
           // instead of surfaceBounds.topY which is in geometry space (0.5 for unit cube).
           const actualTopY = stone.position.y + stone.scale.y / 2;
-          const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -actualTopY);
+          const plane = new THREE.Plane(
+            new THREE.Vector3(0, 1, 0),
+            -actualTopY,
+          );
           if (raycaster.ray.intersectPlane(plane, fallbackIntersection)) {
             hit = { point: fallbackIntersection.clone() } as THREE.Intersection;
           }
@@ -520,7 +600,10 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
         const local = stone.worldToLocal(hit.point.clone());
 
         const inset = 0.01;
-        const depthInset = Math.min((surfaceBounds.maxZ - surfaceBounds.minZ) * 0.05, 0.01);
+        const depthInset = Math.min(
+          (surfaceBounds.maxZ - surfaceBounds.minZ) * 0.05,
+          0.01,
+        );
         const minX = surfaceBounds.minX + inset;
         const maxX = surfaceBounds.maxX - inset;
         const minZ = surfaceBounds.minZ + depthInset;
@@ -601,15 +684,25 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
         // plane so we still get a y-coordinate for transfer detection.
         let local: THREE.Vector3 | null = null;
         if (hits.length) {
-          const hit = hits.find((h) => h.face?.normal?.z && h.face.normal.z > 0.2) ?? hits[0];
+          const hit =
+            hits.find((h) => h.face?.normal?.z && h.face.normal.z > 0.2) ??
+            hits[0];
           if (hit) local = stone.worldToLocal(hit.point.clone());
         }
         if (!local) {
           // Build a plane at the mesh's front face in world space and project onto it.
-          const frontNormal = new THREE.Vector3(0, 0, 1).applyQuaternion(stone.quaternion);
-          const frontPoint = stone.localToWorld(new THREE.Vector3(0, 0, headstone.frontZ));
-          const frontPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(frontNormal, frontPoint);
-          if (!raycaster.ray.intersectPlane(frontPlane, fallbackIntersection)) return;
+          const frontNormal = new THREE.Vector3(0, 0, 1).applyQuaternion(
+            stone.quaternion,
+          );
+          const frontPoint = stone.localToWorld(
+            new THREE.Vector3(0, 0, headstone.frontZ),
+          );
+          const frontPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(
+            frontNormal,
+            frontPoint,
+          );
+          if (!raycaster.ray.intersectPlane(frontPlane, fallbackIntersection))
+            return;
           local = stone.worldToLocal(fallbackIntersection.clone());
         }
 
@@ -627,8 +720,14 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
         const state = useHeadstoneStore.getState();
 
         // — Surface transfer — drag below headstone bottom → move inscription to base or ledger
-        if (!isBaseSurface && !isLedgerSurface && !transferringRef.current && next.y < surfaceBounds.minY) {
-          const isFullMonument = state.catalog?.product.type === 'full-monument';
+        if (
+          !isBaseSurface &&
+          !isLedgerSurface &&
+          !transferringRef.current &&
+          next.y < surfaceBounds.minY
+        ) {
+          const isFullMonument =
+            state.catalog?.product.type === 'full-monument';
           if (isFullMonument && state.showLedger) {
             transferringRef.current = true;
             updateLineStore(id, {
@@ -652,7 +751,11 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
         }
 
         // — Surface transfer — drag above base top → move inscription to headstone
-        if (isBaseSurface && !transferringRef.current && next.y > surfaceBounds.maxY) {
+        if (
+          isBaseSurface &&
+          !transferringRef.current &&
+          next.y > surfaceBounds.maxY
+        ) {
           transferringRef.current = true;
           updateLineStore(id, {
             target: 'headstone',
@@ -683,18 +786,20 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
           : Math.max(8 * mmToLocalUnits, (maxY - minY) * 0.018);
         const isNearHorizontalCenter =
           Math.abs(clampedY - surfaceBounds.centerY) <= horizontalSnapThreshold;
-        const alignedY = isNearHorizontalCenter ? surfaceBounds.centerY : clampedY;
+        const alignedY = isNearHorizontalCenter
+          ? surfaceBounds.centerY
+          : clampedY;
         setShowCenterGuide(isNearCenter);
         setShowHorizontalCenterGuide(isNearHorizontalCenter);
 
         const targetSurface = isBaseSurface ? 'base' : 'headstone';
         const baseWidth =
           targetSurface === 'base'
-            ? state.baseWidthMm ?? state.widthMm
+            ? (state.baseWidthMm ?? state.widthMm)
             : state.widthMm;
         const baseHeight =
           targetSurface === 'base'
-            ? state.baseHeightMm ?? state.heightMm
+            ? (state.baseHeightMm ?? state.heightMm)
             : state.heightMm;
 
         if (isBaseSurface) {
@@ -779,13 +884,13 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
 
       const onUp = (e: PointerEvent) => {
         e.preventDefault();
-        
+
         // Cancel any pending RAF
         if (rafId !== null) {
           cancelAnimationFrame(rafId);
           rafId = null;
         }
-        
+
         setDragging(false);
         setShowCenterGuide(false);
         setShowHorizontalCenterGuide(false);
@@ -849,51 +954,66 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
     */
 
     /* --------------------------------------- UI ---------------------------------------- */
-    
+
     // Calculate text bounds for the selection box
-    const handleTextSync = React.useCallback((sprite: TroikaTextMesh) => {
-      // The sprite/mesh is available after text is rendered
-      if (sprite && sprite.geometry) {
-        sprite.geometry.computeBoundingBox();
-        const bbox = sprite.geometry.boundingBox;
-        if (bbox) {
-          const width = bbox.max.x - bbox.min.x;
-          const height = bbox.max.y - bbox.min.y;
-          setTextBounds({ width, height });
-          textMeshRef.current = sprite;
+    const handleTextSync = React.useCallback(
+      (sprite: TroikaTextMesh) => {
+        // The sprite/mesh is available after text is rendered
+        if (sprite && sprite.geometry) {
+          sprite.geometry.computeBoundingBox();
+          const bbox = sprite.geometry.boundingBox;
+          if (bbox) {
+            const width = bbox.max.x - bbox.min.x;
+            const height = bbox.max.y - bbox.min.y;
+            setTextBounds({ width, height });
+            textMeshRef.current = sprite;
+          }
         }
-      }
-      setStainlessBridgeMasks(
-        isStainlessSteelHeadstone && !isStencilFont ? buildStainlessBridgeMasks(text, sprite) : [],
-      );
-      // Also refresh helper bounds if present
-      helperRef.current?.update();
-    }, [isStainlessSteelHeadstone, isStencilFont, text]);
-    
+        setStainlessBridgeMasks(
+          isStainlessSteelHeadstone && !isStencilFont
+            ? buildStainlessBridgeMasks(text, sprite)
+            : [],
+        );
+        // Also refresh helper bounds if present
+        helperRef.current?.update();
+      },
+      [isStainlessSteelHeadstone, isStencilFont, text],
+    );
+
     const rotationRad = (rotationDeg * Math.PI) / 180;
     // For ledger: xPos/yPos are fractional (from worldToLocal on unit-cube mesh).
     // Multiply by stone.scale to convert to monument-local meters.
-    const ledgerMesh = isLedgerSurface ? (headstone.mesh.current as THREE.Mesh | null) : null;
+    const ledgerMesh = isLedgerSurface
+      ? (headstone.mesh.current as THREE.Mesh | null)
+      : null;
     const ledgerScaleX = ledgerMesh ? ledgerMesh.scale.x : 1;
     const ledgerScaleZ = ledgerMesh ? ledgerMesh.scale.z : 1;
-    const baseMesh = isBaseSurface ? (headstone.mesh.current as THREE.Mesh | null) : null;
+    const baseMesh = isBaseSurface
+      ? (headstone.mesh.current as THREE.Mesh | null)
+      : null;
 
     const layerLift = layer * 0.0002;
     const elementRenderOrder = 100 + layer;
 
     const groupPosition: [number, number, number] = isLedgerSurface
-      ? [pos.x + (xPos ?? 0) * ledgerScaleX, pos.y + zBump + layerLift, pos.z + (yPos ?? 0) * ledgerScaleZ]
+      ? [
+          pos.x + (xPos ?? 0) * ledgerScaleX,
+          pos.y + zBump + layerLift,
+          pos.z + (yPos ?? 0) * ledgerScaleZ,
+        ]
       : coordinateSpace === 'mm-center' && surfaceBounds
         ? [
             surfaceBounds.centerX + (xPos ?? 0) * mmToLocalUnits,
             surfaceBounds.centerY + (yPos ?? 0) * mmToLocalUnits,
-            (headstone.frontZ + liftLocal) + zBump + layerLift,
+            headstone.frontZ + liftLocal + zBump + layerLift,
           ]
         : [pos.x + (xPos ?? 0), pos.y + (yPos ?? 0), pos.z + zBump + layerLift];
     const groupRotation: [number, number, number] = isLedgerSurface
       ? [-Math.PI / 2, rotationRad, 0]
       : [0, 0, rotationRad];
-    const renderedTextColor = isBronzePlaque ? '#c7a06a' : normalizeThreeColor(color);
+    const renderedTextColor = isBronzePlaque
+      ? '#c7a06a'
+      : normalizeThreeColor(color);
     const textMaterialProps = isBronzePlaque
       ? {
           metalness: 0.9,
@@ -902,35 +1022,35 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
           depthTest: false,
           depthWrite: false,
         }
-      : (renderedTextColor.toLowerCase().includes('gold') ||
+      : renderedTextColor.toLowerCase().includes('gold') ||
           renderedTextColor.toLowerCase() === '#d4af37' ||
-          renderedTextColor.toLowerCase() === '#ffd700')
-      ? {
-          metalness: 1.0,
-          roughness: 0.3,
-          envMapIntensity: 2.0,
-          depthTest: false,
-          depthWrite: false,
-        }
-      : isStainlessSteelUrn
-      ? {
-          metalness: 0.2,
-          roughness: 0.4,
-          envMapIntensity: 1.5,
-          depthTest: false,
-          depthWrite: false,
-          polygonOffset: true,
-          polygonOffsetFactor: -4,
-          polygonOffsetUnits: -4,
-          side: THREE.DoubleSide,
-        }
-      : {
-          metalness: 0.2,
-          roughness: 0.4,
-          envMapIntensity: 1.5,
-          depthTest: false,
-          depthWrite: false,
-        };
+          renderedTextColor.toLowerCase() === '#ffd700'
+        ? {
+            metalness: 1.0,
+            roughness: 0.3,
+            envMapIntensity: 2.0,
+            depthTest: false,
+            depthWrite: false,
+          }
+        : isStainlessSteelUrn
+          ? {
+              metalness: 0.2,
+              roughness: 0.4,
+              envMapIntensity: 1.5,
+              depthTest: false,
+              depthWrite: false,
+              polygonOffset: true,
+              polygonOffsetFactor: -4,
+              polygonOffsetUnits: -4,
+              side: THREE.DoubleSide,
+            }
+          : {
+              metalness: 0.2,
+              roughness: 0.4,
+              envMapIntensity: 1.5,
+              depthTest: false,
+              depthWrite: false,
+            };
 
     React.useEffect(() => {
       stainlessTextMaterial.color.set(renderedTextColor);
@@ -949,13 +1069,23 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
     ]);
 
     React.useEffect(() => {
-      const activeMasks = isStainlessSteelHeadstone
-        && !isStencilFont
-        ? stainlessBridgeMasks.slice(0, MAX_STAINLESS_BRIDGE_MASKS)
-        : [];
+      const activeMasks =
+        isStainlessSteelHeadstone && !isStencilFont
+          ? stainlessBridgeMasks.slice(0, MAX_STAINLESS_BRIDGE_MASKS)
+          : [];
       updateBridgeMaskUniforms(bridgeMaskUniforms, activeMasks);
-      applyBridgeMaskShader(stainlessTextMaterial, bridgeMaskUniforms, activeMasks.length);
-    }, [bridgeMaskUniforms, isStainlessSteelHeadstone, isStencilFont, stainlessBridgeMasks, stainlessTextMaterial]);
+      applyBridgeMaskShader(
+        stainlessTextMaterial,
+        bridgeMaskUniforms,
+        activeMasks.length,
+      );
+    }, [
+      bridgeMaskUniforms,
+      isStainlessSteelHeadstone,
+      isStencilFont,
+      stainlessBridgeMasks,
+      stainlessTextMaterial,
+    ]);
 
     // Base inscriptions with mm-center: imperatively position each frame so we
     // always use the *current* mesh position/scale (set by HeadstoneBaseAuto's
@@ -963,7 +1093,12 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
     // captured `baseMesh`, because on first render refs are not yet committed and
     // the stale null would prevent the inscription from ever appearing.
     useFrame(() => {
-      if (!isBaseSurface || coordinateSpace !== 'mm-center' || !groupRef.current) return;
+      if (
+        !isBaseSurface ||
+        coordinateSpace !== 'mm-center' ||
+        !groupRef.current
+      )
+        return;
       const bm = headstone.mesh.current as THREE.Mesh | null;
       if (!bm) return;
       groupRef.current.position.set(
@@ -980,13 +1115,33 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
         position={groupPosition}
         rotation={groupRotation}
         userData={{ studioAttachmentSurface: surface }}
-        visible={coordinateSpace !== 'mm-center' || !!surfaceBounds || (isBaseSurface && !!baseMesh)}
+        visible={
+          coordinateSpace !== 'mm-center' ||
+          !!surfaceBounds ||
+          (isBaseSurface && !!baseMesh)
+        }
       >
         {!isLedgerSurface && surfaceBounds && guideProgress > 0.01 ? (
           <Line
             points={[
-              new THREE.Vector3(surfaceBounds.centerX - groupPosition[0], surfaceBounds.centerY - groupPosition[1] - (surfaceBounds.maxY - surfaceBounds.minY) * 0.48 * guideProgress, 0.02),
-              new THREE.Vector3(surfaceBounds.centerX - groupPosition[0], surfaceBounds.centerY - groupPosition[1] + (surfaceBounds.maxY - surfaceBounds.minY) * 0.48 * guideProgress, 0.02),
+              new THREE.Vector3(
+                surfaceBounds.centerX - groupPosition[0],
+                surfaceBounds.centerY -
+                  groupPosition[1] -
+                  (surfaceBounds.maxY - surfaceBounds.minY) *
+                    0.48 *
+                    guideProgress,
+                0.02,
+              ),
+              new THREE.Vector3(
+                surfaceBounds.centerX - groupPosition[0],
+                surfaceBounds.centerY -
+                  groupPosition[1] +
+                  (surfaceBounds.maxY - surfaceBounds.minY) *
+                    0.48 *
+                    guideProgress,
+                0.02,
+              ),
             ]}
             color="#ff5fe1"
             lineWidth={1}
@@ -999,8 +1154,24 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
         {!isLedgerSurface && surfaceBounds && horizontalGuideProgress > 0.01 ? (
           <Line
             points={[
-              new THREE.Vector3(surfaceBounds.centerX - groupPosition[0] - (surfaceBounds.maxX - surfaceBounds.minX) * 0.48 * horizontalGuideProgress, surfaceBounds.centerY - groupPosition[1], 0.02),
-              new THREE.Vector3(surfaceBounds.centerX - groupPosition[0] + (surfaceBounds.maxX - surfaceBounds.minX) * 0.48 * horizontalGuideProgress, surfaceBounds.centerY - groupPosition[1], 0.02),
+              new THREE.Vector3(
+                surfaceBounds.centerX -
+                  groupPosition[0] -
+                  (surfaceBounds.maxX - surfaceBounds.minX) *
+                    0.48 *
+                    horizontalGuideProgress,
+                surfaceBounds.centerY - groupPosition[1],
+                0.02,
+              ),
+              new THREE.Vector3(
+                surfaceBounds.centerX -
+                  groupPosition[0] +
+                  (surfaceBounds.maxX - surfaceBounds.minX) *
+                    0.48 *
+                    horizontalGuideProgress,
+                surfaceBounds.centerY - groupPosition[1],
+                0.02,
+              ),
             ]}
             color="#ff5fe1"
             lineWidth={1}
@@ -1040,7 +1211,9 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
           }
           fillOpacity={isTraditionalEngraved ? 1 : 1}
           {...textMaterialProps}
-          material={isStainlessSteelHeadstone ? stainlessTextMaterial : undefined}
+          material={
+            isStainlessSteelHeadstone ? stainlessTextMaterial : undefined
+          }
           onSync={handleTextSync}
           renderOrder={
             isStainlessSteelHeadstone || isStainlessSteelUrn
@@ -1116,17 +1289,14 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
             </Text>
           </React.Suspense>
         )}
-        
+
         {/* Selection box with resize and rotation handles */}
         {selected && textBounds.width > 0 && (
           <SelectionBox
             objectId={id}
             position={new THREE.Vector3(0, 0, 0.01)}
             initialPosition={{ x: xPos ?? 0, y: yPos ?? 0 }}
-            bounds={{
-              width: textBounds.width,
-              height: textBounds.height,
-            }}
+            bounds={{ width: textBounds.width, height: textBounds.height }}
             rotation={0} // Rotation is already applied to parent group
             unitsPerMeter={units}
             currentSizeMm={height} // height is already in mm!
@@ -1138,10 +1308,7 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
                 updateLineStore(id, { sizeMm: data.sizeMm });
               }
               if (data.xPos !== undefined || data.yPos !== undefined) {
-                updateLineStore(id, {
-                  xPos: data.xPos,
-                  yPos: data.yPos,
-                });
+                updateLineStore(id, { xPos: data.xPos, yPos: data.yPos });
               }
               if (data.rotationDeg !== undefined) {
                 // Add the rotation delta to current rotation

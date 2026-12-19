@@ -47,7 +47,9 @@ export async function generateMetadata({
   );
 
   // Get unique categories
-  const categories = getListedCategoryGroups(designs).map(([category]) => category);
+  const categories = getListedCategoryGroups(designs).map(
+    ([category]) => category,
+  );
   const categoryCount = categories.length;
   const designCount = designs.length;
 
@@ -79,10 +81,7 @@ export async function generateMetadata({
       locale: 'en_US',
       type: 'website',
       images: [
-        {
-          url: previewImage,
-          alt: `${productInfo.name} designs preview`,
-        },
+        { url: previewImage, alt: `${productInfo.name} designs preview` },
       ],
     },
     twitter: {
@@ -127,12 +126,7 @@ export default async function ProductTypePage({ params }: ProductPageProps) {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
         itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: baseUrl,
-          },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
           {
             '@type': 'ListItem',
             position: 2,
@@ -197,14 +191,20 @@ export default async function ProductTypePage({ params }: ProductPageProps) {
               >
                 Home
               </Link>
-              <ChevronRightIcon className="h-3.5 w-3.5 text-[#a89d8d]" aria-hidden="true" />
+              <ChevronRightIcon
+                className="h-3.5 w-3.5 text-[#a89d8d]"
+                aria-hidden="true"
+              />
               <Link
                 href="/designs"
                 className="day:hover:text-[#1d1a17] transition-colors hover:text-[#cfac6c]"
               >
                 Memorial Designs
               </Link>
-              <ChevronRightIcon className="h-3.5 w-3.5 text-[#a89d8d]" aria-hidden="true" />
+              <ChevronRightIcon
+                className="h-3.5 w-3.5 text-[#a89d8d]"
+                aria-hidden="true"
+              />
               <span
                 aria-current="page"
                 className="day:text-[#1d1a17] font-medium text-[#c0b39f]"
@@ -304,7 +304,10 @@ export default async function ProductTypePage({ params }: ProductPageProps) {
                         </span>
                         <span className="day:text-[#8a651f] inline-flex items-center font-semibold tracking-wider text-[#cfac6c] uppercase transition-transform group-hover:translate-x-1">
                           View Designs
-                          <ChevronRightIcon className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+                          <ChevronRightIcon
+                            className="ml-1 h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
                         </span>
                       </div>
                     </div>

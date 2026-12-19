@@ -6,7 +6,13 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Edit Order' };
 import { db } from '#/lib/db/index';
-import { accounts, orders, payments, profiles, projects } from '#/lib/db/schema';
+import {
+  accounts,
+  orders,
+  payments,
+  profiles,
+  projects,
+} from '#/lib/db/schema';
 import { buildPdfQuoteFromProject } from '#/lib/design-quote';
 import type { PricingBreakdown } from '#/lib/project-schemas';
 import { requireAdminSession } from '../../../_components/admin-utils';
@@ -110,7 +116,11 @@ export default async function AdminOrderEditPage({ params }: Props) {
 
   if (!order) notFound();
 
-  const paymentRows = await db.select().from(payments).where(eq(payments.orderId, id)).orderBy(desc(payments.createdAt));
+  const paymentRows = await db
+    .select()
+    .from(payments)
+    .where(eq(payments.orderId, id))
+    .orderBy(desc(payments.createdAt));
 
   const customerName =
     [order.firstName, order.lastName].filter(Boolean).join(' ') ||
@@ -127,22 +137,53 @@ export default async function AdminOrderEditPage({ params }: Props) {
         <h1 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
           Edit Order {orderLabel}
         </h1>
-        <CancelOrderButton orderId={order.id} cancelOrderAction={cancelOrderAction} />
+        <CancelOrderButton
+          orderId={order.id}
+          cancelOrderAction={cancelOrderAction}
+        />
       </div>
 
       {/* Dates form */}
-      <form action={saveOrderAction} className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800 space-y-5">
+      <form
+        action={saveOrderAction}
+        className="space-y-5 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+      >
         <input type="hidden" name="orderId" value={order.id} />
 
         {/* Date milestone row */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {[
-            { label: 'Ordered', name: 'createdAt', value: toDateInputValue(order.createdAt), readOnly: true },
-            { label: 'Paid', name: 'paidAt', value: toDateInputValue(order.paidAt) },
-            { label: 'Factory Order', name: 'factoryOrderAt', value: toDateInputValue(order.factoryOrderAt) },
-            { label: 'Factory Finish', name: 'factoryFinishAt', value: toDateInputValue(order.factoryFinishAt) },
-            { label: 'Shipped', name: 'shippedAt', value: toDateInputValue(order.shippedAt) },
-            { label: 'Processed', name: 'processedAt', value: toDateInputValue(order.processedAt) },
+            {
+              label: 'Ordered',
+              name: 'createdAt',
+              value: toDateInputValue(order.createdAt),
+              readOnly: true,
+            },
+            {
+              label: 'Paid',
+              name: 'paidAt',
+              value: toDateInputValue(order.paidAt),
+            },
+            {
+              label: 'Factory Order',
+              name: 'factoryOrderAt',
+              value: toDateInputValue(order.factoryOrderAt),
+            },
+            {
+              label: 'Factory Finish',
+              name: 'factoryFinishAt',
+              value: toDateInputValue(order.factoryFinishAt),
+            },
+            {
+              label: 'Shipped',
+              name: 'shippedAt',
+              value: toDateInputValue(order.shippedAt),
+            },
+            {
+              label: 'Processed',
+              name: 'processedAt',
+              value: toDateInputValue(order.processedAt),
+            },
           ].map(({ label, name, value, readOnly }) => (
             <div key={name} className="space-y-1">
               <label className="block text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -153,9 +194,9 @@ export default async function AdminOrderEditPage({ params }: Props) {
                 name={readOnly ? undefined : name}
                 defaultValue={value}
                 readOnly={readOnly}
-                className={`w-full rounded-lg border px-2 py-1.5 text-xs text-gray-800 dark:text-gray-100 dark:bg-gray-700 focus:outline-none focus:ring-1 focus:ring-blue-400 ${
+                className={`w-full rounded-lg border px-2 py-1.5 text-xs text-gray-800 focus:ring-1 focus:ring-blue-400 focus:outline-none dark:bg-gray-700 dark:text-gray-100 ${
                   readOnly
-                    ? 'border-gray-200 bg-gray-50 text-gray-400 dark:border-gray-600 dark:bg-gray-700/50 cursor-not-allowed'
+                    ? 'cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400 dark:border-gray-600 dark:bg-gray-700/50'
                     : 'border-gray-300 bg-white dark:border-gray-600'
                 }`}
               />
@@ -173,7 +214,7 @@ export default async function AdminOrderEditPage({ params }: Props) {
             defaultValue={order.notes ?? ''}
             rows={3}
             placeholder={`Notes for order ${orderLabel}`}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-400 resize-y"
+            className="w-full resize-y rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800 focus:ring-1 focus:ring-blue-400 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
           />
         </div>
 
@@ -201,7 +242,7 @@ export default async function AdminOrderEditPage({ params }: Props) {
 
       {/* Design preview + customer info */}
       <div className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
-        <div className="flex gap-6 items-start">
+        <div className="flex items-start gap-6">
           {order.screenshotPath ? (
             <div className="flex-shrink-0">
               <ThumbnailModal
@@ -212,30 +253,40 @@ export default async function AdminOrderEditPage({ params }: Props) {
               />
             </div>
           ) : (
-            <div className="flex-shrink-0 h-40 w-40 rounded-lg border border-dashed border-gray-300 flex items-center justify-center text-xs text-gray-400 dark:border-gray-600">
+            <div className="flex h-40 w-40 flex-shrink-0 items-center justify-center rounded-lg border border-dashed border-gray-300 text-xs text-gray-400 dark:border-gray-600">
               No preview
             </div>
           )}
 
-          <div className="text-sm space-y-1.5 text-gray-700 dark:text-gray-300">
+          <div className="space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
             <p>
-              <span className="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500 mr-2">Design Name</span>
+              <span className="mr-2 text-xs tracking-wide text-gray-400 uppercase dark:text-gray-500">
+                Design Name
+              </span>
               {order.projectTitle || '—'}
             </p>
             <p>
-              <span className="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500 mr-2">Customer No</span>
+              <span className="mr-2 text-xs tracking-wide text-gray-400 uppercase dark:text-gray-500">
+                Customer No
+              </span>
               {order.accountId?.slice(0, 8).toUpperCase() ?? '—'}
             </p>
             <p>
-              <span className="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500 mr-2">Customer Name</span>
+              <span className="mr-2 text-xs tracking-wide text-gray-400 uppercase dark:text-gray-500">
+                Customer Name
+              </span>
               {customerName}
             </p>
             <p>
-              <span className="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500 mr-2">Email</span>
+              <span className="mr-2 text-xs tracking-wide text-gray-400 uppercase dark:text-gray-500">
+                Email
+              </span>
               {order.email ?? '—'}
             </p>
             <p>
-              <span className="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500 mr-2">Status</span>
+              <span className="mr-2 text-xs tracking-wide text-gray-400 uppercase dark:text-gray-500">
+                Status
+              </span>
               {order.status}
             </p>
           </div>
@@ -247,8 +298,11 @@ export default async function AdminOrderEditPage({ params }: Props) {
         const quote = buildPdfQuoteFromProject({
           totalPriceCents: order.totalPriceCents,
           currency: order.currency,
-          pricingBreakdown: (order.pricingBreakdown as PricingBreakdown | null) ?? {},
-          designState: order.designState as Parameters<typeof buildPdfQuoteFromProject>[0]['designState'],
+          pricingBreakdown:
+            (order.pricingBreakdown as PricingBreakdown | null) ?? {},
+          designState: order.designState as Parameters<
+            typeof buildPdfQuoteFromProject
+          >[0]['designState'],
         });
         return (
           <DesignElementsSection
@@ -264,26 +318,65 @@ export default async function AdminOrderEditPage({ params }: Props) {
       <div className="grid gap-4 sm:grid-cols-3">
         {/* Billing */}
         <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-3">
+          <h3 className="mb-3 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
             Billing Information
           </h3>
           <dl className="space-y-1 text-xs text-gray-700 dark:text-gray-300">
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">First Name</dt><dd>{order.firstName || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Last Name</dt><dd>{order.lastName || '—'}</dd></div>
-            {order.organization && <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Organisation</dt><dd>{order.organization}</dd></div>}
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Address</dt><dd>{order.address || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">City</dt><dd>{order.city || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">State</dt><dd>{order.state || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Postcode</dt><dd>{order.postcode || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Country</dt><dd>{order.country || 'Australia'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Email</dt><dd><a href={`mailto:${order.email}`} className="text-blue-600 hover:underline dark:text-blue-400">{order.email || '—'}</a></dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Phone</dt><dd>{order.phone || '—'}</dd></div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">First Name</dt>
+              <dd>{order.firstName || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Last Name</dt>
+              <dd>{order.lastName || '—'}</dd>
+            </div>
+            {order.organization && (
+              <div className="flex gap-2">
+                <dt className="w-24 shrink-0 text-gray-400">Organisation</dt>
+                <dd>{order.organization}</dd>
+              </div>
+            )}
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Address</dt>
+              <dd>{order.address || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">City</dt>
+              <dd>{order.city || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">State</dt>
+              <dd>{order.state || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Postcode</dt>
+              <dd>{order.postcode || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Country</dt>
+              <dd>{order.country || 'Australia'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Email</dt>
+              <dd>
+                <a
+                  href={`mailto:${order.email}`}
+                  className="text-blue-600 hover:underline dark:text-blue-400"
+                >
+                  {order.email || '—'}
+                </a>
+              </dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Phone</dt>
+              <dd>{order.phone || '—'}</dd>
+            </div>
           </dl>
         </div>
 
         {/* Payment */}
         <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-3">
+          <h3 className="mb-3 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
             Payment Information
           </h3>
           {paymentRows.length === 0 ? (
@@ -292,9 +385,17 @@ export default async function AdminOrderEditPage({ params }: Props) {
             <dl className="space-y-1 text-xs text-gray-700 dark:text-gray-300">
               {paymentRows.map((p) => (
                 <div key={p.id} className="flex gap-2">
-                  <dt className="w-24 text-gray-400 shrink-0 capitalize">{p.provider}</dt>
+                  <dt className="w-24 shrink-0 text-gray-400 capitalize">
+                    {p.provider}
+                  </dt>
                   <dd>
-                    <span className={p.status === 'completed' ? 'text-green-600 font-medium' : 'text-orange-500'}>
+                    <span
+                      className={
+                        p.status === 'completed'
+                          ? 'font-medium text-green-600'
+                          : 'text-orange-500'
+                      }
+                    >
                       {p.status}
                     </span>
                     {' — '}A$ {(p.amountCents / 100).toFixed(2)}
@@ -307,17 +408,38 @@ export default async function AdminOrderEditPage({ params }: Props) {
 
         {/* Delivery */}
         <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-3">
+          <h3 className="mb-3 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
             Delivery Information
           </h3>
           <dl className="space-y-1 text-xs text-gray-700 dark:text-gray-300">
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Method</dt><dd>Courier</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Name</dt><dd>{customerName}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Address</dt><dd>{order.address || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">City</dt><dd>{order.city || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">State</dt><dd>{order.state || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Postcode</dt><dd>{order.postcode || '—'}</dd></div>
-            <div className="flex gap-2"><dt className="w-24 text-gray-400 shrink-0">Country</dt><dd>{order.country || 'Australia'}</dd></div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Method</dt>
+              <dd>Courier</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Name</dt>
+              <dd>{customerName}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Address</dt>
+              <dd>{order.address || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">City</dt>
+              <dd>{order.city || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">State</dt>
+              <dd>{order.state || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Postcode</dt>
+              <dd>{order.postcode || '—'}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-24 shrink-0 text-gray-400">Country</dt>
+              <dd>{order.country || 'Australia'}</dd>
+            </div>
           </dl>
         </div>
       </div>

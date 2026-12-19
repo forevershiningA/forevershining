@@ -58,7 +58,11 @@ export function useMotifCategory({
     setError(null);
 
     try {
-      const result = await getMotifCategory(categoryIndex, formula, initialLimit);
+      const result = await getMotifCategory(
+        categoryIndex,
+        formula,
+        initialLimit,
+      );
       setFiles(result.files);
       setTotalCount(result.totalCount);
       setHasMore(result.hasMore);
@@ -81,17 +85,26 @@ export function useMotifCategory({
         categoryIndex,
         formula,
         files.length,
-        loadMoreIncrement
+        loadMoreIncrement,
       );
-      
-      setFiles(prev => [...prev, ...result.files]);
+
+      setFiles((prev) => [...prev, ...result.files]);
       setHasMore(result.hasMore);
     } catch (err) {
-      setError(err instanceof Error ? err : new Error('Failed to load more motifs'));
+      setError(
+        err instanceof Error ? err : new Error('Failed to load more motifs'),
+      );
     } finally {
       setIsLoading(false);
     }
-  }, [categoryIndex, formula, files.length, loadMoreIncrement, hasMore, isLoading]);
+  }, [
+    categoryIndex,
+    formula,
+    files.length,
+    loadMoreIncrement,
+    hasMore,
+    isLoading,
+  ]);
 
   // Reload from scratch
   const reload = useCallback(async () => {
@@ -104,15 +117,7 @@ export function useMotifCategory({
     loadFiles();
   }, [loadFiles]);
 
-  return {
-    files,
-    totalCount,
-    hasMore,
-    isLoading,
-    error,
-    loadMore,
-    reload,
-  };
+  return { files, totalCount, hasMore, isLoading, error, loadMore, reload };
 }
 
 /**
@@ -120,7 +125,7 @@ export function useMotifCategory({
  */
 export function useMotifCategoryAll(
   categoryIndex: number,
-  formula?: ProductFormula
+  formula?: ProductFormula,
 ) {
   const [files, setFiles] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -135,7 +140,9 @@ export function useMotifCategoryAll(
         const result = await getMotifCategory(categoryIndex, formula, 0);
         setFiles(result.files);
       } catch (err) {
-        setError(err instanceof Error ? err : new Error('Failed to load motifs'));
+        setError(
+          err instanceof Error ? err : new Error('Failed to load motifs'),
+        );
       } finally {
         setIsLoading(false);
       }

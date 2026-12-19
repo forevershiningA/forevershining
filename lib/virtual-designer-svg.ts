@@ -74,13 +74,23 @@ function renderLaserEtchedSvg(
   inscriptions: SavedInscription[],
   options: SvgPreviewOptions,
 ): string {
-  const title = options.title || snapshot.metadata?.currentProjectTitle || 'Laser-Etched Granite Memorial';
+  const title =
+    options.title ||
+    snapshot.metadata?.currentProjectTitle ||
+    'Laser-Etched Granite Memorial';
 
   // Extract lines
-  const headerLine = inscriptions.find((i) => i.id?.includes('header'))?.text || 'IN LOVING MEMORY';
-  const nameLine = inscriptions.find((i) => i.id?.includes('name'))?.text || 'HELEN DAVIS';
-  const datesLine = inscriptions.find((i) => i.id?.includes('date'))?.text || '1948 — 2020';
-  const epitaphLine = inscriptions.find((i) => i.id?.includes('epitaph') || i.id?.includes('bottom'))?.text || 'Forever in our hearts';
+  const headerLine =
+    inscriptions.find((i) => i.id?.includes('header'))?.text ||
+    'IN LOVING MEMORY';
+  const nameLine =
+    inscriptions.find((i) => i.id?.includes('name'))?.text || 'HELEN DAVIS';
+  const datesLine =
+    inscriptions.find((i) => i.id?.includes('date'))?.text || '1948 — 2020';
+  const epitaphLine =
+    inscriptions.find(
+      (i) => i.id?.includes('epitaph') || i.id?.includes('bottom'),
+    )?.text || 'Forever in our hearts';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" width="800" height="680">
@@ -226,15 +236,25 @@ function renderBronzePlaqueSvg(
   inscriptions: SavedInscription[],
   options: SvgPreviewOptions,
 ): string {
-  const title = options.title || snapshot.metadata?.currentProjectTitle || 'Cast Bronze Memorial Plaque';
+  const title =
+    options.title ||
+    snapshot.metadata?.currentProjectTitle ||
+    'Cast Bronze Memorial Plaque';
 
   // Extract lines strictly from snapshot inscriptions without inventing dates or subtitles
-  const items = inscriptions.length > 0
-    ? inscriptions
-    : [
-        { text: 'IN MEMORY OF' },
-        { text: snapshot.metadata?.currentProjectTitle?.replace(/^Bronze Memorial Plaque —\s*/i, '') || 'HONORED MEMORY' },
-      ];
+  const items =
+    inscriptions.length > 0
+      ? inscriptions
+      : [
+          { text: 'IN MEMORY OF' },
+          {
+            text:
+              snapshot.metadata?.currentProjectTitle?.replace(
+                /^Bronze Memorial Plaque —\s*/i,
+                '',
+              ) || 'HONORED MEMORY',
+          },
+        ];
 
   const count = items.length;
   // Calculate dynamic vertical Y coordinates (SVG viewBox is 800x600, center is 400, vertical safe zone is 210..435)
@@ -253,15 +273,19 @@ function renderBronzePlaqueSvg(
     yCoords = [210, 252, 292, 332, 372, 418];
   }
 
-  const renderedLines = items.map((item, idx) => {
-    const text = item.text || '';
-    const y = yCoords[idx] ?? (210 + idx * 40);
-    const id = ('id' in item && typeof (item as any).id === 'string') ? (item as any).id : '';
+  const renderedLines = items
+    .map((item, idx) => {
+      const text = item.text || '';
+      const y = yCoords[idx] ?? 210 + idx * 40;
+      const id =
+        'id' in item && typeof (item as any).id === 'string'
+          ? (item as any).id
+          : '';
 
-    // Header line (typically index 0 or id with header)
-    if (idx === 0 || id.includes('header')) {
-      const fontSize = count <= 2 ? 18 : 15;
-      return `  <!-- Header -->
+      // Header line (typically index 0 or id with header)
+      if (idx === 0 || id.includes('header')) {
+        const fontSize = count <= 2 ? 18 : 15;
+        return `  <!-- Header -->
   <text x="400" y="${y}"
         text-anchor="middle"
         fill="url(#bronzeRim)"
@@ -270,13 +294,13 @@ function renderBronzePlaqueSvg(
         font-weight="600"
         letter-spacing="3"
         filter="url(#bronzeBevel)">${esc(text)}</text>`;
-    }
+      }
 
-    // Name / Main Subject (index 1 or id with person/name)
-    if (idx === 1 || id.includes('person') || id.includes('name')) {
-      const len = text.length;
-      const fontSize = len > 28 ? 22 : len > 20 ? 25 : count <= 2 ? 30 : 28;
-      return `  <!-- Recipient / Subject -->
+      // Name / Main Subject (index 1 or id with person/name)
+      if (idx === 1 || id.includes('person') || id.includes('name')) {
+        const len = text.length;
+        const fontSize = len > 28 ? 22 : len > 20 ? 25 : count <= 2 ? 30 : 28;
+        return `  <!-- Recipient / Subject -->
   <text x="400" y="${y}"
         text-anchor="middle"
         fill="#f8e0a8"
@@ -285,11 +309,11 @@ function renderBronzePlaqueSvg(
         font-weight="700"
         letter-spacing="2"
         filter="url(#bronzeBevel)">${esc(text)}</text>`;
-    }
+      }
 
-    // Dates line
-    if (id.includes('dates') || /\b\d{4}\b/.test(text)) {
-      return `  <!-- Dates -->
+      // Dates line
+      if (id.includes('dates') || /\b\d{4}\b/.test(text)) {
+        return `  <!-- Dates -->
   <text x="400" y="${y}"
         text-anchor="middle"
         fill="#f0d399"
@@ -298,11 +322,11 @@ function renderBronzePlaqueSvg(
         font-weight="500"
         letter-spacing="2"
         filter="url(#bronzeBevel)">${esc(text)}</text>`;
-    }
+      }
 
-    // Role line
-    if (id.includes('role')) {
-      return `  <!-- Role / Title -->
+      // Role line
+      if (id.includes('role')) {
+        return `  <!-- Role / Title -->
   <text x="400" y="${y}"
         text-anchor="middle"
         fill="url(#bronzeRim)"
@@ -311,11 +335,17 @@ function renderBronzePlaqueSvg(
         font-weight="600"
         letter-spacing="1.5"
         filter="url(#bronzeBevel)">${esc(text)}</text>`;
-    }
+      }
 
-    // Bottom quote / epitaph
-    if (idx === count - 1 || id.includes('bottom') || id.includes('epitaph') || text.startsWith('„') || text.startsWith('"')) {
-      return `  <!-- Bottom Tribute -->
+      // Bottom quote / epitaph
+      if (
+        idx === count - 1 ||
+        id.includes('bottom') ||
+        id.includes('epitaph') ||
+        text.startsWith('„') ||
+        text.startsWith('"')
+      ) {
+        return `  <!-- Bottom Tribute -->
   <text x="400" y="${y}"
         text-anchor="middle"
         fill="url(#bronzeRim)"
@@ -324,10 +354,10 @@ function renderBronzePlaqueSvg(
         font-weight="600"
         letter-spacing="1.5"
         filter="url(#bronzeBevel)">${esc(text)}</text>`;
-    }
+      }
 
-    // General Subtitle / Inscription
-    return `  <!-- Inscription Line -->
+      // General Subtitle / Inscription
+      return `  <!-- Inscription Line -->
   <text x="400" y="${y}"
         text-anchor="middle"
         fill="url(#bronzeRim)"
@@ -336,7 +366,8 @@ function renderBronzePlaqueSvg(
         font-weight="600"
         letter-spacing="${text.length > 24 ? '1' : '1.5'}"
         filter="url(#bronzeBevel)">${esc(text)}</text>`;
-  }).join('\n\n');
+    })
+    .join('\n\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
@@ -421,9 +452,14 @@ function renderTraditionalHeadstoneSvg(
   inscriptions: SavedInscription[],
   options: SvgPreviewOptions,
 ): string {
-  const isCompanion = inscriptions.some((i) => i.id?.includes('p2') || (i.xPos !== undefined && Math.abs(i.xPos) > 50));
+  const isCompanion = inscriptions.some(
+    (i) =>
+      i.id?.includes('p2') || (i.xPos !== undefined && Math.abs(i.xPos) > 50),
+  );
 
-  const headerLine = inscriptions.find((i) => i.id?.includes('header'))?.text || 'IN LOVING MEMORY';
+  const headerLine =
+    inscriptions.find((i) => i.id?.includes('header'))?.text ||
+    'IN LOVING MEMORY';
 
   // Gold Leaf Lettering Gradient
   const goldGradient = `
@@ -438,11 +474,19 @@ function renderTraditionalHeadstoneSvg(
   let inscriptionMarkup = '';
 
   if (isCompanion) {
-    const leftName = inscriptions.find((i) => i.id?.includes('p1-name'))?.text || 'JOHN SMITH';
-    const leftDates = inscriptions.find((i) => i.id?.includes('p1-dates'))?.text || '1934 — 2018';
-    const rightName = inscriptions.find((i) => i.id?.includes('p2-name'))?.text || 'MARY SMITH';
-    const rightDates = inscriptions.find((i) => i.id?.includes('p2-dates'))?.text || '1936 — 2023';
-    const bottomText = inscriptions.find((i) => i.id?.includes('bottom'))?.text || 'Together in Eternal Peace';
+    const leftName =
+      inscriptions.find((i) => i.id?.includes('p1-name'))?.text || 'JOHN SMITH';
+    const leftDates =
+      inscriptions.find((i) => i.id?.includes('p1-dates'))?.text ||
+      '1934 — 2018';
+    const rightName =
+      inscriptions.find((i) => i.id?.includes('p2-name'))?.text || 'MARY SMITH';
+    const rightDates =
+      inscriptions.find((i) => i.id?.includes('p2-dates'))?.text ||
+      '1936 — 2023';
+    const bottomText =
+      inscriptions.find((i) => i.id?.includes('bottom'))?.text ||
+      'Together in Eternal Peace';
 
     inscriptionMarkup = `
       <!-- Left Person -->
@@ -461,9 +505,16 @@ function renderTraditionalHeadstoneSvg(
       <text x="200" y="340" text-anchor="middle" fill="url(#goldLeaf)" font-family="'Great Vibes', cursive, serif" font-size="20" font-style="italic">${esc(bottomText)}</text>
     `;
   } else {
-    const singleName = inscriptions.find((i) => i.id?.includes('name'))?.text || 'JOHN SMITH';
-    const dates = inscriptions.find((i) => i.id?.includes('dates') || i.id?.includes('date'))?.text || '1940 — 2019';
-    const bottomText = inscriptions.find((i) => i.id?.includes('bottom') || i.id?.includes('epitaph'))?.text || 'Forever in our hearts';
+    const singleName =
+      inscriptions.find((i) => i.id?.includes('name'))?.text || 'JOHN SMITH';
+    const dates =
+      inscriptions.find(
+        (i) => i.id?.includes('dates') || i.id?.includes('date'),
+      )?.text || '1940 — 2019';
+    const bottomText =
+      inscriptions.find(
+        (i) => i.id?.includes('bottom') || i.id?.includes('epitaph'),
+      )?.text || 'Forever in our hearts';
 
     inscriptionMarkup = `
       <text x="200" y="225" text-anchor="middle" fill="url(#goldLeaf)" font-family="'Cinzel', 'Garamond', serif" font-size="28" font-weight="700" letter-spacing="2">${esc(singleName)}</text>
@@ -562,12 +613,22 @@ function renderFullMonumentSvg(
   inscriptions: SavedInscription[],
   options: SvgPreviewOptions,
 ): string {
-  const title = options.title || snapshot.metadata?.currentProjectTitle || 'Traditional Full Monument';
+  const title =
+    options.title ||
+    snapshot.metadata?.currentProjectTitle ||
+    'Traditional Full Monument';
 
-  const baseLine = inscriptions.find((i) => i.target === 'base')?.text || 'RODZINA KOWALSKICH';
-  const ledgerLine = inscriptions.find((i) => i.target === 'ledger')?.text || 'PAMIĘĆ O WAS NIGDY NIE ZGAŚNIE';
-  const leftName = inscriptions.find((i) => i.id?.includes('p1-name'))?.text || 'STANISŁAW KOWALSKI';
-  const rightName = inscriptions.find((i) => i.id?.includes('p2-name'))?.text || 'STANISŁAWA KOWALSKA';
+  const baseLine =
+    inscriptions.find((i) => i.target === 'base')?.text || 'RODZINA KOWALSKICH';
+  const ledgerLine =
+    inscriptions.find((i) => i.target === 'ledger')?.text ||
+    'PAMIĘĆ O WAS NIGDY NIE ZGAŚNIE';
+  const leftName =
+    inscriptions.find((i) => i.id?.includes('p1-name'))?.text ||
+    'STANISŁAW KOWALSKI';
+  const rightName =
+    inscriptions.find((i) => i.id?.includes('p2-name'))?.text ||
+    'STANISŁAWA KOWALSKA';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" width="800" height="700">

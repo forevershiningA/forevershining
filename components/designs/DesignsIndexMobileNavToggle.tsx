@@ -25,11 +25,15 @@ export default function DesignsIndexMobileNavToggle() {
     <>
       <button
         onClick={() => setIsOpen((open) => !open)}
-        className="fixed left-4 top-4 z-[9999] rounded-lg bg-slate-900 p-3 text-white shadow-lg transition-colors hover:bg-slate-800 md:hidden"
+        className="fixed top-4 left-4 z-[9999] rounded-lg bg-slate-900 p-3 text-white shadow-lg transition-colors hover:bg-slate-800 md:hidden"
         aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
         aria-expanded={isOpen}
       >
-        {isOpen ? <XMarkIcon className="h-6 w-6" /> : <Bars3Icon className="h-6 w-6" />}
+        {isOpen ? (
+          <XMarkIcon className="h-6 w-6" />
+        ) : (
+          <Bars3Icon className="h-6 w-6" />
+        )}
       </button>
 
       {isOpen ? (
@@ -42,14 +46,14 @@ export default function DesignsIndexMobileNavToggle() {
             <div className="border-b border-slate-200 px-6 py-5">
               <Link
                 href="/designs"
-                className="block text-sm font-semibold uppercase tracking-widest text-stone-800"
+                className="block text-sm font-semibold tracking-widest text-stone-800 uppercase"
                 onClick={() => setIsOpen(false)}
               >
                 Memorial Designs
               </Link>
               <Link
                 href="/select-product"
-                className="mt-4 inline-flex rounded-lg border border-stone-950 bg-stone-950 px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors hover:border-[#8a6b1f] hover:bg-[#8a6b1f]"
+                className="mt-4 inline-flex rounded-lg border border-stone-950 bg-stone-950 px-3 py-2 text-xs font-medium tracking-[0.14em] text-white uppercase transition-colors hover:border-[#8a6b1f] hover:bg-[#8a6b1f]"
                 onClick={() => setIsOpen(false)}
               >
                 Start Design

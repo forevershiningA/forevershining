@@ -16,18 +16,20 @@ export default function TestCanonicalLoader() {
   const handleLoadDesign = async () => {
     setStatus('Loading...');
     setError('');
-    
+
     try {
       const canonicalData = await fetchCanonicalDesign(DEFAULT_DESIGN_ID);
       if (!canonicalData) {
         throw new Error('No canonical design found');
       }
       console.log('Canonical data:', canonicalData);
-      
+
       setStatus('Data fetched, loading into editor...');
-      
-      await loadCanonicalDesignIntoEditor(canonicalData, { clearExisting: true });
-      
+
+      await loadCanonicalDesignIntoEditor(canonicalData, {
+        clearExisting: true,
+      });
+
       setStatus('✅ Successfully loaded canonical design!');
       console.log('Design loaded successfully');
     } catch (err: any) {
@@ -39,29 +41,29 @@ export default function TestCanonicalLoader() {
   };
 
   return (
-    <div className="fixed top-4 right-4 z-50 bg-white border-2 border-blue-500 rounded-lg p-4 shadow-lg max-w-md">
-      <h3 className="font-bold text-lg mb-2">Canonical Design Loader Test</h3>
-      
+    <div className="fixed top-4 right-4 z-50 max-w-md rounded-lg border-2 border-blue-500 bg-white p-4 shadow-lg">
+      <h3 className="mb-2 text-lg font-bold">Canonical Design Loader Test</h3>
+
       <button
         onClick={handleLoadDesign}
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mb-2"
+        className="mb-2 w-full rounded bg-blue-600 px-4 py-2 font-bold text-white hover:bg-blue-700"
       >
         Load Design: {DEFAULT_DESIGN_ID}
       </button>
-      
+
       {status && (
-        <div className="text-sm mt-2 p-2 bg-gray-100 rounded">
+        <div className="mt-2 rounded bg-gray-100 p-2 text-sm">
           <strong>Status:</strong> {status}
         </div>
       )}
-      
+
       {error && (
-        <div className="text-sm mt-2 p-2 bg-red-100 text-red-800 rounded">
+        <div className="mt-2 rounded bg-red-100 p-2 text-sm text-red-800">
           <strong>Error:</strong> {error}
         </div>
       )}
-      
-      <div className="text-xs mt-2 text-gray-600">
+
+      <div className="mt-2 text-xs text-gray-600">
         Check browser console for detailed logs
       </div>
     </div>

@@ -99,14 +99,16 @@ export async function POST(request: NextRequest) {
       .returning({ id: orders.id });
 
     // Create order items
-    await db.insert(orderItems).values(
-      items.map((item) => ({
-        orderId: order.id,
-        description: item.description,
-        quantity: item.quantity,
-        unitPriceCents: item.unitPriceCents,
-      })),
-    );
+    await db
+      .insert(orderItems)
+      .values(
+        items.map((item) => ({
+          orderId: order.id,
+          description: item.description,
+          quantity: item.quantity,
+          unitPriceCents: item.unitPriceCents,
+        })),
+      );
 
     return NextResponse.json({ id: order.id }, { status: 201 });
   } catch (error) {

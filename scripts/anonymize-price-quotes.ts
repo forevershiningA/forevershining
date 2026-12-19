@@ -11,7 +11,10 @@
 
 import fs from 'fs';
 import path from 'path';
-import { sanitizeInscription, NameDatabase } from '../lib/inscription-sanitizer';
+import {
+  sanitizeInscription,
+  NameDatabase,
+} from '../lib/inscription-sanitizer';
 
 const ROOT = path.join(__dirname, '..');
 const ML_DIRS = ['forevershining', 'headstonesdesigner', 'bronze-plaque'];
@@ -22,20 +25,29 @@ const ML_DIRS = ['forevershining', 'headstonesdesigner', 'bronze-plaque'];
 
 function loadNameDb(): NameDatabase {
   const femaleNames: string[] = JSON.parse(
-    fs.readFileSync(path.join(ROOT, 'public/json/firstnames_f_small.json'), 'utf-8'),
+    fs.readFileSync(
+      path.join(ROOT, 'public/json/firstnames_f_small.json'),
+      'utf-8',
+    ),
   );
   const maleNames: string[] = JSON.parse(
-    fs.readFileSync(path.join(ROOT, 'public/json/firstnames_m_small.json'), 'utf-8'),
+    fs.readFileSync(
+      path.join(ROOT, 'public/json/firstnames_m_small.json'),
+      'utf-8',
+    ),
   );
   const surnamesArray: string[] = JSON.parse(
-    fs.readFileSync(path.join(ROOT, 'public/json/surnames_small.json'), 'utf-8'),
+    fs.readFileSync(
+      path.join(ROOT, 'public/json/surnames_small.json'),
+      'utf-8',
+    ),
   );
   return {
     firstNames: new Set([
-      ...femaleNames.map(n => n.toUpperCase()),
-      ...maleNames.map(n => n.toUpperCase()),
+      ...femaleNames.map((n) => n.toUpperCase()),
+      ...maleNames.map((n) => n.toUpperCase()),
     ]),
-    surnames: new Set(surnamesArray.map(n => n.toUpperCase())),
+    surnames: new Set(surnamesArray.map((n) => n.toUpperCase())),
     femaleNames,
     maleNames,
     firstNamesArray: [...femaleNames, ...maleNames],
@@ -57,7 +69,10 @@ function buildDesignLookup(): DesignLookup {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const data = require('../lib/saved-designs-data') as Record<string, unknown>;
   const byId = new Map<string, string>();
-  const designs = (data.SAVED_DESIGNS ?? {}) as Record<string, { category: string }>;
+  const designs = (data.SAVED_DESIGNS ?? {}) as Record<
+    string,
+    { category: string }
+  >;
   for (const [id, design] of Object.entries(designs)) {
     byId.set(id, design.category ?? 'general');
   }
@@ -78,20 +93,28 @@ function anonymizeHtml(
   db: NameDatabase,
   category: string,
 ): string {
-  const inscriptions = (jsonData as Array<{ type?: string; label?: string }>).filter(
-    item => item.type === 'Inscription' && typeof item.label === 'string',
+  const inscriptions = (
+    jsonData as Array<{ type?: string; label?: string }>
+  ).filter(
+    (item) => item.type === 'Inscription' && typeof item.label === 'string',
   );
 
   for (const item of inscriptions) {
     const original = (item.label as string).replace(/&apos;/g, "'");
-    const sanitized = sanitizeInscription(original, db, category).replace(/&apos;/g, "'");
+    const sanitized = sanitizeInscription(original, db, category).replace(
+      /&apos;/g,
+      "'",
+    );
 
     if (original !== sanitized) {
       html = html.replace(new RegExp(escapeRegex(original), 'g'), sanitized);
       // Also replace HTML-entity variant (e.g. apostrophes encoded as &#39;)
-      const htmlEncoded = (item.label as string);
+      const htmlEncoded = item.label as string;
       if (htmlEncoded !== original) {
-        html = html.replace(new RegExp(escapeRegex(htmlEncoded), 'g'), sanitized);
+        html = html.replace(
+          new RegExp(escapeRegex(htmlEncoded), 'g'),
+          sanitized,
+        );
       }
     }
   }
@@ -114,7 +137,9 @@ async function main() {
     lookup = buildDesignLookup();
     console.log(`Design lookup: ${lookup.byId.size} designs indexed`);
   } catch {
-    console.warn('Could not load saved-designs-data — will use "general" category for all designs');
+    console.warn(
+      'Could not load saved-designs-data — will use "general" category for all designs',
+    );
     lookup = { byId: new Map() };
   }
 
@@ -125,7 +150,12 @@ async function main() {
   for (const mlDir of ML_DIRS) {
     const htmlDir = path.join(ROOT, 'public/ml', mlDir, 'saved-designs/html');
     const jsonDir = path.join(ROOT, 'public/ml', mlDir, 'saved-designs/json');
-    const anonDir = path.join(ROOT, 'public/ml', mlDir, 'saved-designs/html-anon');
+    const anonDir = path.join(
+      ROOT,
+      'public/ml',
+      mlDir,
+      'saved-designs/html-anon',
+    );
 
     if (!fs.existsSync(htmlDir)) {
       console.log(`  Skipping ${mlDir} — html/ directory not found`);
@@ -134,12 +164,16 @@ async function main() {
 
     fs.mkdirSync(anonDir, { recursive: true });
 
-    const htmlFiles = fs.readdirSync(htmlDir).filter(f => f.endsWith('.html'));
+    const htmlFiles = fs
+      .readdirSync(htmlDir)
+      .filter((f) => f.endsWith('.html'));
     let dirProcessed = 0;
     let dirAnonymized = 0;
 
     for (const htmlFile of htmlFiles) {
-      const designId = htmlFile.replace(/-desktop\.html$/, '').replace(/\.html$/, '');
+      const designId = htmlFile
+        .replace(/-desktop\.html$/, '')
+        .replace(/\.html$/, '');
       const htmlPath = path.join(htmlDir, htmlFile);
       const jsonPath = path.join(jsonDir, `${designId}.json`);
       const anonPath = path.join(anonDir, htmlFile);
@@ -158,7 +192,9 @@ async function main() {
 
       if (fs.existsSync(jsonPath)) {
         try {
-          const jsonData: unknown[] = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
+          const jsonData: unknown[] = JSON.parse(
+            fs.readFileSync(jsonPath, 'utf-8'),
+          );
           const category = lookup.byId.get(designId) ?? 'general';
           const anonymized = anonymizeHtml(html, jsonData, db, category);
           if (anonymized !== html) dirAnonymized++;
@@ -184,7 +220,7 @@ async function main() {
   );
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error(err);
   process.exit(1);
 });

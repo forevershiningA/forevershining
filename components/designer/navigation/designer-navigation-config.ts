@@ -22,7 +22,11 @@ export const menuGroups = [
     items: [
       { slug: 'select-product', name: 'Select Product', icon: CubeIcon },
       { slug: 'select-shape', name: 'Select Shape', icon: Squares2X2Icon },
-      { slug: 'select-template', name: 'Select Template', icon: RectangleStackIcon },
+      {
+        slug: 'select-template',
+        name: 'Select Template',
+        icon: RectangleStackIcon,
+      },
       {
         slug: 'select-border',
         name: 'Select Border',

@@ -14,9 +14,5 @@ export default function OverlayTitle({
   products: Product[];
   initialName?: string | null;
 }) {
-  return (
-    <h2 className="text-xl font-semibold text-gray-300">
-      {prefix}
-    </h2>
-  );
+  return <h2 className="text-xl font-semibold text-gray-300">{prefix}</h2>;
 }

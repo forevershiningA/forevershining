@@ -53,7 +53,7 @@ export default function SunRays() {
       uOpacity: { value: 0.18 },
       uTime: { value: 0 },
     }),
-    []
+    [],
   );
 
   const materialRef = useRef<THREE.ShaderMaterial | null>(null);

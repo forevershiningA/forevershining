@@ -8,8 +8,8 @@ export interface ShapeDims {
 
 export interface ShapeData {
   name: string;
-  code?: string;  // Shape code from XML (e.g., "Oval Landscape", "Portrait")
-  url?: string;   // Shape URL from XML
+  code?: string; // Shape code from XML (e.g., "Oval Landscape", "Portrait")
+  url?: string; // Shape URL from XML
   stand?: {
     minDepth: number;
     maxDepth: number;
@@ -73,7 +73,7 @@ export interface CatalogData {
     name: string;
     type: string;
     laser: string;
-    retail: number;       // Product-level retail multiplier (e.g. 1.3)
+    retail: number; // Product-level retail multiplier (e.g. 1.3)
     formula?: string; // "Engraved" | "Laser" | "Enamel" | "Bronze" etc.
     border?: string;
     color?: string; // "0" = no color selection, "1" = allow color selection
@@ -83,9 +83,9 @@ export interface CatalogData {
     shapes: ShapeData[];
     additions: AdditionData[];
     priceModel: PriceModel;
-    basePriceModel?: PriceModel;     // Base/stand price model (product type="base")
-    ledgerPriceModel?: PriceModel;   // Ledger price model (product type="ledger")
-    kerbsetPriceModel?: PriceModel;  // Kerbset price model (product type="kerbset")
+    basePriceModel?: PriceModel; // Base/stand price model (product type="base")
+    ledgerPriceModel?: PriceModel; // Ledger price model (product type="ledger")
+    kerbsetPriceModel?: PriceModel; // Kerbset price model (product type="kerbset")
   };
 }
 
@@ -182,7 +182,8 @@ export function calculatePrice(
   // endQuantity === 0 is the legacy sentinel for "no upper limit".
   const applicablePrice = priceModel.prices.find((p) => {
     const inRange =
-      quantity >= p.startQuantity && (p.endQuantity === 0 || quantity <= p.endQuantity);
+      quantity >= p.startQuantity &&
+      (p.endQuantity === 0 || quantity <= p.endQuantity);
     if (!inRange) return false;
     if (noteFilter) {
       const note = (p.note ?? '').toLowerCase();
@@ -245,7 +246,11 @@ export function calculateCatalogPrice(
     return 648;
   }
 
-  return calculatePrice(priceModel, computeQuantity(priceModel, dims), noteFilter);
+  return calculatePrice(
+    priceModel,
+    computeQuantity(priceModel, dims),
+    noteFilter,
+  );
 }
 
 /**
@@ -271,20 +276,25 @@ export function calculatePricePowerLaw(
   // Match by note AND range (|| length===1 mirrors the legacy fallback)
   const applicablePrice = priceModel.prices.find((p) => {
     const inRange =
-      value >= p.startQuantity && (p.endQuantity === 0 || value <= p.endQuantity);
-    const noteMatch = (p.note ?? '').toLowerCase().includes(noteFilter.toLowerCase());
+      value >= p.startQuantity &&
+      (p.endQuantity === 0 || value <= p.endQuantity);
+    const noteMatch = (p.note ?? '')
+      .toLowerCase()
+      .includes(noteFilter.toLowerCase());
     return (inRange || priceModel.prices.length === 1) && noteMatch;
   });
 
   if (!applicablePrice) return 0;
 
-  const match = applicablePrice.model.match(/(\d+(?:\.\d+)?)\+([\d.]+)\(\$q-(\d+(?:\.\d+)?)\)/);
+  const match = applicablePrice.model.match(
+    /(\d+(?:\.\d+)?)\+([\d.]+)\(\$q-(\d+(?:\.\d+)?)\)/,
+  );
   if (!match) return 0;
 
   const q1 = parseFloat(match[1]); // power multiplier
   const q2 = parseFloat(match[2]); // exponent
   const q4 = parseFloat(match[3]); // additive constant
-  const x = value / 100;           // internal unit used by legacy formula
+  const x = value / 100; // internal unit used by legacy formula
 
   let price = q1 * Math.pow(x, q2) + q4;
 
@@ -306,13 +316,16 @@ export function computeQuantity(
 ): number {
   // A few legacy catalogs have stale model-level metadata. The tier-level
   // quantity type is the authoritative value when it is present.
-  const tierQuantityType = priceModel.prices.find((price) => price.quantityType)?.quantityType;
+  const tierQuantityType = priceModel.prices.find(
+    (price) => price.quantityType,
+  )?.quantityType;
   const qt = (tierQuantityType || priceModel.quantityType || '').toLowerCase();
   // In the legacy 3D system most products override to volume-based pricing,
   // so depth (thickness) always affects the price. We replicate this by
   // including depth in formulas that originally omitted it.
   if (qt === 'width + height') return dims.width + dims.height + dims.depth;
-  if (qt === 'width * height' || qt === 'area' || qt.includes('surface')) return dims.width * dims.height;
+  if (qt === 'width * height' || qt === 'area' || qt.includes('surface'))
+    return dims.width * dims.height;
   if (qt === 'width') return dims.width + dims.depth;
   if (qt === 'height') return dims.height;
   if (qt.includes('perimeter')) return 2 * (dims.width + dims.height);
@@ -382,10 +395,10 @@ export async function fetchAndParseInscriptionDetails(
     if (xmlText.includes('<!ENTITY')) {
       throw new Error('Invalid XML: External entities are not allowed');
     }
-    
+
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-    
+
     // Check for parsing errors
     const parserError = xmlDoc.querySelector('parsererror');
     if (parserError) {
@@ -422,7 +435,12 @@ export async function fetchAndParseInscriptionDetails(
       10,
     );
 
-    const details: InscriptionDetails = { priceModel, minHeight, maxHeight, initHeight };
+    const details: InscriptionDetails = {
+      priceModel,
+      minHeight,
+      maxHeight,
+      initHeight,
+    };
     inscriptionDetailsCache.set(inscriptionId, details);
     return details;
   } catch (error) {
@@ -446,17 +464,19 @@ export async function parseCatalogXML(
   if (xmlText.includes('<!ENTITY')) {
     throw new Error('Invalid XML: External entities are not allowed');
   }
-  
+
   const parser = new DOMParser();
   const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-  
+
   // Check for parsing errors
   const parserError = xmlDoc.querySelector('parsererror');
   if (parserError) {
     throw new Error('XML parsing error: ' + parserError.textContent);
   }
 
-  const productElement = xmlDoc.querySelector(`product[id="${CSS.escape(productId)}"]`);
+  const productElement = xmlDoc.querySelector(
+    `product[id="${CSS.escape(productId)}"]`,
+  );
   if (!productElement) {
     throw new Error(`No product element found for id: ${productId}`);
   }
@@ -468,7 +488,9 @@ export async function parseCatalogXML(
   const retail = parseFloat(productElement.getAttribute('retail') || '1');
   const formula = productElement.getAttribute('formula') || undefined;
   const border = productElement.getAttribute('border') || '0';
-  const color = normalizeThreeColorAttribute(productElement.getAttribute('color') || undefined);
+  const color = normalizeThreeColorAttribute(
+    productElement.getAttribute('color') || undefined,
+  );
   const defaultColor = normalizeThreeColorAttribute(
     productElement.getAttribute('default-color') || undefined,
   );
@@ -490,18 +512,20 @@ export async function parseCatalogXML(
 
     // Urns have an empty <file type="stand"> element (no attributes) — allow tableEl-only shapes
     if (tableEl) {
-      const stand = standEl ? {
-        minDepth: parseInt(standEl.getAttribute('min_depth') || '0'),
-        maxDepth: parseInt(standEl.getAttribute('max_depth') || '0'),
-        initDepth: parseInt(standEl.getAttribute('init_depth') || '0'),
-        minWidth: parseInt(standEl.getAttribute('min_width') || '0'),
-        maxWidth: parseInt(standEl.getAttribute('max_width') || '0'),
-        initWidth: parseInt(standEl.getAttribute('init_width') || '0'),
-        minHeight: parseInt(standEl.getAttribute('min_height') || '0'),
-        maxHeight: parseInt(standEl.getAttribute('max_height') || '0'),
-        initHeight: parseInt(standEl.getAttribute('init_height') || '0'),
-        color: standEl.getAttribute('color') || undefined,
-      } : undefined;
+      const stand = standEl
+        ? {
+            minDepth: parseInt(standEl.getAttribute('min_depth') || '0'),
+            maxDepth: parseInt(standEl.getAttribute('max_depth') || '0'),
+            initDepth: parseInt(standEl.getAttribute('init_depth') || '0'),
+            minWidth: parseInt(standEl.getAttribute('min_width') || '0'),
+            maxWidth: parseInt(standEl.getAttribute('max_width') || '0'),
+            initWidth: parseInt(standEl.getAttribute('init_width') || '0'),
+            minHeight: parseInt(standEl.getAttribute('min_height') || '0'),
+            maxHeight: parseInt(standEl.getAttribute('max_height') || '0'),
+            initHeight: parseInt(standEl.getAttribute('init_height') || '0'),
+            color: standEl.getAttribute('color') || undefined,
+          }
+        : undefined;
 
       const table = {
         minWidth: parseInt(tableEl.getAttribute('min_width') || '0'),
@@ -516,17 +540,21 @@ export async function parseCatalogXML(
         color: tableEl.getAttribute('color') || undefined,
       };
 
-      const kerb: ShapeDims | undefined = kerbEl ? {
-        initWidth: parseInt(kerbEl.getAttribute('init_width') || '0'),
-        initHeight: parseInt(kerbEl.getAttribute('init_height') || '0'),
-        initDepth: parseInt(kerbEl.getAttribute('init_depth') || '0'),
-      } : undefined;
+      const kerb: ShapeDims | undefined = kerbEl
+        ? {
+            initWidth: parseInt(kerbEl.getAttribute('init_width') || '0'),
+            initHeight: parseInt(kerbEl.getAttribute('init_height') || '0'),
+            initDepth: parseInt(kerbEl.getAttribute('init_depth') || '0'),
+          }
+        : undefined;
 
-      const lid: ShapeDims | undefined = lidEl ? {
-        initWidth: parseInt(lidEl.getAttribute('init_width') || '0'),
-        initHeight: parseInt(lidEl.getAttribute('init_height') || '0'),
-        initDepth: parseInt(lidEl.getAttribute('init_depth') || '0'),
-      } : undefined;
+      const lid: ShapeDims | undefined = lidEl
+        ? {
+            initWidth: parseInt(lidEl.getAttribute('init_width') || '0'),
+            initHeight: parseInt(lidEl.getAttribute('init_height') || '0'),
+            initDepth: parseInt(lidEl.getAttribute('init_depth') || '0'),
+          }
+        : undefined;
 
       shapes.push({ name, code, url, stand, table, kerb, lid });
     }
@@ -543,7 +571,12 @@ export async function parseCatalogXML(
     const addName = addEl.getAttribute('name') || '';
     const addFormula = addEl.getAttribute('formula') || undefined;
 
-    let addition: AdditionData = { id: addId, type: addType, name: addName, formula: addFormula };
+    let addition: AdditionData = {
+      id: addId,
+      type: addType,
+      name: addName,
+      formula: addFormula,
+    };
 
     if (addType === 'inscription') {
       const inscriptionDetails = await fetchAndParseInscriptionDetails(addId);
@@ -576,13 +609,18 @@ export async function parseCatalogXML(
   }
 
   // Parse base/stand price model (separate product with type="stand" or type="base")
-  const standProductEl = xmlDoc.querySelector('product[type="stand"], product[type="base"]');
+  const standProductEl = xmlDoc.querySelector(
+    'product[type="stand"], product[type="base"]',
+  );
   let basePriceModel: PriceModel | undefined = undefined;
-  
+
   if (isDev) {
-    logger.log('Parsing catalog XML - found stand/base product:', !!standProductEl);
+    logger.log(
+      'Parsing catalog XML - found stand/base product:',
+      !!standProductEl,
+    );
   }
-  
+
   if (standProductEl) {
     const standPriceModelEl = standProductEl.querySelector('price_model');
     if (isDev) {
@@ -612,7 +650,26 @@ export async function parseCatalogXML(
     if (el) kerbsetPriceModel = parsePriceModel(el);
   }
 
-  const catalogData = { product: { id, name, type, laser, retail, formula, border, color, defaultColor, assembly, shapes, additions, priceModel, basePriceModel, ledgerPriceModel, kerbsetPriceModel } };
+  const catalogData = {
+    product: {
+      id,
+      name,
+      type,
+      laser,
+      retail,
+      formula,
+      border,
+      color,
+      defaultColor,
+      assembly,
+      shapes,
+      additions,
+      priceModel,
+      basePriceModel,
+      ledgerPriceModel,
+      kerbsetPriceModel,
+    },
+  };
   catalogCache.set(productId, catalogData);
   return catalogData;
 }

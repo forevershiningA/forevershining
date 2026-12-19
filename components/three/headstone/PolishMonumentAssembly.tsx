@@ -73,7 +73,9 @@ export default function PolishMonumentAssembly() {
   const uprightThickness = useHeadstoneStore((state) => state.uprightThickness);
   const baseHeightMm = useHeadstoneStore((state) => state.baseHeightMm);
   const baseMaterialUrl = useHeadstoneStore((state) => state.baseMaterialUrl);
-  const ledgerMaterialUrl = useHeadstoneStore((state) => state.ledgerMaterialUrl);
+  const ledgerMaterialUrl = useHeadstoneStore(
+    (state) => state.ledgerMaterialUrl,
+  );
   const headstoneMaterialUrl = useHeadstoneStore(
     (state) => state.headstoneMaterialUrl,
   );
@@ -93,10 +95,7 @@ export default function PolishMonumentAssembly() {
     BLACK_GRANITE_URL,
   ]);
 
-  const geometry = useMemo(
-    () => new RoundedBoxGeometry(1, 1, 1, 2, 0.012),
-    [],
-  );
+  const geometry = useMemo(() => new RoundedBoxGeometry(1, 1, 1, 2, 0.012), []);
 
   const materials = useMemo(() => {
     const bodyMap = bodyTexture.clone();
@@ -107,15 +106,9 @@ export default function PolishMonumentAssembly() {
     configureGraniteTexture(blackMap, { repeatX: 2, repeatY: 2 });
 
     return {
-      body: createPolishedGraniteMaterial({
-        texture: bodyMap,
-      }),
-      upright: createPolishedGraniteMaterial({
-        texture: uprightMap,
-      }),
-      black: createPolishedGraniteMaterial({
-        texture: blackMap,
-      }),
+      body: createPolishedGraniteMaterial({ texture: bodyMap }),
+      upright: createPolishedGraniteMaterial({ texture: uprightMap }),
+      black: createPolishedGraniteMaterial({ texture: blackMap }),
     };
   }, [blackTexture, bodyTexture, uprightTexture]);
 
@@ -151,13 +144,13 @@ export default function PolishMonumentAssembly() {
   const sidePanelHeight = (heightMm / 1000) * 0.72;
   const centrePanelHeight = sidePanelHeight * 1.18;
   const tabletDepth = uprightThickness / 1000;
-  const lowerStepHeight = Math.max(0.09, baseHeightMm / 1000 * 0.48);
-  const upperStepHeight = Math.max(0.07, baseHeightMm / 1000 * 0.36);
+  const lowerStepHeight = Math.max(0.09, (baseHeightMm / 1000) * 0.48);
+  const upperStepHeight = Math.max(0.07, (baseHeightMm / 1000) * 0.36);
   const foundationHeight = lowerStepHeight + upperStepHeight;
   const bodyBottom = foundationHeight;
   const bodyTop = bodyBottom + bodyHeight;
   const lidTop = bodyTop + lidHeight;
-  const plinthHeight = Math.max(0.11, baseHeightMm / 1000 * 0.52);
+  const plinthHeight = Math.max(0.11, (baseHeightMm / 1000) * 0.52);
   const plinthDepth = Math.max(0.26, tabletDepth + 0.16);
   const plinthZ = -bodyDepth / 2 + plinthDepth / 2 + 0.03;
   const panelBottom = lidTop + plinthHeight;
@@ -170,7 +163,8 @@ export default function PolishMonumentAssembly() {
   const panelGap = Math.max(0.018, tabletWidth * 0.012);
   const sideX = centreWidth / 2 + panelGap + sideWidth / 2;
 
-  const select = (part: 'headstone' | 'base' | 'ledger' | 'kerbset') =>
+  const select =
+    (part: 'headstone' | 'base' | 'ledger' | 'kerbset') =>
     (event: ThreeEvent<MouseEvent>) => {
       if (event.delta > 4) return;
       event.stopPropagation();
@@ -280,21 +274,52 @@ export default function PolishMonumentAssembly() {
   );
 }
 
-
 // A common editing plane for the two coplanar side tablets. The middle
 // tablet is recessed, so starter layouts leave its centre seam clear.
-function PolishDesignSurface({width,height,y,z}:{width:number;height:number;y:number;z:number}){
- const group = useRef<THREE.Group>(null!);
- const surface=useMemo(()=>{
-   const geometry=new THREE.PlaneGeometry(width,height);
-   geometry.computeBoundingBox();
-   const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({visible:false}));
-   return {current:mesh};
- },[width,height]);
- useEffect(()=>()=>{surface.current.geometry.dispose();surface.current.material.dispose()},[surface]);
- const api=useMemo(()=>({group,mesh:surface,frontZ:0,unitsPerMeter:1,version:1,worldWidth:width,worldHeight:height}),[surface,width,height]);
- return <group ref={group} position={[0,y,z]}>
-   <primitive object={surface.current} />
-   <TabletDesign api={api}/>
- </group>
+function PolishDesignSurface({
+  width,
+  height,
+  y,
+  z,
+}: {
+  width: number;
+  height: number;
+  y: number;
+  z: number;
+}) {
+  const group = useRef<THREE.Group>(null!);
+  const surface = useMemo(() => {
+    const geometry = new THREE.PlaneGeometry(width, height);
+    geometry.computeBoundingBox();
+    const mesh = new THREE.Mesh(
+      geometry,
+      new THREE.MeshBasicMaterial({ visible: false }),
+    );
+    return { current: mesh };
+  }, [width, height]);
+  useEffect(
+    () => () => {
+      surface.current.geometry.dispose();
+      surface.current.material.dispose();
+    },
+    [surface],
+  );
+  const api = useMemo(
+    () => ({
+      group,
+      mesh: surface,
+      frontZ: 0,
+      unitsPerMeter: 1,
+      version: 1,
+      worldWidth: width,
+      worldHeight: height,
+    }),
+    [surface, width, height],
+  );
+  return (
+    <group ref={group} position={[0, y, z]}>
+      <primitive object={surface.current} />
+      <TabletDesign api={api} />
+    </group>
+  );
 }

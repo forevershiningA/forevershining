@@ -8,7 +8,11 @@ import {
   ChevronDownIcon,
 } from '@heroicons/react/24/outline';
 import type { SearchFilters } from '#/lib/ml-search-service';
-import { EMPTY_FILTERS, getMLCategories, hasActiveFilters } from '#/lib/ml-search-service';
+import {
+  EMPTY_FILTERS,
+  getMLCategories,
+  hasActiveFilters,
+} from '#/lib/ml-search-service';
 
 interface DesignSmartSearchProps {
   filters: SearchFilters;
@@ -67,25 +71,25 @@ export default function DesignSmartSearch({
   return (
     <div className="mb-12">
       {/* Search bar + filter button */}
-      <div className="max-w-3xl mx-auto flex gap-2 items-stretch">
+      <div className="mx-auto flex max-w-3xl items-stretch gap-2">
         {/* Text input */}
         <div className="relative flex-1">
-          <MagnifyingGlassIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
           <input
             ref={searchRef}
             type="text"
             value={filters.query}
             onChange={handleQueryChange}
             placeholder="Search designs by name, motif, shape, inscription..."
-            className="w-full pl-12 pr-10 py-4 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:border-slate-300 shadow-sm text-base font-light transition-all"
+            className="w-full rounded-xl border border-slate-200 bg-white py-4 pr-10 pl-12 text-base font-light text-slate-900 placeholder-slate-400 shadow-sm transition-all focus:border-slate-300 focus:ring-2 focus:ring-slate-300 focus:outline-none"
           />
           {active && (
             <button
               onClick={handleClear}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600 transition-colors"
+              className="absolute top-1/2 right-3 -translate-y-1/2 p-1.5 text-slate-400 transition-colors hover:text-slate-600"
               title="Clear search"
             >
-              <XMarkIcon className="w-4 h-4" />
+              <XMarkIcon className="h-4 w-4" />
             </button>
           )}
         </div>
@@ -93,17 +97,17 @@ export default function DesignSmartSearch({
         {/* Filters button — outside the input */}
         <button
           onClick={() => setShowFilters(!showFilters)}
-          className={`relative flex items-center gap-2 px-4 rounded-xl border shadow-sm text-sm font-light transition-all ${
+          className={`relative flex items-center gap-2 rounded-xl border px-4 text-sm font-light shadow-sm transition-all ${
             showFilters || activeFilterCount > 0
-              ? 'bg-slate-800 text-white border-slate-800'
-              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-800'
+              ? 'border-slate-800 bg-slate-800 text-white'
+              : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-800'
           }`}
           title="Toggle filters"
         >
-          <FunnelIcon className="w-4 h-4" />
+          <FunnelIcon className="h-4 w-4" />
           <span>Filters</span>
           {activeFilterCount > 0 && (
-            <span className="w-5 h-5 bg-amber-500 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-[10px] font-semibold text-white">
               {activeFilterCount}
             </span>
           )}
@@ -112,7 +116,7 @@ export default function DesignSmartSearch({
 
       {/* Active filter chips — visible when filters are on but panel is closed */}
       {!showFilters && activeFilterCount > 0 && (
-        <div className="max-w-3xl mx-auto mt-8 flex flex-wrap gap-2">
+        <div className="mx-auto mt-8 flex max-w-3xl flex-wrap gap-2">
           {filters.mlType && (
             <FilterChip
               label={`Type: ${filters.mlType}`}
@@ -146,7 +150,9 @@ export default function DesignSmartSearch({
           {filters.hasAdditions !== null && (
             <FilterChip
               label={filters.hasAdditions ? 'Has Additions' : 'No Additions'}
-              onRemove={() => onFiltersChange({ ...filters, hasAdditions: null })}
+              onRemove={() =>
+                onFiltersChange({ ...filters, hasAdditions: null })
+              }
             />
           )}
         </div>
@@ -154,11 +160,11 @@ export default function DesignSmartSearch({
 
       {/* Filter panel */}
       {showFilters && (
-        <div className="max-w-3xl mx-auto mt-6 p-6 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
             {/* Type filter */}
             <div>
-              <label className="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">
+              <label className="mb-2 block text-xs font-medium tracking-wider text-slate-500 uppercase">
                 Product Type
               </label>
               <select
@@ -166,7 +172,7 @@ export default function DesignSmartSearch({
                 onChange={(e) =>
                   onFiltersChange({ ...filters, mlType: e.target.value })
                 }
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-300"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-slate-300 focus:outline-none"
               >
                 <option value="">All Types</option>
                 {categories.types.map((t) => (
@@ -179,7 +185,7 @@ export default function DesignSmartSearch({
 
             {/* Style filter */}
             <div>
-              <label className="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">
+              <label className="mb-2 block text-xs font-medium tracking-wider text-slate-500 uppercase">
                 Style
               </label>
               <select
@@ -187,7 +193,7 @@ export default function DesignSmartSearch({
                 onChange={(e) =>
                   onFiltersChange({ ...filters, mlStyle: e.target.value })
                 }
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-300"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-slate-300 focus:outline-none"
               >
                 <option value="">All Styles</option>
                 {categories.styles.map((s) => (
@@ -200,7 +206,7 @@ export default function DesignSmartSearch({
 
             {/* Motif filter */}
             <div>
-              <label className="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">
+              <label className="mb-2 block text-xs font-medium tracking-wider text-slate-500 uppercase">
                 Motif Category
               </label>
               <select
@@ -208,7 +214,7 @@ export default function DesignSmartSearch({
                 onChange={(e) =>
                   onFiltersChange({ ...filters, mlMotif: e.target.value })
                 }
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-300"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-slate-300 focus:outline-none"
               >
                 <option value="">All Motifs</option>
                 {categories.motifs.map((m) => (
@@ -221,8 +227,8 @@ export default function DesignSmartSearch({
           </div>
 
           {/* Feature toggles */}
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
-            <span className="text-xs text-slate-500 uppercase tracking-wider font-medium">
+          <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+            <span className="text-xs font-medium tracking-wider text-slate-500 uppercase">
               Features:
             </span>
             <ToggleChip
@@ -238,9 +244,7 @@ export default function DesignSmartSearch({
             <ToggleChip
               label="Has Additions"
               value={filters.hasAdditions}
-              onChange={(v) =>
-                onFiltersChange({ ...filters, hasAdditions: v })
-              }
+              onChange={(v) => onFiltersChange({ ...filters, hasAdditions: v })}
             />
           </div>
         </div>
@@ -248,8 +252,8 @@ export default function DesignSmartSearch({
 
       {/* Results summary + sort */}
       {active && (
-        <div className="mt-8 flex items-center justify-between gap-4 flex-wrap">
-          <p className="text-sm text-slate-600 font-light">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm font-light text-slate-600">
             {isSearching ? (
               <span className="flex items-center gap-2">
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />
@@ -270,7 +274,7 @@ export default function DesignSmartSearch({
               <div className="flex items-center gap-2">
                 <label
                   htmlFor="sort-select"
-                  className="text-xs text-slate-400 font-light whitespace-nowrap"
+                  className="text-xs font-light whitespace-nowrap text-slate-400"
                 >
                   Sort by:
                 </label>
@@ -279,14 +283,14 @@ export default function DesignSmartSearch({
                     id="sort-select"
                     value={sortBy}
                     onChange={(e) => onSortChange(e.target.value)}
-                    className="appearance-none pl-3 pr-7 py-1.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 font-normal focus:outline-none focus:ring-2 focus:ring-slate-300 cursor-pointer"
+                    className="cursor-pointer appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-7 pl-3 text-sm font-normal text-slate-700 focus:ring-2 focus:ring-slate-300 focus:outline-none"
                   >
                     <option value="relevance">Best Match</option>
                     <option value="price-asc">Price: Low to High</option>
                     <option value="price-desc">Price: High to Low</option>
                     <option value="name-asc">Name: A – Z</option>
                   </select>
-                  <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                  <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                 </div>
               </div>
             )}
@@ -294,7 +298,7 @@ export default function DesignSmartSearch({
             {activeFilterCount > 0 && (
               <button
                 onClick={handleClear}
-                className="text-sm text-slate-500 hover:text-slate-700 font-light underline underline-offset-4 transition-colors"
+                className="text-sm font-light text-slate-500 underline underline-offset-4 transition-colors hover:text-slate-700"
               >
                 Clear all filters
               </button>
@@ -310,16 +314,22 @@ export default function DesignSmartSearch({
 /*  Active filter chip                                                 */
 /* ------------------------------------------------------------------ */
 
-function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {
+function FilterChip({
+  label,
+  onRemove,
+}: {
+  label: string;
+  onRemove: () => void;
+}) {
   return (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-xs text-slate-700 font-light">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-light text-slate-700">
       {label}
       <button
         onClick={onRemove}
-        className="text-slate-400 hover:text-slate-600 transition-colors"
+        className="text-slate-400 transition-colors hover:text-slate-600"
         title={`Remove filter: ${label}`}
       >
-        <XMarkIcon className="w-3.5 h-3.5" />
+        <XMarkIcon className="h-3.5 w-3.5" />
       </button>
     </span>
   );
@@ -347,12 +357,12 @@ function ToggleChip({
   return (
     <button
       onClick={handleClick}
-      className={`px-3 py-1.5 rounded-full text-xs font-light tracking-wide border transition-all ${
+      className={`rounded-full border px-3 py-1.5 text-xs font-light tracking-wide transition-all ${
         value === true
-          ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+          ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
           : value === false
-            ? 'bg-red-50 border-red-300 text-red-700'
-            : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300'
+            ? 'border-red-300 bg-red-50 text-red-700'
+            : 'border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300'
       }`}
     >
       {value === true && '✓ '}

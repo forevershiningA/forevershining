@@ -47,8 +47,7 @@ export default function HomeGallery({
       id: 'all',
       name: 'All memorials',
       count:
-        totalCount ??
-        visibleCategories.flatMap((group) => group.images).length,
+        totalCount ?? visibleCategories.flatMap((group) => group.images).length,
     },
     ...visibleCategories.map((group) => ({
       id: group.id,
@@ -118,7 +117,10 @@ export default function HomeGallery({
               >
                 Home
               </Link>
-              <span className="day:text-[#a89d8d] mx-2 text-[#635c52]" aria-hidden="true">
+              <span
+                className="day:text-[#a89d8d] mx-2 text-[#635c52]"
+                aria-hidden="true"
+              >
                 /
               </span>
               <Link
@@ -127,7 +129,10 @@ export default function HomeGallery({
               >
                 Memorials
               </Link>
-              <span className="day:text-[#a89d8d] mx-2 text-[#635c52]" aria-hidden="true">
+              <span
+                className="day:text-[#a89d8d] mx-2 text-[#635c52]"
+                aria-hidden="true"
+              >
                 /
               </span>
               <span className="day:text-[#1d1a17] font-medium text-[#e4dbcd]">
@@ -268,7 +273,10 @@ export default function HomeGallery({
                 href="/memorials/gallery"
                 className="day:border-[#b8ad9e] day:text-[#1d1a17] day:hover:bg-[#e4ddcf] inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#cfac6c] hover:text-[#e3c887]"
               >
-                <span>View Full Memorial Gallery{totalCount ? ` (${totalCount} photos)` : ''}</span>
+                <span>
+                  View Full Memorial Gallery
+                  {totalCount ? ` (${totalCount} photos)` : ''}
+                </span>
                 <ArrowRightIcon className="size-4" aria-hidden="true" />
               </Link>
             </div>
@@ -367,7 +375,7 @@ export default function HomeGallery({
                 <ArrowLeftIcon className="h-5 w-5" />
               </button>
               <p
-                className="day:text-[#1d1a17] text-center text-sm font-medium leading-6 text-white"
+                className="day:text-[#1d1a17] text-center text-sm leading-6 font-medium text-white"
                 aria-live="polite"
               >
                 {selected.alt}

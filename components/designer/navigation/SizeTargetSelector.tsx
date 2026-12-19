@@ -76,7 +76,7 @@ export function SizeTargetSelector({
               aria-label="Headstone style"
               className="flex items-center gap-2 px-1 py-1"
             >
-              <span className="mr-auto font-serif text-sm font-normal text-white day:text-[#1a1714]">
+              <span className="day:text-[#1a1714] mr-auto font-serif text-sm font-normal text-white">
                 Style
               </span>
               {[

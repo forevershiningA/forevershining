@@ -2,11 +2,7 @@ import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 
-export type Session = {
-  accountId: string;
-  email: string;
-  role: string;
-} | null;
+export type Session = { accountId: string; email: string; role: string } | null;
 
 const COOKIE_NAME = 'session';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
@@ -33,7 +29,9 @@ export async function getServerSession(): Promise<Session> {
   }
 }
 
-export async function createSessionToken(session: NonNullable<Session>): Promise<string> {
+export async function createSessionToken(
+  session: NonNullable<Session>,
+): Promise<string> {
   return new SignJWT({ ...session })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
@@ -55,7 +53,9 @@ export function clearSessionCookie(response: NextResponse): void {
   response.cookies.set(COOKIE_NAME, '', { maxAge: 0, path: '/' });
 }
 
-export async function verifySessionFromRequest(request: NextRequest): Promise<Session> {
+export async function verifySessionFromRequest(
+  request: NextRequest,
+): Promise<Session> {
   try {
     const token = request.cookies.get(COOKIE_NAME)?.value;
     if (!token) return null;

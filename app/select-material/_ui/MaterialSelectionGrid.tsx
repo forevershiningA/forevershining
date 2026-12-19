@@ -28,9 +28,24 @@ import ProductGalleryThumbnail from '#/components/designer/ProductGalleryThumbna
 type MaterialCategory = { id: string; name: string; description: string };
 
 const materialCategories: MaterialCategory[] = [
-  { id: 'granite', name: 'Granite', description: 'Durable, weather-resistant natural granite in polished and honed finishes' },
-  { id: 'marble', name: 'Marble', description: 'Timeless, elegant natural marble with delicate veining and classic appeal' },
-  { id: 'bronze', name: 'Bronze', description: 'Classic cast bronze finishes with rich patina and enduring dignity' },
+  {
+    id: 'granite',
+    name: 'Granite',
+    description:
+      'Durable, weather-resistant natural granite in polished and honed finishes',
+  },
+  {
+    id: 'marble',
+    name: 'Marble',
+    description:
+      'Timeless, elegant natural marble with delicate veining and classic appeal',
+  },
+  {
+    id: 'bronze',
+    name: 'Bronze',
+    description:
+      'Classic cast bronze finishes with rich patina and enduring dignity',
+  },
 ];
 
 function MaterialStudioHeader({
@@ -47,25 +62,25 @@ function MaterialStudioHeader({
   stepLabel?: string;
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-white/10 bg-[#161412] day:border-[#dfd7ca] day:bg-[#f5f1e8]">
+    <div className="day:border-[#dfd7ca] day:bg-[#f5f1e8] relative overflow-hidden border-b border-white/10 bg-[#161412]">
       <div className="relative mx-auto w-full max-w-7xl px-4 py-6 md:px-6 md:py-8 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="text-left">
-            <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#c49a45]/35 bg-[#c49a45]/10 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#c49a45] uppercase day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#78541c]">
-              <span className="inline-block size-1.5 rounded-full bg-[#c49a45] day:bg-[#9a742f]" />
+            <div className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#78541c] mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#c49a45]/35 bg-[#c49a45]/10 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#c49a45] uppercase">
+              <span className="day:bg-[#9a742f] inline-block size-1.5 rounded-full bg-[#c49a45]" />
               {stepLabel}
             </div>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h1 className="font-serif text-3xl font-normal tracking-tight text-white day:text-[#1a1714] sm:text-4xl lg:text-[40px] lg:leading-tight">
+              <h1 className="day:text-[#1a1714] font-serif text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[40px] lg:leading-tight">
                 {title}
               </h1>
               {productName && (
-                <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#c49a45] day:text-[#9a742f] sm:text-sm">
+                <span className="day:text-[#9a742f] font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase sm:text-sm">
                   · {productName}
                 </span>
               )}
             </div>
-            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-stone-300 day:text-[#5a5248] md:text-sm">
+            <p className="day:text-[#5a5248] mt-2 max-w-2xl text-xs leading-relaxed text-stone-300 md:text-sm">
               {description}
             </p>
           </div>
@@ -125,10 +140,7 @@ export default function MaterialSelectionGrid({
   const fallbackProduct =
     data.products.find((p) => p.id === productId) ?? routeProduct;
   const productName =
-    routeProduct?.name ??
-    catalog?.product?.name ??
-    fallbackProduct?.name ??
-    '';
+    routeProduct?.name ?? catalog?.product?.name ?? fallbackProduct?.name ?? '';
 
   const isPlaque = catalog?.product.type === 'plaque';
   const isBronzePlaque = productId === '5';
@@ -221,12 +233,14 @@ export default function MaterialSelectionGrid({
       {
         label: 'Brushed Finish',
         url: BRUSHED_URL,
-        description: 'Subtle satin texture, low glare and fingerprints resistance',
+        description:
+          'Subtle satin texture, low glare and fingerprints resistance',
       },
       {
         label: 'Highly Polished Finish',
         url: POLISHED_URL,
-        description: 'Mirror-like reflective brilliance with crisp modern shine',
+        description:
+          'Mirror-like reflective brilliance with crisp modern shine',
       },
     ];
     const activeSsUrl = currentHeadstoneMaterialUrl?.includes('ss-swatch')
@@ -241,7 +255,7 @@ export default function MaterialSelectionGrid({
     };
 
     return (
-      <div className="min-h-screen bg-[#0c0b0a] day:bg-[#f7f4ee]">
+      <div className="day:bg-[#f7f4ee] min-h-screen bg-[#0c0b0a]">
         <MaterialStudioHeader
           title="Select Your Finish"
           productName={productName}
@@ -260,16 +274,16 @@ export default function MaterialSelectionGrid({
                   onClick={() => handleFinishSelect(url)}
                   className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
                     isSelected
-                      ? 'border-[#c49a45] bg-[#161412] shadow-[0_12px_28px_rgba(196,154,69,0.22)] ring-2 ring-[#c49a45] day:border-[#9a742f] day:bg-white day:shadow-[0_14px_34px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f]'
-                      : 'border-white/10 bg-[#161412] hover:border-[#c49a45]/70 day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)]'
+                      ? 'day:border-[#9a742f] day:bg-white day:shadow-[0_14px_34px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] shadow-[0_12px_28px_rgba(196,154,69,0.22)] ring-2 ring-[#c49a45]'
+                      : 'day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
                   }`}
                 >
                   {isSelected && (
-                    <span className="absolute top-4 right-4 z-10 flex size-7 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white">
+                    <span className="day:bg-[#9a742f] day:text-white absolute top-4 right-4 z-10 flex size-7 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm">
                       <CheckIcon className="size-4 stroke-[2.5]" />
                     </span>
                   )}
-                  <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-lg border border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210] day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8]">
+                  <div className="day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8] relative mb-4 aspect-square w-full overflow-hidden rounded-lg border border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={url}
@@ -279,15 +293,15 @@ export default function MaterialSelectionGrid({
                   </div>
                   <div className="flex flex-1 flex-col justify-between">
                     <div>
-                      <h3 className="font-serif text-lg font-normal text-white transition-colors group-hover:text-[#f0d89f] day:text-[#1a1714] day:group-hover:text-[#9a742f]">
+                      <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] font-serif text-lg font-normal text-white transition-colors group-hover:text-[#f0d89f]">
                         {label}
                       </h3>
-                      <p className="mt-1 text-xs text-stone-300 day:text-[#6a6156]">
+                      <p className="day:text-[#6a6156] mt-1 text-xs text-stone-300">
                         {description}
                       </p>
                     </div>
                     <div className="mt-4 pt-2">
-                      <span className="inline-flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border border-[#c49a45]/50 bg-transparent px-3 py-1.5 text-xs font-semibold text-[#f0d89f] transition-all duration-200 group-hover:border-[#c49a45] group-hover:bg-[#c49a45] group-hover:text-[#121110] day:border-[#9a742f]/40 day:bg-[#f7f4ee] day:text-[#78541c] day:group-hover:border-[#9a742f] day:group-hover:bg-[#9a742f] day:group-hover:text-white">
+                      <span className="day:border-[#9a742f]/40 day:bg-[#f7f4ee] day:text-[#78541c] day:group-hover:border-[#9a742f] day:group-hover:bg-[#9a742f] day:group-hover:text-white inline-flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border border-[#c49a45]/50 bg-transparent px-3 py-1.5 text-xs font-semibold text-[#f0d89f] transition-all duration-200 group-hover:border-[#c49a45] group-hover:bg-[#c49a45] group-hover:text-[#121110]">
                         <span>Select Finish</span>
                         <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                       </span>
@@ -353,7 +367,7 @@ export default function MaterialSelectionGrid({
   );
 
   return (
-    <div className="min-h-screen bg-[#0c0b0a] day:bg-[#f7f4ee]">
+    <div className="day:bg-[#f7f4ee] min-h-screen bg-[#0c0b0a]">
       {/* Studio Header Section */}
       <MaterialStudioHeader
         title={headingText}
@@ -366,11 +380,15 @@ export default function MaterialSelectionGrid({
               ? 'Select your classic cast bronze background patina and finish.'
               : 'Choose from premium granite and marble in various colours and finishes. Each stone is selected for durability, weather resistance, and lasting beauty.'
         }
-        stepLabel={usesBackgrounds ? 'Step 1 · Background' : 'Step 2 · Material Selection'}
+        stepLabel={
+          usesBackgrounds
+            ? 'Step 1 · Background'
+            : 'Step 2 · Material Selection'
+        }
       />
 
       {/* Sticky Category Filter Bar */}
-      <div className="sticky top-0 z-20 border-b border-white/10 bg-[#121110]/95 backdrop-blur-md day:border-[#dfd7ca] day:bg-[#f7f4ee]/95">
+      <div className="day:border-[#dfd7ca] day:bg-[#f7f4ee]/95 sticky top-0 z-20 border-b border-white/10 bg-[#121110]/95 backdrop-blur-md">
         <div className="relative mx-auto max-w-7xl px-4 py-2.5 md:px-6 md:py-3.5 lg:px-8">
           <div className="-mx-4 flex snap-x items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
             {usesBackgrounds ? (
@@ -380,8 +398,8 @@ export default function MaterialSelectionGrid({
                   aria-pressed={bgTab === 'background'}
                   className={`min-h-9 shrink-0 snap-start rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 md:text-sm ${
                     bgTab === 'background'
-                      ? 'border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white'
-                      : 'border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714]'
+                      ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                      : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714] border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >
                   <span>Scenic Backgrounds</span>
@@ -391,8 +409,8 @@ export default function MaterialSelectionGrid({
                   aria-pressed={bgTab === 'color'}
                   className={`min-h-9 shrink-0 snap-start rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 md:text-sm ${
                     bgTab === 'color'
-                      ? 'border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white'
-                      : 'border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714]'
+                      ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                      : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714] border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >
                   <span>Solid Colors</span>
@@ -401,10 +419,10 @@ export default function MaterialSelectionGrid({
             ) : isBronzePlaque ? (
               <button
                 onClick={() => setSelectedCategory('all')}
-                className="min-h-9 shrink-0 snap-start rounded-full border border-[#c49a45] bg-[#c49a45] px-4 py-1.5 text-xs font-semibold tracking-wide text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white md:text-sm"
+                className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white min-h-9 shrink-0 snap-start rounded-full border border-[#c49a45] bg-[#c49a45] px-4 py-1.5 text-xs font-semibold tracking-wide text-[#121110] shadow-sm md:text-sm"
               >
                 <span>All Bronze Patinas</span>
-                <span className="ml-1.5 rounded-full bg-black/20 px-1.5 py-0.5 text-[11px] font-semibold text-[#121110] day:bg-white/20 day:text-white">
+                <span className="day:bg-white/20 day:text-white ml-1.5 rounded-full bg-black/20 px-1.5 py-0.5 text-[11px] font-semibold text-[#121110]">
                   {displayMaterials.length}
                 </span>
               </button>
@@ -415,16 +433,16 @@ export default function MaterialSelectionGrid({
                   aria-pressed={selectedCategory === 'all'}
                   className={`min-h-9 shrink-0 snap-start rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 md:text-sm ${
                     selectedCategory === 'all'
-                      ? 'border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white'
-                      : 'border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714]'
+                      ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                      : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714] border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >
                   <span>All Materials</span>
                   <span
                     className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${
                       selectedCategory === 'all'
-                        ? 'bg-black/20 text-[#121110] day:bg-white/20 day:text-white'
-                        : 'bg-white/10 text-white/60 day:bg-[#dfd7ca] day:text-[#6a6156]'
+                        ? 'day:bg-white/20 day:text-white bg-black/20 text-[#121110]'
+                        : 'day:bg-[#dfd7ca] day:text-[#6a6156] bg-white/10 text-white/60'
                     }`}
                   >
                     {displayMaterials.length}
@@ -441,16 +459,16 @@ export default function MaterialSelectionGrid({
                       aria-pressed={isSelected}
                       className={`min-h-9 shrink-0 snap-start rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 md:text-sm ${
                         isSelected
-                          ? 'border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white'
-                          : 'border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714]'
+                          ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                          : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714] border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white'
                       }`}
                     >
                       <span>{category.name}</span>
                       <span
                         className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${
                           isSelected
-                            ? 'bg-black/20 text-[#121110] day:bg-white/20 day:text-white'
-                            : 'bg-white/10 text-white/60 day:bg-[#dfd7ca] day:text-[#6a6156]'
+                            ? 'day:bg-white/20 day:text-white bg-black/20 text-[#121110]'
+                            : 'day:bg-[#dfd7ca] day:text-[#6a6156] bg-white/10 text-white/60'
                         }`}
                       >
                         {count}
@@ -468,17 +486,18 @@ export default function MaterialSelectionGrid({
       <div className="mx-auto max-w-7xl px-4 pt-6 pb-20 md:px-6 md:pt-8 lg:px-8">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-8">
           <div>
-            <h2 className="font-serif text-2xl font-normal tracking-tight text-white day:text-[#1a1714] md:text-3xl">
-              {filteredMaterials.length} {filteredMaterials.length === 1 ? 'Option' : 'Options'} Available
+            <h2 className="day:text-[#1a1714] font-serif text-2xl font-normal tracking-tight text-white md:text-3xl">
+              {filteredMaterials.length}{' '}
+              {filteredMaterials.length === 1 ? 'Option' : 'Options'} Available
             </h2>
-            <p className="mt-1 text-xs text-white/65 day:text-[#6a6156] md:text-sm">
+            <p className="day:text-[#6a6156] mt-1 text-xs text-white/65 md:text-sm">
               Click any swatch to apply it directly to your memorial design.
             </p>
           </div>
           <label className="relative block w-full sm:max-w-xs md:max-w-sm">
             <span className="sr-only">Search materials</span>
             <MagnifyingGlassIcon
-              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/45 day:text-[#756c62]"
+              className="day:text-[#756c62] pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/45"
               aria-hidden="true"
             />
             <input
@@ -486,19 +505,19 @@ export default function MaterialSelectionGrid({
               value={materialQuery}
               onChange={(e) => setMaterialQuery(e.target.value)}
               placeholder="Search by color or name…"
-              className="h-10 w-full rounded-full border border-white/15 bg-white/[0.04] pr-4 pl-10 text-xs text-white outline-none placeholder:text-white/45 focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:placeholder:text-[#8a8175] day:focus:border-[#9a742f] md:text-sm"
+              className="day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:placeholder:text-[#8a8175] day:focus:border-[#9a742f] h-10 w-full rounded-full border border-white/15 bg-white/[0.04] pr-4 pl-10 text-xs text-white outline-none placeholder:text-white/45 focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 md:text-sm"
             />
           </label>
         </div>
 
         {filteredMaterials.length === 0 ? (
           <div className="py-20 text-center">
-            <h3 className="font-serif text-xl font-normal text-white day:text-[#1a1714] md:text-2xl">
+            <h3 className="day:text-[#1a1714] font-serif text-xl font-normal text-white md:text-2xl">
               {normalizedMaterialQuery
                 ? `No materials match “${materialQuery.trim()}”`
                 : 'No materials found'}
             </h3>
-            <p className="mt-2 text-xs text-stone-300 day:text-[#5a5248] md:text-sm">
+            <p className="day:text-[#5a5248] mt-2 text-xs text-stone-300 md:text-sm">
               {normalizedMaterialQuery
                 ? 'Try searching for another tone, finish, or reset the filter.'
                 : 'Try adjusting your filters.'}
@@ -507,7 +526,7 @@ export default function MaterialSelectionGrid({
               <button
                 type="button"
                 onClick={() => setMaterialQuery('')}
-                className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg border border-[#c49a45] bg-[#c49a45] px-5 text-xs font-semibold text-[#121110] transition-colors hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] md:text-sm"
+                className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] mt-5 inline-flex min-h-10 items-center justify-center rounded-lg border border-[#c49a45] bg-[#c49a45] px-5 text-xs font-semibold text-[#121110] transition-colors hover:bg-[#d5ad55] md:text-sm"
               >
                 Reset search
               </button>
@@ -530,25 +549,25 @@ export default function MaterialSelectionGrid({
                   currentHeadstoneMaterialUrl ===
                     '/textures/forever/l/brushed-ss-swatch.webp' ||
                   !currentHeadstoneMaterialUrl
-                    ? 'border-[#c49a45] bg-[#161412] shadow-[0_12px_28px_rgba(196,154,69,0.22)] ring-2 ring-[#c49a45] day:border-[#9a742f] day:bg-white day:shadow-[0_14px_34px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f]'
-                    : 'border-white/10 bg-[#161412] hover:border-[#c49a45]/70 day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)]'
+                    ? 'day:border-[#9a742f] day:bg-white day:shadow-[0_14px_34px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] shadow-[0_12px_28px_rgba(196,154,69,0.22)] ring-2 ring-[#c49a45]'
+                    : 'day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
                 }`}
               >
-                <div className="relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210] day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8]">
+                <div className="day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8] relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]">
                   <div className="flex h-full flex-col items-center justify-center gap-2">
-                    <NoSymbolIcon className="size-8 text-stone-400 transition-colors group-hover:text-[#c49a45] day:group-hover:text-[#9a742f]" />
+                    <NoSymbolIcon className="day:group-hover:text-[#9a742f] size-8 text-stone-400 transition-colors group-hover:text-[#c49a45]" />
                     <span className="text-xs text-stone-400">None</span>
                   </div>
                   {(currentHeadstoneMaterialUrl ===
                     '/textures/forever/l/brushed-ss-swatch.webp' ||
                     !currentHeadstoneMaterialUrl) && (
-                    <span className="absolute top-3 right-3 z-10 flex size-7 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white">
+                    <span className="day:bg-[#9a742f] day:text-white absolute top-3 right-3 z-10 flex size-7 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm">
                       <CheckIcon className="size-4 stroke-[2.5]" />
                     </span>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col justify-center p-3.5 md:p-4">
-                  <h3 className="text-center font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] day:text-[#1a1714] day:group-hover:text-[#9a742f] md:text-lg">
+                  <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] text-center font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] md:text-lg">
                     No Background
                   </h3>
                 </div>
@@ -590,16 +609,18 @@ export default function MaterialSelectionGrid({
                 />
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-dashed border-white/20 bg-[#161412] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl day:border-[#d6cebf] day:bg-white day:shadow-sm day:hover:border-[#9a742f]"
+                  className="group day:border-[#d6cebf] day:bg-white day:shadow-sm day:hover:border-[#9a742f] relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-dashed border-white/20 bg-[#161412] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210] day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8]">
+                  <div className="day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8] relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]">
                     <div className="flex h-full flex-col items-center justify-center gap-2">
-                      <ArrowUpTrayIcon className="size-8 text-stone-400 transition-colors group-hover:text-[#c49a45] day:group-hover:text-[#9a742f]" />
-                      <span className="text-xs text-stone-400">Upload Photo</span>
+                      <ArrowUpTrayIcon className="day:group-hover:text-[#9a742f] size-8 text-stone-400 transition-colors group-hover:text-[#c49a45]" />
+                      <span className="text-xs text-stone-400">
+                        Upload Photo
+                      </span>
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col justify-center p-3.5 md:p-4">
-                    <h3 className="text-center font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] day:text-[#1a1714] day:group-hover:text-[#9a742f] md:text-lg">
+                    <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] text-center font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] md:text-lg">
                       Upload Custom Image
                     </h3>
                   </div>
@@ -619,18 +640,16 @@ export default function MaterialSelectionGrid({
               return (
                 <button
                   key={material.id}
-                  onClick={() =>
-                    materialUrl && handleMaterialSelect(material)
-                  }
+                  onClick={() => materialUrl && handleMaterialSelect(material)}
                   disabled={!materialUrl}
                   className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed ${
                     isSelected
-                      ? 'border-[#c49a45] bg-[#161412] shadow-[0_12px_28px_rgba(196,154,69,0.22)] ring-2 ring-[#c49a45] day:border-[#9a742f] day:bg-white day:shadow-[0_14px_34px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f]'
-                      : 'border-white/10 bg-[#161412] hover:border-[#c49a45]/70 day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)]'
+                      ? 'day:border-[#9a742f] day:bg-white day:shadow-[0_14px_34px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] shadow-[0_12px_28px_rgba(196,154,69,0.22)] ring-2 ring-[#c49a45]'
+                      : 'day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
                   }`}
                 >
                   {/* Swatch Image */}
-                  <div className="relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210] day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8]">
+                  <div className="day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8] relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]">
                     <Image
                       src={coverSrc}
                       alt={material.name}
@@ -639,7 +658,7 @@ export default function MaterialSelectionGrid({
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                     />
                     {isSelected && (
-                      <span className="absolute top-3 right-3 z-10 flex size-7 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white">
+                      <span className="day:bg-[#9a742f] day:text-white absolute top-3 right-3 z-10 flex size-7 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm">
                         <CheckIcon className="size-4 stroke-[2.5]" />
                       </span>
                     )}
@@ -647,7 +666,7 @@ export default function MaterialSelectionGrid({
 
                   {/* Material Name */}
                   <div className="flex flex-1 flex-col justify-center p-3.5 md:p-4">
-                    <h3 className="line-clamp-2 text-center font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] day:text-[#1a1714] day:group-hover:text-[#9a742f] md:text-lg">
+                    <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] line-clamp-2 text-center font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] md:text-lg">
                       {material.name}
                     </h3>
                   </div>
@@ -666,12 +685,12 @@ export default function MaterialSelectionGrid({
             .map((category) => (
               <div
                 key={category.id}
-                className="rounded-2xl border border-white/10 bg-[#161412] p-6 text-center day:border-[#dfd7ca] day:bg-white day:shadow-sm md:p-8"
+                className="day:border-[#dfd7ca] day:bg-white day:shadow-sm rounded-2xl border border-white/10 bg-[#161412] p-6 text-center md:p-8"
               >
-                <h3 className="font-serif text-xl font-normal text-white day:text-[#1a1714] md:text-2xl">
+                <h3 className="day:text-[#1a1714] font-serif text-xl font-normal text-white md:text-2xl">
                   {category.name}
                 </h3>
-                <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-stone-300 day:text-[#5a5248] md:text-sm">
+                <p className="day:text-[#5a5248] mx-auto mt-2 max-w-xl text-xs leading-relaxed text-stone-300 md:text-sm">
                   {category.description}
                 </p>
               </div>
@@ -681,17 +700,18 @@ export default function MaterialSelectionGrid({
 
       {/* Bottom Studio Guidance */}
       <div className="mx-auto max-w-7xl px-4 pb-16 md:px-6 lg:px-8">
-        <div className="rounded-2xl border border-white/10 bg-[#161412] p-6 text-center day:border-[#dfd7ca] day:bg-white day:shadow-sm md:p-8">
-          <h3 className="font-serif text-xl font-normal text-white day:text-[#1a1714] md:text-2xl">
+        <div className="day:border-[#dfd7ca] day:bg-white day:shadow-sm rounded-2xl border border-white/10 bg-[#161412] p-6 text-center md:p-8">
+          <h3 className="day:text-[#1a1714] font-serif text-xl font-normal text-white md:text-2xl">
             Need guidance on stone longevity or cemetery regulations?
           </h3>
-          <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-stone-300 day:text-[#5a5248] md:text-sm">
-            Our memorial specialists can help you choose the right material and finish for your climate, parish guidelines, and cemetery rules.
+          <p className="day:text-[#5a5248] mx-auto mt-2 max-w-xl text-xs leading-relaxed text-stone-300 md:text-sm">
+            Our memorial specialists can help you choose the right material and
+            finish for your climate, parish guidelines, and cemetery rules.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2 text-xs font-semibold text-[#121110] transition-colors hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] md:text-sm"
+              className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] inline-flex items-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2 text-xs font-semibold text-[#121110] transition-colors hover:bg-[#d5ad55] md:text-sm"
             >
               Consult a Specialist
             </Link>

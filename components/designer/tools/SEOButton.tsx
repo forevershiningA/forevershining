@@ -13,9 +13,9 @@ export default function SEOButton() {
   return (
     <button
       onClick={handleClick}
-      className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all shadow-md hover:shadow-lg"
+      className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 px-4 py-2 font-medium text-white shadow-md transition-all hover:from-purple-700 hover:to-blue-700 hover:shadow-lg"
     >
-      <SparklesIcon className="w-5 h-5" />
+      <SparklesIcon className="h-5 w-5" />
       <span>AI Design Ideas</span>
     </button>
   );

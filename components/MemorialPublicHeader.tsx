@@ -1,9 +1,18 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import MemorialCategoryNav from '#/components/MemorialCategoryNav';
-import { Bars3Icon, ClipboardDocumentCheckIcon, MagnifyingGlassIcon, ShieldCheckIcon, TruckIcon } from '@heroicons/react/24/outline';
+import {
+  Bars3Icon,
+  ClipboardDocumentCheckIcon,
+  MagnifyingGlassIcon,
+  ShieldCheckIcon,
+  TruckIcon,
+} from '@heroicons/react/24/outline';
 import { ThemeToggle } from '#/components/theme/ThemeToggle';
-import { australiaContact, northAmericaContact } from '#/lib/public-office-contacts';
+import {
+  australiaContact,
+  northAmericaContact,
+} from '#/lib/public-office-contacts';
 import {
   memorialTypePages,
   type MemorialTypeSlug,
@@ -21,30 +30,52 @@ export default function MemorialPublicHeader({
   activeType,
   className = '',
 }: {
-  activeType?: MemorialTypeSlug | 'gallery' | 'contact' | 'guide' | 'my-account';
+  activeType?:
+    | MemorialTypeSlug
+    | 'gallery'
+    | 'contact'
+    | 'guide'
+    | 'my-account';
   className?: string;
 }) {
   const showOfficeContacts = activeType !== 'my-account';
 
   return (
-    <header className={`day:border-neutral-200 day:bg-[var(--public-header-background,white)] day:text-[#1d1a17] relative z-50 border-b border-white/10 bg-[#141311] text-white transition-colors ${className}`}>
+    <header
+      className={`day:border-neutral-200 day:bg-[var(--public-header-background,white)] day:text-[#1d1a17] relative z-50 border-b border-white/10 bg-[#141311] text-white transition-colors ${className}`}
+    >
       <div className="mx-auto flex min-h-20 max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:min-h-24 sm:px-6 lg:min-h-28 lg:flex-nowrap lg:px-8 lg:py-1">
         <Link
           href="/"
           className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cfac6c]"
           aria-label="Forever Shining home"
         >
-          <Image src="/ico/forever-transparent-logo-bw.png" alt="Forever Shining — Design Online" width={400} height={246} className="h-16 w-auto object-contain sm:h-20 lg:h-24" priority />
+          <Image
+            src="/ico/forever-transparent-logo-bw.png"
+            alt="Forever Shining — Design Online"
+            width={400}
+            height={246}
+            className="h-16 w-auto object-contain sm:h-20 lg:h-24"
+            priority
+          />
         </Link>
 
-        <div className={`order-last basis-full lg:order-none lg:block lg:flex-1 lg:basis-auto ${showOfficeContacts ? '' : 'hidden'}`}>
+        <div
+          className={`order-last basis-full lg:order-none lg:block lg:flex-1 lg:basis-auto ${showOfficeContacts ? '' : 'hidden'}`}
+        >
           <div className="day:text-[#74551d] hidden items-center justify-center gap-3 text-[#e6cb8b] lg:flex 2xl:gap-6">
             <span className="flex items-center gap-2 text-sm font-semibold">
-              <ShieldCheckIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
+              <ShieldCheckIcon
+                className="h-6 w-6 shrink-0"
+                aria-hidden="true"
+              />
               30-Year Guarantee
             </span>
             <span className="flex items-center gap-2 text-sm font-semibold">
-              <ClipboardDocumentCheckIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
+              <ClipboardDocumentCheckIcon
+                className="h-6 w-6 shrink-0"
+                aria-hidden="true"
+              />
               Cemetery approval guidance
             </span>
             <span className="flex items-center gap-2 text-sm font-semibold">
@@ -53,15 +84,31 @@ export default function MemorialPublicHeader({
             </span>
           </div>
           {showOfficeContacts && (
-            <ul aria-label="Office contacts" className="day:text-[#5c544a] flex flex-wrap justify-center gap-x-6 gap-y-2 pb-1 text-xs text-[#d9cfc1] lg:mt-2 lg:pb-0">
+            <ul
+              aria-label="Office contacts"
+              className="day:text-[#5c544a] flex flex-wrap justify-center gap-x-6 gap-y-2 pb-1 text-xs text-[#d9cfc1] lg:mt-2 lg:pb-0"
+            >
               {[
                 { region: 'USA & Canada', ...northAmericaContact },
                 { region: 'Australia', ...australiaContact },
               ].map(({ region, phone, phoneHref, email }) => (
-                <li key={region} className="flex flex-wrap items-center justify-center gap-x-2">
+                <li
+                  key={region}
+                  className="flex flex-wrap items-center justify-center gap-x-2"
+                >
                   <span className="font-semibold">{region}</span>
-                  <a href={phoneHref} className="whitespace-nowrap underline-offset-2 hover:underline">{phone}</a>
-                  <a href={`mailto:${email}`} className="underline-offset-2 hover:underline">{email}</a>
+                  <a
+                    href={phoneHref}
+                    className="whitespace-nowrap underline-offset-2 hover:underline"
+                  >
+                    {phone}
+                  </a>
+                  <a
+                    href={`mailto:${email}`}
+                    className="underline-offset-2 hover:underline"
+                  >
+                    {email}
+                  </a>
                 </li>
               ))}
             </ul>

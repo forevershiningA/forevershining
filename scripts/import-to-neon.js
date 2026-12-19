@@ -2,7 +2,7 @@
 
 /**
  * Import Database to Neon
- * 
+ *
  * This script will:
  * 1. Connect to your Neon PostgreSQL database
  * 2. Import the exported SQL dump
@@ -20,7 +20,10 @@ function cleanSqlDump(sqlContent) {
     .split('\n')
     .filter((line) => {
       const trimmed = line.trim();
-      if (trimmed.startsWith('\\restrict') || trimmed.startsWith('\\unrestrict')) {
+      if (
+        trimmed.startsWith('\\restrict') ||
+        trimmed.startsWith('\\unrestrict')
+      ) {
         console.log(`   Removed: ${trimmed.substring(0, 60)}...`);
         return false;
       }
@@ -44,14 +47,16 @@ async function importToNeon() {
 
   // Check for Neon connection string
   const neonUrl = process.env.POSTGRES_URL || process.env.NEON_DATABASE_URL;
-  
+
   if (!neonUrl) {
     console.error('❌ Error: No Neon database connection string found!\n');
     console.error('Please set one of these environment variables:');
     console.error('  - POSTGRES_URL (in .env.local)');
     console.error('  - NEON_DATABASE_URL\n');
     console.error('Get your connection string from:');
-    console.error('  Vercel Dashboard → Storage → Your Database → .env.local tab\n');
+    console.error(
+      '  Vercel Dashboard → Storage → Your Database → .env.local tab\n',
+    );
     process.exit(1);
   }
 
@@ -64,15 +69,16 @@ async function importToNeon() {
 
   // Find the most recent export file
   const exportDir = path.join(__dirname, '..', 'database-exports');
-  
+
   if (!fs.existsSync(exportDir)) {
     console.error('❌ Error: No exports directory found!');
     console.error('Please run: npm run db:export first\n');
     process.exit(1);
   }
 
-  const files = fs.readdirSync(exportDir)
-    .filter(f => f.endsWith('.sql'))
+  const files = fs
+    .readdirSync(exportDir)
+    .filter((f) => f.endsWith('.sql'))
     .sort()
     .reverse();
 
@@ -93,14 +99,16 @@ async function importToNeon() {
   const cleanedSql = cleanSqlDump(sqlContent);
 
   // Confirm before proceeding
-  console.log('⚠️  WARNING: This will replace all data in your Neon database!\n');
-  
+  console.log(
+    '⚠️  WARNING: This will replace all data in your Neon database!\n',
+  );
+
   const rl = readline.createInterface({
     input: process.stdin,
-    output: process.stdout
+    output: process.stdout,
   });
 
-  const answer = await new Promise(resolve => {
+  const answer = await new Promise((resolve) => {
     rl.question('Are you sure you want to continue? (yes/no): ', resolve);
   });
   rl.close();
@@ -114,9 +122,7 @@ async function importToNeon() {
 
   const client = new Client({
     connectionString: neonUrl,
-    ssl: {
-      rejectUnauthorized: false
-    }
+    ssl: { rejectUnauthorized: false },
   });
 
   try {
@@ -126,9 +132,9 @@ async function importToNeon() {
 
     console.log('🔨 Executing SQL dump...');
     console.log('   This may take a minute...\n');
-    
+
     await client.query(cleanedSql);
-    
+
     console.log('✅ Import completed successfully!\n');
 
     // Verify import
@@ -142,13 +148,13 @@ async function importToNeon() {
     `);
 
     console.log('📊 Tables imported:');
-    tables.rows.forEach(row => {
+    tables.rows.forEach((row) => {
       console.log(`   ✓ ${row.table_name}`);
     });
 
     // Count records
     console.log('\n📦 Record counts:');
-    
+
     const counts = await Promise.all([
       client.query('SELECT COUNT(*) FROM accounts'),
       client.query('SELECT COUNT(*) FROM materials'),
@@ -171,7 +177,6 @@ async function importToNeon() {
     console.log('2. Add back your local DATABASE_URL');
     console.log('3. Deploy to Vercel: git push');
     console.log('4. Test your production app!\n');
-
   } catch (error) {
     console.error('\n❌ Import failed:', error.message);
     console.error('\nTroubleshooting:');
@@ -185,7 +190,7 @@ async function importToNeon() {
 }
 
 // Run import
-importToNeon().catch(error => {
+importToNeon().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });

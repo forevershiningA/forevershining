@@ -9,7 +9,11 @@ interface InvoiceTopBarProps {
   customerEmail: string;
 }
 
-export function InvoiceTopBar({ orderId, orderLabel, customerEmail }: InvoiceTopBarProps) {
+export function InvoiceTopBar({
+  orderId,
+  orderLabel,
+  customerEmail,
+}: InvoiceTopBarProps) {
   const [emailTo, setEmailTo] = useState(customerEmail);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -31,7 +35,7 @@ export function InvoiceTopBar({ orderId, orderLabel, customerEmail }: InvoiceTop
   }
 
   return (
-    <div className="print:hidden border-b border-gray-200 bg-white dark:bg-gray-800 dark:border-gray-700 px-6 py-4 space-y-3">
+    <div className="space-y-3 border-b border-gray-200 bg-white px-6 py-4 dark:border-gray-700 dark:bg-gray-800 print:hidden">
       {/* Heading */}
       <h1 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
         View Order {orderLabel}
@@ -44,7 +48,7 @@ export function InvoiceTopBar({ orderId, orderLabel, customerEmail }: InvoiceTop
           <button
             onClick={handleEmail}
             disabled={sending || !emailTo}
-            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
           >
             {sending ? 'Sending…' : sent ? 'Sent ✓' : 'Email'}
           </button>
@@ -53,7 +57,7 @@ export function InvoiceTopBar({ orderId, orderLabel, customerEmail }: InvoiceTop
             type="email"
             value={emailTo}
             onChange={(e) => setEmailTo(e.target.value)}
-            className="w-64 rounded border border-gray-300 px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-blue-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100"
+            className="w-64 rounded border border-gray-300 px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-blue-400 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
           />
         </div>
 
@@ -61,19 +65,19 @@ export function InvoiceTopBar({ orderId, orderLabel, customerEmail }: InvoiceTop
         <div className="ml-auto flex items-center gap-2">
           <button
             onClick={() => window.print()}
-            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
           >
             Print
           </button>
           <Link
             href={`/admin/orders/${orderId}`}
-            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
           >
             Details
           </Link>
           <Link
             href="/admin/orders"
-            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
           >
             Back
           </Link>
@@ -81,7 +85,9 @@ export function InvoiceTopBar({ orderId, orderLabel, customerEmail }: InvoiceTop
       </div>
 
       {/* Invoice subtitle */}
-      <p className="text-sm italic text-gray-400 dark:text-gray-500">Invoice for Your Order</p>
+      <p className="text-sm text-gray-400 italic dark:text-gray-500">
+        Invoice for Your Order
+      </p>
     </div>
   );
 }

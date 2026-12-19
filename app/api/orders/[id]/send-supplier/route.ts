@@ -7,11 +7,7 @@ import { getTransporter } from '#/lib/email/transport';
 
 type Params = { params: Promise<{ id: string }> };
 
-type DesignElementPayload = {
-  kind: string;
-  label: string;
-  detail: string;
-};
+type DesignElementPayload = { kind: string; label: string; detail: string };
 
 export async function POST(request: NextRequest, { params }: Params) {
   try {
@@ -26,7 +22,10 @@ export async function POST(request: NextRequest, { params }: Params) {
 
     const { supplierName, supplierEmail, elements } = body;
     if (!supplierEmail || !elements?.length) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Missing required fields' },
+        { status: 400 },
+      );
     }
 
     // Load order + customer
@@ -47,7 +46,8 @@ export async function POST(request: NextRequest, { params }: Params) {
       [order?.firstName, order?.lastName].filter(Boolean).join(' ') ||
       order?.email ||
       'Customer';
-    const invoiceRef = order?.invoiceNumber || orderId.slice(0, 8).toUpperCase();
+    const invoiceRef =
+      order?.invoiceNumber || orderId.slice(0, 8).toUpperCase();
 
     const elementsHtml = elements
       .map(
@@ -79,7 +79,9 @@ export async function POST(request: NextRequest, { params }: Params) {
     `;
 
     const senderAddress =
-      process.env.SMTP_FROM ?? process.env.SMTP_USER ?? 'admin@forevershining.com.au';
+      process.env.SMTP_FROM ??
+      process.env.SMTP_USER ??
+      'admin@forevershining.com.au';
 
     const transporter = getTransporter('au');
     await transporter.sendMail({
@@ -93,7 +95,9 @@ export async function POST(request: NextRequest, { params }: Params) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error('Error sending supplier email:', error);
-    return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Failed to send email' },
+      { status: 500 },
+    );
   }
 }
-

@@ -17,11 +17,13 @@ Bezpiecznie przenieść działający, generujący sprzedaż biznes wielodomenowy
 ## 2. Strategia domenowa i odzyskanie `forevershining.com`
 
 ### Zakup `forevershining.com`
+
 - **Negocjacje anonimowe**: nie kontaktować się z obecnym właścicielem z firmowego maila `@forevershining.com.au` ani w imieniu działającej od 16 lat firmy (ryzyko wielokrotnego zawyżenia ceny).
 - **Kanał zakupu**: broker domenowy (np. Sedo, Afternic/GoDaddy, prywatny broker) lub neutralny kontakt + bezpieczne rozliczenie przez Escrow.com.
 - **Audyt przed zakupem**: sprawdzić historię domeny (Wayback Machine, profil linków / Ahrefs / Majestic) pod kątem ewentualnego spamu, PBN lub kar Google z ostatnich 16 lat.
 
 ### Docelowy podział domen i SEO
+
 - **`forevershining.com.au`** — zostaje na rynek Australii (`en-AU`, AUD, lokalne zasady cmentarne, wysyłka, SMTP AU). Nie przekierowywać na `.com` — zachować 16 lat autorytetu SEO w Google AU.
 - **`forevershining.com`** — główna domena komercyjna na rynek USA / globalny (`en-US` / `x-default`, USD, standardy US, SMTP US).
 - **`hreflang`**: wdrożyć poprawne mapowanie `en-AU` ↔ `en-US` / `x-default` między `.com.au` i `.com`, aby uniknąć kanibalizacji i duplikacji treści.
@@ -61,12 +63,14 @@ Bezpiecznie przenieść działający, generujący sprzedaż biznes wielodomenowy
 ## 5. Priorytety technologiczne (co robić teraz, a co odłożyć)
 
 ### Priorytet wysoki (bezpośredni wpływ na sprzedaż i koszty)
+
 - **Konwersja i mobile UX**: szybkość, stabilność 3D na telefonach, jasna ścieżka „zapisz projekt → wycena → kontakt/zakup”.
-- **Zaufanie w B2C**: prawdziwe zdjęcia zrealizowanych pomników obok renderów 3D, jasna komunikacja zasad cmentarnych (*Cemetery Approval Guarantee*), proste wsparcie konsultanta.
+- **Zaufanie w B2C**: prawdziwe zdjęcia zrealizowanych pomników obok renderów 3D, jasna komunikacja zasad cmentarnych (_Cemetery Approval Guarantee_), proste wsparcie konsultanta.
 - **Automatyzacja operacyjna**: niezawodne podglądy zapisanych projektów, PDF-y, workflow zamówień i dostawców, spójne maile transakcyjne.
 - **Wygaszanie legacy**: stopniowe odcinanie utrzymania starego stacku (PHP/Flash/Haxe) po udanych migracjach.
 
 ### Priorytet niski / R&D (odłożyć do czasu wygranych migracji)
+
 - Eksperymenty z AI/MCP i poboczne narzędzia niezwiązane bezpośrednio z konwersją, migracją domen i ruchem.
 - Niepotrzebne przepisywanie działających modułów bez wpływu na UX, SEO lub stabilność.
 
@@ -76,4 +80,4 @@ Bezpiecznie przenieść działający, generujący sprzedaż biznes wielodomenowy
 
 - **SEO oparte na danych z GSC**: rozbudowa istniejących kolekcji o wysokiej intencji zakupowej (np. motywy typu butterfly, dove, serpentine, military/first responders) zamiast duplikowania stron.
 - **Kanał B2B / B2B2C**: udostępnienie konfiguratora 3D domom pogrzebowym, cmentarzom i lokalnym kamieniarzom jako narzędzia sprzedażowego (white-label / panel partnerski).
-- **Produkty „low-friction”**: wykorzystanie tablic z brązu i *pet memorials* (brak biurokracji cmentarnej, niższy próg wejścia) do szybkiego skalowania płatnego ruchu i zbierania opinii w USA.
+- **Produkty „low-friction”**: wykorzystanie tablic z brązu i _pet memorials_ (brak biurokracji cmentarnej, niższy próg wejścia) do szybkiego skalowania płatnego ruchu i zbierania opinii w USA.

@@ -11,7 +11,9 @@ import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 import { buildPdfQuoteFromProject } from '#/lib/design-quote';
 import { PriceQuoteDisplay } from '#/components/quotes/PriceQuoteDisplay';
 
-const EmailShareModal = dynamic(() => import('#/components/account/EmailShareModal'));
+const EmailShareModal = dynamic(
+  () => import('#/components/account/EmailShareModal'),
+);
 
 const currencyFormatter = new Intl.NumberFormat('en-AU', {
   style: 'currency',
@@ -42,13 +44,19 @@ const shareToLinkedIn = (url: string) => {
 };
 
 function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+  return date.toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
 function buildDescription(project: any): string {
   const inscriptions = project.designState?.inscriptions || [];
   const texts = inscriptions.map((i: any) => i.text).filter(Boolean);
-  return texts.length > 0 ? texts.join(' • ').slice(0, 140) : 'Custom memorial design';
+  return texts.length > 0
+    ? texts.join(' • ').slice(0, 140)
+    : 'Custom memorial design';
 }
 
 export default function DesignDetailPage() {
@@ -75,14 +83,19 @@ export default function DesignDetailPage() {
   // Lock body scroll for full-image overlay
   useEffect(() => {
     document.body.style.overflow = imagePreviewOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [imagePreviewOpen]);
 
   // Close share dropdown on outside click
   useEffect(() => {
     if (!shareDropdownOpen) return;
     const handler = (e: MouseEvent) => {
-      if (shareDropdownRef.current && !shareDropdownRef.current.contains(e.target as Node)) {
+      if (
+        shareDropdownRef.current &&
+        !shareDropdownRef.current.contains(e.target as Node)
+      ) {
         setShareDropdownOpen(false);
       }
     };
@@ -92,7 +105,7 @@ export default function DesignDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050301] day:bg-stone-100 text-white/60 day:text-gray-400">
+      <div className="day:bg-stone-100 day:text-gray-400 flex min-h-screen items-center justify-center bg-[#050301] text-white/60">
         Loading design…
       </div>
     );
@@ -100,9 +113,12 @@ export default function DesignDetailPage() {
 
   if (!project) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#050301] day:bg-stone-100 text-white day:text-gray-900">
-        <p className="text-white/60 day:text-gray-500">Design not found.</p>
-        <Link href="/my-account" className="text-[#D4A84F] underline hover:text-[#C49940]">
+      <div className="day:bg-stone-100 day:text-gray-900 flex min-h-screen flex-col items-center justify-center gap-4 bg-[#050301] text-white">
+        <p className="day:text-gray-500 text-white/60">Design not found.</p>
+        <Link
+          href="/my-account"
+          className="text-[#D4A84F] underline hover:text-[#C49940]"
+        >
           ← Back to Saved Designs
         </Link>
       </div>
@@ -110,17 +126,23 @@ export default function DesignDetailPage() {
   }
 
   const createdDate = new Date(project.createdAt);
-  const thumbnail = project.thumbnailPath || project.screenshotPath || '/screen.png';
+  const thumbnail =
+    project.thumbnailPath || project.screenshotPath || '/screen.png';
   const fullScreenshot = project.screenshotPath || '/screen.png';
   const priceLabel = project.totalPriceCents
     ? `Estimated ${currencyFormatter.format(project.totalPriceCents / 100)}`
     : 'Price TBD';
   const productId = project.designState?.productId;
-  const product = productId ? data.products.find((p: any) => p.id === productId) : null;
+  const product = productId
+    ? data.products.find((p: any) => p.id === productId)
+    : null;
   const productName = (product as any)?.name || 'Custom memorial design';
   const priceQuote = buildPdfQuoteFromProject(project);
 
-  const getShareAccess = async (): Promise<{ url: string; accessCode?: string }> => {
+  const getShareAccess = async (): Promise<{
+    url: string;
+    accessCode?: string;
+  }> => {
     try {
       const res = await fetch('/api/share/create', {
         method: 'POST',
@@ -131,7 +153,9 @@ export default function DesignDetailPage() {
       if (body.success && body.shareUrl) {
         return { url: body.shareUrl, accessCode: body.accessCode };
       }
-    } catch { /* fall through */ }
+    } catch {
+      /* fall through */
+    }
     return { url: window.location.origin + `/my-account/designs/${id}` };
   };
 
@@ -150,7 +174,9 @@ export default function DesignDetailPage() {
     setShareDropdownOpen(false);
   };
 
-  const handleShareSocial = async (platform: 'facebook' | 'twitter' | 'linkedin') => {
+  const handleShareSocial = async (
+    platform: 'facebook' | 'twitter' | 'linkedin',
+  ) => {
     const { url, accessCode } = await getShareAccess();
     const shareTitle = accessCode
       ? `${project.title} - access code ${accessCode}`
@@ -209,7 +235,9 @@ export default function DesignDetailPage() {
         },
       };
       await applyDesignSnapshot(snapshot);
-      router.push(getDesignerProductStepHref('select-size', snapshot.productId));
+      router.push(
+        getDesignerProductStepHref('select-size', snapshot.productId),
+      );
     } catch {
       alert('Failed to load design. Please try again.');
       setIsLoadingEdit(false);
@@ -217,47 +245,65 @@ export default function DesignDetailPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050301] day:bg-stone-100 text-white day:text-gray-900">
+    <div className="day:bg-stone-100 day:text-gray-900 relative min-h-screen bg-[#050301] text-white">
       {/* Background gradient */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(244,160,80,0.18),_transparent_45%),radial-gradient(circle_at_bottom,_rgba(88,144,255,0.18),_transparent_40%)] day:hidden"
+        className="day:hidden pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(244,160,80,0.18),_transparent_45%),radial-gradient(circle_at_bottom,_rgba(88,144,255,0.18),_transparent_40%)]"
         aria-hidden
       />
 
       <div className="relative mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
         {/* Breadcrumb */}
-        <nav className="mb-6 flex items-center gap-2 text-sm text-white/50 day:text-gray-400">
-          <Link href="/my-account" className="hover:text-[#D4A84F] transition">
+        <nav className="day:text-gray-400 mb-6 flex items-center gap-2 text-sm text-white/50">
+          <Link href="/my-account" className="transition hover:text-[#D4A84F]">
             My Account
           </Link>
           <span>/</span>
-          <Link href="/my-account" className="hover:text-[#D4A84F] transition">
+          <Link href="/my-account" className="transition hover:text-[#D4A84F]">
             Saved Designs
           </Link>
           <span>/</span>
-          <span className="text-white/80 day:text-gray-700 truncate max-w-[200px]">{project.title}</span>
+          <span className="day:text-gray-700 max-w-[200px] truncate text-white/80">
+            {project.title}
+          </span>
         </nav>
 
         <div className="mb-4">
           <Link
             href="/my-account"
-            className="inline-flex items-center gap-1.5 text-sm text-white/50 day:text-gray-500 hover:text-[#D4A84F] transition"
+            className="day:text-gray-500 inline-flex items-center gap-1.5 text-sm text-white/50 transition hover:text-[#D4A84F]"
           >
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            <svg
+              className="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
             Back to Design List
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0c0805]/85 px-4 pt-0 pb-6 shadow-[0_25px_65px_rgba(0,0,0,0.6)] backdrop-blur-2xl day:border-gray-200 day:bg-white day:shadow-md sm:rounded-[32px] sm:px-8 sm:pb-8">
+        <div className="day:border-gray-200 day:bg-white day:shadow-md rounded-2xl border border-white/10 bg-[#0c0805]/85 px-4 pt-0 pb-6 shadow-[0_25px_65px_rgba(0,0,0,0.6)] backdrop-blur-2xl sm:rounded-[32px] sm:px-8 sm:pb-8">
           {/* Header — title left, price right */}
-          <div className="mb-[10px] border-b border-white/5 day:border-gray-100 pb-[10px]">
+          <div className="day:border-gray-100 mb-[10px] border-b border-white/5 pb-[10px]">
             <div className="flex items-start justify-between gap-4 pb-[10px]">
-              <h1 className="min-w-0 break-words text-2xl font-semibold leading-none tracking-tight">{project.title}</h1>
+              <h1 className="min-w-0 text-2xl leading-none font-semibold tracking-tight break-words">
+                {project.title}
+              </h1>
               <div className="shrink-0 text-right sm:pt-[30px]">
-                <p className="text-2xl font-bold text-[#D4A84F]">{priceLabel}</p>
-                <p className="mt-0.5 whitespace-nowrap text-xs text-white/40 day:text-gray-400">Created {formatDate(createdDate)}</p>
+                <p className="text-2xl font-bold text-[#D4A84F]">
+                  {priceLabel}
+                </p>
+                <p className="day:text-gray-400 mt-0.5 text-xs whitespace-nowrap text-white/40">
+                  Created {formatDate(createdDate)}
+                </p>
               </div>
             </div>
 
@@ -266,7 +312,7 @@ export default function DesignDetailPage() {
               {/* Thumbnail */}
               <button
                 onClick={() => setImagePreviewOpen(true)}
-                className="group relative w-full max-w-sm self-center overflow-visible rounded-xl bg-black/40 day:bg-gray-100 sm:w-auto sm:max-w-[220px] sm:shrink-0"
+                className="group day:bg-gray-100 relative w-full max-w-sm self-center overflow-visible rounded-xl bg-black/40 sm:w-auto sm:max-w-[220px] sm:shrink-0"
               >
                 <img
                   src={thumbnail}
@@ -286,15 +332,18 @@ export default function DesignDetailPage() {
                   <button
                     type="button"
                     className="order-1 rounded-lg bg-[#D4A84F] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#C49940] disabled:opacity-50"
-                    onClick={() => router.push(`/my-account/designs/${project.id}/buy`)}
+                    onClick={() =>
+                      router.push(`/my-account/designs/${project.id}/buy`)
+                    }
                   >
-                    Buy Now{priceLabel !== 'Price TBD' ? ` (${priceLabel})` : ''}
+                    Buy Now
+                    {priceLabel !== 'Price TBD' ? ` (${priceLabel})` : ''}
                   </button>
                   <button
                     type="button"
                     onClick={handleEditDesign}
                     disabled={isLoadingEdit}
-                    className="order-2 rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10 disabled:opacity-50 day:border-gray-200 day:bg-gray-50 day:text-gray-700 day:hover:bg-gray-100"
+                    className="day:border-gray-200 day:bg-gray-50 day:text-gray-700 day:hover:bg-gray-100 order-2 rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10 disabled:opacity-50"
                   >
                     {isLoadingEdit ? 'Loading…' : 'Edit Design'}
                   </button>
@@ -306,66 +355,99 @@ export default function DesignDetailPage() {
                     <button
                       type="button"
                       onClick={() => setShareDropdownOpen((o) => !o)}
-                      className="flex w-full items-center justify-center gap-1 rounded-lg border border-white/20 bg-white/10 px-2 py-2.5 text-[11px] font-medium text-white transition hover:bg-white/20 day:border-gray-200 day:bg-gray-50 day:text-gray-700 day:hover:bg-gray-100 sm:text-xs"
+                      className="day:border-gray-200 day:bg-gray-50 day:text-gray-700 day:hover:bg-gray-100 flex w-full items-center justify-center gap-1 rounded-lg border border-white/20 bg-white/10 px-2 py-2.5 text-[11px] font-medium text-white transition hover:bg-white/20 sm:text-xs"
                     >
-                      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                      <svg
+                        className="h-3.5 w-3.5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+                        />
                       </svg>
                       Share
                     </button>
                     {shareDropdownOpen && (
-                      <div className="absolute right-0 top-full mt-1 z-50 w-44 rounded-xl border border-white/10 day:border-gray-200 bg-[#1a1208] day:bg-white shadow-2xl overflow-hidden">
+                      <div className="day:border-gray-200 day:bg-white absolute top-full right-0 z-50 mt-1 w-44 overflow-hidden rounded-xl border border-white/10 bg-[#1a1208] shadow-2xl">
                         <button
                           type="button"
                           onClick={handleCopyShareLink}
-                          className="w-full px-4 py-2.5 text-left text-xs text-white day:text-gray-700 hover:bg-white/10 day:hover:bg-gray-50 transition flex items-center gap-2"
+                          className="day:text-gray-700 day:hover:bg-gray-50 flex w-full items-center gap-2 px-4 py-2.5 text-left text-xs text-white transition hover:bg-white/10"
                         >
                           🔗 {copyFeedback || 'Copy Link'}
                         </button>
                         <button
                           type="button"
-                          onClick={() => { setShareDropdownOpen(false); setShareModalOpen(true); }}
-                          className="w-full px-4 py-2.5 text-left text-xs text-white day:text-gray-700 hover:bg-white/10 day:hover:bg-gray-50 transition flex items-center gap-2"
+                          onClick={() => {
+                            setShareDropdownOpen(false);
+                            setShareModalOpen(true);
+                          }}
+                          className="day:text-gray-700 day:hover:bg-gray-50 flex w-full items-center gap-2 px-4 py-2.5 text-left text-xs text-white transition hover:bg-white/10"
                         >
                           ✉️ Email
                         </button>
-                        <div className="border-t border-white/10 day:border-gray-100" />
-                        <button type="button" onClick={() => handleShareSocial('facebook')} className="w-full px-4 py-2.5 text-left text-xs text-white/60 day:text-gray-500 hover:bg-white/10 day:hover:bg-gray-50 transition">Facebook</button>
-                        <button type="button" onClick={() => handleShareSocial('twitter')} className="w-full px-4 py-2.5 text-left text-xs text-white/60 day:text-gray-500 hover:bg-white/10 day:hover:bg-gray-50 transition">Twitter / X</button>
-                        <button type="button" onClick={() => handleShareSocial('linkedin')} className="w-full px-4 py-2.5 text-left text-xs text-white/60 day:text-gray-500 hover:bg-white/10 day:hover:bg-gray-50 transition">LinkedIn</button>
+                        <div className="day:border-gray-100 border-t border-white/10" />
+                        <button
+                          type="button"
+                          onClick={() => handleShareSocial('facebook')}
+                          className="day:text-gray-500 day:hover:bg-gray-50 w-full px-4 py-2.5 text-left text-xs text-white/60 transition hover:bg-white/10"
+                        >
+                          Facebook
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleShareSocial('twitter')}
+                          className="day:text-gray-500 day:hover:bg-gray-50 w-full px-4 py-2.5 text-left text-xs text-white/60 transition hover:bg-white/10"
+                        >
+                          Twitter / X
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleShareSocial('linkedin')}
+                          className="day:text-gray-500 day:hover:bg-gray-50 w-full px-4 py-2.5 text-left text-xs text-white/60 transition hover:bg-white/10"
+                        >
+                          LinkedIn
+                        </button>
                       </div>
                     )}
                   </div>
-                    <button
-                      type="button"
-                      className="rounded-lg border border-white/20 bg-white/5 px-2 py-2.5 text-[11px] font-medium text-white transition hover:bg-white/10 day:border-gray-200 day:bg-gray-50 day:text-gray-700 day:hover:bg-gray-100 sm:text-xs"
-                      onClick={handleExportPDF}
-                    >
-                      Export PDF
-                    </button>
-                    <button
-                      type="button"
-                      className="rounded-lg border border-red-500/40 bg-red-500/10 px-2 py-2.5 text-[11px] font-medium text-red-400 transition hover:bg-red-500/20 disabled:opacity-50 day:text-red-600 day:hover:bg-red-50 sm:text-xs"
-                      onClick={handleDelete}
-                      disabled={isDeleting}
-                    >
-                      {isDeleting ? 'Deleting…' : 'Delete'}
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    className="day:border-gray-200 day:bg-gray-50 day:text-gray-700 day:hover:bg-gray-100 rounded-lg border border-white/20 bg-white/5 px-2 py-2.5 text-[11px] font-medium text-white transition hover:bg-white/10 sm:text-xs"
+                    onClick={handleExportPDF}
+                  >
+                    Export PDF
+                  </button>
+                  <button
+                    type="button"
+                    className="day:text-red-600 day:hover:bg-red-50 rounded-lg border border-red-500/40 bg-red-500/10 px-2 py-2.5 text-[11px] font-medium text-red-400 transition hover:bg-red-500/20 disabled:opacity-50 sm:text-xs"
+                    onClick={handleDelete}
+                    disabled={isDeleting}
+                  >
+                    {isDeleting ? 'Deleting…' : 'Delete'}
+                  </button>
                 </div>
               </div>
             </div>
+          </div>
 
           <Link
             href={`/my-account/designs/${id}/publish`}
-            className="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-4 text-sm font-medium hover:bg-white/10 day:border-gray-200 day:hover:bg-gray-100"
+            className="day:border-gray-200 day:hover:bg-gray-100 inline-flex min-h-11 items-center rounded-lg border border-white/20 px-4 text-sm font-medium hover:bg-white/10"
           >
             Publish to Creator profile
           </Link>
 
           {/* Price quote — auto-height iframe, no nested scroll */}
           <div>
-            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-white/40 day:text-gray-400">Price Quote</p>
+            <p className="day:text-gray-400 mb-2 text-xs font-medium tracking-widest text-white/40 uppercase">
+              Price Quote
+            </p>
             <PriceQuoteDisplay quote={priceQuote} />
           </div>
         </div>
@@ -388,7 +470,7 @@ export default function DesignDetailPage() {
           onClick={() => setImagePreviewOpen(false)}
         >
           <button
-            className="absolute right-4 top-4 rounded-lg bg-black/80 px-4 py-2 text-sm text-white hover:bg-black transition"
+            className="absolute top-4 right-4 rounded-lg bg-black/80 px-4 py-2 text-sm text-white transition hover:bg-black"
             onClick={() => setImagePreviewOpen(false)}
           >
             ✕ Close

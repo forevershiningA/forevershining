@@ -55,7 +55,9 @@ export default function CemeteryList({
   const [active, setActive] = useState('');
   const term = query.trim();
   const photo = photos[region.id];
-  const pictured = region.cemeteries.find((entry) => entry.id === photo?.cemeteryId);
+  const pictured = region.cemeteries.find(
+    (entry) => entry.id === photo?.cemeteryId,
+  );
   const match = (entry: Entry) =>
     (!onlySizes || presets(entry) > 0) &&
     matchesCemeteryQuery(term, entry.name, entry.location);
@@ -172,7 +174,11 @@ export default function CemeteryList({
             <figure className="day:border-[#e2dad0] day:bg-white day:shadow-xl rounded-sm border border-white/12 bg-[#161513] p-3 shadow-2xl max-lg:peer-has-[input:not(:placeholder-shown)]/search:hidden lg:p-5">
               <div className="day:border-[#ece5d9] day:bg-[#f6f3ed] relative aspect-video overflow-hidden rounded-sm border border-white/10 bg-[#0e0d0c] lg:aspect-[4/3]">
                 <Image
-                  src={'src' in photo ? photo.src : `/visuals/cemetery-requirements/${pictured.id}.webp`}
+                  src={
+                    'src' in photo
+                      ? photo.src
+                      : `/visuals/cemetery-requirements/${pictured.id}.webp`
+                  }
                   alt={photo.alt}
                   fill
                   priority
@@ -188,15 +194,23 @@ export default function CemeteryList({
                   {pictured.location}, {region.name}
                 </span>
                 {'src' in photo ? (
-                  <span className="mt-1 block text-xs">Forever Shining gallery</span>
+                  <span className="mt-1 block text-xs">
+                    Forever Shining gallery
+                  </span>
                 ) : (
                   <span className="mt-1 block text-xs">
                     Photo by{' '}
-                    <a className="underline underline-offset-2" href={`https://commons.wikimedia.org/wiki/File:${photo.file}`}>
+                    <a
+                      className="underline underline-offset-2"
+                      href={`https://commons.wikimedia.org/wiki/File:${photo.file}`}
+                    >
                       {photo.author}
                     </a>
                     {' · '}
-                    <a className="underline underline-offset-2" href={`https://creativecommons.org/licenses/by-sa/${photo.license}/`}>
+                    <a
+                      className="underline underline-offset-2"
+                      href={`https://creativecommons.org/licenses/by-sa/${photo.license}/`}
+                    >
                       CC BY-SA {photo.license}
                     </a>
                     {' · Cropped'}

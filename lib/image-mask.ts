@@ -33,7 +33,11 @@ export const MASK_OPTIONS: Array<{
   svg: string;
 }> = [
   { id: 'oval', label: 'Oval', svg: MASK_URL_MAP.oval },
-  { id: 'horizontal-oval', label: 'H. Oval', svg: MASK_URL_MAP['horizontal-oval'] },
+  {
+    id: 'horizontal-oval',
+    label: 'H. Oval',
+    svg: MASK_URL_MAP['horizontal-oval'],
+  },
   { id: 'square', label: 'Square', svg: MASK_URL_MAP.square },
   { id: 'rectangle', label: 'Rect', svg: MASK_URL_MAP.rectangle },
   { id: 'heart', label: 'Heart', svg: MASK_URL_MAP.heart },

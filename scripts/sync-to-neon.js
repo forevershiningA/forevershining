@@ -27,12 +27,16 @@ const parseBoolean = (value, fallback) => {
 
 const TARGET_CONFIG = {
   label: process.env.DB_SYNC_TARGET_LABEL || 'home.pl',
-  connectionString: process.env.DB_SYNC_TARGET_URL || process.env.HOMEPL_DATABASE_URL || '',
+  connectionString:
+    process.env.DB_SYNC_TARGET_URL || process.env.HOMEPL_DATABASE_URL || '',
   host: process.env.DB_SYNC_TARGET_HOST || 'wiecznapamiec.home.pl',
   port: process.env.DB_SYNC_TARGET_PORT || '5432',
   database: process.env.DB_SYNC_TARGET_DATABASE || '11276881_forevershining',
   user: process.env.DB_SYNC_TARGET_USER || '11276881_forevershining',
-  password: process.env.DB_SYNC_TARGET_PASSWORD || process.env.HOMEPL_DATABASE_PASSWORD || '',
+  password:
+    process.env.DB_SYNC_TARGET_PASSWORD ||
+    process.env.HOMEPL_DATABASE_PASSWORD ||
+    '',
   ssl: parseBoolean(process.env.DB_SYNC_TARGET_SSL, false),
 };
 
@@ -51,7 +55,10 @@ function cleanSqlDump(sqlContent) {
     .split('\n')
     .filter((line) => {
       const trimmed = line.trim();
-      if (trimmed.startsWith('\\restrict') || trimmed.startsWith('\\unrestrict')) {
+      if (
+        trimmed.startsWith('\\restrict') ||
+        trimmed.startsWith('\\unrestrict')
+      ) {
         console.log(`   Removed: ${trimmed.substring(0, 60)}...`);
         return false;
       }
@@ -76,8 +83,12 @@ function ensureTargetConfig() {
   }
 
   if (!TARGET_CONFIG.password) {
-    console.error(`❌ Error: Missing remote database password for ${TARGET_CONFIG.label}.\n`);
-    console.error('Set one of these environment variables in `.env.local` or your shell:');
+    console.error(
+      `❌ Error: Missing remote database password for ${TARGET_CONFIG.label}.\n`,
+    );
+    console.error(
+      'Set one of these environment variables in `.env.local` or your shell:',
+    );
     console.error('  - DB_SYNC_TARGET_PASSWORD');
     console.error('  - HOMEPL_DATABASE_PASSWORD\n');
     console.error('Optional variables:');
@@ -113,7 +124,12 @@ async function backupLocalDatabase() {
   console.log('📦 STEP 1: Backing up local database');
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
 
-  const timestamp = new Date().toISOString().replace(/[:.]/g, '-').split('T').join('_').substring(0, 19);
+  const timestamp = new Date()
+    .toISOString()
+    .replace(/[:.]/g, '-')
+    .split('T')
+    .join('_')
+    .substring(0, 19);
   const exportDir = path.join(__dirname, '..', 'database-exports');
   const exportFile = path.join(exportDir, `backup-${timestamp}.sql`);
 
@@ -147,10 +163,10 @@ async function backupLocalDatabase() {
 
       const stats = fs.statSync(exportFile);
       const fileSizeKB = (stats.size / 1024).toFixed(2);
-      
+
       console.log('✅ Backup completed!');
       console.log(`📊 File size: ${fileSizeKB} KB\n`);
-      
+
       resolve(exportFile);
     });
   });
@@ -171,12 +187,14 @@ async function dropRemoteTables(client) {
   `);
 
   if (tablesResult.rows.length === 0) {
-    console.log(`ℹ️  No tables found in ${TARGET_CONFIG.label} database (fresh start)\n`);
+    console.log(
+      `ℹ️  No tables found in ${TARGET_CONFIG.label} database (fresh start)\n`,
+    );
     return;
   }
 
   console.log('📋 Tables to be dropped:');
-  tablesResult.rows.forEach(row => {
+  tablesResult.rows.forEach((row) => {
     console.log(`   • ${row.tablename}`);
   });
   console.log('');
@@ -236,13 +254,12 @@ async function importToRemote(exportFile) {
     // Import SQL dump
     console.log('🚀 Executing SQL dump...');
     console.log('   This may take a minute...\n');
-    
+
     await client.query(cleanedSql);
-    
+
     console.log('✅ Import completed!\n');
 
     return client;
-
   } catch (error) {
     await client.end();
     throw error;
@@ -263,15 +280,23 @@ async function verifyImport(client) {
   `);
 
   console.log('📊 Tables synced:');
-  tables.rows.forEach(row => {
+  tables.rows.forEach((row) => {
     console.log(`   ✓ ${row.table_name}`);
   });
 
   // Count records in key tables
   console.log('\n📦 Record counts:');
-  
-  const tablesToCount = ['accounts', 'materials', 'shapes', 'borders', 'motifs', 'additions', 'projects'];
-  
+
+  const tablesToCount = [
+    'accounts',
+    'materials',
+    'shapes',
+    'borders',
+    'motifs',
+    'additions',
+    'projects',
+  ];
+
   for (const tableName of tablesToCount) {
     try {
       const result = await client.query(`SELECT COUNT(*) FROM ${tableName}`);
@@ -288,7 +313,7 @@ async function verifyImport(client) {
 async function confirmAction() {
   const rl = readline.createInterface({
     input: process.stdin,
-    output: process.stdout
+    output: process.stdout,
   });
 
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
@@ -299,10 +324,15 @@ async function confirmAction() {
   console.log(`2. DROP ALL TABLES in your ${TARGET_CONFIG.label} database`);
   console.log(`3. Import the local backup to ${TARGET_CONFIG.label}`);
   console.log('4. Verify the sync\n');
-  console.log(`🔴 ALL DATA IN ${TARGET_CONFIG.label.toUpperCase()} WILL BE REPLACED!\n`);
+  console.log(
+    `🔴 ALL DATA IN ${TARGET_CONFIG.label.toUpperCase()} WILL BE REPLACED!\n`,
+  );
 
-  const answer = await new Promise(resolve => {
-    rl.question('Type "SYNC" to continue or anything else to cancel: ', resolve);
+  const answer = await new Promise((resolve) => {
+    rl.question(
+      'Type "SYNC" to continue or anything else to cancel: ',
+      resolve,
+    );
   });
   rl.close();
 
@@ -335,13 +365,14 @@ async function main() {
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     console.log('✨ DATABASE SYNC COMPLETE!');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-    console.log(`✅ Your local database has been synced to ${TARGET_CONFIG.label}`);
+    console.log(
+      `✅ Your local database has been synced to ${TARGET_CONFIG.label}`,
+    );
     console.log(`📁 Backup saved: ${exportFile}\n`);
     console.log('Next steps:');
     console.log('1. Deploy to Vercel (if needed): git push');
     console.log('2. Test your production app');
     console.log('3. Backup file is saved locally for rollback if needed\n');
-
   } catch (error) {
     console.error('\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     console.error('❌ SYNC FAILED');

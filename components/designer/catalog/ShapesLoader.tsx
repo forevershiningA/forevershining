@@ -3,9 +3,7 @@
 import { useEffect } from 'react';
 import { useHeadstoneStore, type ShapeOption } from '#/lib/headstone-store';
 
-type ShapesLoaderProps = {
-  shapes: ShapeOption[];
-};
+type ShapesLoaderProps = { shapes: ShapeOption[] };
 
 export default function ShapesLoader({ shapes }: ShapesLoaderProps) {
   const setShapes = useHeadstoneStore((s) => s.setShapes);

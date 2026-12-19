@@ -35,7 +35,11 @@ const { sanitizeInscription } = require('./utils/inscription-sanitizer');
 
 const ROOT = path.resolve(__dirname, '..');
 const DESIGNS_DATA_PATH = path.join(ROOT, 'lib', 'saved-designs-data.json');
-const HIDDEN_DESIGNS_PATH = path.join(ROOT, 'lib', 'design-hidden-manifest.json');
+const HIDDEN_DESIGNS_PATH = path.join(
+  ROOT,
+  'lib',
+  'design-hidden-manifest.json',
+);
 const DEFAULT_OUTPUT_DIR = path.join(ROOT, 'public', 'screenshots', 'v2026-3d');
 const BASE_URL = process.env.BASE_URL || 'http://localhost:3001';
 const DESIGNER_PATH = '/select-size';
@@ -47,19 +51,54 @@ const TRANSPARENT_PNG = Buffer.from(
 // Designs that permanently fail (missing viewport dims, corrupt JSON, etc.)
 const KNOWN_FAILURES = new Set([
   // Visibility failures (headstone not visible — missing viewport dims)
-  '1587310089876', '1591313903992', '1595255616104', '1597617098967',
-  '1598193944382', '1615779407165', '1620537504853', '1632791258768',
-  '1636037970908', '1641476957186', '1644238842045', '1647828869487',
-  '1647829703664', '1653887657613', '1654566043825', '1656992160525',
-  '1661848089947', '1673300687155', '1726182269646', '1726754599177',
-  '1726757840228', '1726807837626', '1727441794195', '1727444611151',
-  '1727445171962', '1727533409906', '1727833230185', '1727927086942',
-  '1728104658021', '1728354962938', '1735435908296', '1737599278768',
-  '1751612915619', '1753878785927', '1758107003961', '1761405543829',
+  '1587310089876',
+  '1591313903992',
+  '1595255616104',
+  '1597617098967',
+  '1598193944382',
+  '1615779407165',
+  '1620537504853',
+  '1632791258768',
+  '1636037970908',
+  '1641476957186',
+  '1644238842045',
+  '1647828869487',
+  '1647829703664',
+  '1653887657613',
+  '1654566043825',
+  '1656992160525',
+  '1661848089947',
+  '1673300687155',
+  '1726182269646',
+  '1726754599177',
+  '1726757840228',
+  '1726807837626',
+  '1727441794195',
+  '1727444611151',
+  '1727445171962',
+  '1727533409906',
+  '1727833230185',
+  '1727927086942',
+  '1728104658021',
+  '1728354962938',
+  '1735435908296',
+  '1737599278768',
+  '1751612915619',
+  '1753878785927',
+  '1758107003961',
+  '1761405543829',
   // Canvas timeout failures
-  '1730496721660', '1730771445921', '1730846919047', '1730875228895',
-  '1731045326746', '1731546462793', '1731925181091', '1732340268903',
-  '1732490707499', '1738461964558', '1748154427470',
+  '1730496721660',
+  '1730771445921',
+  '1730846919047',
+  '1730875228895',
+  '1731045326746',
+  '1731546462793',
+  '1731925181091',
+  '1732340268903',
+  '1732490707499',
+  '1738461964558',
+  '1748154427470',
 ]);
 
 const DEFAULTS = {
@@ -77,23 +116,54 @@ function parseArgs() {
   const args = process.argv.slice(2);
   const opts = { ...DEFAULTS };
   for (const arg of args) {
-    if (arg === '--dry-run') { opts.dryRun = true; continue; }
-    if (arg === '--skip-existing') { opts.skipExisting = true; continue; }
-    if (arg === '--help' || arg === '-h') { opts.help = true; continue; }
+    if (arg === '--dry-run') {
+      opts.dryRun = true;
+      continue;
+    }
+    if (arg === '--skip-existing') {
+      opts.skipExisting = true;
+      continue;
+    }
+    if (arg === '--help' || arg === '-h') {
+      opts.help = true;
+      continue;
+    }
     const [key, val] = arg.replace(/^--/, '').split('=');
     if (!val) continue;
     switch (key) {
-      case 'category': opts.category = val; break;
-      case 'ids': opts.ids = val.split(',').map(s => s.trim()); break;
-      case 'ids-file': opts.idsFile = val; break;
-      case 'offset': opts.offset = Number(val); break;
-      case 'limit': opts.limit = Number(val); break;
-      case 'concurrency': opts.concurrency = Number(val); break;
-      case 'out': opts.outputDir = val; break;
-      case 'width': opts.width = Number(val); break;
-      case 'height': opts.height = Number(val); break;
-      case 'render-wait': opts.renderWaitMs = Number(val); break;
-      case 'timeout': opts.timeoutMs = Number(val); break;
+      case 'category':
+        opts.category = val;
+        break;
+      case 'ids':
+        opts.ids = val.split(',').map((s) => s.trim());
+        break;
+      case 'ids-file':
+        opts.idsFile = val;
+        break;
+      case 'offset':
+        opts.offset = Number(val);
+        break;
+      case 'limit':
+        opts.limit = Number(val);
+        break;
+      case 'concurrency':
+        opts.concurrency = Number(val);
+        break;
+      case 'out':
+        opts.outputDir = val;
+        break;
+      case 'width':
+        opts.width = Number(val);
+        break;
+      case 'height':
+        opts.height = Number(val);
+        break;
+      case 'render-wait':
+        opts.renderWaitMs = Number(val);
+        break;
+      case 'timeout':
+        opts.timeoutMs = Number(val);
+        break;
     }
   }
   opts.outputDir = opts.outputDir
@@ -141,17 +211,20 @@ function loadDesignIds(opts) {
   const designs = loadSavedDesigns();
   const hidden = JSON.parse(fs.readFileSync(HIDDEN_DESIGNS_PATH, 'utf8'));
   const hiddenIds = new Set(hidden.map(({ id }) => id));
-  const allIds = Object.keys(designs).filter(id => !hiddenIds.has(id));
+  const allIds = Object.keys(designs).filter((id) => !hiddenIds.has(id));
 
   let candidates = allIds;
 
   if (opts.idsFile) {
     const idsPath = path.resolve(ROOT, opts.idsFile);
     const idsRaw = fs.readFileSync(idsPath, 'utf8');
-    const requested = idsRaw.split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
-    candidates = requested.filter(id => allIds.includes(id));
+    const requested = idsRaw
+      .split(/[\s,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    candidates = requested.filter((id) => allIds.includes(id));
   } else if (opts.ids) {
-    candidates = opts.ids.filter(id => allIds.includes(id));
+    candidates = opts.ids.filter((id) => allIds.includes(id));
   } else if (opts.category) {
     // Match the requested category against the structured metadata.
     const catLower = opts.category.toLowerCase();
@@ -175,8 +248,12 @@ function loadDesignIds(opts) {
   }
 
   if (missing.length > 0) {
-    console.log(`\nNote: ${missing.length} designs have no canonical JSON (not yet converted) — skipped.`);
-    console.log(`      ${available.length} designs have JSON files and will be processed.`);
+    console.log(
+      `\nNote: ${missing.length} designs have no canonical JSON (not yet converted) — skipped.`,
+    );
+    console.log(
+      `      ${available.length} designs have JSON files and will be processed.`,
+    );
   }
 
   return available;
@@ -184,10 +261,32 @@ function loadDesignIds(opts) {
 
 /** Check if a canonical design JSON exists on disk */
 function designJsonExists(designId) {
-  const p3dPath = path.join(ROOT, 'public', 'designs', 'v2026-p3d', `${designId}.json`);
-  const mainPath = path.join(ROOT, 'public', 'designs', 'v2026', `${designId}.json`);
-  const canonicalPath = path.join(ROOT, 'public', 'canonical-designs', 'v2026', `${designId}.json`);
-  return fs.existsSync(p3dPath) || fs.existsSync(mainPath) || fs.existsSync(canonicalPath);
+  const p3dPath = path.join(
+    ROOT,
+    'public',
+    'designs',
+    'v2026-p3d',
+    `${designId}.json`,
+  );
+  const mainPath = path.join(
+    ROOT,
+    'public',
+    'designs',
+    'v2026',
+    `${designId}.json`,
+  );
+  const canonicalPath = path.join(
+    ROOT,
+    'public',
+    'canonical-designs',
+    'v2026',
+    `${designId}.json`,
+  );
+  return (
+    fs.existsSync(p3dPath) ||
+    fs.existsSync(mainPath) ||
+    fs.existsSync(canonicalPath)
+  );
 }
 
 function loadDesignMetadata(designId) {
@@ -238,42 +337,66 @@ async function captureDesign(context, designId, opts, workerIdx) {
 
     // Set up route interception BEFORE navigating
     // Intercept design JSON fetches to anonymize inscriptions
-    await page.route(/\/(designs|canonical-designs)\/v2026(-p3d)?\/\d+\.json/, async (route) => {
-      const url = route.request().url();
-      const idMatch = url.match(/\/(\d+)\.json/);
-      const reqId = idMatch?.[1];
+    await page.route(
+      /\/(designs|canonical-designs)\/v2026(-p3d)?\/\d+\.json/,
+      async (route) => {
+        const url = route.request().url();
+        const idMatch = url.match(/\/(\d+)\.json/);
+        const reqId = idMatch?.[1];
 
-      // Fulfill from local filesystem (faster than letting the dev server serve it)
-      const p3dPath = path.join(ROOT, 'public', 'designs', 'v2026-p3d', `${reqId}.json`);
-      const mainPath = path.join(ROOT, 'public', 'designs', 'v2026', `${reqId}.json`);
-      const canonicalPath = path.join(ROOT, 'public', 'canonical-designs', 'v2026', `${reqId}.json`);
+        // Fulfill from local filesystem (faster than letting the dev server serve it)
+        const p3dPath = path.join(
+          ROOT,
+          'public',
+          'designs',
+          'v2026-p3d',
+          `${reqId}.json`,
+        );
+        const mainPath = path.join(
+          ROOT,
+          'public',
+          'designs',
+          'v2026',
+          `${reqId}.json`,
+        );
+        const canonicalPath = path.join(
+          ROOT,
+          'public',
+          'canonical-designs',
+          'v2026',
+          `${reqId}.json`,
+        );
 
-      let filePath = null;
-      if (url.includes('v2026-p3d') && fs.existsSync(p3dPath)) {
-        filePath = p3dPath;
-      } else if (url.includes('canonical-designs') && fs.existsSync(canonicalPath)) {
-        filePath = canonicalPath;
-      } else if (fs.existsSync(mainPath)) {
-        filePath = mainPath;
-      } else if (fs.existsSync(p3dPath)) {
-        filePath = p3dPath;
-      } else if (fs.existsSync(canonicalPath)) {
-        filePath = canonicalPath;
-      }
+        let filePath = null;
+        if (url.includes('v2026-p3d') && fs.existsSync(p3dPath)) {
+          filePath = p3dPath;
+        } else if (
+          url.includes('canonical-designs') &&
+          fs.existsSync(canonicalPath)
+        ) {
+          filePath = canonicalPath;
+        } else if (fs.existsSync(mainPath)) {
+          filePath = mainPath;
+        } else if (fs.existsSync(p3dPath)) {
+          filePath = p3dPath;
+        } else if (fs.existsSync(canonicalPath)) {
+          filePath = canonicalPath;
+        }
 
-      if (filePath) {
-        const raw = fs.readFileSync(filePath, 'utf8');
-        const anonymized = anonymizeDesignJson(raw, reqId);
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: anonymized,
-        });
-      } else {
-        // Let the request continue normally (it'll 404 on the server)
-        await route.continue();
-      }
-    });
+        if (filePath) {
+          const raw = fs.readFileSync(filePath, 'utf8');
+          const anonymized = anonymizeDesignJson(raw, reqId);
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: anonymized,
+          });
+        } else {
+          // Let the request continue normally (it'll 404 on the server)
+          await route.continue();
+        }
+      },
+    );
 
     // Navigate to the designer page
     console.log(`${tag} Navigating to designer...`);
@@ -283,7 +406,9 @@ async function captureDesign(context, designId, opts, workerIdx) {
     });
 
     // Wait for the 3D canvas to appear
-    await page.waitForSelector('#scene-root canvas', { timeout: opts.timeoutMs });
+    await page.waitForSelector('#scene-root canvas', {
+      timeout: opts.timeoutMs,
+    });
 
     // Wait a moment for the initial scene to finish loading
     await page.waitForTimeout(2000);
@@ -300,7 +425,11 @@ async function captureDesign(context, designId, opts, workerIdx) {
     if (!loadResult?.success) {
       console.warn(`${tag} Failed to load: ${loadResult?.message}`);
       await page.close();
-      return { designId, success: false, error: loadResult?.message || 'Load failed' };
+      return {
+        designId,
+        success: false,
+        error: loadResult?.message || 'Load failed',
+      };
     }
 
     // Wait for the 3D scene to finish rendering.
@@ -309,11 +438,14 @@ async function captureDesign(context, designId, opts, workerIdx) {
     // never resets because the texture preload callback doesn't fire.
     console.log(`${tag} Waiting for render...`);
     try {
-      await page.waitForFunction(() => {
-        const store = window.__headstoneStore;
-        if (!store) return false;
-        return store.getState().loading === false;
-      }, { timeout: opts.timeoutMs });
+      await page.waitForFunction(
+        () => {
+          const store = window.__headstoneStore;
+          if (!store) return false;
+          return store.getState().loading === false;
+        },
+        { timeout: opts.timeoutMs },
+      );
     } catch {
       // Force-clear loading — shape/texture preload may have failed (e.g. missing SVG)
       console.log(`${tag} loading stuck — force-clearing`);
@@ -328,11 +460,14 @@ async function captureDesign(context, designId, opts, workerIdx) {
 
     // Give baseSwapping up to 8s to resolve, then force-clear it
     try {
-      await page.waitForFunction(() => {
-        const store = window.__headstoneStore;
-        if (!store) return true;
-        return store.getState().baseSwapping === false;
-      }, { timeout: 8000 });
+      await page.waitForFunction(
+        () => {
+          const store = window.__headstoneStore;
+          if (!store) return true;
+          return store.getState().baseSwapping === false;
+        },
+        { timeout: 8000 },
+      );
     } catch {
       console.log(`${tag} baseSwapping stuck — force-clearing`);
       await page.evaluate(() => {
@@ -370,7 +505,8 @@ async function captureDesign(context, designId, opts, workerIdx) {
       // Sample pixels in the center region — if ALL are sky-blue, the headstone didn't render
       const ctx = canvas.getContext('webgl2') || canvas.getContext('webgl');
       if (!ctx) return true; // can't check, assume OK
-      const w = canvas.width, h = canvas.height;
+      const w = canvas.width,
+        h = canvas.height;
       const buf = new Uint8Array(4);
       // Check a few points in the center where the headstone should be
       const testPoints = [
@@ -382,16 +518,26 @@ async function captureDesign(context, designId, opts, workerIdx) {
       for (const [x, y] of testPoints) {
         ctx.readPixels(x, h - y, 1, 1, ctx.RGBA, ctx.UNSIGNED_BYTE, buf);
         // Sky gradient is roughly rgb(160-200, 195-220, 230-255)
-        const isSky = buf[2] > 200 && buf[1] > 170 && buf[0] > 130 && buf[0] < 210;
-        if (!isSky) { allSky = false; break; }
+        const isSky =
+          buf[2] > 200 && buf[1] > 170 && buf[0] > 130 && buf[0] < 210;
+        if (!isSky) {
+          allSky = false;
+          break;
+        }
       }
       return !allSky;
     });
 
     if (!headstoneVisible) {
-      console.warn(`${tag} Headstone not visible (likely missing viewport dims) — skipping`);
+      console.warn(
+        `${tag} Headstone not visible (likely missing viewport dims) — skipping`,
+      );
       await page.close();
-      return { designId, success: false, error: 'Headstone not visible in render' };
+      return {
+        designId,
+        success: false,
+        error: 'Headstone not visible in render',
+      };
     }
 
     // ── Strip environment for clean thumbnail ──────────────────────────
@@ -401,7 +547,10 @@ async function captureDesign(context, designId, opts, workerIdx) {
       // Scene is exposed on window by Scene.tsx for external tooling
       const scene = window.__r3fScene;
       const gl = window.__r3fGL;
-      if (!scene) { console.warn('__r3fScene not found'); return; }
+      if (!scene) {
+        console.warn('__r3fScene not found');
+        return;
+      }
 
       scene.traverse((obj) => {
         if (obj.isMesh) {
@@ -419,12 +568,15 @@ async function captureDesign(context, designId, opts, workerIdx) {
             obj.visible = false;
           }
           // Hide SunRays and any ShaderMaterial with sun/ray-related uniforms
-          if (mat?.type === 'ShaderMaterial' && (mat.uniforms?.uInnerColor || mat.uniforms?.colorTop)) {
+          if (
+            mat?.type === 'ShaderMaterial' &&
+            (mat.uniforms?.uInnerColor || mat.uniforms?.colorTop)
+          ) {
             obj.visible = false;
           }
         }
         // Hide ContactShadows group (drei renders them as a group with an ortho camera child)
-        if (obj.isGroup && obj.children?.some(c => c.isOrthographicCamera)) {
+        if (obj.isGroup && obj.children?.some((c) => c.isOrthographicCamera)) {
           obj.visible = false;
         }
         // Hide Sparkles / particle systems
@@ -436,7 +588,10 @@ async function captureDesign(context, designId, opts, workerIdx) {
           obj.visible = false;
         }
         // Hide Clouds (drei Cloud uses instancedMesh or sprite groups)
-        if (obj.isGroup && obj.children?.some(c => c.isSprite || c.isInstancedMesh)) {
+        if (
+          obj.isGroup &&
+          obj.children?.some((c) => c.isSprite || c.isInstancedMesh)
+        ) {
           obj.visible = false;
         }
       });
@@ -452,9 +607,14 @@ async function captureDesign(context, designId, opts, workerIdx) {
     });
 
     // Force a few render frames for the scene changes to take effect
-    await page.evaluate(() => new Promise(resolve => {
-      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    }));
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+        }),
+    );
     await page.waitForTimeout(300);
 
     // Hide ALL UI chrome overlaying the 3D canvas.
@@ -507,20 +667,25 @@ async function captureDesign(context, designId, opts, workerIdx) {
       }
 
       // 3. Catch any remaining absolutely/fixed positioned UI elements
-      sceneRoot.querySelectorAll('button, nav, [role="button"], h1, h2, a[class]').forEach(node => {
-        if (node.tagName !== 'CANVAS' && !node.closest('canvas')) {
-          node.style.setProperty('visibility', 'hidden', 'important');
-        }
-      });
+      sceneRoot
+        .querySelectorAll('button, nav, [role="button"], h1, h2, a[class]')
+        .forEach((node) => {
+          if (node.tagName !== 'CANVAS' && !node.closest('canvas')) {
+            node.style.setProperty('visibility', 'hidden', 'important');
+          }
+        });
     });
 
     // Brief wait for repaint
     await page.waitForTimeout(100);
 
     // Force a couple of render frames so text meshes fully resolve
-    await page.evaluate(() => new Promise(resolve => {
-      requestAnimationFrame(() => requestAnimationFrame(resolve));
-    }));
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(resolve));
+        }),
+    );
 
     // Capture the canvas element (Playwright composites only the element, not page overlays)
     const canvas = await page.$('#scene-root canvas');
@@ -550,7 +715,10 @@ async function captureDesign(context, designId, opts, workerIdx) {
       // WebGL readPixels returns bottom-to-top, so y is flipped.
       // Detect monument pixels by alpha > threshold.
       const ALPHA_THRESHOLD = 10;
-      let minX = w, maxX = 0, minY = h, maxY = 0;
+      let minX = w,
+        maxX = 0,
+        minY = h,
+        maxY = 0;
       for (let glY = 0; glY < h; glY++) {
         const canvasY = h - 1 - glY; // flip to canvas coords (top-to-bottom)
         for (let x = 0; x < w; x++) {
@@ -614,9 +782,14 @@ async function captureDesign(context, designId, opts, workerIdx) {
       fs.writeFileSync(fullPath, Buffer.from(croppedImages.fullPng, 'base64'));
       if (croppedImages.thumbJpg) {
         const thumbPath = path.join(outDir, `${designId}_small.jpg`);
-        fs.writeFileSync(thumbPath, Buffer.from(croppedImages.thumbJpg, 'base64'));
+        fs.writeFileSync(
+          thumbPath,
+          Buffer.from(croppedImages.thumbJpg, 'base64'),
+        );
       }
-      console.log(`${tag} ✓ Saved cropped screenshot (${croppedImages.cropW}×${croppedImages.cropH})`);
+      console.log(
+        `${tag} ✓ Saved cropped screenshot (${croppedImages.cropW}×${croppedImages.cropH})`,
+      );
     } else {
       // Fallback: save uncropped canvas screenshot
       const screenshotBuffer = await canvas.screenshot({ type: 'png' });
@@ -646,10 +819,11 @@ async function captureDesign(context, designId, opts, workerIdx) {
     console.log(`${tag} ✓ Saved screenshot`);
     await page.close();
     return { designId, success: true, fullPath };
-
   } catch (err) {
     console.error(`${tag} ✗ Error: ${err.message}`);
-    try { await page.close(); } catch {}
+    try {
+      await page.close();
+    } catch {}
     return { designId, success: false, error: err.message };
   }
 }
@@ -690,7 +864,9 @@ async function processDesigns(browser, designIds, opts) {
       if (KNOWN_FAILURES.has(designId)) {
         processed++;
         results.skipped++;
-        console.log(`[W${workerIdx}][${designId}] Skipped (known failure) [${processed}/${total}]`);
+        console.log(
+          `[W${workerIdx}][${designId}] Skipped (known failure) [${processed}/${total}]`,
+        );
         continue;
       }
 
@@ -700,15 +876,21 @@ async function processDesigns(browser, designIds, opts) {
         if (fs.existsSync(existing)) {
           processed++;
           results.skipped++;
-          console.log(`[W${workerIdx}][${designId}] Skipped (exists) [${processed}/${total}]`);
+          console.log(
+            `[W${workerIdx}][${designId}] Skipped (exists) [${processed}/${total}]`,
+          );
           continue;
         }
       }
 
       // Refresh browser context periodically to free WebGL memory
       if (capturesSinceRefresh >= CONTEXT_REFRESH_INTERVAL) {
-        console.log(`[W${workerIdx}] Refreshing browser context (after ${capturesSinceRefresh} captures)...`);
-        try { await context.close(); } catch {}
+        console.log(
+          `[W${workerIdx}] Refreshing browser context (after ${capturesSinceRefresh} captures)...`,
+        );
+        try {
+          await context.close();
+        } catch {}
         context = await browser.newContext({
           viewport: { width: opts.width, height: opts.height },
           deviceScaleFactor: 1,
@@ -719,11 +901,18 @@ async function processDesigns(browser, designIds, opts) {
       let success = false;
       for (let attempt = 0; attempt <= opts.maxRetries; attempt++) {
         if (attempt > 0) {
-          console.log(`[W${workerIdx}][${designId}] Retry ${attempt}/${opts.maxRetries}...`);
+          console.log(
+            `[W${workerIdx}][${designId}] Retry ${attempt}/${opts.maxRetries}...`,
+          );
         }
 
         try {
-          const result = await captureDesign(context, designId, opts, workerIdx);
+          const result = await captureDesign(
+            context,
+            designId,
+            opts,
+            workerIdx,
+          );
           if (result.success) {
             success = true;
             results.success++;
@@ -736,7 +925,9 @@ async function processDesigns(browser, designIds, opts) {
             results.errors.push({ id: designId, error: result.error });
             saveErrors();
             // Refresh context after a failed design to prevent corruption
-            try { await context.close(); } catch {}
+            try {
+              await context.close();
+            } catch {}
             context = await browser.newContext({
               viewport: { width: opts.width, height: opts.height },
               deviceScaleFactor: 1,
@@ -745,8 +936,12 @@ async function processDesigns(browser, designIds, opts) {
           }
         } catch (err) {
           // Browser context may have crashed — recreate it
-          console.error(`[W${workerIdx}][${designId}] Context error: ${err.message}`);
-          try { await context.close(); } catch {}
+          console.error(
+            `[W${workerIdx}][${designId}] Context error: ${err.message}`,
+          );
+          try {
+            await context.close();
+          } catch {}
           context = await browser.newContext({
             viewport: { width: opts.width, height: opts.height },
             deviceScaleFactor: 1,
@@ -754,7 +949,10 @@ async function processDesigns(browser, designIds, opts) {
           capturesSinceRefresh = 0;
           if (attempt === opts.maxRetries) {
             results.failed++;
-            results.errors.push({ id: designId, error: `Context crash: ${err.message}` });
+            results.errors.push({
+              id: designId,
+              error: `Context crash: ${err.message}`,
+            });
             saveErrors();
           }
         }
@@ -762,10 +960,14 @@ async function processDesigns(browser, designIds, opts) {
 
       processed++;
       const pct = ((processed / total) * 100).toFixed(1);
-      console.log(`Progress: ${processed}/${total} (${pct}%) — ✓${results.success} ✗${results.failed} ⊘${results.skipped}`);
+      console.log(
+        `Progress: ${processed}/${total} (${pct}%) — ✓${results.success} ✗${results.failed} ⊘${results.skipped}`,
+      );
     }
 
-    try { await context.close(); } catch {}
+    try {
+      await context.close();
+    } catch {}
   }
 
   // Launch workers
@@ -829,7 +1031,9 @@ async function main() {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10_000);
-    const res = await fetch(`${BASE_URL}${DESIGNER_PATH}`, { signal: controller.signal });
+    const res = await fetch(`${BASE_URL}${DESIGNER_PATH}`, {
+      signal: controller.signal,
+    });
     clearTimeout(timer);
     if (!res.ok) throw new Error(`Status ${res.status}`);
   } catch (err) {
@@ -864,7 +1068,9 @@ async function main() {
   const totalResults = { success: 0, failed: 0, skipped: 0, errors: [] };
 
   for (let ci = 0; ci < chunks.length; ci++) {
-    console.log(`\n── Chunk ${ci + 1}/${chunks.length} (${chunks[ci].length} designs) ──`);
+    console.log(
+      `\n── Chunk ${ci + 1}/${chunks.length} (${chunks[ci].length} designs) ──`,
+    );
     console.log('Launching Chromium...');
 
     let browser;
@@ -885,12 +1091,14 @@ async function main() {
       console.error(`Chunk ${ci + 1} failed: ${err.message}`);
     }
 
-    try { await browser.close(); } catch {}
+    try {
+      await browser.close();
+    } catch {}
 
     // Brief pause between chunks to let OS reclaim memory
     if (ci < chunks.length - 1) {
       console.log('Pausing 5s between chunks...');
-      await new Promise(r => setTimeout(r, 5000));
+      await new Promise((r) => setTimeout(r, 5000));
     }
   }
 

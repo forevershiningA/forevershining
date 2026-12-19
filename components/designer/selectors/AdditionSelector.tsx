@@ -28,9 +28,7 @@ const CATEGORY_FILTERS = [
   { id: 'application', label: 'Applications' },
 ] as const;
 
-type Props = {
-  additions: Addition[];
-};
+type Props = { additions: Addition[] };
 
 function getAdditionDisplayName(name: string) {
   if (/^Applicazione\s+Preghiera/i.test(name)) {
@@ -41,13 +39,18 @@ function getAdditionDisplayName(name: string) {
 }
 
 export default function AdditionSelector({ additions }: Props) {
-  const [category, setCategory] = useState<(typeof CATEGORY_FILTERS)[number]['id']>('all');
+  const [category, setCategory] =
+    useState<(typeof CATEGORY_FILTERS)[number]['id']>('all');
   const unitSystem = useUnitSystem();
   const selectedAdditions = useHeadstoneStore((s) => s.selectedAdditions);
-  const currentSelectedAdditionId = useHeadstoneStore((s) => s.selectedAdditionId);
+  const currentSelectedAdditionId = useHeadstoneStore(
+    (s) => s.selectedAdditionId,
+  );
   const addAddition = useHeadstoneStore((s) => s.addAddition);
   const removeAddition = useHeadstoneStore((s) => s.removeAddition);
-  const setSelectedAdditionId = useHeadstoneStore((s) => s.setSelectedAdditionId);
+  const setSelectedAdditionId = useHeadstoneStore(
+    (s) => s.setSelectedAdditionId,
+  );
   const setActivePanel = useHeadstoneStore((s) => s.setActivePanel);
   const setMobileNavOpen = useMobileNavStore((s) => s.setOpen);
 
@@ -58,12 +61,13 @@ export default function AdditionSelector({ additions }: Props) {
 
   const findInstanceId = (additionId: string) =>
     selectedAdditions.find(
-      (instanceId) => instanceId === additionId || instanceId.startsWith(`${additionId}_`)
+      (instanceId) =>
+        instanceId === additionId || instanceId.startsWith(`${additionId}_`),
     );
 
   const handleToggle = (addition: Addition) => {
     const existingInstance = findInstanceId(addition.id);
-    
+
     if (existingInstance) {
       removeAddition(existingInstance);
       if (currentSelectedAdditionId === existingInstance) {
@@ -83,7 +87,7 @@ export default function AdditionSelector({ additions }: Props) {
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       {/* Category Filters */}
-      <div className="grid shrink-0 grid-cols-4 gap-1 rounded-xl border border-white/10 bg-[#161412] p-1.5 day:border-[#dfd7ca] day:bg-[#f7f4ee]">
+      <div className="day:border-[#dfd7ca] day:bg-[#f7f4ee] grid shrink-0 grid-cols-4 gap-1 rounded-xl border border-white/10 bg-[#161412] p-1.5">
         {CATEGORY_FILTERS.map((filter) => {
           const isActive = category === filter.id;
           return (
@@ -93,8 +97,8 @@ export default function AdditionSelector({ additions }: Props) {
               onClick={() => setCategory(filter.id)}
               className={`min-w-0 overflow-hidden rounded-lg px-2 py-2 font-sans text-xs font-medium transition-all ${
                 isActive
-                  ? 'bg-[#c49a45] text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white'
-                  : 'text-white/70 hover:bg-white/[0.06] hover:text-white day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714]'
+                  ? 'day:bg-[#9a742f] day:text-white bg-[#c49a45] text-[#121110] shadow-sm'
+                  : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/[0.06] hover:text-white'
               }`}
             >
               {filter.label}
@@ -130,11 +134,11 @@ export default function AdditionSelector({ additions }: Props) {
                 onClick={() => handleToggle(addition)}
                 className={`group flex min-h-[210px] flex-col overflow-hidden rounded-xl border text-left shadow-sm transition-all duration-200 ${
                   isSelected
-                    ? 'border-[#c49a45] bg-[#c49a45]/10 shadow-[0_0_0_1px_rgba(196,154,69,0.3)] day:border-[#9a742f] day:bg-[#9a742f]/10'
-                    : 'border-white/10 bg-[#161412] hover:-translate-y-0.5 hover:border-[#c49a45]/50 hover:bg-white/[0.03] day:border-[#dfd7ca] day:bg-white day:shadow-xs day:hover:border-[#9a742f]'
+                    ? 'day:border-[#9a742f] day:bg-[#9a742f]/10 border-[#c49a45] bg-[#c49a45]/10 shadow-[0_0_0_1px_rgba(196,154,69,0.3)]'
+                    : 'day:border-[#dfd7ca] day:bg-white day:shadow-xs day:hover:border-[#9a742f] border-white/10 bg-[#161412] hover:-translate-y-0.5 hover:border-[#c49a45]/50 hover:bg-white/[0.03]'
                 }`}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-[#0c0b0a] day:border-[#eee7da] day:bg-white">
+                <div className="day:border-[#eee7da] day:bg-white relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-[#0c0b0a]">
                   <Image
                     src={imagePath}
                     alt={displayName}
@@ -143,23 +147,23 @@ export default function AdditionSelector({ additions }: Props) {
                     className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
                   />
                   {isSelected && (
-                    <div className="absolute top-2 right-2 rounded-full bg-[#c49a45] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white">
+                    <div className="day:bg-[#9a742f] day:text-white absolute top-2 right-2 rounded-full bg-[#c49a45] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#121110] uppercase shadow-sm">
                       Added
                     </div>
                   )}
                 </div>
                 <div className="flex min-h-[74px] flex-1 flex-col justify-between gap-2 p-3 text-center">
                   <div className="space-y-1">
-                    <span className="block font-sans text-xs font-medium leading-snug break-words text-white transition-colors group-hover:text-[#f0d89f] day:text-[#1a1714] day:group-hover:text-[#9a742f]">
+                    <span className="day:text-[#1a1714] day:group-hover:text-[#9a742f] block font-sans text-xs leading-snug font-medium break-words text-white transition-colors group-hover:text-[#f0d89f]">
                       {displayName}
                     </span>
                     {dimensions && (
-                      <span className="block font-sans text-[10px] tabular-nums text-white/50 day:text-[#6a6156]">
+                      <span className="day:text-[#6a6156] block font-sans text-[10px] text-white/50 tabular-nums">
                         {dimensions}
                       </span>
                     )}
                   </div>
-                  <span className="block border-t border-white/5 pt-1.5 font-sans text-xs font-semibold text-[#c49a45] day:border-[#eee7da] day:text-[#9a742f]">
+                  <span className="day:border-[#eee7da] day:text-[#9a742f] block border-t border-white/5 pt-1.5 font-sans text-xs font-semibold text-[#c49a45]">
                     {isSelected ? '✓ Added · Remove' : 'Add →'}
                   </span>
                 </div>
@@ -168,7 +172,7 @@ export default function AdditionSelector({ additions }: Props) {
           })}
 
           {filteredAdditions.length === 0 && (
-            <div className="col-span-2 rounded-xl border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50 day:border-[#dfd7ca] day:bg-white day:text-[#6a6156]">
+            <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] col-span-2 rounded-xl border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50">
               No additions in this category yet.
             </div>
           )}

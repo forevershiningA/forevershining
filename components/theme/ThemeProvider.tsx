@@ -48,7 +48,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const resolved = readStoredTheme() ?? (media.matches ? 'dark' : 'day');
       setThemeState(resolved);
       document.documentElement.setAttribute('data-theme', resolved);
-      document.documentElement.style.colorScheme = resolved === 'dark' ? 'dark' : 'light';
+      document.documentElement.style.colorScheme =
+        resolved === 'dark' ? 'dark' : 'light';
     };
     syncTheme();
     media.addEventListener('change', syncTheme);
@@ -65,7 +66,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(LS_KEY, t);
     } catch {}
     document.documentElement.setAttribute('data-theme', t);
-    document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : 'light';
+    document.documentElement.style.colorScheme =
+      t === 'dark' ? 'dark' : 'light';
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -75,7 +77,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         localStorage.setItem(LS_KEY, next);
       } catch {}
       document.documentElement.setAttribute('data-theme', next);
-      document.documentElement.style.colorScheme = next === 'dark' ? 'dark' : 'light';
+      document.documentElement.style.colorScheme =
+        next === 'dark' ? 'dark' : 'light';
       return next;
     });
   }, []);

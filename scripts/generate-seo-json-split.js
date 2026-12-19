@@ -18,14 +18,8 @@ Object.entries(summary.productTypeBreakdown).forEach(([type, count]) => {
 
 // Load all data sources
 const sources = [
-  {
-    name: 'headstonesdesigner',
-    path: 'public/ml/headstonesdesigner/ml.json',
-  },
-  {
-    name: 'forevershining',
-    path: 'public/ml/forevershining/ml.json',
-  },
+  { name: 'headstonesdesigner', path: 'public/ml/headstonesdesigner/ml.json' },
+  { name: 'forevershining', path: 'public/ml/forevershining/ml.json' },
 ];
 
 let allDesigns = [];
@@ -35,7 +29,9 @@ for (const source of sources) {
   if (fs.existsSync(sourcePath)) {
     const data = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
     const designs = Array.isArray(data) ? data : [data];
-    allDesigns = allDesigns.concat(designs.filter(d => d && d.design_stampid));
+    allDesigns = allDesigns.concat(
+      designs.filter((d) => d && d.design_stampid),
+    );
     console.log(`Loaded ${designs.length} from ${source.name}`);
   }
 }
@@ -51,16 +47,23 @@ if (!fs.existsSync(dataDir)) {
 // Helper functions
 function slugify(text) {
   if (!text) return 'memorial';
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 function normalizeProductType(productName) {
   if (!productName) return 'memorial';
   const name = productName.toLowerCase();
-  if (name.includes('bronze') && name.includes('plaque')) return 'bronze-plaque';
-  if (name.includes('laser') && name.includes('headstone')) return 'laser-etched-headstone';
-  if (name.includes('traditional') && name.includes('headstone')) return 'traditional-headstone';
-  if (name.includes('laser') && name.includes('plaque')) return 'granite-plaque';
+  if (name.includes('bronze') && name.includes('plaque'))
+    return 'bronze-plaque';
+  if (name.includes('laser') && name.includes('headstone'))
+    return 'laser-etched-headstone';
+  if (name.includes('traditional') && name.includes('headstone'))
+    return 'traditional-headstone';
+  if (name.includes('laser') && name.includes('plaque'))
+    return 'granite-plaque';
   if (name.includes('urn')) return 'memorial-urn';
   if (name.includes('plaque')) return 'memorial-plaque';
   if (name.includes('headstone')) return 'headstone';
@@ -71,13 +74,13 @@ function normalizeProductType(productName) {
 const byProductType = {};
 let totalProcessed = 0;
 
-allDesigns.forEach(design => {
+allDesigns.forEach((design) => {
   const productType = normalizeProductType(design.product_name);
-  
+
   if (!byProductType[productType]) {
     byProductType[productType] = [];
   }
-  
+
   // Create simplified design object
   const simplified = {
     id: design.design_stampid,
@@ -91,27 +94,31 @@ allDesigns.forEach(design => {
     preview: design.preview || '',
     tags: (design.ml_tags || '').substring(0, 500), // Limit to 500 chars
   };
-  
+
   byProductType[productType].push(simplified);
   totalProcessed++;
 });
 
-console.log(`\nProcessed ${totalProcessed} designs into ${Object.keys(byProductType).length} product types`);
+console.log(
+  `\nProcessed ${totalProcessed} designs into ${Object.keys(byProductType).length} product types`,
+);
 
 // Save each product type to separate JSON file
 Object.entries(byProductType).forEach(([productType, designs]) => {
   const filename = `${productType}.json`;
   const filepath = path.join(dataDir, filename);
-  
+
   fs.writeFileSync(filepath, JSON.stringify(designs, null, 2));
-  console.log(`✅ Saved ${designs.length} designs to ${filename} (${(fs.statSync(filepath).size / 1024).toFixed(1)} KB)`);
+  console.log(
+    `✅ Saved ${designs.length} designs to ${filename} (${(fs.statSync(filepath).size / 1024).toFixed(1)} KB)`,
+  );
 });
 
 // Create index file
 const index = {
   generated: new Date().toISOString(),
   total: totalProcessed,
-  productTypes: Object.keys(byProductType).map(type => ({
+  productTypes: Object.keys(byProductType).map((type) => ({
     type,
     count: byProductType[type].length,
     file: `${type}.json`,

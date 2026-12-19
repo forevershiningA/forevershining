@@ -5,9 +5,19 @@
 
 'use client';
 
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useMemo,
+} from 'react';
 import * as THREE from 'three';
-import { SVGLoader, type SVGResult } from 'three/examples/jsm/loaders/SVGLoader.js';
+import {
+  SVGLoader,
+  type SVGResult,
+} from 'three/examples/jsm/loaders/SVGLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 interface BronzeBorderProps {
@@ -64,7 +74,6 @@ const BORDER_SLUG_ALIASES: Record<string, string> = {
   squareangular: 'border10',
 };
 
-
 const BORDER_SCALE = 0.75; // Smaller decorative border for compact plaques
 const BORDER_THICKNESS_SCALE = 1.5; // Border thickness increased to 150%
 const BORDER_RELIEF_SCALE = 0.33; // Border relief depth reduced to 33%
@@ -120,10 +129,10 @@ function normalizeGeometry(geometry: THREE.BufferGeometry) {
  * Eliminates all object allocation inside the loop.
  */
 function sliceGeometryAxis(
-  geometry: THREE.BufferGeometry, 
-  axis: 'x' | 'y', 
-  limit: number, 
-  keepCondition: 'less' | 'greater'
+  geometry: THREE.BufferGeometry,
+  axis: 'x' | 'y',
+  limit: number,
+  keepCondition: 'less' | 'greater',
 ): THREE.BufferGeometry {
   const posAttr = geometry.getAttribute('position');
   const uvAttr = geometry.getAttribute('uv');
@@ -132,16 +141,17 @@ function sliceGeometryAxis(
 
   // Pre-allocate output buffers
   // In worst case (heavy fragmentation), size could grow, but 1.2x is usually safe
-  const maxVerts = Math.max(1, Math.floor(count * 1.2)); 
-  
+  const maxVerts = Math.max(1, Math.floor(count * 1.2));
+
   const outPos = ensureScratchCapacity('pos', maxVerts * 3);
   const outUV = ensureScratchCapacity('uv', maxVerts * 2);
   const outNorm = ensureScratchCapacity('norm', maxVerts * 3);
-  
+
   let vIdx = 0; // Vertex index pointer
 
   const axisIdx = axis === 'x' ? 0 : 1;
-  const isKept = (val: number) => keepCondition === 'less' ? val < limit : val > limit;
+  const isKept = (val: number) =>
+    keepCondition === 'less' ? val < limit : val > limit;
 
   // Temporary registers to avoid object creation
   let ax, ay, az, bx, by, bz, cx, cy, cz;
@@ -151,35 +161,75 @@ function sliceGeometryAxis(
   let t;
 
   // Helper to push vertex to buffer
-  const pushV = (x:number, y:number, z:number, u:number, v:number, nx:number, ny:number, nz:number) => {
+  const pushV = (
+    x: number,
+    y: number,
+    z: number,
+    u: number,
+    v: number,
+    nx: number,
+    ny: number,
+    nz: number,
+  ) => {
     if (vIdx >= maxVerts) return; // Safety check
     const i3 = vIdx * 3;
     const i2 = vIdx * 2;
-    outPos[i3] = x; outPos[i3+1] = y; outPos[i3+2] = z;
-    outUV[i2] = u; outUV[i2+1] = v;
-    outNorm[i3] = nx; outNorm[i3+1] = ny; outNorm[i3+2] = nz;
+    outPos[i3] = x;
+    outPos[i3 + 1] = y;
+    outPos[i3 + 2] = z;
+    outUV[i2] = u;
+    outUV[i2 + 1] = v;
+    outNorm[i3] = nx;
+    outNorm[i3 + 1] = ny;
+    outNorm[i3 + 2] = nz;
     vIdx++;
   };
 
   // Helper to interpolate and push
   const interpPush = (
-    x1:number, y1:number, z1:number, u1:number, v1:number, nx1:number, ny1:number, nz1:number,
-    x2:number, y2:number, z2:number, u2:number, v2:number, nx2:number, ny2:number, nz2:number,
-    val1:number, val2:number
+    x1: number,
+    y1: number,
+    z1: number,
+    u1: number,
+    v1: number,
+    nx1: number,
+    ny1: number,
+    nz1: number,
+    x2: number,
+    y2: number,
+    z2: number,
+    u2: number,
+    v2: number,
+    nx2: number,
+    ny2: number,
+    nz2: number,
+    val1: number,
+    val2: number,
   ) => {
     t = (limit - val1) / (val2 - val1);
     pushV(
-      x1 + (x2-x1)*t, y1 + (y2-y1)*t, z1 + (z2-z1)*t,
-      u1 + (u2-u1)*t, v1 + (v2-v1)*t,
-      nx1 + (nx2-nx1)*t, ny1 + (ny2-ny1)*t, nz1 + (nz2-nz1)*t
+      x1 + (x2 - x1) * t,
+      y1 + (y2 - y1) * t,
+      z1 + (z2 - z1) * t,
+      u1 + (u2 - u1) * t,
+      v1 + (v2 - v1) * t,
+      nx1 + (nx2 - nx1) * t,
+      ny1 + (ny2 - ny1) * t,
+      nz1 + (nz2 - nz1) * t,
     );
   };
 
   for (let i = 0; i < count; i += 3) {
     // 1. Load Triangle Data
-    ax = posAttr.getX(i);   ay = posAttr.getY(i);   az = posAttr.getZ(i);
-    bx = posAttr.getX(i+1); by = posAttr.getY(i+1); bz = posAttr.getZ(i+1);
-    cx = posAttr.getX(i+2); cy = posAttr.getY(i+2); cz = posAttr.getZ(i+2);
+    ax = posAttr.getX(i);
+    ay = posAttr.getY(i);
+    az = posAttr.getZ(i);
+    bx = posAttr.getX(i + 1);
+    by = posAttr.getY(i + 1);
+    bz = posAttr.getZ(i + 1);
+    cx = posAttr.getX(i + 2);
+    cy = posAttr.getY(i + 2);
+    cz = posAttr.getZ(i + 2);
 
     ka = isKept(axisIdx === 0 ? ax : ay);
     kb = isKept(axisIdx === 0 ? bx : by);
@@ -189,13 +239,22 @@ function sliceGeometryAxis(
     if (!ka && !kb && !kc) continue;
 
     // Load attributes only if needed
-    au = uvAttr.getX(i);   av = uvAttr.getY(i);
-    bu = uvAttr.getX(i+1); bv = uvAttr.getY(i+1);
-    cu = uvAttr.getX(i+2); cv = uvAttr.getY(i+2);
+    au = uvAttr.getX(i);
+    av = uvAttr.getY(i);
+    bu = uvAttr.getX(i + 1);
+    bv = uvAttr.getY(i + 1);
+    cu = uvAttr.getX(i + 2);
+    cv = uvAttr.getY(i + 2);
 
-    anx = normAttr.getX(i);   any = normAttr.getY(i);   anz = normAttr.getZ(i);
-    bnx = normAttr.getX(i+1); bny = normAttr.getY(i+1); bnz = normAttr.getZ(i+1);
-    cnx = normAttr.getX(i+2); cny = normAttr.getY(i+2); cnz = normAttr.getZ(i+2);
+    anx = normAttr.getX(i);
+    any = normAttr.getY(i);
+    anz = normAttr.getZ(i);
+    bnx = normAttr.getX(i + 1);
+    bny = normAttr.getY(i + 1);
+    bnz = normAttr.getZ(i + 1);
+    cnx = normAttr.getX(i + 2);
+    cny = normAttr.getY(i + 2);
+    cnz = normAttr.getZ(i + 2);
 
     // Fast Path: All In
     if (ka && kb && kc) {
@@ -207,23 +266,135 @@ function sliceGeometryAxis(
 
     // Clipping Needed - Determine configuration
     // 1 vertex In cases
-    if (ka && !kb && !kc) { 
+    if (ka && !kb && !kc) {
       // A in, B out, C out (Triangle -> 1 Triangle)
       pushV(ax, ay, az, au, av, anx, any, anz);
-      interpPush(ax,ay,az,au,av,anx,any,anz, bx,by,bz,bu,bv,bnx,bny,bnz, axisIdx===0?ax:ay, axisIdx===0?bx:by);
-      interpPush(ax,ay,az,au,av,anx,any,anz, cx,cy,cz,cu,cv,cnx,cny,cnz, axisIdx===0?ax:ay, axisIdx===0?cx:cy);
-    }
-    else if (!ka && kb && !kc) {
+      interpPush(
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        axisIdx === 0 ? ax : ay,
+        axisIdx === 0 ? bx : by,
+      );
+      interpPush(
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        axisIdx === 0 ? ax : ay,
+        axisIdx === 0 ? cx : cy,
+      );
+    } else if (!ka && kb && !kc) {
       // B in (Rotate B->A)
       pushV(bx, by, bz, bu, bv, bnx, bny, bnz);
-      interpPush(bx,by,bz,bu,bv,bnx,bny,bnz, cx,cy,cz,cu,cv,cnx,cny,cnz, axisIdx===0?bx:by, axisIdx===0?cx:cy);
-      interpPush(bx,by,bz,bu,bv,bnx,bny,bnz, ax,ay,az,au,av,anx,any,anz, axisIdx===0?bx:by, axisIdx===0?ax:ay);
-    }
-    else if (!ka && !kb && kc) {
+      interpPush(
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        axisIdx === 0 ? bx : by,
+        axisIdx === 0 ? cx : cy,
+      );
+      interpPush(
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        axisIdx === 0 ? bx : by,
+        axisIdx === 0 ? ax : ay,
+      );
+    } else if (!ka && !kb && kc) {
       // C in (Rotate C->A)
       pushV(cx, cy, cz, cu, cv, cnx, cny, cnz);
-      interpPush(cx,cy,cz,cu,cv,cnx,cny,cnz, ax,ay,az,au,av,anx,any,anz, axisIdx===0?cx:cy, axisIdx===0?ax:ay);
-      interpPush(cx,cy,cz,cu,cv,cnx,cny,cnz, bx,by,bz,bu,bv,bnx,bny,bnz, axisIdx===0?cx:cy, axisIdx===0?bx:by);
+      interpPush(
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        axisIdx === 0 ? cx : cy,
+        axisIdx === 0 ? ax : ay,
+      );
+      interpPush(
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        axisIdx === 0 ? cx : cy,
+        axisIdx === 0 ? bx : by,
+      );
     }
     // 2 vertices In cases
     else if (ka && kb && !kc) {
@@ -231,42 +402,220 @@ function sliceGeometryAxis(
       // Tri 1
       pushV(ax, ay, az, au, av, anx, any, anz);
       pushV(bx, by, bz, bu, bv, bnx, bny, bnz);
-      interpPush(bx,by,bz,bu,bv,bnx,bny,bnz, cx,cy,cz,cu,cv,cnx,cny,cnz, axisIdx===0?bx:by, axisIdx===0?cx:cy);
+      interpPush(
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        axisIdx === 0 ? bx : by,
+        axisIdx === 0 ? cx : cy,
+      );
       // Tri 2
       pushV(ax, ay, az, au, av, anx, any, anz);
-      interpPush(bx,by,bz,bu,bv,bnx,bny,bnz, cx,cy,cz,cu,cv,cnx,cny,cnz, axisIdx===0?bx:by, axisIdx===0?cx:cy);
-      interpPush(ax,ay,az,au,av,anx,any,anz, cx,cy,cz,cu,cv,cnx,cny,cnz, axisIdx===0?ax:ay, axisIdx===0?cx:cy);
-    }
-    else if (!ka && kb && kc) {
+      interpPush(
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        axisIdx === 0 ? bx : by,
+        axisIdx === 0 ? cx : cy,
+      );
+      interpPush(
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        axisIdx === 0 ? ax : ay,
+        axisIdx === 0 ? cx : cy,
+      );
+    } else if (!ka && kb && kc) {
       // B, C in, A out
       // Tri 1
       pushV(bx, by, bz, bu, bv, bnx, bny, bnz);
       pushV(cx, cy, cz, cu, cv, cnx, cny, cnz);
-      interpPush(cx,cy,cz,cu,cv,cnx,cny,cnz, ax,ay,az,au,av,anx,any,anz, axisIdx===0?cx:cy, axisIdx===0?ax:ay);
+      interpPush(
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        axisIdx === 0 ? cx : cy,
+        axisIdx === 0 ? ax : ay,
+      );
       // Tri 2
       pushV(bx, by, bz, bu, bv, bnx, bny, bnz);
-      interpPush(cx,cy,cz,cu,cv,cnx,cny,cnz, ax,ay,az,au,av,anx,any,anz, axisIdx===0?cx:cy, axisIdx===0?ax:ay);
-      interpPush(bx,by,bz,bu,bv,bnx,bny,bnz, ax,ay,az,au,av,anx,any,anz, axisIdx===0?bx:by, axisIdx===0?ax:ay);
-    }
-    else if (ka && !kb && kc) {
+      interpPush(
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        axisIdx === 0 ? cx : cy,
+        axisIdx === 0 ? ax : ay,
+      );
+      interpPush(
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        axisIdx === 0 ? bx : by,
+        axisIdx === 0 ? ax : ay,
+      );
+    } else if (ka && !kb && kc) {
       // A, C in, B out
       // Tri 1
       pushV(ax, ay, az, au, av, anx, any, anz);
-      interpPush(ax,ay,az,au,av,anx,any,anz, bx,by,bz,bu,bv,bnx,bny,bnz, axisIdx===0?ax:ay, axisIdx===0?bx:by);
+      interpPush(
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        axisIdx === 0 ? ax : ay,
+        axisIdx === 0 ? bx : by,
+      );
       pushV(cx, cy, cz, cu, cv, cnx, cny, cnz);
       // Tri 2
-      interpPush(ax,ay,az,au,av,anx,any,anz, bx,by,bz,bu,bv,bnx,bny,bnz, axisIdx===0?ax:ay, axisIdx===0?bx:by);
-      interpPush(cx,cy,cz,cu,cv,cnx,cny,cnz, bx,by,bz,bu,bv,bnx,bny,bnz, axisIdx===0?cx:cy, axisIdx===0?bx:by);
+      interpPush(
+        ax,
+        ay,
+        az,
+        au,
+        av,
+        anx,
+        any,
+        anz,
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        axisIdx === 0 ? ax : ay,
+        axisIdx === 0 ? bx : by,
+      );
+      interpPush(
+        cx,
+        cy,
+        cz,
+        cu,
+        cv,
+        cnx,
+        cny,
+        cnz,
+        bx,
+        by,
+        bz,
+        bu,
+        bv,
+        bnx,
+        bny,
+        bnz,
+        axisIdx === 0 ? cx : cy,
+        axisIdx === 0 ? bx : by,
+      );
       pushV(cx, cy, cz, cu, cv, cnx, cny, cnz);
     }
   }
 
   const newGeom = new THREE.BufferGeometry();
   // Trim arrays to actual used size
-  newGeom.setAttribute('position', new THREE.BufferAttribute(outPos.slice(0, vIdx * 3), 3));
-  newGeom.setAttribute('uv', new THREE.BufferAttribute(outUV.slice(0, vIdx * 2), 2));
-  newGeom.setAttribute('normal', new THREE.BufferAttribute(outNorm.slice(0, vIdx * 3), 3));
-  
+  newGeom.setAttribute(
+    'position',
+    new THREE.BufferAttribute(outPos.slice(0, vIdx * 3), 3),
+  );
+  newGeom.setAttribute(
+    'uv',
+    new THREE.BufferAttribute(outUV.slice(0, vIdx * 2), 2),
+  );
+  newGeom.setAttribute(
+    'normal',
+    new THREE.BufferAttribute(outNorm.slice(0, vIdx * 3), 3),
+  );
+
   return newGeom;
 }
 
@@ -331,7 +680,10 @@ function createBronzeTextures(baseHex: string): BronzeTextures | null {
       roughnessMap: mapTexture.clone() as THREE.CanvasTexture,
     };
   }
-  const roughData = roughCtx.createImageData(roughCanvas.width, roughCanvas.height);
+  const roughData = roughCtx.createImageData(
+    roughCanvas.width,
+    roughCanvas.height,
+  );
   for (let i = 0; i < roughData.data.length; i += 4) {
     const shade = 130 + Math.random() * 90;
     roughData.data[i] = roughData.data[i + 1] = roughData.data[i + 2] = shade;
@@ -391,8 +743,15 @@ function createStainlessSteelTextures(): BronzeTextures | null {
   const roughCanvas = document.createElement('canvas');
   roughCanvas.width = roughCanvas.height = 256;
   const roughCtx = roughCanvas.getContext('2d');
-  if (!roughCtx) return { map: mapTexture, roughnessMap: mapTexture.clone() as THREE.CanvasTexture };
-  const roughData = roughCtx.createImageData(roughCanvas.width, roughCanvas.height);
+  if (!roughCtx)
+    return {
+      map: mapTexture,
+      roughnessMap: mapTexture.clone() as THREE.CanvasTexture,
+    };
+  const roughData = roughCtx.createImageData(
+    roughCanvas.width,
+    roughCanvas.height,
+  );
   for (let i = 0; i < roughData.data.length; i += 4) {
     const shade = 80 + Math.random() * 40; // lower = smoother
     roughData.data[i] = roughData.data[i + 1] = roughData.data[i + 2] = shade;
@@ -427,24 +786,38 @@ export function BronzeBorder({
   const localHeight = Math.max(1e-3, Math.abs(plaqueHeight) * unitScale);
 
   // Stainless Steel Border uses "Border 4" SVG pattern
-  const effectiveBorderName = isStainlessSteel && borderName?.toLowerCase().includes('stainless')
-    ? 'Border 4'
-    : borderName;
+  const effectiveBorderName =
+    isStainlessSteel && borderName?.toLowerCase().includes('stainless')
+      ? 'Border 4'
+      : borderName;
   const normalizedName = effectiveBorderName?.toLowerCase() ?? '';
-  const effectiveName = normalizedName.includes('no border') ? null : effectiveBorderName;
+  const effectiveName = normalizedName.includes('no border')
+    ? null
+    : effectiveBorderName;
   const usesShapeOutline =
     useShapeOutlineBorder &&
     !isStainlessSteel &&
-    (normalizedName.includes('solid') || normalizedName.includes('border 4') || normalizedName.includes('border4')) &&
-    Boolean(shapeUrl?.includes('oval_') || shapeUrl?.includes('circle') || (outlinePoints && outlinePoints.length >= 3));
+    (normalizedName.includes('solid') ||
+      normalizedName.includes('border 4') ||
+      normalizedName.includes('border4')) &&
+    Boolean(
+      shapeUrl?.includes('oval_') ||
+        shapeUrl?.includes('circle') ||
+        (outlinePoints && outlinePoints.length >= 3),
+    );
   const slug = effectiveName ? toBorderSlug(effectiveName) : null;
   const resolvedSlug = slug ? `${slug}a` : null;
   const usesIntegratedRails = Boolean(resolvedSlug);
-  const shouldRender = Boolean((resolvedSlug || usesShapeOutline) && localWidth > 0 && localHeight > 0);
+  const shouldRender = Boolean(
+    (resolvedSlug || usesShapeOutline) && localWidth > 0 && localHeight > 0,
+  );
 
   const effectiveColor = isStainlessSteel ? '#E8E8E8' : color;
   const bronzeTextures = useMemo(
-    () => isStainlessSteel ? createStainlessSteelTextures() : createBronzeTextures(effectiveColor),
+    () =>
+      isStainlessSteel
+        ? createStainlessSteelTextures()
+        : createBronzeTextures(effectiveColor),
     [effectiveColor, isStainlessSteel],
   );
 
@@ -456,7 +829,10 @@ export function BronzeBorder({
   }, [bronzeTextures]);
 
   const [svgData, setSvgData] = useState<SVGResult | null>(null);
-  const [builtState, setBuiltState] = useState<BuiltState>({ group: null, dims: { w: localWidth, h: localHeight } });
+  const [builtState, setBuiltState] = useState<BuiltState>({
+    group: null,
+    dims: { w: localWidth, h: localHeight },
+  });
 
   const resourcesRef = useRef<BorderResources | null>(null);
   const svgCacheRef = useRef<Record<string, SVGResult>>({});
@@ -479,7 +855,10 @@ export function BronzeBorder({
   }, [isStainlessSteel]);
 
   // Debounce state for performance optimization
-  const [debouncedDims, setDebouncedDims] = useState({ w: localWidth, h: localHeight });
+  const [debouncedDims, setDebouncedDims] = useState({
+    w: localWidth,
+    h: localHeight,
+  });
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const disposeResources = useCallback(() => {
@@ -502,10 +881,13 @@ export function BronzeBorder({
     material.needsUpdate = true;
   }, [bronzeTextures, getMaterial]);
 
-  useEffect(() => () => {
-    materialRef.current?.dispose();
-    materialRef.current = null;
-  }, []);
+  useEffect(
+    () => () => {
+      materialRef.current?.dispose();
+      materialRef.current = null;
+    },
+    [],
+  );
 
   // The oversized SVGs for plaque borders are copied, mirrored and clipped into
   // four corners. Scaling their completed group independently on X/Y squashes
@@ -531,7 +913,12 @@ export function BronzeBorder({
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
-  }, [localWidth, localHeight, isStainlessSteel, mustPreservePlaqueCornerGeometry]);
+  }, [
+    localWidth,
+    localHeight,
+    isStainlessSteel,
+    mustPreservePlaqueCornerGeometry,
+  ]);
 
   useLayoutEffect(() => {
     if (!groupRef.current || !builtState.group) return;
@@ -593,21 +980,28 @@ export function BronzeBorder({
 
       if (!built) {
         disposeResources();
-        setBuiltState({ group: null, dims: { w: debouncedDims.w, h: debouncedDims.h } });
+        setBuiltState({
+          group: null,
+          dims: { w: debouncedDims.w, h: debouncedDims.h },
+        });
         return;
       }
 
       disposeResources();
-      resourcesRef.current = {
-        geometries: built.geometries,
-      };
-      setBuiltState({ group: built.group, dims: { w: debouncedDims.w, h: debouncedDims.h } });
+      resourcesRef.current = { geometries: built.geometries };
+      setBuiltState({
+        group: built.group,
+        dims: { w: debouncedDims.w, h: debouncedDims.h },
+      });
       return;
     }
 
     if (!shouldRender || !svgData) {
       disposeResources();
-      setBuiltState({ group: null, dims: { w: debouncedDims.w, h: debouncedDims.h } });
+      setBuiltState({
+        group: null,
+        dims: { w: debouncedDims.w, h: debouncedDims.h },
+      });
       return;
     }
 
@@ -629,19 +1023,41 @@ export function BronzeBorder({
 
     if (!built) {
       disposeResources();
-      setBuiltState({ group: null, dims: { w: debouncedDims.w, h: debouncedDims.h } });
+      setBuiltState({
+        group: null,
+        dims: { w: debouncedDims.w, h: debouncedDims.h },
+      });
       return;
     }
 
     disposeResources();
-    resourcesRef.current = {
-      geometries: built.geometries,
-    };
-    setBuiltState({ group: built.group, dims: { w: debouncedDims.w, h: debouncedDims.h } });
+    resourcesRef.current = { geometries: built.geometries };
+    setBuiltState({
+      group: built.group,
+      dims: { w: debouncedDims.w, h: debouncedDims.h },
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- localWidth/localHeight intentionally
     // excluded: the useLayoutEffect fast-path handles smooth scaling during drag; only debouncedDims
     // should trigger expensive geometry rebuilds.
-  }, [svgData, shouldRender, debouncedDims, depth, frontZ, bronzeTextures, disposeResources, usesIntegratedRails, getMaterial, unitScale, resolvedSlug, isStainlessSteel, usesShapeOutline, outlinePoints, shapeUrl, surfaceScaleX, surfaceScaleY]);
+  }, [
+    svgData,
+    shouldRender,
+    debouncedDims,
+    depth,
+    frontZ,
+    bronzeTextures,
+    disposeResources,
+    usesIntegratedRails,
+    getMaterial,
+    unitScale,
+    resolvedSlug,
+    isStainlessSteel,
+    usesShapeOutline,
+    outlinePoints,
+    shapeUrl,
+    surfaceScaleX,
+    surfaceScaleY,
+  ]);
 
   if (!builtState.group) {
     return null;
@@ -673,20 +1089,20 @@ function buildShapeOutlineBorderGroup(
     material: THREE.MeshPhysicalMaterial;
     shapeUrl?: string | null;
   },
-): {
-  group: THREE.Group;
-  geometries: THREE.BufferGeometry[];
-} | null {
-  const { plaqueWidth, plaqueHeight, frontZ, unitScale, material, shapeUrl } = params;
+): { group: THREE.Group; geometries: THREE.BufferGeometry[] } | null {
+  const { plaqueWidth, plaqueHeight, frontZ, unitScale, material, shapeUrl } =
+    params;
   const width = Math.max(1e-3, Math.abs(plaqueWidth));
   const height = Math.max(1e-3, Math.abs(plaqueHeight));
   const safeUnitScale = Math.max(1e-6, unitScale ?? 1);
   const minDimension = Math.min(width, height);
-  const isRoundedPlaqueShape = Boolean(shapeUrl?.includes('oval_') || shapeUrl?.includes('circle'));
+  const isRoundedPlaqueShape = Boolean(
+    shapeUrl?.includes('oval_') || shapeUrl?.includes('circle'),
+  );
   const borderWidth = Math.max(
     isRoundedPlaqueShape ? 0.0012 * safeUnitScale : 0.002 * safeUnitScale,
     Math.min(
-      (isRoundedPlaqueShape ? 0.010 : 0.018) * safeUnitScale,
+      (isRoundedPlaqueShape ? 0.01 : 0.018) * safeUnitScale,
       minDimension * (isRoundedPlaqueShape ? 0.032 : 0.055),
     ),
   );
@@ -700,7 +1116,16 @@ function buildShapeOutlineBorderGroup(
   const hole = new THREE.Path();
 
   if (isRoundedPlaqueShape) {
-    shape.absellipse(0, height / 2, width / 2, height / 2, 0, Math.PI * 2, false, 0);
+    shape.absellipse(
+      0,
+      height / 2,
+      width / 2,
+      height / 2,
+      0,
+      Math.PI * 2,
+      false,
+      0,
+    );
     hole.absellipse(
       0,
       height / 2,
@@ -733,7 +1158,9 @@ function buildShapeOutlineBorderGroup(
       if (distance <= borderWidth) {
         return point.clone();
       }
-      return center.clone().add(vector.multiplyScalar((distance - borderWidth) / distance));
+      return center
+        .clone()
+        .add(vector.multiplyScalar((distance - borderWidth) / distance));
     });
 
     shape.setFromPoints(outerPoints);
@@ -761,10 +1188,7 @@ function buildShapeOutlineBorderGroup(
   mesh.renderOrder = 3;
   group.add(mesh);
 
-  return {
-    group,
-    geometries: [geometry],
-  };
+  return { group, geometries: [geometry] };
 }
 
 function buildBorderGroup(
@@ -782,10 +1206,7 @@ function buildBorderGroup(
     surfaceScaleX?: number;
     surfaceScaleY?: number;
   },
-): {
-  group: THREE.Group;
-  geometries: THREE.BufferGeometry[];
-} | null {
+): { group: THREE.Group; geometries: THREE.BufferGeometry[] } | null {
   const {
     plaqueWidth,
     plaqueHeight,
@@ -827,7 +1248,10 @@ function buildBorderGroup(
     }
   }
 
-  if (!tempGeometries.length || tempGeometries.some((geom) => !geom.getAttribute('position'))) {
+  if (
+    !tempGeometries.length ||
+    tempGeometries.some((geom) => !geom.getAttribute('position'))
+  ) {
     tempGeometries.forEach((geom) => geom.dispose());
     return null;
   }
@@ -846,8 +1270,14 @@ function buildBorderGroup(
     return null;
   }
 
-  const originalWidth = Math.max(1e-3, centeredBounds.max.x - centeredBounds.min.x);
-  const originalHeight = Math.max(1e-3, centeredBounds.max.y - centeredBounds.min.y);
+  const originalWidth = Math.max(
+    1e-3,
+    centeredBounds.max.x - centeredBounds.min.x,
+  );
+  const originalHeight = Math.max(
+    1e-3,
+    centeredBounds.max.y - centeredBounds.min.y,
+  );
   const centerX = (centeredBounds.min.x + centeredBounds.max.x) / 2;
   const centerY = (centeredBounds.min.y + centeredBounds.max.y) / 2;
 
@@ -856,7 +1286,10 @@ function buildBorderGroup(
   const minDimension = Math.max(1e-3, Math.min(width, height));
   const maxDimension = Math.max(width, height);
   const minDimensionMm = Math.max(1, (minDimension / safeUnitScale) * 1000);
-  const maxDimensionMm = Math.max(minDimensionMm, (maxDimension / safeUnitScale) * 1000);
+  const maxDimensionMm = Math.max(
+    minDimensionMm,
+    (maxDimension / safeUnitScale) * 1000,
+  );
   const aspectRatio = minDimensionMm / Math.max(1, maxDimensionMm);
   let squareScale = 1;
   if (aspectRatio >= 0.95) squareScale = 0.35;
@@ -875,16 +1308,24 @@ function buildBorderGroup(
     : Math.max(1.5, minDimensionMm * 0.012 * borderScaleFactor);
   const edgeThickness = Math.max(
     0.0005 * safeUnitScale,
-    (edgeThicknessMmBase / 1000) * safeUnitScale * (ssBorder ? 1 : BORDER_THICKNESS_SCALE * (0.45 + 0.25 * sizeCompression)),
+    (edgeThicknessMmBase / 1000) *
+      safeUnitScale *
+      (ssBorder ? 1 : BORDER_THICKNESS_SCALE * (0.45 + 0.25 * sizeCompression)),
   );
   const lineThicknessMm = ssBorder
     ? Math.max(1.2, SS_FRAME_WIDTH_MM * 0.25)
     : Math.max(0.9, edgeThicknessMmBase * (0.18 + 0.22 * sizeCompression));
-  const lineThickness = Math.max(0.00025 * safeUnitScale, (lineThicknessMm / 1000) * safeUnitScale);
+  const lineThickness = Math.max(
+    0.00025 * safeUnitScale,
+    (lineThicknessMm / 1000) * safeUnitScale,
+  );
   const lineGapMm = ssBorder
     ? Math.max(0.8, lineThicknessMm * 0.3)
     : Math.max(0.6, lineThicknessMm * (0.2 + 0.12 * sizeCompression));
-  const lineGap = Math.max(0.00015 * safeUnitScale, (lineGapMm / 1000) * safeUnitScale);
+  const lineGap = Math.max(
+    0.00015 * safeUnitScale,
+    (lineGapMm / 1000) * safeUnitScale,
+  );
 
   if (integratedRails) {
     let uniformScale: number;
@@ -904,7 +1345,8 @@ function buildBorderGroup(
       // side changed the physical size of the corner artwork on portrait and
       // landscape plaques.
       const bronzeReferenceShortSideMm = 200;
-      const bronzeSourceSpan = (bronzeReferenceShortSideMm / 1000) * safeUnitScale * 3;
+      const bronzeSourceSpan =
+        (bronzeReferenceShortSideMm / 1000) * safeUnitScale * 3;
       uniformScale = bronzeSourceSpan / Math.max(originalWidth, originalHeight);
     }
     const safeSurfaceScaleX = Math.max(1e-6, Math.abs(surfaceScaleX));
@@ -915,9 +1357,13 @@ function buildBorderGroup(
       1,
     );
   } else {
-    const targetCornerSpanMm = Math.max(lineThicknessMm * 4, minDimensionMm * 0.16 * borderScaleFactor);
+    const targetCornerSpanMm = Math.max(
+      lineThicknessMm * 4,
+      minDimensionMm * 0.16 * borderScaleFactor,
+    );
     const targetCornerSpan = (targetCornerSpanMm / 1000) * safeUnitScale;
-    const baseScale = (targetCornerSpan / Math.max(originalWidth, originalHeight)) * 0.65;
+    const baseScale =
+      (targetCornerSpan / Math.max(originalWidth, originalHeight)) * 0.65;
     merged.scale(baseScale, baseScale, 1);
   }
   merged.computeVertexNormals();
@@ -933,7 +1379,10 @@ function buildBorderGroup(
   if (textures?.map && material.map !== textures.map) {
     material.map = textures.map;
   }
-  if (textures?.roughnessMap && material.roughnessMap !== textures.roughnessMap) {
+  if (
+    textures?.roughnessMap &&
+    material.roughnessMap !== textures.roughnessMap
+  ) {
     material.roughnessMap = textures.roughnessMap;
   }
 
@@ -964,7 +1413,7 @@ function buildBorderGroup(
   const resourceGeometries: THREE.BufferGeometry[] = [];
   const SURFACE_Z = frontZ + 0.0001;
   const cornerParts: THREE.BufferGeometry[] = []; // Separate corners for clipping
-  const railParts: THREE.BufferGeometry[] = [];   // Rails don't need clipping
+  const railParts: THREE.BufferGeometry[] = []; // Rails don't need clipping
   const lineAnchors = {
     top: null as [number, number] | null,
     bottom: null as [number, number] | null,
@@ -974,7 +1423,10 @@ function buildBorderGroup(
 
   const axisTolerance = Math.max(width, height) * 0.0005;
 
-  const extractUniqueAxisValues = (geom: THREE.BufferGeometry, axis: 'x' | 'y') => {
+  const extractUniqueAxisValues = (
+    geom: THREE.BufferGeometry,
+    axis: 'x' | 'y',
+  ) => {
     const attr = geom.getAttribute('position') as THREE.BufferAttribute;
     const values: number[] = [];
     for (let i = 0; i < attr.count; i += 1) {
@@ -983,7 +1435,10 @@ function buildBorderGroup(
     values.sort((a, b) => a - b);
     const uniques: number[] = [];
     for (const value of values) {
-      if (!uniques.length || Math.abs(uniques[uniques.length - 1] - value) > axisTolerance) {
+      if (
+        !uniques.length ||
+        Math.abs(uniques[uniques.length - 1] - value) > axisTolerance
+      ) {
         uniques.push(value);
       }
     }
@@ -995,7 +1450,10 @@ function buildBorderGroup(
     alignX: 'left' | 'right',
     alignY: 'top' | 'bottom',
   ) => {
-    const toPair = (values: number[], reverse = false): [number, number] | null => {
+    const toPair = (
+      values: number[],
+      reverse = false,
+    ): [number, number] | null => {
       if (!values.length) {
         return null;
       }
@@ -1041,42 +1499,47 @@ function buildBorderGroup(
     alignY: 'top' | 'bottom',
   ) => {
     let geom = source.clone();
-    
+
     // 1. Flip for Orientation
     const flipX = alignX === 'right';
     const flipY = alignY === 'top';
     if (flipX) geom.scale(-1, 1, 1);
     if (flipY) geom.scale(1, -1, 1);
-    
+
     // FIX: Correct winding order if geometry was inverted (asymmetrical flip)
     // This fixes the "dark/grey" lighting issue on one side of the plaque
     if (flipX !== flipY) {
       const pos = geom.getAttribute('position');
       // Swap vertices 2 and 3 of each triangle to flip winding order
       for (let i = 0; i < pos.count; i += 3) {
-        const x2 = pos.getX(i + 1), y2 = pos.getY(i + 1), z2 = pos.getZ(i + 1);
-        const x3 = pos.getX(i + 2), y3 = pos.getY(i + 2), z3 = pos.getZ(i + 2);
+        const x2 = pos.getX(i + 1),
+          y2 = pos.getY(i + 1),
+          z2 = pos.getZ(i + 1);
+        const x3 = pos.getX(i + 2),
+          y3 = pos.getY(i + 2),
+          z3 = pos.getZ(i + 2);
         pos.setXYZ(i + 1, x3, y3, z3);
         pos.setXYZ(i + 2, x2, y2, z2);
       }
     }
-    
+
     // Ensure non-indexed for slicing
     geom = normalizeGeometry(geom);
 
     // 2. Position Geometry at Corner
     geom.computeBoundingBox();
     const bounds = geom.boundingBox!;
-    const posX = alignX === 'left' ? -width / 2 - bounds.min.x : width / 2 - bounds.max.x;
+    const posX =
+      alignX === 'left' ? -width / 2 - bounds.min.x : width / 2 - bounds.max.x;
     const posY = alignY === 'top' ? height - bounds.max.y : 0 - bounds.min.y;
-    
+
     geom.translate(posX, posY, SURFACE_Z);
-    
+
     // Regenerate UVs based on final world position to ensure uniform texture gradient
     const posAttr = geom.getAttribute('position');
     const uvs = geom.getAttribute('uv');
     for (let i = 0; i < posAttr.count; i++) {
-        uvs.setXY(i, posAttr.getX(i), posAttr.getY(i));
+      uvs.setXY(i, posAttr.getX(i), posAttr.getY(i));
     }
     uvs.needsUpdate = true;
 
@@ -1085,7 +1548,7 @@ function buildBorderGroup(
     // Cut logic based on quadrants:
     // Optimized Slicing with overlap buffer to prevent gaps
     // We add OVERLAP_BUFFER to the limit to ensure slight overlap at seams
-    
+
     // X Slice
     if (alignX === 'left') {
       // Keep x < +buffer (left side with overlap)
@@ -1098,15 +1561,20 @@ function buildBorderGroup(
     // Y Slice
     if (alignY === 'top') {
       // Keep y > center - buffer (top half with overlap)
-      geom = sliceGeometryAxis(geom, 'y', (height / 2) - OVERLAP_BUFFER, 'greater');
+      geom = sliceGeometryAxis(
+        geom,
+        'y',
+        height / 2 - OVERLAP_BUFFER,
+        'greater',
+      );
     } else {
       // Keep y < center + buffer (bottom half with overlap)
-      geom = sliceGeometryAxis(geom, 'y', (height / 2) + OVERLAP_BUFFER, 'less');
+      geom = sliceGeometryAxis(geom, 'y', height / 2 + OVERLAP_BUFFER, 'less');
     }
 
     // Recompute normals after all manipulations
     geom.computeVertexNormals();
-    
+
     captureAnchors(geom, alignX, alignY);
     cornerParts.push(geom);
   };
@@ -1140,7 +1608,6 @@ function buildBorderGroup(
     return Math.min(height, Math.max(0, value));
   };
 
-
   const sortedFallbackTop: readonly [number, number] = [
     Math.min(fallbackTopStartX, fallbackTopEndX),
     Math.max(fallbackTopStartX, fallbackTopEndX),
@@ -1160,7 +1627,11 @@ function buildBorderGroup(
     }
     const left = Math.min(start, end);
     const right = Math.max(start, end);
-    if (!Number.isFinite(left) || !Number.isFinite(right) || right - left < lineThickness * 1.25) {
+    if (
+      !Number.isFinite(left) ||
+      !Number.isFinite(right) ||
+      right - left < lineThickness * 1.25
+    ) {
       return fallback;
     }
     return [left, right] as const;
@@ -1178,15 +1649,22 @@ function buildBorderGroup(
   );
 
   const resolvedTopInnerY = clampEdgeYValue(topInnerEdgeY) ?? fallbackTopInnerY;
-  const resolvedBottomInnerY = clampEdgeYValue(bottomInnerEdgeY) ?? fallbackBottomInnerY;
+  const resolvedBottomInnerY =
+    clampEdgeYValue(bottomInnerEdgeY) ?? fallbackBottomInnerY;
   const leftTopY = clampEdgeYValue(leftEdgeTopInnerY) ?? fallbackLeftTopInnerY;
-  const leftBottomY = clampEdgeYValue(leftEdgeBottomInnerY) ?? fallbackLeftBottomInnerY;
-  const rightTopY = clampEdgeYValue(rightEdgeTopInnerY) ?? fallbackRightTopInnerY;
-  const rightBottomY = clampEdgeYValue(rightEdgeBottomInnerY) ?? fallbackRightBottomInnerY;
-  const resolvedLeftInnerX = clampEdgeXValue(leftInnerEdgeX) ?? fallbackLeftInnerX;
-  const resolvedRightInnerX = clampEdgeXValue(rightInnerEdgeX) ?? fallbackRightInnerX;
+  const leftBottomY =
+    clampEdgeYValue(leftEdgeBottomInnerY) ?? fallbackLeftBottomInnerY;
+  const rightTopY =
+    clampEdgeYValue(rightEdgeTopInnerY) ?? fallbackRightTopInnerY;
+  const rightBottomY =
+    clampEdgeYValue(rightEdgeBottomInnerY) ?? fallbackRightBottomInnerY;
+  const resolvedLeftInnerX =
+    clampEdgeXValue(leftInnerEdgeX) ?? fallbackLeftInnerX;
+  const resolvedRightInnerX =
+    clampEdgeXValue(rightInnerEdgeX) ?? fallbackRightInnerX;
 
-  const clampSpan = (value: number) => Math.max(lineThickness * 2, Math.max(0.001, value));
+  const clampSpan = (value: number) =>
+    Math.max(lineThickness * 2, Math.max(0.001, value));
 
   const topSpan = clampSpan(topEndX - topStartX);
   const bottomSpan = clampSpan(bottomEndX - bottomStartX);
@@ -1210,7 +1688,8 @@ function buildBorderGroup(
 
   if (!integratedRails) {
     const clampY = (value: number) => Math.min(height, Math.max(0, value));
-    const clampX = (value: number) => Math.min(width / 2, Math.max(-width / 2, value));
+    const clampX = (value: number) =>
+      Math.min(width / 2, Math.max(-width / 2, value));
 
     const topLineY = clampY(resolvedTopInnerY);
     const bottomLineY = clampY(resolvedBottomInnerY);
@@ -1255,18 +1734,26 @@ function buildBorderGroup(
      */
     const createDecorativeRails = (
       length: number,
-      orientation: 'horizontal' | 'vertical'
+      orientation: 'horizontal' | 'vertical',
     ): THREE.BufferGeometry[] => {
       const rails: THREE.BufferGeometry[] = [];
       const isHorizontal = orientation === 'horizontal';
       const railWidth = isHorizontal ? length : lineThickness;
       const railHeight = isHorizontal ? lineThickness : length;
-      
+
       // Create two parallel lines with a gap (matching legacy visual style)
-      const outerLine = buildScaledBoxGeometry(railWidth, railHeight, reliefDepth);
-      const innerLine = buildScaledBoxGeometry(railWidth, railHeight, reliefDepth);
+      const outerLine = buildScaledBoxGeometry(
+        railWidth,
+        railHeight,
+        reliefDepth,
+      );
+      const innerLine = buildScaledBoxGeometry(
+        railWidth,
+        railHeight,
+        reliefDepth,
+      );
       rails.push(outerLine, innerLine);
-      
+
       return rails;
     };
 
@@ -1309,8 +1796,8 @@ function buildBorderGroup(
   // Merge all corner geometries
   if (cornerParts.length > 0) {
     const mergedCorners = mergeGeometries(cornerParts, false);
-    cornerParts.forEach(g => g.dispose());
-    
+    cornerParts.forEach((g) => g.dispose());
+
     if (mergedCorners) {
       const mesh = new THREE.Mesh(mergedCorners, material);
       mesh.castShadow = false;
@@ -1323,8 +1810,5 @@ function buildBorderGroup(
 
   merged.dispose();
 
-  return {
-    group,
-    geometries: resourceGeometries,
-  };
+  return { group, geometries: resourceGeometries };
 }

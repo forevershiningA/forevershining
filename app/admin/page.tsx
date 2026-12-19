@@ -168,7 +168,7 @@ export default async function AdminDashboardPage() {
   );
 
   return (
-    <div className="space-y-8 px-6 pb-8 pt-0 md:px-8">
+    <div className="space-y-8 px-6 pt-0 pb-8 md:px-8">
       <PageIntro
         title="Dashboard"
         description="Monitor orders, customers, memorial designs, and incoming enquiries."

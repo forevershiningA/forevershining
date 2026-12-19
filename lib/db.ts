@@ -325,4 +325,13 @@ const db = {
 
 export default db;
 
-export type { Demo, Product, Section, Shape, Material, Category, DemoCategory, Addition };
+export type {
+  Demo,
+  Product,
+  Section,
+  Shape,
+  Material,
+  Category,
+  DemoCategory,
+  Addition,
+};

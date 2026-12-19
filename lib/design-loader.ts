@@ -17,7 +17,9 @@ export type Design = {
 // Cache for loaded designs
 const designCache: Map<string, Design[]> = new Map();
 
-export async function getDesignsByProductType(productType: string): Promise<Design[]> {
+export async function getDesignsByProductType(
+  productType: string,
+): Promise<Design[]> {
   // Check cache first
   if (designCache.has(productType)) {
     return designCache.get(productType)!;
@@ -30,7 +32,7 @@ export async function getDesignsByProductType(productType: string): Promise<Desi
       console.error(`Failed to load designs for ${productType}`);
       return [];
     }
-    
+
     const designs = await response.json();
     designCache.set(productType, designs);
     return designs;
@@ -40,26 +42,31 @@ export async function getDesignsByProductType(productType: string): Promise<Desi
   }
 }
 
-export async function getDesignById(id: string, productType?: string): Promise<Design | null> {
+export async function getDesignById(
+  id: string,
+  productType?: string,
+): Promise<Design | null> {
   // If we know the product type, load just that file
   if (productType) {
     const designs = await getDesignsByProductType(productType);
-    return designs.find(d => d.id === id) || null;
+    return designs.find((d) => d.id === id) || null;
   }
 
   // Otherwise, search all product types
-  const index = await fetch('/data/designs/index.json').then(r => r.json());
-  
+  const index = await fetch('/data/designs/index.json').then((r) => r.json());
+
   for (const pt of index.productTypes) {
     const designs = await getDesignsByProductType(pt.type);
-    const found = designs.find(d => d.id === id);
+    const found = designs.find((d) => d.id === id);
     if (found) return found;
   }
-  
+
   return null;
 }
 
-export async function getAllProductTypes(): Promise<Array<{ type: string; count: number }>> {
+export async function getAllProductTypes(): Promise<
+  Array<{ type: string; count: number }>
+> {
   try {
     const response = await fetch('/data/designs/index.json');
     const index = await response.json();

@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { calculatePrice, calculatePricePowerLaw, computeQuantity } from '#/lib/xml-parser';
+import {
+  calculatePrice,
+  calculatePricePowerLaw,
+  computeQuantity,
+} from '#/lib/xml-parser';
 import type { PriceModel } from '#/lib/xml-parser';
 
 // Helper to build a minimal PriceModel
@@ -28,7 +32,12 @@ describe('calculatePrice', () => {
     // model: "410.00+0.78($q-600)", quantity=700
     // price = (410 + 0.78 * (700 - 600)) * 1.5 = (410 + 78) * 1.5 = 732
     const model = makePriceModel([
-      { model: '410.00+0.78($q-600)', startQuantity: 0, endQuantity: 0, retailMultiplier: 1.5 },
+      {
+        model: '410.00+0.78($q-600)',
+        startQuantity: 0,
+        endQuantity: 0,
+        retailMultiplier: 1.5,
+      },
     ]);
     expect(calculatePrice(model, 700)).toBeCloseTo(732, 2);
   });
@@ -36,22 +45,42 @@ describe('calculatePrice', () => {
   it('handles zero-rate (flat price) formula', () => {
     // model: "136.90+0($q-1)", retailMultiplier: 1.3 → 136.90 * 1.3 = 177.97
     const model = makePriceModel([
-      { model: '136.90+0($q-1)', startQuantity: 0, endQuantity: 0, retailMultiplier: 1.3 },
+      {
+        model: '136.90+0($q-1)',
+        startQuantity: 0,
+        endQuantity: 0,
+        retailMultiplier: 1.3,
+      },
     ]);
     expect(calculatePrice(model, 500)).toBeCloseTo(136.9 * 1.3, 2);
   });
 
   it('returns 0 when no price tier matches', () => {
     const model = makePriceModel([
-      { model: '100+1($q-0)', startQuantity: 500, endQuantity: 1000, retailMultiplier: 1 },
+      {
+        model: '100+1($q-0)',
+        startQuantity: 500,
+        endQuantity: 1000,
+        retailMultiplier: 1,
+      },
     ]);
     expect(calculatePrice(model, 200)).toBe(0);
   });
 
   it('respects endQuantity upper bound', () => {
     const model = makePriceModel([
-      { model: '50+0($q-0)', startQuantity: 0, endQuantity: 100, retailMultiplier: 1 },
-      { model: '100+0($q-0)', startQuantity: 101, endQuantity: 0, retailMultiplier: 1 },
+      {
+        model: '50+0($q-0)',
+        startQuantity: 0,
+        endQuantity: 100,
+        retailMultiplier: 1,
+      },
+      {
+        model: '100+0($q-0)',
+        startQuantity: 101,
+        endQuantity: 0,
+        retailMultiplier: 1,
+      },
     ]);
     expect(calculatePrice(model, 50)).toBeCloseTo(50, 2);
     expect(calculatePrice(model, 200)).toBeCloseTo(100, 2);
@@ -59,15 +88,32 @@ describe('calculatePrice', () => {
 
   it('endQuantity === 0 means no upper limit', () => {
     const model = makePriceModel([
-      { model: '200+0($q-0)', startQuantity: 0, endQuantity: 0, retailMultiplier: 1 },
+      {
+        model: '200+0($q-0)',
+        startQuantity: 0,
+        endQuantity: 0,
+        retailMultiplier: 1,
+      },
     ]);
     expect(calculatePrice(model, 999999)).toBeCloseTo(200, 2);
   });
 
   it('filters by noteFilter', () => {
     const model = makePriceModel([
-      { model: '100+0($q-0)', startQuantity: 0, endQuantity: 0, retailMultiplier: 1, note: 'Standard' },
-      { model: '200+0($q-0)', startQuantity: 0, endQuantity: 0, retailMultiplier: 1, note: 'Gold Gilding' },
+      {
+        model: '100+0($q-0)',
+        startQuantity: 0,
+        endQuantity: 0,
+        retailMultiplier: 1,
+        note: 'Standard',
+      },
+      {
+        model: '200+0($q-0)',
+        startQuantity: 0,
+        endQuantity: 0,
+        retailMultiplier: 1,
+        note: 'Gold Gilding',
+      },
     ]);
     expect(calculatePrice(model, 100, 'gold')).toBeCloseTo(200, 2);
     expect(calculatePrice(model, 100, 'standard')).toBeCloseTo(100, 2);
@@ -105,9 +151,18 @@ describe('calculatePricePowerLaw', () => {
     // surcharge = (300 - 100) / (5 + 0) = 40
     // total before retail = 140, retailMultiplier = 1
     const model = makePriceModel([
-      { model: '1+1($q-0)', startQuantity: 0, endQuantity: 0, retailMultiplier: 1, note: 'polished' },
+      {
+        model: '1+1($q-0)',
+        startQuantity: 0,
+        endQuantity: 0,
+        retailMultiplier: 1,
+        note: 'polished',
+      },
     ]);
-    expect(calculatePricePowerLaw(model, 10000, 'polished')).toBeCloseTo(140, 2);
+    expect(calculatePricePowerLaw(model, 10000, 'polished')).toBeCloseTo(
+      140,
+      2,
+    );
   });
 
   it('adds smaller surcharge for brushed plaques (x < 300)', () => {
@@ -115,7 +170,13 @@ describe('calculatePricePowerLaw', () => {
     // surcharge = (300 - 100) / (5 + 1) = 200/6 ≈ 33.33
     // total before retail = 133.33
     const model = makePriceModel([
-      { model: '1+1($q-0)', startQuantity: 0, endQuantity: 0, retailMultiplier: 1, note: 'brushed' },
+      {
+        model: '1+1($q-0)',
+        startQuantity: 0,
+        endQuantity: 0,
+        retailMultiplier: 1,
+        note: 'brushed',
+      },
     ]);
     expect(calculatePricePowerLaw(model, 10000, 'brushed')).toBeCloseTo(
       100 + 200 / 6,
@@ -125,7 +186,13 @@ describe('calculatePricePowerLaw', () => {
 
   it('returns 0 when no matching price row is found', () => {
     const model = makePriceModel([
-      { model: '1+1($q-0)', startQuantity: 0, endQuantity: 0, retailMultiplier: 1, note: 'brushed' },
+      {
+        model: '1+1($q-0)',
+        startQuantity: 0,
+        endQuantity: 0,
+        retailMultiplier: 1,
+        note: 'brushed',
+      },
     ]);
     expect(calculatePricePowerLaw(model, 40000, 'polished')).toBe(0);
   });

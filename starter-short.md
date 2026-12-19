@@ -235,4 +235,3 @@ A decisive fix to canonical coordinate math corrected mm↔px conversions (handl
 Status (2026-01-28) — Default Store State & Catalog-Driven Dimensions
 
 Default state was simplified (no preloaded additions/motifs) and product dimension rails now come directly from catalog XML so sliders clamp to live min/max values for each shape.
-

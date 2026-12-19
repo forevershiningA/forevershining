@@ -17,18 +17,71 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const VERSION = '2026.01';
 const P3D_SOURCES = [
-  { dir: path.join(ROOT, 'public', 'ml', 'forevershining', 'saved-designs', 'p3d'), jsonDir: path.join(ROOT, 'public', 'ml', 'forevershining', 'saved-designs', 'json'), mlDir: 'forevershining' },
-  { dir: path.join(ROOT, 'public', 'ml', 'headstonesdesigner', 'saved-designs', 'p3d'), jsonDir: path.join(ROOT, 'public', 'ml', 'headstonesdesigner', 'saved-designs', 'json'), mlDir: 'headstonesdesigner' },
+  {
+    dir: path.join(
+      ROOT,
+      'public',
+      'ml',
+      'forevershining',
+      'saved-designs',
+      'p3d',
+    ),
+    jsonDir: path.join(
+      ROOT,
+      'public',
+      'ml',
+      'forevershining',
+      'saved-designs',
+      'json',
+    ),
+    mlDir: 'forevershining',
+  },
+  {
+    dir: path.join(
+      ROOT,
+      'public',
+      'ml',
+      'headstonesdesigner',
+      'saved-designs',
+      'p3d',
+    ),
+    jsonDir: path.join(
+      ROOT,
+      'public',
+      'ml',
+      'headstonesdesigner',
+      'saved-designs',
+      'json',
+    ),
+    mlDir: 'headstonesdesigner',
+  },
 ];
 const OUT_DIR = path.join(ROOT, 'public', 'designs', 'v2026-p3d');
 const ASSETS_DIR = path.join(ROOT, 'public', 'designs', 'p3d-assets');
 
 // ─── Name anonymization (reused from existing converter) ────────────────────
-const femaleNames = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'json', 'firstnames_f_small.json'), 'utf8'));
-const maleNames = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'json', 'firstnames_m_small.json'), 'utf8'));
-const surnameList = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'json', 'surnames_small.json'), 'utf8'));
+const femaleNames = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'public', 'json', 'firstnames_f_small.json'),
+    'utf8',
+  ),
+);
+const maleNames = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'public', 'json', 'firstnames_m_small.json'),
+    'utf8',
+  ),
+);
+const surnameList = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'public', 'json', 'surnames_small.json'),
+    'utf8',
+  ),
+);
 const nameDb = {
-  firstNames: new Set([...femaleNames, ...maleNames].map((n) => n.toUpperCase())),
+  firstNames: new Set(
+    [...femaleNames, ...maleNames].map((n) => n.toUpperCase()),
+  ),
   surnames: new Set(surnameList.map((n) => n.toUpperCase())),
   femaleNames,
   maleNames,
@@ -38,10 +91,26 @@ const nameDb = {
 
 // ─── Product mapping ────────────────────────────────────────────────────────
 const PRODUCT_MAP = {
-  '100': { name: 'Laser-etched Black Granite Full Monument', type: 'full-monument', slug: 'laser-monument' },
-  '101': { name: 'Traditional Engraved Full Monument', type: 'full-monument', slug: 'traditional-monument' },
-  '4': { name: 'Laser-etched Black Granite Headstone', type: 'headstone', slug: 'laser-etched-headstone' },
-  '124': { name: 'Traditional Engraved Headstone', type: 'headstone', slug: 'traditional-headstone' },
+  100: {
+    name: 'Laser-etched Black Granite Full Monument',
+    type: 'full-monument',
+    slug: 'laser-monument',
+  },
+  101: {
+    name: 'Traditional Engraved Full Monument',
+    type: 'full-monument',
+    slug: 'traditional-monument',
+  },
+  4: {
+    name: 'Laser-etched Black Granite Headstone',
+    type: 'headstone',
+    slug: 'laser-etched-headstone',
+  },
+  124: {
+    name: 'Traditional Engraved Headstone',
+    type: 'headstone',
+    slug: 'traditional-headstone',
+  },
 };
 
 // ─── Material/texture mapping ───────────────────────────────────────────────
@@ -53,13 +122,13 @@ const MATERIAL_TEXTURES = {
   'glory-gold-spots': '/textures/forever/l/Glory-Black-1.webp',
   'african-black': '/textures/forever/l/African-Black.webp',
   'noble-black': '/textures/forever/l/Noble-Black.webp',
-  'g654': '/textures/forever/l/01.webp',
+  g654: '/textures/forever/l/01.webp',
   'white-carrara': '/textures/forever/l/White-Carrara.webp',
   'emerald-pearl': '/textures/forever/l/Emerald-Pearl.webp',
-  'paradiso': '/textures/forever/l/Paradiso.webp',
+  paradiso: '/textures/forever/l/Paradiso.webp',
   'ruby-red': '/textures/forever/l/Ruby-Red.webp',
   'bahama-blue': '/textures/forever/l/Bahama-Blue.webp',
-  'impala': '/textures/forever/l/Impala.webp',
+  impala: '/textures/forever/l/Impala.webp',
   'tropical-green': '/textures/forever/l/Tropical-Green.webp',
   'indian-aurora': '/textures/forever/l/Indian-Aurora.webp',
 };
@@ -85,7 +154,11 @@ function mapTexture(texturePath) {
   if (/[/\\]17\.(jpg|webp)$/i.test(texturePath) || lower.includes('/17.')) {
     return MATERIAL_TEXTURES['glory-gold-spots'];
   }
-  if (/[/\\](18|19)\.(jpg|webp)$/i.test(texturePath) || lower.includes('/18.') || lower.includes('/19.')) {
+  if (
+    /[/\\](18|19)\.(jpg|webp)$/i.test(texturePath) ||
+    lower.includes('/18.') ||
+    lower.includes('/19.')
+  ) {
     return MATERIAL_TEXTURES['glory-black'];
   }
   // Strip path parts, extract granite name
@@ -93,7 +166,9 @@ function mapTexture(texturePath) {
     if (lower.includes(key.toLowerCase())) return value;
   }
   // Try extracting filename
-  const match = texturePath.match(/[\\/]([A-Za-z0-9-]+?)(?:-\d+-x-\d+)?\.(jpg|webp)$/i);
+  const match = texturePath.match(
+    /[\\/]([A-Za-z0-9-]+?)(?:-\d+-x-\d+)?\.(jpg|webp)$/i,
+  );
   if (match) {
     const name = match[1];
     return `/textures/forever/l/${name}.webp`;
@@ -106,7 +181,10 @@ function round(value) {
 }
 
 function hashJson(value) {
-  return crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  return crypto
+    .createHash('sha256')
+    .update(JSON.stringify(value))
+    .digest('hex');
 }
 
 // ─── P3D Parser ─────────────────────────────────────────────────────────────
@@ -118,7 +196,12 @@ function decompressP3d(filePath) {
   let data = fs.readFileSync(filePath);
 
   // Handle text-CSV encoded variant (same bytes stored as comma-separated ASCII decimals)
-  if (data[4] !== 0x57 || data[5] !== 0x50 || data[6] !== 0x46 || data[7] !== 0x30) {
+  if (
+    data[4] !== 0x57 ||
+    data[5] !== 0x50 ||
+    data[6] !== 0x46 ||
+    data[7] !== 0x30
+  ) {
     // Not binary WPF0 — try text-CSV decode
     const text = data.toString('ascii');
     const vals = text.split(',').map((v) => parseInt(v.trim(), 10));
@@ -166,8 +249,8 @@ function parseP3dXml(xml) {
     stand: null,
     table: null, // headstone
     motifs: [],
-    lidMotifIndices: [],    // indices of motifs found under <lid>...<elements>
-    headMotifIndices: [],   // indices of motifs found under <table>...<inscriptions>
+    lidMotifIndices: [], // indices of motifs found under <lid>...<elements>
+    headMotifIndices: [], // indices of motifs found under <table>...<inscriptions>
     monumentType: null,
   };
 
@@ -186,7 +269,8 @@ function parseP3dXml(xml) {
 
   function extractProperties(content) {
     const props = {};
-    const propRegex = /<property\s+id="([^"]+)"\s+type="([^"]+)"\s+value="([^"]*)"[^/]*\/>/g;
+    const propRegex =
+      /<property\s+id="([^"]+)"\s+type="([^"]+)"\s+value="([^"]*)"[^/]*\/>/g;
     let m;
     while ((m = propRegex.exec(content)) !== null) {
       props[m[1]] = { type: m[2], value: m[3] };
@@ -201,23 +285,37 @@ function parseP3dXml(xml) {
 
   function extractExtraJson(content) {
     // Handle both plain and CDATA-wrapped extra JSON
-    const m = content.match(/<extra\s+type="json">(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/extra>/);
+    const m = content.match(
+      /<extra\s+type="json">(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/extra>/,
+    );
     if (m) {
       const text = m[1].trim();
-      try { return JSON.parse(text); } catch { return null; }
+      try {
+        return JSON.parse(text);
+      } catch {
+        return null;
+      }
     }
     return null;
   }
 
   function extractRegionPosition(content) {
-    const m = content.match(/<regionPosition\s+x="([^"]+)"\s+y="([^"]+)"\s+rotation="([^"]+)"/);
-    if (m) return { x: parseFloat(m[1]), y: parseFloat(m[2]), rotation: parseFloat(m[3]) };
+    const m = content.match(
+      /<regionPosition\s+x="([^"]+)"\s+y="([^"]+)"\s+rotation="([^"]+)"/,
+    );
+    if (m)
+      return {
+        x: parseFloat(m[1]),
+        y: parseFloat(m[2]),
+        rotation: parseFloat(m[3]),
+      };
     return null;
   }
 
   function extractStorageParams(content) {
     const params = {};
-    const paramRegex = /<param\s+key="([^"]+)"\s+type="([^"]+)"\s+value="([^"]+)"/g;
+    const paramRegex =
+      /<param\s+key="([^"]+)"\s+type="([^"]+)"\s+value="([^"]+)"/g;
     let m;
     while ((m = paramRegex.exec(content)) !== null) {
       params[m[1]] = m[2] === 'number' ? parseFloat(m[3]) : m[3];
@@ -292,15 +390,25 @@ function parseP3dXml(xml) {
     const embedPointer = extractEmbedPointer(content);
     const extraJson = extractExtraJson(content);
     const color = props.color ? props.color.value : null;
-    const sandblasted = props.sandblasted ? props.sandblasted.value === 'true' : false;
+    const sandblasted = props.sandblasted
+      ? props.sandblasted.value === 'true'
+      : false;
 
     const motifIdx = result.motifs.length;
 
     // Determine surface based on position in XML
     const matchPos = motifMatch.index;
-    if (lidElementsStart !== -1 && matchPos > lidElementsStart && matchPos < lidElementsEnd) {
+    if (
+      lidElementsStart !== -1 &&
+      matchPos > lidElementsStart &&
+      matchPos < lidElementsEnd
+    ) {
       result.lidMotifIndices.push(motifIdx);
-    } else if (inscriptionsStart !== -1 && matchPos > inscriptionsStart && matchPos < inscriptionsEnd) {
+    } else if (
+      inscriptionsStart !== -1 &&
+      matchPos > inscriptionsStart &&
+      matchPos < inscriptionsEnd
+    ) {
       result.headMotifIndices.push(motifIdx);
     }
 
@@ -313,7 +421,9 @@ function parseP3dXml(xml) {
       layer: props.layer ? parseFloat(props.layer.value) : null,
       color: color !== 'NaN' ? color : null,
       sandblasted,
-      sandblastDepth: props.sandblast_depth ? parseFloat(props.sandblast_depth.value) : null,
+      sandblastDepth: props.sandblast_depth
+        ? parseFloat(props.sandblast_depth.value)
+        : null,
       alpha: props.alpha ? parseFloat(props.alpha.value) : null,
       embedPointer,
       fixedAspectRatio: storage.fixedAspectRatio || null,
@@ -325,7 +435,9 @@ function parseP3dXml(xml) {
 
 // ─── PNG extraction ─────────────────────────────────────────────────────────
 
-const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const PNG_SIGNATURE = Buffer.from([
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+]);
 const IEND_MARKER = Buffer.from('IEND');
 
 /**
@@ -338,9 +450,17 @@ function extractPng(binarySection, embedPointerHex) {
 
   // Find PNG signature near the offset (may have a small header before it)
   let pngStart = -1;
-  for (let i = offset; i < Math.min(offset + 20, binarySection.length - 8); i++) {
-    if (binarySection[i] === 0x89 && binarySection[i + 1] === 0x50 &&
-        binarySection[i + 2] === 0x4e && binarySection[i + 3] === 0x47) {
+  for (
+    let i = offset;
+    i < Math.min(offset + 20, binarySection.length - 8);
+    i++
+  ) {
+    if (
+      binarySection[i] === 0x89 &&
+      binarySection[i + 1] === 0x50 &&
+      binarySection[i + 2] === 0x4e &&
+      binarySection[i + 3] === 0x47
+    ) {
       pngStart = i;
       break;
     }
@@ -383,7 +503,10 @@ function detectProductId(companionJson, p3dData) {
   }
   // Check if it's a laser-etched (black granite) or traditional (colored)
   const texture = p3dData?.table?.texture || '';
-  if (texture.toLowerCase().includes('african-black') || texture.toLowerCase().includes('glory-black')) {
+  if (
+    texture.toLowerCase().includes('african-black') ||
+    texture.toLowerCase().includes('glory-black')
+  ) {
     return '100';
   }
   return '101';
@@ -395,7 +518,7 @@ function hashString(str) {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     const char = str.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
+    hash = (hash << 5) - hash + char;
     hash = hash & hash;
   }
   return Math.abs(hash);
@@ -404,7 +527,8 @@ function hashString(str) {
 function getRandomName(seed, category) {
   const seedVal = seed ? hashString(seed) : Math.floor(Math.random() * 10000);
   const first = nameDb.firstNamesArray[seedVal % nameDb.firstNamesArray.length];
-  const surname = nameDb.surnamesArray[(seedVal + 1) % nameDb.surnamesArray.length];
+  const surname =
+    nameDb.surnamesArray[(seedVal + 1) % nameDb.surnamesArray.length];
   return `${first} ${surname}`;
 }
 
@@ -421,36 +545,87 @@ function getRandomSurname(seed) {
 function sanitizeInscription(text, category) {
   if (!text) return text;
   const commonPhrases = [
-    'IN LOVING MEMORY', 'OF', 'LOVING', 'SON', 'DAUGHTER', 'BROTHER', 'SISTER', 'MOTHER', 'FATHER',
-    'WIFE', 'HUSBAND', 'FOREVER', 'REST IN PEACE', 'RIP', 'R.I.P', 'R.I.P.', 'BELOVED', 'CHERISHED',
-    'ALWAYS', 'REMEMBERED',
+    'IN LOVING MEMORY',
+    'OF',
+    'LOVING',
+    'SON',
+    'DAUGHTER',
+    'BROTHER',
+    'SISTER',
+    'MOTHER',
+    'FATHER',
+    'WIFE',
+    'HUSBAND',
+    'FOREVER',
+    'REST IN PEACE',
+    'RIP',
+    'R.I.P',
+    'R.I.P.',
+    'BELOVED',
+    'CHERISHED',
+    'ALWAYS',
+    'REMEMBERED',
   ];
   const memorialPhrases = [
-    'WILL ALWAYS BE IN OUR HEARTS', 'FOREVER IN OUR HEARTS', 'ALWAYS IN OUR HEARTS',
-    'GONE BUT NOT FORGOTTEN', 'FOREVER LOVED', 'ALWAYS LOVED', 'DEARLY LOVED', 'FOREVER MISSED',
-    'DEEPLY MISSED', 'GREATLY MISSED', 'YOUR LIFE WAS A BLESSING', 'YOUR MEMORY A TREASURE',
-    'BELOVED MOTHER', 'BELOVED FATHER', 'BELOVED GRANDMOTHER', 'BELOVED GRANDFATHER',
-    'BELOVED WIFE', 'BELOVED HUSBAND', 'LOVING MOTHER', 'LOVING FATHER',
-    'DEVOTED MOTHER', 'DEVOTED FATHER', 'A LIFE LIVED WITH PASSION',
+    'WILL ALWAYS BE IN OUR HEARTS',
+    'FOREVER IN OUR HEARTS',
+    'ALWAYS IN OUR HEARTS',
+    'GONE BUT NOT FORGOTTEN',
+    'FOREVER LOVED',
+    'ALWAYS LOVED',
+    'DEARLY LOVED',
+    'FOREVER MISSED',
+    'DEEPLY MISSED',
+    'GREATLY MISSED',
+    'YOUR LIFE WAS A BLESSING',
+    'YOUR MEMORY A TREASURE',
+    'BELOVED MOTHER',
+    'BELOVED FATHER',
+    'BELOVED GRANDMOTHER',
+    'BELOVED GRANDFATHER',
+    'BELOVED WIFE',
+    'BELOVED HUSBAND',
+    'LOVING MOTHER',
+    'LOVING FATHER',
+    'DEVOTED MOTHER',
+    'DEVOTED FATHER',
+    'A LIFE LIVED WITH PASSION',
   ];
 
   const upper = text.toUpperCase().trim();
   const upperNoPunc = upper.replace(/[.,!?;:'"]/g, '');
-  if (memorialPhrases.some((phrase) => upper === phrase || upper.includes(phrase))) return text;
-  if (commonPhrases.includes(upper) || commonPhrases.includes(upperNoPunc)) return text;
-  if ((text.startsWith('"') && text.endsWith('"')) || (text.startsWith("'") && text.endsWith("'"))) return text;
+  if (
+    memorialPhrases.some((phrase) => upper === phrase || upper.includes(phrase))
+  )
+    return text;
+  if (commonPhrases.includes(upper) || commonPhrases.includes(upperNoPunc))
+    return text;
+  if (
+    (text.startsWith('"') && text.endsWith('"')) ||
+    (text.startsWith("'") && text.endsWith("'"))
+  )
+    return text;
 
-  const relationshipWords = /(beloved|loving|cherished|dear|devoted|precious|adored|treasured|father|mother|son|daughter|brother|sister|grandfather|grandmother|uncle|aunt|wife|husband|grandson|granddaughter|friend)/i;
-  if (relationshipWords.test(text.toLowerCase()) && /\b(to|of)\s*$/i.test(text)) return text;
+  const relationshipWords =
+    /(beloved|loving|cherished|dear|devoted|precious|adored|treasured|father|mother|son|daughter|brother|sister|grandfather|grandmother|uncle|aunt|wife|husband|grandson|granddaughter|friend)/i;
+  if (relationshipWords.test(text.toLowerCase()) && /\b(to|of)\s*$/i.test(text))
+    return text;
 
-  const hasDatePattern = /(\d{1,2}[,\/\-\s]+\d{1,4})|(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)|\d{4}\s*-\s*\d{4}|\d{2}\/\d{2}\/\d{4}/i.test(text);
+  const hasDatePattern =
+    /(\d{1,2}[,\/\-\s]+\d{1,4})|(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)|\d{4}\s*-\s*\d{4}|\d{2}\/\d{2}\/\d{4}/i.test(
+      text,
+    );
   if (hasDatePattern) {
     const stripped = text
       .replace(/\d{4}\s*-\s*\d{4}/g, '')
       .replace(/\d{1,2}[,\/\-\s]+\d{1,4}/g, '')
       .replace(/\d{2}\/\d{2}\/\d{4}/g, '')
-      .replace(/(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)/gi, '')
-      .replace(/\s+/g, ' ').trim();
+      .replace(
+        /(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)/gi,
+        '',
+      )
+      .replace(/\s+/g, ' ')
+      .trim();
     if (!stripped || stripped === '-') return text;
   }
 
@@ -462,20 +637,30 @@ function sanitizeInscription(text, category) {
   if (nameDb && words.length >= 1) {
     if (hasFirstName && words.length === 1 && !hasDatePattern) {
       const replacement = getRandomFirstName(text, category);
-      return text === text.toUpperCase() ? replacement.toUpperCase() : replacement;
+      return text === text.toUpperCase()
+        ? replacement.toUpperCase()
+        : replacement;
     }
     if (hasSurname && !hasFirstName && words.length === 1 && !hasDatePattern) {
       const replacement = getRandomSurname(text);
-      return text === text.toUpperCase() ? replacement.toUpperCase() : replacement;
+      return text === text.toUpperCase()
+        ? replacement.toUpperCase()
+        : replacement;
     }
-    const sentenceRegex = /\b(the|you|me|my|your|when|feel|know|am|are|is|see|being|part|of|and|or|not|lost|may|be|thine|thy|thee|heaven|eternal|happiness|shall|will|has|had|was|were|would|could|should|our|their|us|we)\b/i;
+    const sentenceRegex =
+      /\b(the|you|me|my|your|when|feel|know|am|are|is|see|being|part|of|and|or|not|lost|may|be|thine|thy|thee|heaven|eternal|happiness|shall|will|has|had|was|were|would|could|should|our|their|us|we)\b/i;
     const looksLikeSentence = sentenceRegex.test(text);
     if ((hasFirstName && hasSurname) || (hasFirstName && words.length >= 2)) {
       if (!looksLikeSentence) {
         if (hasDatePattern) {
           const replacementName = getRandomName(text, category);
-          const finalName = text === text.toUpperCase() ? replacementName.toUpperCase() : replacementName;
-          const dateMatch = text.match(/(\d{4}\s*-\s*\d{4}|\d{1,2}[,\/\-\s]+\d{1,4}|\d{2}\/\d{2}\/\d{4})/);
+          const finalName =
+            text === text.toUpperCase()
+              ? replacementName.toUpperCase()
+              : replacementName;
+          const dateMatch = text.match(
+            /(\d{4}\s*-\s*\d{4}|\d{1,2}[,\/\-\s]+\d{1,4}|\d{2}\/\d{2}\/\d{4})/,
+          );
           if (dateMatch) {
             const suffix = text.substring(text.indexOf(dateMatch[0]));
             return `${finalName} ${suffix}`.trim();
@@ -483,17 +668,41 @@ function sanitizeInscription(text, category) {
           return finalName;
         }
         const replacementName = getRandomName(text, category);
-        return text === text.toUpperCase() ? replacementName.toUpperCase() : replacementName;
+        return text === text.toUpperCase()
+          ? replacementName.toUpperCase()
+          : replacementName;
       }
     }
   }
 
-  const titleCase = words.length >= 2 && words.every((word) => /^[A-Z][a-z]+$/.test(word)) && !['The', 'When', 'You', 'Feel', 'Know', 'See', 'Being', 'Part', 'And', 'Or', 'Am', 'Are', 'Is', 'Not', 'Lost'].some((stop) => words.includes(stop));
+  const titleCase =
+    words.length >= 2 &&
+    words.every((word) => /^[A-Z][a-z]+$/.test(word)) &&
+    ![
+      'The',
+      'When',
+      'You',
+      'Feel',
+      'Know',
+      'See',
+      'Being',
+      'Part',
+      'And',
+      'Or',
+      'Am',
+      'Are',
+      'Is',
+      'Not',
+      'Lost',
+    ].some((stop) => words.includes(stop));
   if (titleCase) return getRandomName(text, category);
 
   const hasLowerCase = /[a-z]/.test(text);
   const shortPhrase = words.length <= 8;
-  const sentenceWords = /\b(the|you|me|my|your|when|feel|know|am|are|is|see|being|part|of|and|or|not|lost)\b/i.test(text);
+  const sentenceWords =
+    /\b(the|you|me|my|your|when|feel|know|am|are|is|see|being|part|of|and|or|not|lost)\b/i.test(
+      text,
+    );
   if (hasLowerCase && shortPhrase && sentenceWords) return text;
 
   const allCaps = /^[A-Z\s'-]+$/.test(text) && words.length >= 2;
@@ -505,7 +714,8 @@ function sanitizeInscription(text, category) {
     }
     return getRandomSurname(text).toUpperCase();
   }
-  if (allCaps && !sentenceWords) return getRandomName(text, category).toUpperCase();
+  if (allCaps && !sentenceWords)
+    return getRandomName(text, category).toUpperCase();
   return text;
 }
 
@@ -575,19 +785,32 @@ function convertP3d(designId, options = {}) {
   if (!p3d.stand) warnings.push('missing-stand');
 
   // 6. Build companion JSON lookup maps (itemID → entry)
-  const companionItems = Array.isArray(companionJson) ? companionJson : companionJson ? [companionJson] : [];
+  const companionItems = Array.isArray(companionJson)
+    ? companionJson
+    : companionJson
+      ? [companionJson]
+      : [];
   const companionInscriptions = new Map(); // itemID → inscription item
   const companionMotifs = new Map(); // itemID → motif item
   for (const item of companionItems) {
     const id = item.itemID ?? item.id;
     if (id == null) continue;
     if (item.type === 'Inscription') companionInscriptions.set(id, item);
-    else if (item.type === 'Motif' || item.type === 'Image' || item.type === 'Photo') companionMotifs.set(id, item);
+    else if (
+      item.type === 'Motif' ||
+      item.type === 'Image' ||
+      item.type === 'Photo'
+    )
+      companionMotifs.set(id, item);
   }
 
   // Determine product category for name anonymization
-  const category = companionItems.find((i) => i.type === 'Headstone')?.name?.toLowerCase().includes('laser')
-    ? 'laser' : 'traditional';
+  const category = companionItems
+    .find((i) => i.type === 'Headstone')
+    ?.name?.toLowerCase()
+    .includes('laser')
+    ? 'laser'
+    : 'traditional';
 
   // 7. Extract motifs and inscriptions from p3d + companion JSON
   const motifElements = [];
@@ -625,20 +848,30 @@ function convertP3d(designId, options = {}) {
     }
 
     // Check companion JSON for inscription text
-    const companionInsc = motifId != null ? companionInscriptions.get(motifId) : null;
+    const companionInsc =
+      motifId != null ? companionInscriptions.get(motifId) : null;
     if (companionInsc && companionInsc.label && companionInsc.label.trim()) {
       // This p3d motif is actually an inscription — extract as editable text
       const sanitized = sanitizeInscription(companionInsc.label, category);
-      const fontFamily = companionInsc.font_family
-        || (typeof companionInsc.font === 'string' ? companionInsc.font.replace(/^[\d.]+px\s*/, '') : '')
-        || 'Arial';
-      const fontSizeMm = companionInsc.font_size ? Number(companionInsc.font_size) : null;
+      const fontFamily =
+        companionInsc.font_family ||
+        (typeof companionInsc.font === 'string'
+          ? companionInsc.font.replace(/^[\d.]+px\s*/, '')
+          : '') ||
+        'Arial';
+      const fontSizeMm = companionInsc.font_size
+        ? Number(companionInsc.font_size)
+        : null;
 
       // Use p3d position if available, otherwise use companion JSON position.
       // Forevershining companion JSON uses Y-down convention; negate Y to convert
       // to our canonical Y-up coordinate system.
       let position = p3dPosition;
-      if (position.x_mm === 0 && position.y_mm === 0 && (companionInsc.x || companionInsc.y)) {
+      if (
+        position.x_mm === 0 &&
+        position.y_mm === 0 &&
+        (companionInsc.x || companionInsc.y)
+      ) {
         const ySign = mlDir === 'forevershining' ? -1 : 1;
         position = {
           x_mm: round(companionInsc.x || 0),
@@ -665,7 +898,10 @@ function convertP3d(designId, options = {}) {
 
       // Still extract PNG as fallback thumbnail (but don't list as primary asset)
       if (motif.embedPointer && decompressed.binarySection.length > 0) {
-        const pngData = extractPng(decompressed.binarySection, motif.embedPointer);
+        const pngData = extractPng(
+          decompressed.binarySection,
+          motif.embedPointer,
+        );
         if (pngData) {
           const filename = `motif-${i}.png`;
           fs.writeFileSync(path.join(designAssetsDir, filename), pngData);
@@ -694,7 +930,10 @@ function convertP3d(designId, options = {}) {
 
     // Extract embedded PNG if available
     if (motif.embedPointer && decompressed.binarySection.length > 0) {
-      const pngData = extractPng(decompressed.binarySection, motif.embedPointer);
+      const pngData = extractPng(
+        decompressed.binarySection,
+        motif.embedPointer,
+      );
       if (pngData) {
         const filename = `motif-${i}.png`;
         const pngPath = path.join(designAssetsDir, filename);
@@ -725,7 +964,12 @@ function convertP3d(designId, options = {}) {
     // Use companion JSON position if p3d position is (0,0).
     // Forevershining companion JSON uses Y-down convention; negate Y.
     let position = p3dPosition;
-    if (position.x_mm === 0 && position.y_mm === 0 && companionMot && (companionMot.x || companionMot.y)) {
+    if (
+      position.x_mm === 0 &&
+      position.y_mm === 0 &&
+      companionMot &&
+      (companionMot.x || companionMot.y)
+    ) {
       const ySign = mlDir === 'forevershining' ? -1 : 1;
       position = {
         x_mm: round(companionMot.x || 0),
@@ -738,21 +982,39 @@ function convertP3d(designId, options = {}) {
       asset: assetPath,
       assetType,
       position,
-      width_mm: round(useCompanionSize ? (companionMot.width || motif.width || 100) : (motif.width || 100)),
-      height_mm: round(useCompanionSize ? (companionMot.height || motif.height || 100) : (motif.height || 100)),
+      width_mm: round(
+        useCompanionSize
+          ? companionMot.width || motif.width || 100
+          : motif.width || 100,
+      ),
+      height_mm: round(
+        useCompanionSize
+          ? companionMot.height || motif.height || 100
+          : motif.height || 100,
+      ),
       rotation: { z_deg: round(motif.position?.rotation || 0) },
-      color: (companionMot?.color) || colorHex,
+      color: companionMot?.color || colorHex,
       sandblasted: motif.sandblasted || false,
       alpha: motif.alpha ?? 1,
       layer: motif.layer || 0,
       surface,
-      ...(companionMot?.flipx != null ? { flip: { x: Number(companionMot.flipx) === -1, y: Number(companionMot.flipy) === -1 } } : {}),
+      ...(companionMot?.flipx != null
+        ? {
+            flip: {
+              x: Number(companionMot.flipx) === -1,
+              y: Number(companionMot.flipy) === -1,
+            },
+          }
+        : {}),
     };
 
     motifElements.push(motifEntry);
 
     if (assetType === 'svg-motif') {
-      assetList.push({ id: assetPath, path: `/shapes/motifs/${assetPath}.svg` });
+      assetList.push({
+        id: assetPath,
+        path: `/shapes/motifs/${assetPath}.svg`,
+      });
     } else if (assetType === 'embedded-png') {
       assetList.push({ id: assetPath, path: assetPath });
     }
@@ -777,8 +1039,12 @@ function convertP3d(designId, options = {}) {
   // 1. Items sharing the exact same (x,y) overlap — stack them vertically
   // 2. Items at (0,0) need distribution in available headstone space
   // The haxe p3d renderer used an internal layout system we don't have.
-  const headstoneInscs = inscriptionElements.filter((m) => m.surface === 'headstone/front');
-  const headstoneMotifItems = motifElements.filter((m) => m.surface === 'headstone/front');
+  const headstoneInscs = inscriptionElements.filter(
+    (m) => m.surface === 'headstone/front',
+  );
+  const headstoneMotifItems = motifElements.filter(
+    (m) => m.surface === 'headstone/front',
+  );
   const allHeadstoneItems = [...headstoneInscs, ...headstoneMotifItems];
 
   if (allHeadstoneItems.length > 1) {
@@ -806,8 +1072,9 @@ function convertP3d(designId, options = {}) {
       items.sort((a, b) => (b.layer || 0) - (a.layer || 0));
 
       const anchorY = items[0].position.y_mm;
-      const totalHeight = items.reduce((sum, m) => sum + (m.height_mm || 20), 0)
-        + (items.length - 1) * GAP_MM;
+      const totalHeight =
+        items.reduce((sum, m) => sum + (m.height_mm || 20), 0) +
+        (items.length - 1) * GAP_MM;
 
       // Stack from anchor position downward
       let currentY = anchorY + totalHeight / 2;
@@ -824,10 +1091,12 @@ function convertP3d(designId, options = {}) {
     if (zeroGroup && zeroGroup.length > 0) {
       // Find the Y range already occupied by positioned items
       const positionedItems = allHeadstoneItems.filter(
-        (m) => !(m.position.x_mm === 0 && m.position.y_mm === 0)
-            && !zeroGroup.includes(m)
+        (m) =>
+          !(m.position.x_mm === 0 && m.position.y_mm === 0) &&
+          !zeroGroup.includes(m),
       );
-      let occupiedMinY = Infinity, occupiedMaxY = -Infinity;
+      let occupiedMinY = Infinity,
+        occupiedMaxY = -Infinity;
       for (const item of positionedItems) {
         const h = (item.height_mm || 20) / 2;
         occupiedMinY = Math.min(occupiedMinY, item.position.y_mm - h);
@@ -835,8 +1104,12 @@ function convertP3d(designId, options = {}) {
       }
 
       // Separate text (inscriptions) from decorative motifs
-      const zeroText = zeroGroup.filter((m) => m.text != null || (m.layer || 0) >= 9000);
-      const zeroDeco = zeroGroup.filter((m) => m.text == null && (m.layer || 0) < 9000);
+      const zeroText = zeroGroup.filter(
+        (m) => m.text != null || (m.layer || 0) >= 9000,
+      );
+      const zeroDeco = zeroGroup.filter(
+        (m) => m.text == null && (m.layer || 0) < 9000,
+      );
 
       // Place text items relative to positioned text (if any) or in upper portion
       if (zeroText.length > 0) {
@@ -844,7 +1117,8 @@ function convertP3d(designId, options = {}) {
 
         if (occupiedMaxY > -Infinity) {
           // Positioned text exists: memorial phrases go ABOVE, names go BELOW
-          const memorialPattern = /^(IN\s+(LOVING\s+)?MEMORY|REST\s+IN\s+PEACE|FOREVER\s+IN\s+OUR|GONE\s+BUT\s+NOT|ALWAYS\s+REMEMBERED|BELOVED|CHERISHED|DEARLY\s+LOVED|IN\s+REMEMBRANCE)/i;
+          const memorialPattern =
+            /^(IN\s+(LOVING\s+)?MEMORY|REST\s+IN\s+PEACE|FOREVER\s+IN\s+OUR|GONE\s+BUT\s+NOT|ALWAYS\s+REMEMBERED|BELOVED|CHERISHED|DEARLY\s+LOVED|IN\s+REMEMBRANCE)/i;
           const above = [];
           const below = [];
           for (const item of zeroText) {
@@ -872,8 +1146,9 @@ function convertP3d(designId, options = {}) {
           }
         } else {
           // No positioned reference — stack from upper portion downward
-          const textTotalH = zeroText.reduce((s, m) => s + (m.height_mm || 20), 0)
-            + (zeroText.length - 1) * GAP_MM;
+          const textTotalH =
+            zeroText.reduce((s, m) => s + (m.height_mm || 20), 0) +
+            (zeroText.length - 1) * GAP_MM;
           let startY = headstoneHeightMm * 0.15 + textTotalH / 2;
           let curY = startY;
           for (const item of zeroText) {
@@ -893,7 +1168,7 @@ function convertP3d(designId, options = {}) {
 
         // Cap individual motif sizes before layout (P3D stores motifs at
         // full/unconstrained size; on the actual headstone they're much smaller)
-        const maxMotifH = headstoneHeightMm * 0.10;
+        const maxMotifH = headstoneHeightMm * 0.1;
         const maxMotifW = headstoneWidthMm * 0.35;
         for (const item of zeroDeco) {
           const h = item.height_mm || 40;
@@ -910,12 +1185,18 @@ function convertP3d(designId, options = {}) {
         for (const item of allHeadstoneItems) {
           if (item.text != null) {
             const h = (item.height_mm || 20) / 2;
-            lowestInscriptionY = Math.min(lowestInscriptionY, item.position.y_mm - h);
+            lowestInscriptionY = Math.min(
+              lowestInscriptionY,
+              item.position.y_mm - h,
+            );
           }
         }
         for (const item of zeroText) {
           const h = (item.height_mm || 20) / 2;
-          lowestInscriptionY = Math.min(lowestInscriptionY, item.position.y_mm - h);
+          lowestInscriptionY = Math.min(
+            lowestInscriptionY,
+            item.position.y_mm - h,
+          );
         }
         if (!isFinite(lowestInscriptionY)) lowestInscriptionY = 0;
 
@@ -925,8 +1206,14 @@ function convertP3d(designId, options = {}) {
         const usableWidth = headstoneWidthMm * 0.88;
 
         // Further scale if capped motifs still don't fit the available area
-        const totalMotifHeight = zeroDeco.reduce((s, m) => s + (m.height_mm || 40), 0);
-        const avgItemsPerRow = Math.max(2, Math.min(5, Math.ceil(zeroDeco.length / 3)));
+        const totalMotifHeight = zeroDeco.reduce(
+          (s, m) => s + (m.height_mm || 40),
+          0,
+        );
+        const avgItemsPerRow = Math.max(
+          2,
+          Math.min(5, Math.ceil(zeroDeco.length / 3)),
+        );
         const estRows = Math.ceil(zeroDeco.length / avgItemsPerRow);
         const avgRowHeight = totalMotifHeight / estRows;
         const rowGapY = MOTIF_GAP_MM * 2;
@@ -965,7 +1252,8 @@ function convertP3d(designId, options = {}) {
         for (const item of zeroDeco) {
           const w = item.width_mm || 60;
           const h = item.height_mm || 40;
-          const neededWidth = rowWidth + w + (rowItems.length > 0 ? itemGapX : 0);
+          const neededWidth =
+            rowWidth + w + (rowItems.length > 0 ? itemGapX : 0);
 
           if (neededWidth > usableWidth && rowItems.length > 0) {
             flushRow();
@@ -1035,18 +1323,16 @@ function convertP3d(designId, options = {}) {
       },
     },
     elements: {
-      inscriptions: inscriptionElements.map(({ layer, height_mm, ...rest }) => rest),
+      inscriptions: inscriptionElements.map(
+        ({ layer, height_mm, ...rest }) => rest,
+      ),
       motifs: motifElements,
       photos: [],
       logos: [],
       additions: [],
     },
-    assets: {
-      motifs: assetList,
-    },
-    monument: {
-      type: p3d.monumentType || 'tomb_006',
-    },
+    assets: { motifs: assetList },
+    monument: { type: p3d.monumentType || 'tomb_006' },
     migration: {
       pipeline: 'p3d-to-canonical3d',
       converter: 'convert-p3d-design.js',
@@ -1054,10 +1340,17 @@ function convertP3d(designId, options = {}) {
       sourceFormat: 'p3d',
       motifCount: p3d.motifs.length,
       inscriptionCount: inscriptionElements.length,
-      svgMotifCount: motifElements.filter((m) => m.assetType === 'svg-motif').length,
-      pngMotifCount: motifElements.filter((m) => m.assetType === 'embedded-png').length,
+      svgMotifCount: motifElements.filter((m) => m.assetType === 'svg-motif')
+        .length,
+      pngMotifCount: motifElements.filter((m) => m.assetType === 'embedded-png')
+        .length,
       warnings,
-      confidence: warnings.length === 0 ? 'high' : warnings.length <= 2 ? 'medium' : 'low',
+      confidence:
+        warnings.length === 0
+          ? 'high'
+          : warnings.length <= 2
+            ? 'medium'
+            : 'low',
       migratedAt: new Date().toISOString(),
     },
     legacy: {
@@ -1071,7 +1364,12 @@ function convertP3d(designId, options = {}) {
   const outPath = path.join(OUT_DIR, `${designId}.json`);
   fs.writeFileSync(outPath, JSON.stringify(canonical, null, 2));
 
-  return { outPath, warnings, motifCount: p3d.motifs.length, shape: headstoneShape };
+  return {
+    outPath,
+    warnings,
+    motifCount: p3d.motifs.length,
+    shape: headstoneShape,
+  };
 }
 
 // ─── Main ───────────────────────────────────────────────────────────────────
@@ -1122,7 +1420,9 @@ function main() {
         // Batch mode: show progress every 50
         if (success % 50 === 0) process.stdout.write(`  ${success} done...\n`);
       } else {
-        console.log(`✓ ${id}: shape=${result.shape}, motifs=${result.motifCount}, warnings=${result.warnings.length}`);
+        console.log(
+          `✓ ${id}: shape=${result.shape}, motifs=${result.motifCount}, warnings=${result.warnings.length}`,
+        );
       }
     } else {
       failed++;
@@ -1131,10 +1431,14 @@ function main() {
   }
 
   console.log(`\n─── Summary ───`);
-  console.log(`Success: ${success}, Failed: ${failed}, Total: ${designIds.length}`);
+  console.log(
+    `Success: ${success}, Failed: ${failed}, Total: ${designIds.length}`,
+  );
   console.log(`Output: ${OUT_DIR}`);
   console.log(`\nShapes:`);
-  for (const [shape, count] of Object.entries(shapes).sort((a, b) => b[1] - a[1])) {
+  for (const [shape, count] of Object.entries(shapes).sort(
+    (a, b) => b[1] - a[1],
+  )) {
     console.log(`  ${shape}: ${count}`);
   }
   if (allWarnings.length) {
@@ -1142,7 +1446,8 @@ function main() {
     for (const { id, warnings } of allWarnings.slice(0, 10)) {
       console.log(`  ${id}: ${warnings.join(', ')}`);
     }
-    if (allWarnings.length > 10) console.log(`  ... and ${allWarnings.length - 10} more`);
+    if (allWarnings.length > 10)
+      console.log(`  ... and ${allWarnings.length - 10} more`);
   }
 }
 

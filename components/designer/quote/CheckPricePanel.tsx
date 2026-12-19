@@ -73,7 +73,9 @@ export default function CheckPricePanel() {
   const additionOffsets = useHeadstoneStore((s) => s.additionOffsets);
   const showBase = useHeadstoneStore((s) => s.showBase);
   const showInscriptionColor = useHeadstoneStore((s) => s.showInscriptionColor);
-  const inscriptionPriceModel = useHeadstoneStore((s) => s.inscriptionPriceModel);
+  const inscriptionPriceModel = useHeadstoneStore(
+    (s) => s.inscriptionPriceModel,
+  );
   const baseOption = useHeadstoneStore((s) => s.baseOption);
   const baseLidFinish = useHeadstoneStore((s) => s.baseLidFinish);
   const activePanel = useHeadstoneStore((s) => s.activePanel);
@@ -376,12 +378,7 @@ export default function CheckPricePanel() {
           }),
         };
       });
-  }, [
-    inscriptions,
-    productId,
-    showInscriptionColor,
-    inscriptionPriceModel,
-  ]);
+  }, [inscriptions, productId, showInscriptionColor, inscriptionPriceModel]);
 
   const emblemItems = useMemo(() => {
     return selectedEmblems.map((emblem) => {

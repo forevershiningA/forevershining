@@ -203,29 +203,54 @@ export default function SelectSizePanel({
   const { limits, maximum } = useCemeteryCheck();
   const activeLimits = editingObject === 'headstone' ? limits : undefined;
   const widthMmBounds = cemeteryRange(
-    activeLimits?.widthMm, maximum, minWidth, maxWidth,
-    useHeadstoneStore(s => s.minWidthMm), useHeadstoneStore(s => s.maxWidthMm),
+    activeLimits?.widthMm,
+    maximum,
+    minWidth,
+    maxWidth,
+    useHeadstoneStore((s) => s.minWidthMm),
+    useHeadstoneStore((s) => s.maxWidthMm),
   );
   const heightMmBounds = cemeteryRange(
-    activeLimits?.heightMm, maximum, minHeight, maxHeight,
-    useHeadstoneStore(s => s.minHeightMm), useHeadstoneStore(s => s.maxHeightMm),
+    activeLimits?.heightMm,
+    maximum,
+    minHeight,
+    maxHeight,
+    useHeadstoneStore((s) => s.minHeightMm),
+    useHeadstoneStore((s) => s.maxHeightMm),
   );
   const thicknessMmBounds = cemeteryRange(
-    activeLimits?.thicknessMm, maximum, minThickness, maxThickness,
-    useHeadstoneStore(s => s.minThicknessMm), useHeadstoneStore(s => s.maxThicknessMm),
+    activeLimits?.thicknessMm,
+    maximum,
+    minThickness,
+    maxThickness,
+    useHeadstoneStore((s) => s.minThicknessMm),
+    useHeadstoneStore((s) => s.maxThicknessMm),
   );
-  const canApplyCemeteryDimensions = ({ widthMm, heightMm, thicknessMm, product }: CemeteryDimensions) => {
+  const canApplyCemeteryDimensions = ({
+    widthMm,
+    heightMm,
+    thicknessMm,
+    product,
+  }: CemeteryDimensions) => {
     const state = useHeadstoneStore.getState();
     const productId = catalog?.product?.id;
-    const matchesProduct = compatible(product, productId, headstoneStyle === 'upright');
-    return !isLoading && editingObject === 'headstone' && matchesProduct &&
+    const matchesProduct = compatible(
+      product,
+      productId,
+      headstoneStyle === 'upright',
+    );
+    return (
+      !isLoading &&
+      editingObject === 'headstone' &&
+      matchesProduct &&
       widthMm >= Math.max(minWidth, state.minWidthMm) &&
       widthMm <= Math.min(maxWidth, state.maxWidthMm) &&
       heightMm >= Math.max(minHeight, state.minHeightMm) &&
       heightMm <= Math.min(maxHeight, state.maxHeightMm) &&
       (thicknessMm === undefined ||
         (thicknessMm >= Math.max(minThickness, state.minThicknessMm) &&
-          thicknessMm <= Math.min(maxThickness, state.maxThicknessMm)));
+          thicknessMm <= Math.min(maxThickness, state.maxThicknessMm)))
+    );
   };
 
   const applyCemeteryDimensions = (dimensions: CemeteryDimensions) => {
@@ -236,8 +261,7 @@ export default function SelectSizePanel({
     }
   };
 
-  const dimensionCardClass =
-    'p-2.5 transition-colors md:min-h-0 md:p-3';
+  const dimensionCardClass = 'p-2.5 transition-colors md:min-h-0 md:p-3';
   const dimensionHeaderClass =
     'flex min-h-8 items-center justify-between gap-2';
   const dimensionLabelClass =
@@ -312,28 +336,28 @@ export default function SelectSizePanel({
       {catalog?.product?.id === '32' &&
       editingObject === 'headstone' &&
       fixedSizes.length > 0 ? (
-        <div className="rounded-xl border border-white/10 bg-[#161412] shadow-sm day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)]">
-        <FixedPlaqueSizeControl
-          sizes={fixedSizes}
-          widthMm={widthMm}
-          heightMm={heightMm}
-          setWidthMm={setWidthMm}
-          setHeightMm={setHeightMm}
-          currency={currency}
-          rates={rates}
-          isCompact={isSizeAdjustmentCompact}
-          controlButtonClass={controlButtonClass}
-          dimensionCardClass={dimensionCardClass}
-          dimensionHeaderClass={dimensionHeaderClass}
-          dimensionLabelClass={dimensionLabelClass}
-          rangeBlockClass={rangeBlockClass}
-          rangeInputClass={rangeInputClass}
-          rangeBoundsClass={rangeBoundsClass}
-          compactSizeRangeProps={compactSizeRangeProps}
-        />
+        <div className="day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)] rounded-xl border border-white/10 bg-[#161412] shadow-sm">
+          <FixedPlaqueSizeControl
+            sizes={fixedSizes}
+            widthMm={widthMm}
+            heightMm={heightMm}
+            setWidthMm={setWidthMm}
+            setHeightMm={setHeightMm}
+            currency={currency}
+            rates={rates}
+            isCompact={isSizeAdjustmentCompact}
+            controlButtonClass={controlButtonClass}
+            dimensionCardClass={dimensionCardClass}
+            dimensionHeaderClass={dimensionHeaderClass}
+            dimensionLabelClass={dimensionLabelClass}
+            rangeBlockClass={rangeBlockClass}
+            rangeInputClass={rangeInputClass}
+            rangeBoundsClass={rangeBoundsClass}
+            compactSizeRangeProps={compactSizeRangeProps}
+          />
         </div>
       ) : (
-        <div className="rounded-xl border border-white/10 bg-[#161412] shadow-sm day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)]">
+        <div className="day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)] rounded-xl border border-white/10 bg-[#161412] shadow-sm">
           {/* Mobile: pick a single dimension to edit (keeps the sheet short so
                 the product stays visible). Desktop shows all cards at once. */}
           {!isSizeAdjustmentCompact && (
@@ -363,140 +387,140 @@ export default function SelectSizePanel({
               </div>
             </div>
           )}
-          <div className="divide-y divide-white/10 day:divide-[#eee7da]">
-          <DimensionRangeCard
-            label="Width"
-            cemeteryBounds={widthMmBounds}
-            valueMm={currentWidthMm}
-            minMm={minWidth}
-            maxMm={maxWidth}
-            setValueMm={setCurrentWidthMm}
-            displayLength={displayLength}
-            displayLengthToMm={displayLengthToMm}
-            step={unitSystem === 'imperial' ? 1 : 10}
-            lengthUnit={lengthUnit}
-            cardClass={`${dimensionCardClass} ${sizeCardVisibility('width')} ${editingObject === 'base' && !showBase ? 'pointer-events-none opacity-50' : ''}`}
-            headerClass={dimensionHeaderClass}
-            labelClass={dimensionLabelClass}
-            controlButtonClass={controlButtonClass}
-            numberInputBaseClass={numberInputBaseClass}
-            rangeInputClass={rangeInputClass}
-            rangeBlockClass={rangeBlockClass}
-            rangeBoundsClass={rangeBoundsClass}
-            compactSizeRangeProps={compactSizeRangeProps}
-            disabled={editingObject === 'base' && !showBase}
-          />
-          <DimensionRangeCard
-            label="Height"
-            cemeteryBounds={heightMmBounds}
-            valueMm={currentHeightMm}
-            minMm={minHeight}
-            maxMm={maxHeight}
-            setValueMm={setCurrentHeightMm}
-            displayLength={displayLength}
-            displayLengthToMm={displayLengthToMm}
-            step={unitSystem === 'imperial' ? 1 : 10}
-            lengthUnit={lengthUnit}
-            cardClass={`${dimensionCardClass} ${sizeCardVisibility('height')} ${editingObject === 'base' && !showBase ? 'pointer-events-none opacity-50' : ''}`}
-            headerClass={dimensionHeaderClass}
-            labelClass={dimensionLabelClass}
-            controlButtonClass={controlButtonClass}
-            numberInputBaseClass={numberInputBaseClass}
-            rangeInputClass={rangeInputClass}
-            rangeBlockClass={rangeBlockClass}
-            rangeBoundsClass={rangeBoundsClass}
-            compactSizeRangeProps={compactSizeRangeProps}
-            disabled={editingObject === 'base' && !showBase}
-          />
+          <div className="day:divide-[#eee7da] divide-y divide-white/10">
+            <DimensionRangeCard
+              label="Width"
+              cemeteryBounds={widthMmBounds}
+              valueMm={currentWidthMm}
+              minMm={minWidth}
+              maxMm={maxWidth}
+              setValueMm={setCurrentWidthMm}
+              displayLength={displayLength}
+              displayLengthToMm={displayLengthToMm}
+              step={unitSystem === 'imperial' ? 1 : 10}
+              lengthUnit={lengthUnit}
+              cardClass={`${dimensionCardClass} ${sizeCardVisibility('width')} ${editingObject === 'base' && !showBase ? 'pointer-events-none opacity-50' : ''}`}
+              headerClass={dimensionHeaderClass}
+              labelClass={dimensionLabelClass}
+              controlButtonClass={controlButtonClass}
+              numberInputBaseClass={numberInputBaseClass}
+              rangeInputClass={rangeInputClass}
+              rangeBlockClass={rangeBlockClass}
+              rangeBoundsClass={rangeBoundsClass}
+              compactSizeRangeProps={compactSizeRangeProps}
+              disabled={editingObject === 'base' && !showBase}
+            />
+            <DimensionRangeCard
+              label="Height"
+              cemeteryBounds={heightMmBounds}
+              valueMm={currentHeightMm}
+              minMm={minHeight}
+              maxMm={maxHeight}
+              setValueMm={setCurrentHeightMm}
+              displayLength={displayLength}
+              displayLengthToMm={displayLengthToMm}
+              step={unitSystem === 'imperial' ? 1 : 10}
+              lengthUnit={lengthUnit}
+              cardClass={`${dimensionCardClass} ${sizeCardVisibility('height')} ${editingObject === 'base' && !showBase ? 'pointer-events-none opacity-50' : ''}`}
+              headerClass={dimensionHeaderClass}
+              labelClass={dimensionLabelClass}
+              controlButtonClass={controlButtonClass}
+              numberInputBaseClass={numberInputBaseClass}
+              rangeInputClass={rangeInputClass}
+              rangeBlockClass={rangeBlockClass}
+              rangeBoundsClass={rangeBoundsClass}
+              compactSizeRangeProps={compactSizeRangeProps}
+              disabled={editingObject === 'base' && !showBase}
+            />
 
-      {editingObject === 'headstone' && !isPlaque && (
-        <DimensionRangeCard
-          label="Thickness"
-            cemeteryBounds={thicknessMmBounds}
-          valueMm={currentHeadstoneThickness}
-          minMm={minThickness}
-          maxMm={maxThickness}
-          setValueMm={setCurrentHeadstoneThickness}
-          displayLength={displayLength}
-          displayLengthToMm={displayLengthToMm}
-          step={unitSystem === 'imperial' ? 1 : 10}
-          numberValue={Math.round}
-          numberValueToMm={(value) => value}
-          numberMin={minThickness}
-          numberMax={maxThickness}
-          numberStep={10}
-          lengthUnit={lengthUnit}
-          cardClass={`${dimensionCardClass} ${sizeCardVisibility('depth')}`}
-          headerClass={dimensionHeaderClass}
-          labelClass={dimensionLabelClass}
-          controlButtonClass={controlButtonClass}
-          numberInputBaseClass={numberInputBaseClass}
-          rangeInputClass={rangeInputClass}
-          rangeBlockClass={rangeBlockClass}
-          rangeBoundsClass={rangeBoundsClass}
-          compactSizeRangeProps={compactSizeRangeProps}
-        />
-      )}
+            {editingObject === 'headstone' && !isPlaque && (
+              <DimensionRangeCard
+                label="Thickness"
+                cemeteryBounds={thicknessMmBounds}
+                valueMm={currentHeadstoneThickness}
+                minMm={minThickness}
+                maxMm={maxThickness}
+                setValueMm={setCurrentHeadstoneThickness}
+                displayLength={displayLength}
+                displayLengthToMm={displayLengthToMm}
+                step={unitSystem === 'imperial' ? 1 : 10}
+                numberValue={Math.round}
+                numberValueToMm={(value) => value}
+                numberMin={minThickness}
+                numberMax={maxThickness}
+                numberStep={10}
+                lengthUnit={lengthUnit}
+                cardClass={`${dimensionCardClass} ${sizeCardVisibility('depth')}`}
+                headerClass={dimensionHeaderClass}
+                labelClass={dimensionLabelClass}
+                controlButtonClass={controlButtonClass}
+                numberInputBaseClass={numberInputBaseClass}
+                rangeInputClass={rangeInputClass}
+                rangeBlockClass={rangeBlockClass}
+                rangeBoundsClass={rangeBoundsClass}
+                compactSizeRangeProps={compactSizeRangeProps}
+              />
+            )}
 
-      {editingObject === 'base' && showBase && (
-        <DimensionRangeCard
-          label="Thickness"
-          valueMm={baseThickness}
-          minMm={minThickness}
-          maxMm={maxThickness}
-          setValueMm={setBaseThickness}
-          displayLength={displayLength}
-          displayLengthToMm={displayLengthToMm}
-          step={unitSystem === 'imperial' ? 1 : 10}
-          numberValue={Math.round}
-          numberValueToMm={(value) => value}
-          numberMin={minThickness}
-          numberMax={maxThickness}
-          numberStep={10}
-          lengthUnit={lengthUnit}
-          cardClass={`${dimensionCardClass} ${sizeCardVisibility('depth')}`}
-          headerClass={dimensionHeaderClass}
-          labelClass={dimensionLabelClass}
-          controlButtonClass={controlButtonClass}
-          numberInputBaseClass={numberInputBaseClass}
-          rangeInputClass={rangeInputClass}
-          rangeBlockClass={rangeBlockClass}
-          rangeBoundsClass={rangeBoundsClass}
-          compactSizeRangeProps={compactSizeRangeProps}
-        />
-      )}
+            {editingObject === 'base' && showBase && (
+              <DimensionRangeCard
+                label="Thickness"
+                valueMm={baseThickness}
+                minMm={minThickness}
+                maxMm={maxThickness}
+                setValueMm={setBaseThickness}
+                displayLength={displayLength}
+                displayLengthToMm={displayLengthToMm}
+                step={unitSystem === 'imperial' ? 1 : 10}
+                numberValue={Math.round}
+                numberValueToMm={(value) => value}
+                numberMin={minThickness}
+                numberMax={maxThickness}
+                numberStep={10}
+                lengthUnit={lengthUnit}
+                cardClass={`${dimensionCardClass} ${sizeCardVisibility('depth')}`}
+                headerClass={dimensionHeaderClass}
+                labelClass={dimensionLabelClass}
+                controlButtonClass={controlButtonClass}
+                numberInputBaseClass={numberInputBaseClass}
+                rangeInputClass={rangeInputClass}
+                rangeBlockClass={rangeBlockClass}
+                rangeBoundsClass={rangeBoundsClass}
+                compactSizeRangeProps={compactSizeRangeProps}
+              />
+            )}
 
-      {(editingObject === 'ledger' || editingObject === 'kerbset') &&
-        currentDepthMm !== null &&
-        setCurrentDepthMm && (
-          <DimensionRangeCard
-            label="Length"
-            valueMm={currentDepthMm}
-            minMm={minThickness}
-            maxMm={maxThickness}
-            setValueMm={setCurrentDepthMm}
-            displayLength={displayLength}
-            displayLengthToMm={displayLengthToMm}
-            step={unitSystem === 'imperial' ? 1 : 10}
-            numberValue={(value) => value}
-            numberValueToMm={(value) => value}
-            numberMin={minThickness}
-            numberMax={maxThickness}
-            numberStep={10}
-            lengthUnit={lengthUnit}
-            cardClass={`${dimensionCardClass} ${sizeCardVisibility('depth')}`}
-            headerClass={dimensionHeaderClass}
-            labelClass={dimensionLabelClass}
-            controlButtonClass={controlButtonClass}
-            numberInputBaseClass={numberInputBaseClass}
-            rangeInputClass={rangeInputClass}
-            rangeBlockClass={rangeBlockClass}
-            rangeBoundsClass={rangeBoundsClass}
-            compactSizeRangeProps={compactSizeRangeProps}
-            clampOnBlur={false}
-            showInvalidState={false}
-          />
-        )}
+            {(editingObject === 'ledger' || editingObject === 'kerbset') &&
+              currentDepthMm !== null &&
+              setCurrentDepthMm && (
+                <DimensionRangeCard
+                  label="Length"
+                  valueMm={currentDepthMm}
+                  minMm={minThickness}
+                  maxMm={maxThickness}
+                  setValueMm={setCurrentDepthMm}
+                  displayLength={displayLength}
+                  displayLengthToMm={displayLengthToMm}
+                  step={unitSystem === 'imperial' ? 1 : 10}
+                  numberValue={(value) => value}
+                  numberValueToMm={(value) => value}
+                  numberMin={minThickness}
+                  numberMax={maxThickness}
+                  numberStep={10}
+                  lengthUnit={lengthUnit}
+                  cardClass={`${dimensionCardClass} ${sizeCardVisibility('depth')}`}
+                  headerClass={dimensionHeaderClass}
+                  labelClass={dimensionLabelClass}
+                  controlButtonClass={controlButtonClass}
+                  numberInputBaseClass={numberInputBaseClass}
+                  rangeInputClass={rangeInputClass}
+                  rangeBlockClass={rangeBlockClass}
+                  rangeBoundsClass={rangeBoundsClass}
+                  compactSizeRangeProps={compactSizeRangeProps}
+                  clampOnBlur={false}
+                  showInvalidState={false}
+                />
+              )}
           </div>
         </div>
       )}

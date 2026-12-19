@@ -12,18 +12,18 @@ const sources = [
   {
     name: 'headstonesdesigner',
     path: 'public/ml/headstonesdesigner/ml.json',
-    domain: 'headstonesdesigner.com'
+    domain: 'headstonesdesigner.com',
   },
   {
     name: 'forevershining',
     path: 'public/ml/forevershining/ml.json',
-    domain: 'forevershining.com.au'
+    domain: 'forevershining.com.au',
   },
   {
     name: 'bronze-plaque',
     path: 'public/ml/bronze-plaque/ml.json',
-    domain: 'bronze-plaque.com'
-  }
+    domain: 'bronze-plaque.com',
+  },
 ];
 
 // Load all data
@@ -32,25 +32,25 @@ const sourceStats = {};
 
 for (const source of sources) {
   const sourcePath = path.join(process.cwd(), source.path);
-  
+
   if (fs.existsSync(sourcePath)) {
     const data = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
-    
+
     // Handle both array and single object formats
     let designs = Array.isArray(data) ? data : [data];
-    
+
     // Filter out invalid/empty designs
-    designs = designs.filter(d => d && d.design_stampid);
-    
+    designs = designs.filter((d) => d && d.design_stampid);
+
     console.log(`✅ ${source.name}: ${designs.length} designs`);
-    
+
     // Add source info to each design
-    const designsWithSource = designs.map(d => ({
+    const designsWithSource = designs.map((d) => ({
       ...d,
       _source: source.name,
-      _domain: source.domain
+      _domain: source.domain,
     }));
-    
+
     allDesigns = allDesigns.concat(designsWithSource);
     sourceStats[source.name] = designs.length;
   } else {
@@ -71,7 +71,7 @@ const stats = {
   types: new Set(),
 };
 
-allDesigns.forEach(design => {
+allDesigns.forEach((design) => {
   if (design.design_shape) stats.shapes.add(design.design_shape);
   if (design.ml_motif) stats.motifs.add(design.ml_motif);
   if (design.product_name) stats.products.add(design.product_name);
@@ -98,17 +98,21 @@ function slugify(text) {
 
 function normalizeProductType(productName) {
   if (!productName) return 'memorial';
-  
+
   const name = productName.toLowerCase();
-  
-  if (name.includes('bronze') && name.includes('plaque')) return 'bronze-plaque';
-  if (name.includes('laser') && name.includes('headstone')) return 'laser-etched-headstone';
-  if (name.includes('traditional') && name.includes('headstone')) return 'traditional-headstone';
-  if (name.includes('laser') && name.includes('plaque')) return 'granite-plaque';
+
+  if (name.includes('bronze') && name.includes('plaque'))
+    return 'bronze-plaque';
+  if (name.includes('laser') && name.includes('headstone'))
+    return 'laser-etched-headstone';
+  if (name.includes('traditional') && name.includes('headstone'))
+    return 'traditional-headstone';
+  if (name.includes('laser') && name.includes('plaque'))
+    return 'granite-plaque';
   if (name.includes('urn')) return 'memorial-urn';
   if (name.includes('plaque')) return 'memorial-plaque';
   if (name.includes('headstone')) return 'headstone';
-  
+
   return 'memorial';
 }
 
@@ -119,40 +123,48 @@ function extractNameAndInscription(tags, designName) {
       inscription: 'In loving memory',
     };
   }
-  
+
   const lines = tags
     .split(/\n{2,}|\s{4,}/)
-    .map(l => l.trim())
-    .filter(l => l.length > 0)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0)
     .slice(0, 10);
-  
+
   const primaryName = lines[0]?.substring(0, 60) || designName || 'Memorial';
-  const inscription = lines.slice(1, 3).join(' ').substring(0, 120) || 'In loving memory';
-  
+  const inscription =
+    lines.slice(1, 3).join(' ').substring(0, 120) || 'In loving memory';
+
   return { primaryName, inscription };
 }
 
 function shouldSkipLine(line) {
   const lower = line.toLowerCase();
-  
+
   // Skip if it's primarily dates
   if (/^\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4}/.test(line)) return true;
-  if (/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(line)) return true;
+  if (/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(line))
+    return true;
   if (/\d{4}\s*(-|to)\s*\d{4}/.test(line)) return true;
-  
+
   // Skip common memorial headers ONLY if they're alone
   if (lower === 'in loving memory' || lower === 'in memory of') return true;
-  
+
   // Skip single words
   if (line.split(/\s+/).length === 1) return true;
-  
+
   // Skip if it looks like a name (all caps, short)
-  if (/^[A-Z\s&']{2,30}$/.test(line) && line.split(' ').length <= 3) return true;
+  if (/^[A-Z\s&']{2,30}$/.test(line) && line.split(' ').length <= 3)
+    return true;
   if (/^(mr|mrs|ms|miss|dr|rev|sr|jr)\s/i.test(line)) return true;
-  
+
   // Skip family relationship counts
-  if (/^(mother|father|wife|husband|son|daughter|nanna|grandma|papa)\s+of\s+\d+/i.test(line)) return true;
-  
+  if (
+    /^(mother|father|wife|husband|son|daughter|nanna|grandma|papa)\s+of\s+\d+/i.test(
+      line,
+    )
+  )
+    return true;
+
   return false;
 }
 
@@ -160,7 +172,7 @@ function isMeaningfulText(line) {
   const words = line.trim().split(/\s+/);
   if (words.length < 2) return false;
   if (line.length < 10 || line.length > 150) return false;
-  
+
   const meaningfulIndicators = [
     // Relationship phrases (PRIORITY)
     /\b(beloved|loving|devoted|treasured|cherished)\s+(mother|father|wife|husband|son|daughter|grandmother|grandfather|friend|sister|brother)/i,
@@ -171,15 +183,15 @@ function isMeaningfulText(line) {
     /\b(remember|memory|memories|never|forgotten|missed)\b/i,
     /\b(life|soul|spirit|journey|legacy|grace)\b/i,
   ];
-  
-  return meaningfulIndicators.some(pattern => pattern.test(line));
+
+  return meaningfulIndicators.some((pattern) => pattern.test(line));
 }
 
 function extractMeaningfulSlugText(tags, motif) {
   if (!tags) {
     return motif ? slugify(motif).substring(0, 50) : 'memorial';
   }
-  
+
   // PRIORITY 1: Known complete phrases
   const knownPhrases = [
     /your life was a blessing[^.]*your memory a treasure/i,
@@ -196,7 +208,7 @@ function extractMeaningfulSlugText(tags, motif) {
     /a life well lived/i,
     /the lord is my shepherd/i,
   ];
-  
+
   for (const pattern of knownPhrases) {
     const match = tags.match(pattern);
     if (match) {
@@ -205,13 +217,13 @@ function extractMeaningfulSlugText(tags, motif) {
       return slugText;
     }
   }
-  
+
   // PRIORITY 2: Look for meaningful lines
   const lines = tags
     .split(/\n{1,}|\s{2,}/)
-    .map(l => l.trim())
-    .filter(l => l.length > 3);
-  
+    .map((l) => l.trim())
+    .filter((l) => l.length > 3);
+
   const meaningfulLines = [];
   for (const line of lines) {
     if (shouldSkipLine(line)) continue;
@@ -219,7 +231,7 @@ function extractMeaningfulSlugText(tags, motif) {
       meaningfulLines.push(line);
     }
   }
-  
+
   // Combine meaningful lines (up to 2-3 lines)
   if (meaningfulLines.length > 0) {
     const combined = meaningfulLines.slice(0, 3).join(' ').substring(0, 120);
@@ -228,7 +240,7 @@ function extractMeaningfulSlugText(tags, motif) {
       return slugText;
     }
   }
-  
+
   // PRIORITY 3: Common memorial phrases
   const commonPhrases = [
     /always\s+in\s+our\s+hearts/i,
@@ -238,14 +250,14 @@ function extractMeaningfulSlugText(tags, motif) {
     /beloved\s+(wife|husband|mother|father)/i,
     /loving\s+(mother|father|wife|husband)/i,
   ];
-  
+
   for (const pattern of commonPhrases) {
     const match = tags.match(pattern);
     if (match) {
       return slugify(match[0]).substring(0, 40);
     }
   }
-  
+
   // Fallback to motif or memorial
   return motif ? slugify(motif).substring(0, 50) : 'memorial';
 }
@@ -273,35 +285,37 @@ console.log('\n=== GENERATING TEMPLATES ===');
 const templates = allDesigns.map((design, index) => {
   const { primaryName, inscription } = extractNameAndInscription(
     design.ml_tags,
-    design.design_name
+    design.design_name,
   );
-  
+
   const productType = normalizeProductType(design.product_name);
   const category = createCategory(design, productType);
   const shape = design.design_shape || 'Standard';
   const motif = design.ml_motif || 'Classic';
   const width = Math.round(parseFloat(design.design_width) || 600);
   const height = Math.round(parseFloat(design.design_height) || 600);
-  
+
   // Generate SEO-friendly slug: stampId_meaningful-description
   const meaningfulText = extractMeaningfulSlugText(design.ml_tags, motif);
   const slug = `${design.design_stampid}_${meaningfulText}`;
-  
+
   // Track product types
   if (!stats.productTypes[productType]) {
     stats.productTypes[productType] = 0;
   }
   stats.productTypes[productType]++;
-  
+
   // Create SEO-optimized metadata with meaningful inscription
-  const metaTitle = meaningfulText && meaningfulText !== slugify(motif).substring(0, 50)
-    ? `${shape} ${motif} ${design.ml_type || 'Memorial'} - ${meaningfulText.replace(/-/g, ' ').substring(0, 50)}`
-    : `${shape} ${motif} ${design.ml_type || 'Memorial'} - ${primaryName.substring(0, 40)}`;
-  
-  const metaDescription = meaningfulText && meaningfulText !== slugify(motif).substring(0, 50)
-    ? `${shape} ${design.ml_type?.toLowerCase() || 'memorial'} with ${motif} motif featuring "${meaningfulText.replace(/-/g, ' ')}". ${width}×${height}mm. ${design.ml_style || 'Custom design'}. Professional craftsmanship.`
-    : `${shape} ${design.ml_type?.toLowerCase() || 'memorial'} with ${motif} motif. ${width}×${height}mm. ${design.ml_style || 'Custom design'}. Professional craftsmanship.`;
-  
+  const metaTitle =
+    meaningfulText && meaningfulText !== slugify(motif).substring(0, 50)
+      ? `${shape} ${motif} ${design.ml_type || 'Memorial'} - ${meaningfulText.replace(/-/g, ' ').substring(0, 50)}`
+      : `${shape} ${motif} ${design.ml_type || 'Memorial'} - ${primaryName.substring(0, 40)}`;
+
+  const metaDescription =
+    meaningfulText && meaningfulText !== slugify(motif).substring(0, 50)
+      ? `${shape} ${design.ml_type?.toLowerCase() || 'memorial'} with ${motif} motif featuring "${meaningfulText.replace(/-/g, ' ')}". ${width}×${height}mm. ${design.ml_style || 'Custom design'}. Professional craftsmanship.`
+      : `${shape} ${design.ml_type?.toLowerCase() || 'memorial'} with ${motif} motif. ${width}×${height}mm. ${design.ml_style || 'Custom design'}. Professional craftsmanship.`;
+
   return {
     id: `ml-${design.design_stampid}`,
     stampId: design.design_stampid,
@@ -509,7 +523,9 @@ fs.writeFileSync(summaryPath, JSON.stringify(summary, null, 2));
 console.log(`✅ Summary saved to: ${summaryPath}`);
 
 console.log('\n=== DONE ===');
-console.log(`\n🎉 You now have ${templates.length} unified SEO templates ready!`);
+console.log(
+  `\n🎉 You now have ${templates.length} unified SEO templates ready!`,
+);
 console.log('\nBreakdown by source:');
 Object.entries(sourceStats).forEach(([source, count]) => {
   console.log(`  - ${source}: ${count} designs`);

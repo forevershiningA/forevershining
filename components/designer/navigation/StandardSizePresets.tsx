@@ -60,10 +60,13 @@ export default function StandardSizePresets({
       className="space-y-2.5 px-1 py-1"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
-        <span className="font-sans text-xs font-semibold text-white/80 day:text-[#51493f]">
-          Standard sizes · <span className="text-[#c49a45] day:text-[#9a742f]">{marketSizes.market}</span>
+        <span className="day:text-[#51493f] font-sans text-xs font-semibold text-white/80">
+          Standard sizes ·{' '}
+          <span className="day:text-[#9a742f] text-[#c49a45]">
+            {marketSizes.market}
+          </span>
         </span>
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-white/50 day:text-[#786e61]">
+        <span className="day:text-[#786e61] text-[11px] font-semibold tracking-wider text-white/50 uppercase">
           Width × height
         </span>
       </div>

@@ -36,7 +36,8 @@ export default function HomeTutorial() {
             How to Design Your Memorial Online
           </h2>
           <p className="day:text-[#625a51] mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/70">
-            Design at your own pace. See every photo, granite color, and letter engraving update in realistic 3D lighting with instant pricing.
+            Design at your own pace. See every photo, granite color, and letter
+            engraving update in realistic 3D lighting with instant pricing.
           </p>
         </div>
 
@@ -50,7 +51,8 @@ export default function HomeTutorial() {
               Choose Style & Dimensions
             </h3>
             <p className="day:text-[#625a51] mt-2 text-sm leading-relaxed text-white/70">
-              Browse upright monuments, cemetery wall plaques, or urns. Pick your foundation profile and enter cemetery plot dimensions.
+              Browse upright monuments, cemetery wall plaques, or urns. Pick
+              your foundation profile and enter cemetery plot dimensions.
             </p>
           </div>
 
@@ -62,7 +64,9 @@ export default function HomeTutorial() {
               Personalize in Real-time 3D
             </h3>
             <p className="day:text-[#625a51] mt-2 text-sm leading-relaxed text-white/70">
-              Upload photos, position engraved names and verses, add emblems, and rotate your tribute in realistic lighting with instant pricing.
+              Upload photos, position engraved names and verses, add emblems,
+              and rotate your tribute in realistic lighting with instant
+              pricing.
             </p>
           </div>
 
@@ -74,7 +78,9 @@ export default function HomeTutorial() {
               Cemetery Check & Delivery
             </h3>
             <p className="day:text-[#625a51] mt-2 text-sm leading-relaxed text-white/70">
-              Our specialists verify cemetery regulations, provide an architectural proof for your sign-off, and craft your memorial with a 30-year warranty.
+              Our specialists verify cemetery regulations, provide an
+              architectural proof for your sign-off, and craft your memorial
+              with a 30-year warranty.
             </p>
           </div>
         </div>
@@ -84,7 +90,7 @@ export default function HomeTutorial() {
           id="video-tutorials"
           className="day:border-[#e2dad0] day:bg-white day:shadow-sm mt-12 scroll-mt-24 overflow-hidden rounded-sm border border-white/10 bg-[#171512] p-6 lg:p-8"
         >
-          <div className="grid gap-6 border-b border-white/10 pb-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end day:border-[#ebe4da]">
+          <div className="day:border-[#ebe4da] grid gap-6 border-b border-white/10 pb-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
             <div>
               <p className="day:text-[#8a651f] text-xs font-semibold tracking-wider text-[#cfac6c] uppercase">
                 Guided Video Walkthrough
@@ -94,7 +100,8 @@ export default function HomeTutorial() {
               </h3>
             </div>
             <p className="day:text-[#625a51] text-sm leading-relaxed text-white/70">
-              Click chapters to see how easy it is to customize text, fonts, and photos before starting your own design.
+              Click chapters to see how easy it is to customize text, fonts, and
+              photos before starting your own design.
             </p>
           </div>
 
@@ -127,7 +134,8 @@ export default function HomeTutorial() {
                     Add a personalized inscription
                   </h4>
                   <p className="day:text-[#625a51] text-xs text-white/60">
-                    Write your message, adjust size, position directly on stone, and review in 3D.
+                    Write your message, adjust size, position directly on stone,
+                    and review in 3D.
                   </p>
                 </div>
                 <span className="day:border-[#cfbfa9] day:text-[#74551d] day:bg-[#ece4d4] rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/80">
@@ -158,7 +166,7 @@ export default function HomeTutorial() {
                         <span className="text-sm font-medium">
                           {chapter.title}
                         </span>
-                        <span className="text-xs text-white/40 day:text-[#8c8275]">
+                        <span className="day:text-[#8c8275] text-xs text-white/40">
                           {chapter.duration}
                         </span>
                       </button>

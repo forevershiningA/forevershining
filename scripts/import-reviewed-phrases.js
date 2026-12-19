@@ -7,14 +7,17 @@ const fs = require('fs');
 const path = require('path');
 
 // Load reviewed phrases
-const reviewPath = path.join(__dirname, '../lib/inscription-phrases-review.json');
+const reviewPath = path.join(
+  __dirname,
+  '../lib/inscription-phrases-review.json',
+);
 const reviewedPhrases = JSON.parse(fs.readFileSync(reviewPath, 'utf8'));
 
 console.log(`📊 Processing ${reviewedPhrases.length} reviewed phrases...\n`);
 
 // Filter for SEO-useful phrases
 const seoUsefulPhrases = reviewedPhrases
-  .filter(p => p.usefulForSEO === true)
+  .filter((p) => p.usefulForSEO === true)
   .sort((a, b) => {
     // Sort by phrase length (longer first for better matching)
     return b.phrase.length - a.phrase.length;
@@ -26,13 +29,13 @@ console.log(`✅ Found ${seoUsefulPhrases.length} SEO-useful phrases\n`);
 const byType = {};
 const byLanguage = {};
 
-seoUsefulPhrases.forEach(phrase => {
+seoUsefulPhrases.forEach((phrase) => {
   const type = phrase.phraseType || 'uncategorized';
   const lang = phrase.language || 'unknown';
-  
+
   if (!byType[type]) byType[type] = [];
   if (!byLanguage[lang]) byLanguage[lang] = [];
-  
+
   byType[type].push(phrase);
   byLanguage[lang].push(phrase);
 });
@@ -64,7 +67,7 @@ let codeOutput = '// Auto-generated from reviewed inscription phrases\n\n';
 codeOutput += 'const meaningfulPhrases = [\n';
 
 // Add phrases by priority (longer first)
-seoUsefulPhrases.forEach(phrase => {
+seoUsefulPhrases.forEach((phrase) => {
   const normalized = normalizePhrase(phrase.phrase);
   const comment = phrase.phraseType ? ` // ${phrase.phraseType}` : '';
   const langComment = phrase.language ? ` (${phrase.language})` : '';
@@ -74,7 +77,10 @@ seoUsefulPhrases.forEach(phrase => {
 codeOutput += '];\n';
 
 // Save the code
-const codeOutputPath = path.join(__dirname, '../lib/generated-memorial-phrases.js');
+const codeOutputPath = path.join(
+  __dirname,
+  '../lib/generated-memorial-phrases.js',
+);
 fs.writeFileSync(codeOutputPath, codeOutput);
 
 console.log(`\n✅ Generated phrase list: ${codeOutputPath}`);
@@ -88,18 +94,18 @@ const summary = {
   totalReviewed: reviewedPhrases.length,
   seoUseful: seoUsefulPhrases.length,
   byType: Object.fromEntries(
-    Object.entries(byType).map(([k, v]) => [k, v.length])
+    Object.entries(byType).map(([k, v]) => [k, v.length]),
   ),
   byLanguage: Object.fromEntries(
-    Object.entries(byLanguage).map(([k, v]) => [k, v.length])
+    Object.entries(byLanguage).map(([k, v]) => [k, v.length]),
   ),
-  phrases: seoUsefulPhrases.map(p => ({
+  phrases: seoUsefulPhrases.map((p) => ({
     phrase: p.phrase,
     normalized: normalizePhrase(p.phrase),
     frequency: p.frequency,
     type: p.phraseType,
-    language: p.language
-  }))
+    language: p.language,
+  })),
 };
 
 const summaryPath = path.join(__dirname, '../lib/seo-phrases-summary.json');

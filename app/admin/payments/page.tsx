@@ -49,7 +49,7 @@ export default async function AdminPaymentsPage() {
         action={
           <Link
             href="/admin/payments/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
           >
             + Add Payment
           </Link>

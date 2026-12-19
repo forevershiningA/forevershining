@@ -124,7 +124,9 @@ export async function getMLCategories(): Promise<{
 /*  TF.js Model (lazy loaded)                                         */
 /* ------------------------------------------------------------------ */
 
-type TFModel = { predict: (input: unknown) => { data: () => Promise<Float32Array> } };
+type TFModel = {
+  predict: (input: unknown) => { data: () => Promise<Float32Array> };
+};
 
 interface ModelBundle {
   model: TFModel;
@@ -233,9 +235,7 @@ export function searchDesigns(
   mlIndex: Map<string, MLDesignEntry>,
   filters: SearchFilters,
 ): SearchResult[] {
-  const searchTerms = filters.query
-    ? tokenize(filters.query)
-    : [];
+  const searchTerms = filters.query ? tokenize(filters.query) : [];
 
   const results: SearchResult[] = [];
 
@@ -273,19 +273,22 @@ export function searchDesigns(
       ].join(' ');
 
       // Tier 2: name / slug fields
-      const titleText = [design.title, design.slug, design.productName].join(' ');
+      const titleText = [design.title, design.slug, design.productName].join(
+        ' ',
+      );
 
       // Tier 3: inscription text (intentionally low weight; cap contribution per term)
       const inscriptionText = design.inscriptions || '';
 
       const visualScore = computeTextScore(tokenize(visualText), searchTerms);
       const titleScore = computeTextScore(tokenize(titleText), searchTerms);
-      const inscriptionScore = computeTextScore(tokenize(inscriptionText), searchTerms);
+      const inscriptionScore = computeTextScore(
+        tokenize(inscriptionText),
+        searchTerms,
+      );
 
       score =
-        visualScore * 3 +
-        titleScore * 2 +
-        Math.min(inscriptionScore, 5) * 0.5; // cap so long epitaphs can't dominate
+        visualScore * 3 + titleScore * 2 + Math.min(inscriptionScore, 5) * 0.5; // cap so long epitaphs can't dominate
 
       if (score === 0) continue;
 
@@ -344,7 +347,11 @@ export async function mlRankResults(
       input.dispose();
 
       // Map prediction scores to design IDs
-      for (let i = 0; i < predictions.length && i < bundle.designIds.length; i++) {
+      for (
+        let i = 0;
+        i < predictions.length && i < bundle.designIds.length;
+        i++
+      ) {
         const designId = bundle.designIds[i];
         if (resultIds.has(designId)) {
           const result = results.find((r) => r.design.id === designId);

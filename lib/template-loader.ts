@@ -13,9 +13,12 @@ import {
  * Load a dedication template into the store
  * Call this when user lands on a template URL
  */
-export function loadDedicationTemplate(venueSlug: string, inscriptionSlug: string) {
+export function loadDedicationTemplate(
+  venueSlug: string,
+  inscriptionSlug: string,
+) {
   const template = getDedicationTemplate(venueSlug, inscriptionSlug);
-  
+
   if (!template) {
     console.warn(`Template not found: ${venueSlug}/${inscriptionSlug}`);
     return false;
@@ -23,7 +26,7 @@ export function loadDedicationTemplate(venueSlug: string, inscriptionSlug: strin
 
   // Get the store instance
   const store = useHeadstoneStore.getState();
-  
+
   // Pre-populate the design with template data
   store.addInscriptionLine({
     text: template.venue,
@@ -63,14 +66,14 @@ export function loadMemorialTemplate(params: {
   material?: string;
 }) {
   const template = getMemorialTemplate(params);
-  
+
   if (!template) {
     console.warn(`Memorial template not found`);
     return false;
   }
 
   const store = useHeadstoneStore.getState();
-  
+
   // Set shape if provided
   if (template.shape) {
     store.setShapeUrl(`/shapes/headstones/${template.shape}.svg`);
@@ -137,7 +140,10 @@ export function loadMemorialTemplate(params: {
 /**
  * Load a material + shape combination
  */
-export function loadMaterialShapeCombo(materialSlug: string, shapeSlug?: string) {
+export function loadMaterialShapeCombo(
+  materialSlug: string,
+  shapeSlug?: string,
+) {
   const store = useHeadstoneStore.getState();
 
   // Material mapping
@@ -159,10 +165,10 @@ export function loadMaterialShapeCombo(materialSlug: string, shapeSlug?: string)
   // Shape mapping
   if (shapeSlug) {
     const shapeMap: Record<string, string> = {
-      'serpentine': 'serpentine.svg',
-      'peak': 'peak.svg',
-      'gothic': 'gable.svg', // Using gable for gothic
-      'square': 'square.svg',
+      serpentine: 'serpentine.svg',
+      peak: 'peak.svg',
+      gothic: 'gable.svg', // Using gable for gothic
+      square: 'square.svg',
       'curved-top': 'curved_top.svg',
       'half-round': 'half_round.svg',
     };
@@ -173,7 +179,9 @@ export function loadMaterialShapeCombo(materialSlug: string, shapeSlug?: string)
     }
   }
 
-  console.log(`✅ Loaded material: ${materialSlug}, shape: ${shapeSlug || 'none'}`);
+  console.log(
+    `✅ Loaded material: ${materialSlug}, shape: ${shapeSlug || 'none'}`,
+  );
   return true;
 }
 
@@ -183,7 +191,7 @@ export function loadMaterialShapeCombo(materialSlug: string, shapeSlug?: string)
  */
 export function loadTemplateFromParams(searchParams: URLSearchParams) {
   const templateId = searchParams.get('template');
-  
+
   if (!templateId) {
     return false;
   }
@@ -209,7 +217,9 @@ export function loadTemplateFromParams(searchParams: URLSearchParams) {
  * Generate URL for a template
  * Useful for navigation and linking
  */
-export function generateTemplateURL(template: DedicationTemplate | MemorialTemplate): string {
+export function generateTemplateURL(
+  template: DedicationTemplate | MemorialTemplate,
+): string {
   if ('venueSlug' in template) {
     // Dedication template
     return `/select-product/bronze-plaque/dedication/${template.venueSlug}/${template.inscriptionSlug}`;
@@ -225,7 +235,7 @@ export function generateTemplateURL(template: DedicationTemplate | MemorialTempl
  */
 export function useTemplateLoader(
   type: 'dedication' | 'memorial' | 'material-shape',
-  params: Record<string, string>
+  params: Record<string, string>,
 ) {
   // This should be called in a useEffect on the client side
   if (typeof window === 'undefined') {
@@ -262,6 +272,6 @@ export function slugify(text: string): string {
 export function unslugify(slug: string): string {
   return slug
     .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }

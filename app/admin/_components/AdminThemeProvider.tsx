@@ -58,11 +58,7 @@ export function AdminThemeProvider({ children }: { children: ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{ theme, toggle }}>
-      <div
-        ref={ref}
-        data-admin-theme="light"
-        className="contents"
-      >
+      <div ref={ref} data-admin-theme="light" className="contents">
         {children}
       </div>
     </ThemeContext.Provider>

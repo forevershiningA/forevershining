@@ -4,7 +4,12 @@ import path from 'path';
 import { randomBytes } from 'crypto';
 import { NextResponse } from 'next/server';
 
-export type UploadSubdir = 'backgrounds' | 'images' | 'screenshots' | 'pdfs' | 'designs';
+export type UploadSubdir =
+  | 'backgrounds'
+  | 'images'
+  | 'screenshots'
+  | 'pdfs'
+  | 'designs';
 
 const MAX_BROWSER_UPLOAD_BYTES = 8 * 1024 * 1024;
 
@@ -24,30 +29,52 @@ const ALLOWED_TYPES: Record<UploadSubdir, Set<string>> = {
   designs: new Set(['application/json']),
 };
 
-function validateBrowserUpload(file: File, subdir: UploadSubdir): NextResponse | null {
+function validateBrowserUpload(
+  file: File,
+  subdir: UploadSubdir,
+): NextResponse | null {
   if (file.size <= 0) {
-    return NextResponse.json({ error: 'Uploaded file is empty' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Uploaded file is empty' },
+      { status: 400 },
+    );
   }
 
   if (file.size > MAX_BROWSER_UPLOAD_BYTES) {
-    return NextResponse.json({ error: 'File is too large. Maximum size is 8 MB.' }, { status: 413 });
+    return NextResponse.json(
+      { error: 'File is too large. Maximum size is 8 MB.' },
+      { status: 413 },
+    );
   }
 
   if (!ALLOWED_TYPES[subdir].has(file.type)) {
-    return NextResponse.json({ error: 'Unsupported file type' }, { status: 415 });
+    return NextResponse.json(
+      { error: 'Unsupported file type' },
+      { status: 415 },
+    );
   }
 
   return null;
 }
 
-async function saveLocallyGetUrl(file: File, subdir: UploadSubdir): Promise<string> {
+async function saveLocallyGetUrl(
+  file: File,
+  subdir: UploadSubdir,
+): Promise<string> {
   const bytes = await file.arrayBuffer();
   const ext = EXT_MAP[file.type] ?? 'bin';
   const now = new Date();
   const year = now.getFullYear().toString();
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const filename = randomBytes(16).toString('hex') + '.' + ext;
-  const uploadDir = path.join(process.cwd(), 'public', 'uploads', subdir, year, month);
+  const uploadDir = path.join(
+    process.cwd(),
+    'public',
+    'uploads',
+    subdir,
+    year,
+    month,
+  );
 
   if (!existsSync(uploadDir)) await mkdir(uploadDir, { recursive: true });
   await writeFile(path.join(uploadDir, filename), Buffer.from(bytes));
@@ -63,12 +90,17 @@ async function saveLocallyGetUrl(file: File, subdir: UploadSubdir): Promise<stri
  *   UPLOAD_REMOTE_URL    — https://www.wiecznapamiec.pl/forevershining/upload.php
  *   UPLOAD_REMOTE_SECRET — shared secret matching upload.php $secret
  */
-async function saveRemotelyGetUrl(file: File, subdir: UploadSubdir): Promise<string> {
+async function saveRemotelyGetUrl(
+  file: File,
+  subdir: UploadSubdir,
+): Promise<string> {
   const uploadUrl = process.env.UPLOAD_REMOTE_URL;
   const uploadSecret = process.env.UPLOAD_REMOTE_SECRET;
 
   if (!uploadUrl || !uploadSecret) {
-    throw new Error('Upload server not configured (missing UPLOAD_REMOTE_URL or UPLOAD_REMOTE_SECRET)');
+    throw new Error(
+      'Upload server not configured (missing UPLOAD_REMOTE_URL or UPLOAD_REMOTE_SECRET)',
+    );
   }
 
   const outForm = new FormData();
@@ -100,7 +132,10 @@ async function saveRemotelyGetUrl(file: File, subdir: UploadSubdir): Promise<str
  * Upload a file to storage and return the resulting URL string.
  * Development → local /uploads/{subdir}/   Production → https://www.wiecznapamiec.pl/forevershining/uploads/{subdir}/
  */
-export async function uploadToStorage(file: File, subdir: UploadSubdir): Promise<string> {
+export async function uploadToStorage(
+  file: File,
+  subdir: UploadSubdir,
+): Promise<string> {
   if (process.env.NODE_ENV === 'development') {
     return saveLocallyGetUrl(file, subdir);
   }
@@ -111,7 +146,10 @@ export async function uploadToStorage(file: File, subdir: UploadSubdir): Promise
  * Forwards a file to the correct storage backend and returns a JSON response.
  * Used by API route handlers that accept multipart uploads from the browser.
  */
-export async function proxyUpload(file: File, subdir: UploadSubdir): Promise<NextResponse> {
+export async function proxyUpload(
+  file: File,
+  subdir: UploadSubdir,
+): Promise<NextResponse> {
   const validationError = validateBrowserUpload(file, subdir);
   if (validationError) return validationError;
 
@@ -120,8 +158,12 @@ export async function proxyUpload(file: File, subdir: UploadSubdir): Promise<Nex
     return NextResponse.json({ url });
   } catch (err) {
     console.error(`[upload/${subdir}] Upload failed:`, err);
-    const isConfig = err instanceof Error && err.message.includes('not configured');
-    return NextResponse.json({ error: String(err) }, { status: isConfig ? 500 : 502 });
+    const isConfig =
+      err instanceof Error && err.message.includes('not configured');
+    return NextResponse.json(
+      { error: String(err) },
+      { status: isConfig ? 500 : 502 },
+    );
   }
 }
 
@@ -133,7 +175,10 @@ export async function extractFile(
   try {
     formData = await request.formData();
   } catch {
-    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Invalid request body' },
+      { status: 400 },
+    );
   }
 
   const file = formData.get('file');

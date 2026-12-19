@@ -176,28 +176,29 @@ function AuthGate({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(196,154,69,0.12),_transparent_55%)]"
         aria-hidden
       />
-      <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#161412] p-7 shadow-xl backdrop-blur-md day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_30px_rgba(40,30,20,0.06)] sm:p-8">
+      <div className="day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_30px_rgba(40,30,20,0.06)] relative w-full max-w-md rounded-2xl border border-white/10 bg-[#161412] p-7 shadow-xl backdrop-blur-md sm:p-8">
         <div className="mb-6">
           {isSavingDesign && onBackToDesign && !isReset && (
             <button
               type="button"
               onClick={onBackToDesign}
-              className="group mb-5 inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#c49a45] transition-colors hover:text-[#f0d89f] day:text-[#9a742f] day:hover:text-[#7d5e23]"
+              className="group day:text-[#9a742f] day:hover:text-[#7d5e23] mb-5 inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase transition-colors hover:text-[#f0d89f]"
             >
               <ChevronLeftIcon className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               Back to your design
             </button>
           )}
-          <h1 className="font-serif text-3xl font-normal tracking-tight text-white day:text-[#1a1714]">
+          <h1 className="day:text-[#1a1714] font-serif text-3xl font-normal tracking-tight text-white">
             {isReset ? 'Reset Password' : 'My Account'}
           </h1>
-          <p className="mt-1 font-sans text-xs font-medium uppercase tracking-wider text-white/50 day:text-[#786e61]">
+          <p className="day:text-[#786e61] mt-1 font-sans text-xs font-medium tracking-wider text-white/50 uppercase">
             Forever Shining Memorial Designs
           </p>
           {isSavingDesign && !isReset && (
-            <div className="mt-4 rounded-xl border border-[#c49a45]/30 bg-[#c49a45]/10 p-3.5 shadow-xs day:border-[#9a742f]/30 day:bg-[#9a742f]/10">
-              <p className="font-sans text-xs font-medium leading-relaxed text-[#f0d89f] day:text-[#7d5e23]">
-                Sign in or create an account to save your project and access it anytime.
+            <div className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 mt-4 rounded-xl border border-[#c49a45]/30 bg-[#c49a45]/10 p-3.5 shadow-xs">
+              <p className="day:text-[#7d5e23] font-sans text-xs leading-relaxed font-medium text-[#f0d89f]">
+                Sign in or create an account to save your project and access it
+                anytime.
               </p>
             </div>
           )}
@@ -205,7 +206,7 @@ function AuthGate({
 
         {/* Tab switcher — hidden in reset mode */}
         {!isReset && (
-          <div className="mb-6 flex rounded-xl border border-white/10 bg-[#0c0b0a] p-1 day:border-[#dfd7ca] day:bg-[#f7f4ee]">
+          <div className="day:border-[#dfd7ca] day:bg-[#f7f4ee] mb-6 flex rounded-xl border border-white/10 bg-[#0c0b0a] p-1">
             {(['login', 'register'] as const).map((t) => (
               <button
                 key={t}
@@ -214,10 +215,10 @@ function AuthGate({
                   setError('');
                   setInfo('');
                 }}
-                className={`flex-1 cursor-pointer rounded-lg py-2 font-sans text-xs font-semibold uppercase tracking-wider transition-all ${
+                className={`flex-1 cursor-pointer rounded-lg py-2 font-sans text-xs font-semibold tracking-wider uppercase transition-all ${
                   tab === t
-                    ? 'bg-[#c49a45] text-[#121110] shadow-sm day:bg-[#9a742f] day:text-white'
-                    : 'text-white/60 hover:text-white day:text-[#6a6156] day:hover:text-[#1a1714]'
+                    ? 'day:bg-[#9a742f] day:text-white bg-[#c49a45] text-[#121110] shadow-sm'
+                    : 'day:text-[#6a6156] day:hover:text-[#1a1714] text-white/60 hover:text-white'
                 }`}
               >
                 {t === 'login' ? 'Sign in' : 'Register'}
@@ -227,7 +228,7 @@ function AuthGate({
         )}
 
         {isReset && (
-          <div className="mb-5 space-y-3 font-sans text-xs leading-relaxed text-white/70 day:text-[#6a6156]">
+          <div className="day:text-[#6a6156] mb-5 space-y-3 font-sans text-xs leading-relaxed text-white/70">
             <p>
               If you have lost your password and cannot login, enter your login
               email address into the form below and click the Reset button.
@@ -247,14 +248,14 @@ function AuthGate({
                   setError('');
                   setInfo('');
                 }}
-                className="cursor-pointer text-[#c49a45] underline hover:text-[#f0d89f] day:text-[#9a742f] day:hover:text-[#7d5e23]"
+                className="day:text-[#9a742f] day:hover:text-[#7d5e23] cursor-pointer text-[#c49a45] underline hover:text-[#f0d89f]"
               >
                 Register again
               </button>
               . Please{' '}
               <a
                 href="mailto:admin@forevershining.com.au"
-                className="text-[#c49a45] underline hover:text-[#f0d89f] day:text-[#9a742f] day:hover:text-[#7d5e23]"
+                className="day:text-[#9a742f] day:hover:text-[#7d5e23] text-[#c49a45] underline hover:text-[#f0d89f]"
               >
                 Contact Us
               </a>{' '}
@@ -265,7 +266,7 @@ function AuthGate({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wider text-[#c49a45] day:text-[#9a742f]">
+            <label className="day:text-[#9a742f] mb-1.5 block font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
               Email
             </label>
             <input
@@ -281,7 +282,7 @@ function AuthGate({
 
           {!isReset && (
             <div>
-              <label className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wider text-[#c49a45] day:text-[#9a742f]">
+              <label className="day:text-[#9a742f] mb-1.5 block font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
                 Password
               </label>
               <div className="relative">
@@ -299,7 +300,7 @@ function AuthGate({
                 <button
                   type="button"
                   onClick={() => setShowPassword((shown) => !shown)}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 font-sans text-xs font-semibold uppercase tracking-wider text-[#c49a45] transition-colors hover:text-[#f0d89f] day:text-[#9a742f] day:hover:text-[#7d5e23]"
+                  className="day:text-[#9a742f] day:hover:text-[#7d5e23] absolute top-1/2 right-3 -translate-y-1/2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase transition-colors hover:text-[#f0d89f]"
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
@@ -308,7 +309,7 @@ function AuthGate({
           )}
           {!isReset && tab === 'register' && (
             <div>
-              <label className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wider text-[#c49a45] day:text-[#9a742f]">
+              <label className="day:text-[#9a742f] mb-1.5 block font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
                 Confirm Password
               </label>
               <input
@@ -324,13 +325,13 @@ function AuthGate({
           )}
 
           {error && (
-            <p className="rounded-xl border border-red-500/30 bg-red-950/20 px-4 py-2.5 font-sans text-xs text-red-300 day:border-red-200 day:bg-red-50 day:text-red-700">
+            <p className="day:border-red-200 day:bg-red-50 day:text-red-700 rounded-xl border border-red-500/30 bg-red-950/20 px-4 py-2.5 font-sans text-xs text-red-300">
               {error}
             </p>
           )}
 
           {info && (
-            <p className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-4 py-2.5 font-sans text-xs text-emerald-300 day:border-emerald-200 day:bg-emerald-50 day:text-emerald-700">
+            <p className="day:border-emerald-200 day:bg-emerald-50 day:text-emerald-700 rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-4 py-2.5 font-sans text-xs text-emerald-300">
               {info}
             </p>
           )}
@@ -338,7 +339,7 @@ function AuthGate({
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 w-full cursor-pointer rounded-xl bg-[#c49a45] py-3 font-sans text-xs font-semibold uppercase tracking-wider text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] active:scale-[0.99] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] disabled:cursor-not-allowed disabled:opacity-50"
+            className="day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] mt-2 w-full cursor-pointer rounded-xl bg-[#c49a45] py-3 font-sans text-xs font-semibold tracking-wider text-[#121110] uppercase shadow-sm transition-all hover:bg-[#d5ad55] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading
               ? 'Please wait…'
@@ -354,10 +355,10 @@ function AuthGate({
               <button
                 type="button"
                 onClick={enterReset}
-                className="cursor-pointer font-sans text-xs text-white/60 transition-colors hover:text-[#c49a45] day:text-[#6a6156] day:hover:text-[#9a742f]"
+                className="day:text-[#6a6156] day:hover:text-[#9a742f] cursor-pointer font-sans text-xs text-white/60 transition-colors hover:text-[#c49a45]"
               >
                 Forgot your password?{' '}
-                <span className="font-semibold text-[#c49a45] underline day:text-[#9a742f]">
+                <span className="day:text-[#9a742f] font-semibold text-[#c49a45] underline">
                   Reset it
                 </span>
               </button>
@@ -369,7 +370,7 @@ function AuthGate({
               <button
                 type="button"
                 onClick={exitReset}
-                className="cursor-pointer font-sans text-xs text-white/60 transition-colors hover:text-[#c49a45] day:text-[#6a6156] day:hover:text-[#9a742f]"
+                className="day:text-[#6a6156] day:hover:text-[#9a742f] cursor-pointer font-sans text-xs text-white/60 transition-colors hover:text-[#c49a45]"
               >
                 ← Back to sign in
               </button>
@@ -377,11 +378,11 @@ function AuthGate({
           )}
         </form>
 
-        <p className="mt-8 text-center font-sans text-xs text-white/50 day:text-[#786e61]">
+        <p className="day:text-[#786e61] mt-8 text-center font-sans text-xs text-white/50">
           Need help?{' '}
           <a
             href="mailto:admin@forevershining.com.au"
-            className="font-semibold text-[#c49a45] underline transition-colors hover:text-[#f0d89f] day:text-[#9a742f] day:hover:text-[#7d5e23]"
+            className="day:text-[#9a742f] day:hover:text-[#7d5e23] font-semibold text-[#c49a45] underline transition-colors hover:text-[#f0d89f]"
           >
             Contact support
           </a>
@@ -586,7 +587,7 @@ function MyAccountContent() {
   if (session === undefined) {
     return (
       <div className="day:bg-[#f7f4ee] flex min-h-screen items-center justify-center bg-[#0c0b0a]">
-        <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#c49a45]/30 border-t-[#c49a45] day:border-[#9a742f]/30 day:border-t-[#9a742f]" />
+        <div className="day:border-[#9a742f]/30 day:border-t-[#9a742f] h-7 w-7 animate-spin rounded-full border-2 border-[#c49a45]/30 border-t-[#c49a45]" />
       </div>
     );
   }
@@ -618,36 +619,42 @@ function MyAccountContent() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#0c0b0a] text-white day:bg-[#f7f4ee] day:text-[#1a1714]">
+    <div className="day:bg-[#f7f4ee] day:text-[#1a1714] relative min-h-screen bg-[#0c0b0a] text-white">
       {/* Studio Header Section */}
-      <div className="relative overflow-hidden border-b border-white/10 bg-[#161412] day:border-[#dfd7ca] day:bg-[#f5f1e8]">
+      <div className="day:border-[#dfd7ca] day:bg-[#f5f1e8] relative overflow-hidden border-b border-white/10 bg-[#161412]">
         <div className="relative mx-auto w-full max-w-7xl px-4 py-6 md:px-6 md:py-8 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="text-left">
-              <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#c49a45]/35 bg-[#c49a45]/10 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#c49a45] uppercase day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#78541c]">
-                <span className="inline-block size-1.5 rounded-full bg-[#c49a45] day:bg-[#9a742f]" />
+              <div className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#78541c] mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#c49a45]/35 bg-[#c49a45]/10 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#c49a45] uppercase">
+                <span className="day:bg-[#9a742f] inline-block size-1.5 rounded-full bg-[#c49a45]" />
                 Customer Portal · Account Area
               </div>
-              <h1 className="font-serif text-3xl font-normal tracking-tight text-white day:text-[#1a1714] sm:text-4xl lg:text-[40px] lg:leading-tight">
+              <h1 className="day:text-[#1a1714] font-serif text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[40px] lg:leading-tight">
                 Saved Designs
               </h1>
-              <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-stone-300 day:text-[#5a5248] md:text-sm">
-                <span className="inline-flex items-center gap-1.5 font-medium text-white/90 day:text-[#1a1714]">
-                  <UserCircleIcon className="size-4 text-[#c49a45] day:text-[#9a742f]" />
+              <p className="day:text-[#5a5248] mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-stone-300 md:text-sm">
+                <span className="day:text-[#1a1714] inline-flex items-center gap-1.5 font-medium text-white/90">
+                  <UserCircleIcon className="day:text-[#9a742f] size-4 text-[#c49a45]" />
                   {session.email}
                 </span>
-                <span className="text-white/30 day:text-[#c4baa9]">·</span>
-                <span>Review your proofs, resume editing, or submit your memorial for fabrication.</span>
+                <span className="day:text-[#c4baa9] text-white/30">·</span>
+                <span>
+                  Review your proofs, resume editing, or submit your memorial
+                  for fabrication.
+                </span>
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 pt-1 sm:shrink-0 sm:pt-0">
-              <Link href="/my-account/creator" className="inline-flex min-h-10 items-center rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold hover:underline day:border-[#d4c8b8]">
+              <Link
+                href="/my-account/creator"
+                className="day:border-[#d4c8b8] inline-flex min-h-10 items-center rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold hover:underline"
+              >
                 Creator profile
               </Link>
               <button
                 type="button"
                 onClick={handleNewDesign}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#c49a45] bg-[#c49a45] px-4 py-2 text-xs font-semibold tracking-wider text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] md:text-sm"
+                className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#c49a45] bg-[#c49a45] px-4 py-2 text-xs font-semibold tracking-wider text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] md:text-sm"
               >
                 <PlusIcon className="size-4 stroke-[2.5]" />
                 <span>New Design</span>
@@ -661,36 +668,38 @@ function MyAccountContent() {
       <div className="mx-auto max-w-7xl px-4 pt-6 pb-20 md:px-6 md:pt-8 lg:px-8">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-8">
           <div>
-            <h2 className="font-serif text-2xl font-normal tracking-tight text-white day:text-[#1a1714] md:text-3xl">
+            <h2 className="day:text-[#1a1714] font-serif text-2xl font-normal tracking-tight text-white md:text-3xl">
               Your Memorials · {visibleCards.length}
             </h2>
-            <p className="mt-1 text-xs text-white/65 day:text-[#6a6156] md:text-sm">
-              Pick up right where you left off or submit your approved design to manufacturing.
+            <p className="day:text-[#6a6156] mt-1 text-xs text-white/65 md:text-sm">
+              Pick up right where you left off or submit your approved design to
+              manufacturing.
             </p>
           </div>
         </div>
 
         {isLoading ? (
           <div className="py-20 text-center">
-            <h3 className="font-serif text-xl font-normal text-white day:text-[#1a1714]">
+            <h3 className="day:text-[#1a1714] font-serif text-xl font-normal text-white">
               Loading your saved designs…
             </h3>
-            <p className="mt-2 text-xs text-stone-300 day:text-[#5a5248]">
+            <p className="day:text-[#5a5248] mt-2 text-xs text-stone-300">
               Retrieving your memorials and proofs.
             </p>
           </div>
         ) : !visibleCards.length ? (
           <div className="py-20 text-center">
-            <h3 className="font-serif text-xl font-normal text-white day:text-[#1a1714] md:text-2xl">
+            <h3 className="day:text-[#1a1714] font-serif text-xl font-normal text-white md:text-2xl">
               No saved designs yet
             </h3>
-            <p className="mt-2 text-xs text-stone-300 day:text-[#5a5248] md:text-sm">
-              Start configuring your custom memorial to save and preview proofs here.
+            <p className="day:text-[#5a5248] mt-2 text-xs text-stone-300 md:text-sm">
+              Start configuring your custom memorial to save and preview proofs
+              here.
             </p>
             <button
               type="button"
               onClick={handleNewDesign}
-              className="mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#c49a45] bg-[#c49a45] px-5 py-2 text-xs font-semibold tracking-wider text-[#121110] transition-colors hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] md:text-sm"
+              className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#c49a45] bg-[#c49a45] px-5 py-2 text-xs font-semibold tracking-wider text-[#121110] transition-colors hover:bg-[#d5ad55] md:text-sm"
             >
               <PlusIcon className="size-4 stroke-[2.5]" />
               <span>Create Your First Design</span>
@@ -702,12 +711,12 @@ function MyAccountContent() {
               return (
                 <article
                   key={card.id}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)]"
+                  className="group day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)] relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl"
                 >
                   {/* Preview Image with status badge */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210] p-4 day:border-[#ebe4d8] day:from-[#f8f5ee] day:to-[#ede6d8]">
+                  <div className="day:border-[#ebe4d8] day:from-[#f8f5ee] day:to-[#ede6d8] relative aspect-[4/3] w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210] p-4">
                     <div className="absolute top-3 right-3 z-10">
-                      <span className="inline-flex items-center rounded-full border border-[#c49a45]/35 bg-[#161412]/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#f0cf79] uppercase backdrop-blur-sm day:border-[#9a742f]/30 day:bg-white/90 day:text-[#8c6425]">
+                      <span className="day:border-[#9a742f]/30 day:bg-white/90 day:text-[#8c6425] inline-flex items-center rounded-full border border-[#c49a45]/35 bg-[#161412]/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#f0cf79] uppercase backdrop-blur-sm">
                         {card.status.replace('-', ' ')}
                       </span>
                     </div>
@@ -737,27 +746,27 @@ function MyAccountContent() {
                             }
                             maxLength={120}
                             autoFocus
-                            className="min-w-0 flex-1 rounded-lg border border-[#c49a45] bg-black/30 px-3 py-1.5 font-serif text-base font-normal text-white outline-none focus:ring-2 focus:ring-[#c49a45]/20 day:border-[#9a742f] day:bg-white day:text-[#1a1714]"
+                            className="day:border-[#9a742f] day:bg-white day:text-[#1a1714] min-w-0 flex-1 rounded-lg border border-[#c49a45] bg-black/30 px-3 py-1.5 font-serif text-base font-normal text-white outline-none focus:ring-2 focus:ring-[#c49a45]/20"
                             aria-label="Project name"
                           />
                           <button
                             type="submit"
                             disabled={isSavingTitle}
-                            className="rounded-lg bg-[#c49a45] px-3 py-1.5 font-sans text-xs font-semibold text-[#121110] transition-colors hover:bg-[#d5ad55] disabled:opacity-50 day:bg-[#9a742f] day:text-white"
+                            className="day:bg-[#9a742f] day:text-white rounded-lg bg-[#c49a45] px-3 py-1.5 font-sans text-xs font-semibold text-[#121110] transition-colors hover:bg-[#d5ad55] disabled:opacity-50"
                           >
                             {isSavingTitle ? '…' : 'Save'}
                           </button>
                           <button
                             type="button"
                             onClick={() => setEditingTitleId(null)}
-                            className="rounded-lg border border-white/15 px-2.5 py-1.5 font-sans text-xs text-white/70 hover:text-white day:border-[#dfd7ca] day:text-[#6a6156]"
+                            className="day:border-[#dfd7ca] day:text-[#6a6156] rounded-lg border border-white/15 px-2.5 py-1.5 font-sans text-xs text-white/70 hover:text-white"
                           >
                             Cancel
                           </button>
                         </form>
                       ) : (
                         <div className="flex items-center justify-between gap-2">
-                          <h3 className="min-w-0 truncate font-serif text-lg font-normal text-white transition-colors group-hover:text-[#f0d89f] day:text-[#1a1714] day:group-hover:text-[#9a742f]">
+                          <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] min-w-0 truncate font-serif text-lg font-normal text-white transition-colors group-hover:text-[#f0d89f]">
                             {card.title}
                           </h3>
                           <button
@@ -766,7 +775,7 @@ function MyAccountContent() {
                               setDraftTitle(card.title);
                               setEditingTitleId(card.id);
                             }}
-                            className="shrink-0 p-1 text-white/40 transition-colors hover:text-[#c49a45] day:text-[#786e61] day:hover:text-[#9a742f]"
+                            className="day:text-[#786e61] day:hover:text-[#9a742f] shrink-0 p-1 text-white/40 transition-colors hover:text-[#c49a45]"
                             title={`Rename ${card.title}`}
                             aria-label={`Rename ${card.title}`}
                           >
@@ -776,25 +785,25 @@ function MyAccountContent() {
                       )}
 
                       <div className="mt-1 flex items-center justify-between gap-2">
-                        <span className="font-serif text-base font-medium text-[#c49a45] day:text-[#9a742f]">
+                        <span className="day:text-[#9a742f] font-serif text-base font-medium text-[#c49a45]">
                           {card.priceLabel}
                         </span>
-                        <span className="text-[11px] text-white/50 day:text-[#786e61]">
+                        <span className="day:text-[#786e61] text-[11px] text-white/50">
                           {card.relativeUpdated}
                         </span>
                       </div>
                     </div>
 
                     {/* Description */}
-                    <p className="mb-4 line-clamp-2 flex-1 text-xs leading-relaxed text-stone-300 day:text-[#5a5248]">
+                    <p className="day:text-[#5a5248] mb-4 line-clamp-2 flex-1 text-xs leading-relaxed text-stone-300">
                       {card.description}
                     </p>
 
                     {/* Action Buttons */}
-                    <div className="mt-auto grid grid-cols-[1fr_1fr_auto] items-center gap-2 border-t border-white/8 pt-3.5 day:border-[#ebe4d8]">
+                    <div className="day:border-[#ebe4d8] mt-auto grid grid-cols-[1fr_1fr_auto] items-center gap-2 border-t border-white/8 pt-3.5">
                       <Link
                         href={`/my-account/designs/${card.id}/buy`}
-                        className="inline-flex min-h-9 items-center justify-center rounded-lg border border-[#c49a45] bg-[#c49a45] px-3 py-1.5 text-center font-sans text-xs font-semibold uppercase tracking-wider text-[#121110] transition-colors hover:bg-[#d5ad55] day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325]"
+                        className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] inline-flex min-h-9 items-center justify-center rounded-lg border border-[#c49a45] bg-[#c49a45] px-3 py-1.5 text-center font-sans text-xs font-semibold tracking-wider text-[#121110] uppercase transition-colors hover:bg-[#d5ad55]"
                       >
                         Buy
                       </Link>
@@ -802,7 +811,7 @@ function MyAccountContent() {
                         type="button"
                         onClick={() => handleEdit(card.id)}
                         disabled={loadingEditId === card.id}
-                        className="inline-flex min-h-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-white/30 hover:bg-white/10 disabled:opacity-50 day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2]"
+                        className="day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#1a1714] day:hover:bg-[#e7e0d2] inline-flex min-h-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-sans text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:border-white/30 hover:bg-white/10 disabled:opacity-50"
                       >
                         {loadingEditId === card.id ? 'Loading…' : 'Edit'}
                       </button>
@@ -812,16 +821,18 @@ function MyAccountContent() {
                       >
                         <button
                           type="button"
-                          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white/70 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714]"
+                          className="day:border-[#dfd7ca] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714] flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white/70 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
                           onClick={() =>
-                            setOpenMenuId(openMenuId === card.id ? null : card.id)
+                            setOpenMenuId(
+                              openMenuId === card.id ? null : card.id,
+                            )
                           }
                           aria-label="More options"
                         >
                           <EllipsisVerticalIcon className="size-5" />
                         </button>
                         {openMenuId === card.id && (
-                          <div className="absolute right-0 bottom-full z-50 mb-2 w-48 overflow-hidden rounded-xl border border-white/15 bg-[#161412] shadow-2xl day:border-[#dfd7ca] day:bg-white day:shadow-lg">
+                          <div className="day:border-[#dfd7ca] day:bg-white day:shadow-lg absolute right-0 bottom-full z-50 mb-2 w-48 overflow-hidden rounded-xl border border-white/15 bg-[#161412] shadow-2xl">
                             <Link
                               href={`/my-account/designs/${card.id}`}
                               className={designMenuPrimary}
@@ -877,12 +888,11 @@ function MyAccountContent() {
                                 const u =
                                   window.location.origin +
                                   `/my-account/designs/${card.id}`;
-                                const shareUrl =
-                                  `mailto:?subject=${encodeURIComponent(
-                                    `Forever Shining Design — ${card.title}`,
-                                  )}&body=${encodeURIComponent(
-                                    `Take a look at this memorial design on Forever Shining:\n\n${card.title}\n${card.priceLabel}\n\n${u}`,
-                                  )}`;
+                                const shareUrl = `mailto:?subject=${encodeURIComponent(
+                                  `Forever Shining Design — ${card.title}`,
+                                )}&body=${encodeURIComponent(
+                                  `Take a look at this memorial design on Forever Shining:\n\n${card.title}\n${card.priceLabel}\n\n${u}`,
+                                )}`;
                                 window.location.href = shareUrl;
                               }}
                             >
@@ -950,7 +960,7 @@ function MyAccountContent() {
                             >
                               LinkedIn
                             </button>
-                            <div className="border-t border-white/10 day:border-[#dfd7ca]" />
+                            <div className="day:border-[#dfd7ca] border-t border-white/10" />
                             <button
                               type="button"
                               className={designMenuPrimary}
@@ -991,10 +1001,10 @@ function MyAccountContent() {
                             >
                               📥 Download PDF
                             </button>
-                            <div className="border-t border-white/10 day:border-[#dfd7ca]" />
+                            <div className="day:border-[#dfd7ca] border-t border-white/10" />
                             <button
                               type="button"
-                              className={`${designMenuItem} text-red-400 hover:bg-red-500/10 focus-visible:bg-red-500/10 day:text-red-600 day:hover:bg-red-50 day:focus-visible:bg-red-50`}
+                              className={`${designMenuItem} day:text-red-600 day:hover:bg-red-50 day:focus-visible:bg-red-50 text-red-400 hover:bg-red-500/10 focus-visible:bg-red-500/10`}
                               onClick={() => handleDeleteCard(card.id)}
                             >
                               🗑️ Delete Design
@@ -1011,38 +1021,38 @@ function MyAccountContent() {
         )}
       </div>
 
-        <ConfirmModal
-          isOpen={deleteModalOpen}
-          onClose={() => {
-            setDeleteModalOpen(false);
-            setPendingDeleteId(null);
-          }}
-          onConfirm={performDelete}
-          title="Delete design?"
-          message="Delete this design? This cannot be undone."
-          confirmLabel="Yes, delete"
-          cancelLabel="No, keep"
-        />
+      <ConfirmModal
+        isOpen={deleteModalOpen}
+        onClose={() => {
+          setDeleteModalOpen(false);
+          setPendingDeleteId(null);
+        }}
+        onConfirm={performDelete}
+        title="Delete design?"
+        message="Delete this design? This cannot be undone."
+        confirmLabel="Yes, delete"
+        cancelLabel="No, keep"
+      />
 
-        {/* Email share modal */}
-        {shareProjectId && (
-          <React.Suspense fallback={null}>
-            <EmailShareModal
-              isOpen={shareModalOpen}
-              onClose={() => {
-                setShareModalOpen(false);
-                setShareProjectId(null);
-                setShareProjectTitle(undefined);
-                setShareProjectScreenshot(undefined);
-              }}
-              projectId={shareProjectId}
-              projectTitle={shareProjectTitle}
-              senderEmail={session?.email ?? null}
-              screenshotUrl={shareProjectScreenshot}
-            />
-          </React.Suspense>
-        )}
-      </div>
+      {/* Email share modal */}
+      {shareProjectId && (
+        <React.Suspense fallback={null}>
+          <EmailShareModal
+            isOpen={shareModalOpen}
+            onClose={() => {
+              setShareModalOpen(false);
+              setShareProjectId(null);
+              setShareProjectTitle(undefined);
+              setShareProjectScreenshot(undefined);
+            }}
+            projectId={shareProjectId}
+            projectTitle={shareProjectTitle}
+            senderEmail={session?.email ?? null}
+            screenshotUrl={shareProjectScreenshot}
+          />
+        </React.Suspense>
+      )}
+    </div>
   );
 }
 

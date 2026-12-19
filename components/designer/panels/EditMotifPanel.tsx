@@ -23,23 +23,25 @@ export default function EditMotifPanel() {
 
   const activeId = selectedMotifId;
   const activeMotif = selectedMotifs.find((m) => m.id === activeId);
-  const activeOffset = activeId ? (motifOffsets[activeId] || {
-    xPos: 0,
-    yPos: 0,
-    scale: 1,
-    rotationZ: 0,
-    heightMm: 100,
-  }) : null;
+  const activeOffset = activeId
+    ? motifOffsets[activeId] || {
+        xPos: 0,
+        yPos: 0,
+        scale: 1,
+        rotationZ: 0,
+        heightMm: 100,
+      }
+    : null;
 
   // Determine motif size limits based on product type
   const isLaser = catalog?.product.laser === '1';
   const isBronze = catalog?.product.type === 'bronze_plaque';
   const isEngraved = catalog?.product.formula === 'Engraved';
-  
+
   let minHeight = 40;
   let maxHeight = 1000;
   let initHeight = 100;
-  
+
   if (isLaser) {
     minHeight = 40;
     maxHeight = 600; // or 1200 for free
@@ -84,10 +86,7 @@ export default function EditMotifPanel() {
   const updateOffset = useCallback(
     (patch: Partial<typeof activeOffset>) => {
       if (!activeId || !activeOffset) return;
-      setMotifOffset(activeId, {
-        ...activeOffset,
-        ...patch,
-      });
+      setMotifOffset(activeId, { ...activeOffset, ...patch });
     },
     [activeId, activeOffset, setMotifOffset],
   );
@@ -109,14 +108,15 @@ export default function EditMotifPanel() {
       isOpen={isOpen}
       onClose={handleClose}
     >
-      <div className="bg-gray-900/50 p-4 space-y-4">
+      <div className="space-y-4 bg-gray-900/50 p-4">
         <div className="text-sm text-white/70">
-          Selected Motif: <span className="font-semibold text-white">{activeId}</span>
+          Selected Motif:{' '}
+          <span className="font-semibold text-white">{activeId}</span>
         </div>
 
         {motifPrice > 0 && (
           <div className="border border-white/20 bg-white/5 p-3">
-            <div className="text-xs text-white/70 mb-1">Motif Price</div>
+            <div className="mb-1 text-xs text-white/70">Motif Price</div>
             <div className="text-2xl font-bold text-white">
               ${motifPrice.toFixed(2)}
             </div>
@@ -167,30 +167,30 @@ export default function EditMotifPanel() {
                 Select Color
               </label>
               {isEngraved && (
-              <div className="grid grid-cols-2 gap-1 mb-2">
-                <div
-                  className="flex cursor-pointer flex-col items-center gap-1.5 border border-white/20 p-2 transition-colors hover:bg-white/10"
-                  onClick={() => setMotifColor(activeId, '#c99d44')}
-                >
+                <div className="mb-2 grid grid-cols-2 gap-1">
                   <div
-                    className="h-5 w-5 border border-white/20"
-                    style={{ backgroundColor: '#c99d44' }}
-                  />
-                  <span className="text-xs">Gold Gilding</span>
-                </div>
-                <div
-                  className="flex cursor-pointer flex-col items-center gap-1.5 border border-white/20 p-2 transition-colors hover:bg-white/10"
-                  onClick={() => setMotifColor(activeId, '#eeeeee')}
-                >
+                    className="flex cursor-pointer flex-col items-center gap-1.5 border border-white/20 p-2 transition-colors hover:bg-white/10"
+                    onClick={() => setMotifColor(activeId, '#c99d44')}
+                  >
+                    <div
+                      className="h-5 w-5 border border-white/20"
+                      style={{ backgroundColor: '#c99d44' }}
+                    />
+                    <span className="text-xs">Gold Gilding</span>
+                  </div>
                   <div
-                    className="h-5 w-5 border border-white/20"
-                    style={{ backgroundColor: '#eeeeee' }}
-                  />
-                  <span className="text-xs">Silver Gilding</span>
+                    className="flex cursor-pointer flex-col items-center gap-1.5 border border-white/20 p-2 transition-colors hover:bg-white/10"
+                    onClick={() => setMotifColor(activeId, '#eeeeee')}
+                  >
+                    <div
+                      className="h-5 w-5 border border-white/20"
+                      style={{ backgroundColor: '#eeeeee' }}
+                    />
+                    <span className="text-xs">Silver Gilding</span>
+                  </div>
                 </div>
-              </div>
               )}
-              
+
               <div className="grid grid-cols-7 gap-1">
                 {data.colors.map((color) => (
                   <div

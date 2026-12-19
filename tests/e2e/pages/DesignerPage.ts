@@ -8,7 +8,13 @@ export class DesignerPage {
   constructor(private readonly page: Page) {}
 
   /** Navigate to any designer step (the nav is global across all steps). */
-  async goto(path: '/select-shape' | '/select-material' | '/check-price' | string = '/select-shape') {
+  async goto(
+    path:
+      | '/select-shape'
+      | '/select-material'
+      | '/check-price'
+      | string = '/select-shape',
+  ) {
     await this.page.goto(path);
   }
 
@@ -17,9 +23,9 @@ export class DesignerPage {
    * The designer nav is always present on designer pages.
    */
   async waitForReady() {
-    await expect(this.page.locator('[data-testid="save-design-nav-btn"]')).toBeVisible({
-      timeout: 20_000,
-    });
+    await expect(
+      this.page.locator('[data-testid="save-design-nav-btn"]'),
+    ).toBeVisible({ timeout: 20_000 });
   }
 
   /** Click the "Save Design" nav button to open the save modal. */
@@ -30,9 +36,9 @@ export class DesignerPage {
     await btn.scrollIntoViewIfNeeded();
     await btn.click();
     // Wait for modal to appear (session check + React re-render)
-    await expect(this.page.getByRole('heading', { name: 'Save Design' })).toBeVisible({
-      timeout: 10_000,
-    });
+    await expect(
+      this.page.getByRole('heading', { name: 'Save Design' }),
+    ).toBeVisible({ timeout: 10_000 });
   }
 
   /**
@@ -42,11 +48,14 @@ export class DesignerPage {
   async saveDesign(designName: string) {
     await this.page.getByLabel('Design Name').fill(designName);
     // The submit button text is "Save Design" (same as heading — scope to the form)
-    await this.page.locator('form').getByRole('button', { name: 'Save Design' }).click();
+    await this.page
+      .locator('form')
+      .getByRole('button', { name: 'Save Design' })
+      .click();
     // Wait for modal to disappear (save complete)
-    await expect(this.page.getByRole('heading', { name: 'Save Design' })).toBeHidden({
-      timeout: 15_000,
-    });
+    await expect(
+      this.page.getByRole('heading', { name: 'Save Design' }),
+    ).toBeHidden({ timeout: 15_000 });
   }
 
   /** Assert the 3D canvas is rendering (non-blank WebGL frame). */
@@ -56,8 +65,15 @@ export class DesignerPage {
         const canvas = document.querySelector('canvas');
         if (!canvas) return false;
         const gl =
-          (window as unknown as { __r3fGL?: { getContext?: () => WebGLRenderingContext | WebGL2RenderingContext } })
-            .__r3fGL?.getContext?.() ?? canvas.getContext('webgl2');
+          (
+            window as unknown as {
+              __r3fGL?: {
+                getContext?: () =>
+                  | WebGLRenderingContext
+                  | WebGL2RenderingContext;
+              };
+            }
+          ).__r3fGL?.getContext?.() ?? canvas.getContext('webgl2');
         if (!gl) return false;
         const samplePoints = [
           [0.5, 0.5],

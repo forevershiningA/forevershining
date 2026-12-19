@@ -90,7 +90,10 @@ export function ProductCard<E extends ElementType = 'div'>({
 
   const slug = toSlug(product.name);
   // Convert .jpg to .webp for material textures (shop previews use .jpg, 3D textures use .webp)
-  const textureImage = type === 'material' ? product.image.replace(/\.jpg$/i, '.webp') : product.image;
+  const textureImage =
+    type === 'material'
+      ? product.image.replace(/\.jpg$/i, '.webp')
+      : product.image;
   const selectedUrl = assetBase + textureImage;
 
   return (
@@ -98,19 +101,25 @@ export function ProductCard<E extends ElementType = 'div'>({
       {...(rest as any)}
       className={clsx('flex flex-col gap-2.5', className)}
     >
-      <div className={clsx(
-        'overflow-hidden p-4 relative aspect-square',
-        type === 'material' || type === 'product' || type === 'shape'
-          ? 'md:bg-white/50 bg-gray-900/50'
-          : 'md:bg-white/50 md:group-hover:bg-white/70 bg-gray-900/50 group-hover:bg-gray-900 rounded-lg'
-      )}>
+      <div
+        className={clsx(
+          'relative aspect-square overflow-hidden p-4',
+          type === 'material' || type === 'product' || type === 'shape'
+            ? 'bg-gray-900/50 md:bg-white/50'
+            : 'rounded-lg bg-gray-900/50 group-hover:bg-gray-900 md:bg-white/50 md:group-hover:bg-white/70',
+        )}
+      >
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-900/70 z-10">
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-gray-900/70">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-700 border-t-[#cfac6c]" />
           </div>
         )}
         <Image
-          className={type === 'material' || type === 'product' || type === 'shape' ? 'cursor-pointer' : 'pointer'}
+          className={
+            type === 'material' || type === 'product' || type === 'shape'
+              ? 'cursor-pointer'
+              : 'pointer'
+          }
           src={selectedUrl}
           alt={product.name}
           quality={90}
@@ -142,7 +151,7 @@ export function ProductCard<E extends ElementType = 'div'>({
       </div>
 
       <div className="flex flex-col gap-2 text-center">
-        <h2 className="md:text-gray-900 text-sm font-medium">{product.name}</h2>
+        <h2 className="text-sm font-medium md:text-gray-900">{product.name}</h2>
       </div>
 
       {children}

@@ -53,7 +53,12 @@ function parseSizesFromXml(): Array<{
     const width = parseInt(getId('init_width'), 10);
     const height = parseInt(getId('init_height'), 10);
 
-    sizeEntries.push({ sortOrder: id, widthMm: width, heightMm: height, priceCents: 0 });
+    sizeEntries.push({
+      sortOrder: id,
+      widthMm: width,
+      heightMm: height,
+      priceCents: 0,
+    });
   }
 
   // Match prices to sizes by index (price nr matches type id)

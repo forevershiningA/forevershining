@@ -7,8 +7,11 @@ import { UserCircleIcon } from '@heroicons/react/24/outline';
 export default function AccountDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  
+  const [message, setMessage] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -61,10 +64,16 @@ export default function AccountDetailsPage() {
         setMessage({ type: 'success', text: 'Profile updated successfully!' });
       } else {
         const data = await response.json();
-        setMessage({ type: 'error', text: data.error || 'Failed to update profile' });
+        setMessage({
+          type: 'error',
+          text: data.error || 'Failed to update profile',
+        });
       }
     } catch (error) {
-      setMessage({ type: 'error', text: 'An error occurred. Please try again.' });
+      setMessage({
+        type: 'error',
+        text: 'An error occurred. Please try again.',
+      });
     } finally {
       setSaving(false);
     }
@@ -82,7 +91,10 @@ export default function AccountDetailsPage() {
     }
 
     if (passwordData.newPassword.length < 8) {
-      setMessage({ type: 'error', text: 'Password must be at least 8 characters' });
+      setMessage({
+        type: 'error',
+        text: 'Password must be at least 8 characters',
+      });
       setSaving(false);
       return;
     }
@@ -99,13 +111,23 @@ export default function AccountDetailsPage() {
 
       if (response.ok) {
         setMessage({ type: 'success', text: 'Password changed successfully!' });
-        setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+        setPasswordData({
+          currentPassword: '',
+          newPassword: '',
+          confirmPassword: '',
+        });
       } else {
         const data = await response.json();
-        setMessage({ type: 'error', text: data.error || 'Failed to change password' });
+        setMessage({
+          type: 'error',
+          text: data.error || 'Failed to change password',
+        });
       }
     } catch (error) {
-      setMessage({ type: 'error', text: 'An error occurred. Please try again.' });
+      setMessage({
+        type: 'error',
+        text: 'An error occurred. Please try again.',
+      });
     } finally {
       setSaving(false);
     }
@@ -127,97 +149,130 @@ export default function AccountDetailsPage() {
   return (
     <div className="flex min-h-screen bg-[#050301]">
       <AccountNav />
-      
+
       <main className="ml-0 flex-1 lg:ml-[400px]">
         <div className="relative min-h-screen text-white">
           <div
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(244,160,80,0.18),_transparent_45%),radial-gradient(circle_at_bottom,_rgba(88,144,255,0.18),_transparent_40%)]"
             aria-hidden
           />
-          
+
           <div className="relative mx-auto w-full max-w-4xl px-10 py-10">
             <section className="rounded-[32px] border border-white/10 bg-[#0c0805]/85 px-10 py-6 shadow-[0_25px_65px_rgba(0,0,0,0.6)] backdrop-blur-2xl">
-              
               {/* Header */}
               <header className="mb-6 border-b border-white/5 pb-6">
-                <p className="text-xs uppercase tracking-[0.4em] text-white/45">Settings</p>
-                <h1 className="mt-2 text-3xl font-semibold tracking-tight">Account Details</h1>
+                <p className="text-xs tracking-[0.4em] text-white/45 uppercase">
+                  Settings
+                </p>
+                <h1 className="mt-2 text-3xl font-semibold tracking-tight">
+                  Account Details
+                </h1>
                 <p className="mt-3 inline-flex items-center gap-2 text-sm text-white/70">
-                  <UserCircleIcon className="h-5 w-5 text-white/60" aria-hidden />
+                  <UserCircleIcon
+                    className="h-5 w-5 text-white/60"
+                    aria-hidden
+                  />
                   Manage your personal information and security
                 </p>
               </header>
 
               {/* Message Display */}
               {message && (
-                <div className={`mb-6 rounded-lg border px-4 py-3 ${
-                  message.type === 'success' 
-                    ? 'border-green-500/30 bg-green-500/10 text-green-400' 
-                    : 'border-red-500/30 bg-red-500/10 text-red-400'
-                }`}>
+                <div
+                  className={`mb-6 rounded-lg border px-4 py-3 ${
+                    message.type === 'success'
+                      ? 'border-green-500/30 bg-green-500/10 text-green-400'
+                      : 'border-red-500/30 bg-red-500/10 text-red-400'
+                  }`}
+                >
                   {message.text}
                 </div>
               )}
 
               {/* Profile Information Form */}
               <form onSubmit={handleProfileSubmit} className="mb-8">
-                <h2 className="mb-4 text-xl font-semibold text-white">Profile Information</h2>
-                
+                <h2 className="mb-4 text-xl font-semibold text-white">
+                  Profile Information
+                </h2>
+
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label htmlFor="firstName" className="mb-2 block text-sm text-white/70">
+                      <label
+                        htmlFor="firstName"
+                        className="mb-2 block text-sm text-white/70"
+                      >
                         First Name
                       </label>
                       <input
                         type="text"
                         id="firstName"
                         value={formData.firstName}
-                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                        className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/40"
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            firstName: e.target.value,
+                          })
+                        }
+                        className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:ring-1 focus:ring-white/40 focus:outline-none"
                         placeholder="Enter first name"
                       />
                     </div>
-                    
+
                     <div>
-                      <label htmlFor="lastName" className="mb-2 block text-sm text-white/70">
+                      <label
+                        htmlFor="lastName"
+                        className="mb-2 block text-sm text-white/70"
+                      >
                         Last Name
                       </label>
                       <input
                         type="text"
                         id="lastName"
                         value={formData.lastName}
-                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                        className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/40"
+                        onChange={(e) =>
+                          setFormData({ ...formData, lastName: e.target.value })
+                        }
+                        className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:ring-1 focus:ring-white/40 focus:outline-none"
                         placeholder="Enter last name"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="mb-2 block text-sm text-white/70">
+                    <label
+                      htmlFor="email"
+                      className="mb-2 block text-sm text-white/70"
+                    >
                       Email Address
                     </label>
                     <input
                       type="email"
                       id="email"
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/40"
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                      className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:ring-1 focus:ring-white/40 focus:outline-none"
                       placeholder="your.email@example.com"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="phone" className="mb-2 block text-sm text-white/70">
+                    <label
+                      htmlFor="phone"
+                      className="mb-2 block text-sm text-white/70"
+                    >
                       Phone Number
                     </label>
                     <input
                       type="tel"
                       id="phone"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/40"
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
+                      className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:ring-1 focus:ring-white/40 focus:outline-none"
                       placeholder="+61 400 000 000"
                     />
                   </div>
@@ -235,49 +290,78 @@ export default function AccountDetailsPage() {
               </form>
 
               {/* Password Change Form */}
-              <form onSubmit={handlePasswordSubmit} className="border-t border-white/10 pt-8">
-                <h2 className="mb-4 text-xl font-semibold text-white">Change Password</h2>
-                
+              <form
+                onSubmit={handlePasswordSubmit}
+                className="border-t border-white/10 pt-8"
+              >
+                <h2 className="mb-4 text-xl font-semibold text-white">
+                  Change Password
+                </h2>
+
                 <div className="space-y-4">
                   <div>
-                    <label htmlFor="currentPassword" className="mb-2 block text-sm text-white/70">
+                    <label
+                      htmlFor="currentPassword"
+                      className="mb-2 block text-sm text-white/70"
+                    >
                       Current Password
                     </label>
                     <input
                       type="password"
                       id="currentPassword"
                       value={passwordData.currentPassword}
-                      onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
-                      className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/40"
+                      onChange={(e) =>
+                        setPasswordData({
+                          ...passwordData,
+                          currentPassword: e.target.value,
+                        })
+                      }
+                      className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:ring-1 focus:ring-white/40 focus:outline-none"
                       placeholder="Enter current password"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label htmlFor="newPassword" className="mb-2 block text-sm text-white/70">
+                      <label
+                        htmlFor="newPassword"
+                        className="mb-2 block text-sm text-white/70"
+                      >
                         New Password
                       </label>
                       <input
                         type="password"
                         id="newPassword"
                         value={passwordData.newPassword}
-                        onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
-                        className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/40"
+                        onChange={(e) =>
+                          setPasswordData({
+                            ...passwordData,
+                            newPassword: e.target.value,
+                          })
+                        }
+                        className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:ring-1 focus:ring-white/40 focus:outline-none"
                         placeholder="Min. 8 characters"
                       />
                     </div>
-                    
+
                     <div>
-                      <label htmlFor="confirmPassword" className="mb-2 block text-sm text-white/70">
+                      <label
+                        htmlFor="confirmPassword"
+                        className="mb-2 block text-sm text-white/70"
+                      >
                         Confirm New Password
                       </label>
                       <input
                         type="password"
                         id="confirmPassword"
                         value={passwordData.confirmPassword}
-                        onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
-                        className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/40"
+                        onChange={(e) =>
+                          setPasswordData({
+                            ...passwordData,
+                            confirmPassword: e.target.value,
+                          })
+                        }
+                        className="w-full rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder-white/40 focus:border-white/40 focus:ring-1 focus:ring-white/40 focus:outline-none"
                         placeholder="Confirm password"
                       />
                     </div>
@@ -298,7 +382,6 @@ export default function AccountDetailsPage() {
                   </button>
                 </div>
               </form>
-
             </section>
           </div>
         </div>

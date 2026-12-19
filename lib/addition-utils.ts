@@ -103,8 +103,11 @@ export const sampleBaseSurfaceMetrics = (
     baseMesh,
     headstoneMesh,
   );
-  const headBack = convertPointBetweenMeshLocals(backPoint, baseMesh, headstoneMesh)
-    .z;
+  const headBack = convertPointBetweenMeshLocals(
+    backPoint,
+    baseMesh,
+    headstoneMesh,
+  ).z;
   const headFront = convertPointBetweenMeshLocals(
     frontPoint,
     baseMesh,

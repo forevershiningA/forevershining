@@ -21,11 +21,46 @@ const TEMPLATES = [
     widthMm: 600,
     heightMm: 600,
     inscriptions: [
-      { text: 'HONOR • COURAGE • SACRIFICE', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 140 },
-      { text: 'SGT. ROBERT J. MILLER', font: 'Garamond', sizeMm: 28, color: '#FFFFFF', xPos: 0, yPos: 60 },
-      { text: 'UNITED STATES MARINE CORPS', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 15 },
-      { text: '1944 — 2018', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -30 },
-      { text: 'Forever in Our Hearts', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -100 },
+      {
+        text: 'HONOR • COURAGE • SACRIFICE',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 140,
+      },
+      {
+        text: 'SGT. ROBERT J. MILLER',
+        font: 'Garamond',
+        sizeMm: 28,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 60,
+      },
+      {
+        text: 'UNITED STATES MARINE CORPS',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 15,
+      },
+      {
+        text: '1944 — 2018',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -30,
+      },
+      {
+        text: 'Forever in Our Hearts',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -100,
+      },
     ],
   },
   {
@@ -38,11 +73,46 @@ const TEMPLATES = [
     widthMm: 700,
     heightMm: 500,
     inscriptions: [
-      { text: 'IN VALIANT SERVICE', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 120 },
-      { text: 'COMMANDER JAMES THURSTON', font: 'Garamond', sizeMm: 24, color: '#FFFFFF', xPos: 0, yPos: 40 },
-      { text: 'ROYAL NAVY • 32 YEARS OF VALOR', font: 'Garamond', sizeMm: 15, color: '#FFFFFF', xPos: 0, yPos: 0 },
-      { text: '1939 — 2020', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -45 },
-      { text: 'Fair Winds and Following Seas', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -95 },
+      {
+        text: 'IN VALIANT SERVICE',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 120,
+      },
+      {
+        text: 'COMMANDER JAMES THURSTON',
+        font: 'Garamond',
+        sizeMm: 24,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 40,
+      },
+      {
+        text: 'ROYAL NAVY • 32 YEARS OF VALOR',
+        font: 'Garamond',
+        sizeMm: 15,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 0,
+      },
+      {
+        text: '1939 — 2020',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -45,
+      },
+      {
+        text: 'Fair Winds and Following Seas',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -95,
+      },
     ],
   },
   {
@@ -55,11 +125,46 @@ const TEMPLATES = [
     widthMm: 700,
     heightMm: 500,
     inscriptions: [
-      { text: 'ARMORED CAVALRY', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: -20, yPos: 110 },
-      { text: 'SGT. ARTHUR P. VANCE', font: 'Garamond', sizeMm: 28, color: '#FFFFFF', xPos: 0, yPos: 35 },
-      { text: '1ST ARMORED DIVISION • VETERAN', font: 'Garamond', sizeMm: 15, color: '#FFFFFF', xPos: 0, yPos: -5 },
-      { text: '1947 — 2021', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -50 },
-      { text: 'Courage Under Fire', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -95 },
+      {
+        text: 'ARMORED CAVALRY',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: -20,
+        yPos: 110,
+      },
+      {
+        text: 'SGT. ARTHUR P. VANCE',
+        font: 'Garamond',
+        sizeMm: 28,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 35,
+      },
+      {
+        text: '1ST ARMORED DIVISION • VETERAN',
+        font: 'Garamond',
+        sizeMm: 15,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -5,
+      },
+      {
+        text: '1947 — 2021',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -50,
+      },
+      {
+        text: 'Courage Under Fire',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -95,
+      },
     ],
   },
   {
@@ -72,28 +177,99 @@ const TEMPLATES = [
     widthMm: 500,
     heightMm: 650,
     inscriptions: [
-      { text: 'NEVER FORGOTTEN', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 140 },
-      { text: 'CPL. THOMAS HAYES', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 60 },
-      { text: '10TH MOUNTAIN DIVISION', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 15 },
-      { text: '1988 — 2012', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -40 },
-      { text: 'A Fallen Hero at Rest', font: 'Great Vibes', sizeMm: 20, color: '#FFFFFF', xPos: 0, yPos: -110 },
+      {
+        text: 'NEVER FORGOTTEN',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 140,
+      },
+      {
+        text: 'CPL. THOMAS HAYES',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 60,
+      },
+      {
+        text: '10TH MOUNTAIN DIVISION',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 15,
+      },
+      {
+        text: '1988 — 2012',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -40,
+      },
+      {
+        text: 'A Fallen Hero at Rest',
+        font: 'Great Vibes',
+        sizeMm: 20,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -110,
+      },
     ],
   },
   {
     shapeId: '60',
     shapeName: 'Military Guard',
-    shapeUrl: '/shapes/headstones/military/palace-guards-with-machine-gun-variant.svg',
+    shapeUrl:
+      '/shapes/headstones/military/palace-guards-with-machine-gun-variant.svg',
     category: 'military-veteran',
     title: 'Honor Guard Memorial',
     slug: 'military-guard-pvt-alexander-novak',
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: 'FIDELIS AD MORTEM', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 170 },
-      { text: 'PVT. ALEXANDER NOVAK', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 80 },
-      { text: 'HONOR GUARD OF FREEDOM', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 30 },
-      { text: '1940 — 2019', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -35 },
-      { text: 'Standing Guard in Eternity', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -120 },
+      {
+        text: 'FIDELIS AD MORTEM',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 170,
+      },
+      {
+        text: 'PVT. ALEXANDER NOVAK',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 80,
+      },
+      {
+        text: 'HONOR GUARD OF FREEDOM',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 30,
+      },
+      {
+        text: '1940 — 2019',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -35,
+      },
+      {
+        text: 'Standing Guard in Eternity',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -120,
+      },
     ],
   },
   {
@@ -106,11 +282,46 @@ const TEMPLATES = [
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: 'DUTY & LOYALTY', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 160 },
-      { text: 'MAJ. CHARLES E. DAWSON', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 75 },
-      { text: 'SIGNAL CORPS VETERAN', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 25 },
-      { text: '1942 — 2017', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -40 },
-      { text: 'His Voice Echoes in Our Hearts', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -120 },
+      {
+        text: 'DUTY & LOYALTY',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 160,
+      },
+      {
+        text: 'MAJ. CHARLES E. DAWSON',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 75,
+      },
+      {
+        text: 'SIGNAL CORPS VETERAN',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 25,
+      },
+      {
+        text: '1942 — 2017',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -40,
+      },
+      {
+        text: 'His Voice Echoes in Our Hearts',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -120,
+      },
     ],
   },
   {
@@ -123,11 +334,46 @@ const TEMPLATES = [
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: '82ND AIRBORNE DIVISION', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 180 },
-      { text: 'ALL THE WAY', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 150 },
-      { text: 'CPL. DAVID L. REED', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 50 },
-      { text: '1985 — 2018', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 5 },
-      { text: 'Soaring with Angels', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -90 },
+      {
+        text: '82ND AIRBORNE DIVISION',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 180,
+      },
+      {
+        text: 'ALL THE WAY',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 150,
+      },
+      {
+        text: 'CPL. DAVID L. REED',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 50,
+      },
+      {
+        text: '1985 — 2018',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 5,
+      },
+      {
+        text: 'Soaring with Angels',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -90,
+      },
     ],
   },
   {
@@ -140,11 +386,46 @@ const TEMPLATES = [
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: 'FOR GOD AND COUNTRY', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 170 },
-      { text: 'LT. GREGORY WHITE', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 80 },
-      { text: 'UNITED STATES ARMED FORCES', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 30 },
-      { text: '1950 — 2022', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -35 },
-      { text: 'A Faithful Servant of the Nation', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -120 },
+      {
+        text: 'FOR GOD AND COUNTRY',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 170,
+      },
+      {
+        text: 'LT. GREGORY WHITE',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 80,
+      },
+      {
+        text: 'UNITED STATES ARMED FORCES',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 30,
+      },
+      {
+        text: '1950 — 2022',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -35,
+      },
+      {
+        text: 'A Faithful Servant of the Nation',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -120,
+      },
     ],
   },
   {
@@ -157,11 +438,46 @@ const TEMPLATES = [
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: 'DEFENDER OF FREEDOM', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 170 },
-      { text: 'SSG. DANIEL KOWALSKI', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 80 },
-      { text: 'OPERATION ENDURING FREEDOM', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 30 },
-      { text: '1975 — 2020', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -35 },
-      { text: 'Rest in Peace, Brave Soldier', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -120 },
+      {
+        text: 'DEFENDER OF FREEDOM',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 170,
+      },
+      {
+        text: 'SSG. DANIEL KOWALSKI',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 80,
+      },
+      {
+        text: 'OPERATION ENDURING FREEDOM',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 30,
+      },
+      {
+        text: '1975 — 2020',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -35,
+      },
+      {
+        text: 'Rest in Peace, Brave Soldier',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -120,
+      },
     ],
   },
   {
@@ -174,11 +490,46 @@ const TEMPLATES = [
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: 'A FINAL SALUTE', font: 'Garamond', sizeMm: 20, color: '#FFFFFF', xPos: 0, yPos: 170 },
-      { text: 'CAPT. RICHARD EVANS', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 80 },
-      { text: 'DISTINGUISHED SERVICE VETERAN', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 30 },
-      { text: '1935 — 2016', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -35 },
-      { text: 'Honored, Respected, Remembered', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -120 },
+      {
+        text: 'A FINAL SALUTE',
+        font: 'Garamond',
+        sizeMm: 20,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 170,
+      },
+      {
+        text: 'CAPT. RICHARD EVANS',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 80,
+      },
+      {
+        text: 'DISTINGUISHED SERVICE VETERAN',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 30,
+      },
+      {
+        text: '1935 — 2016',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -35,
+      },
+      {
+        text: 'Honored, Respected, Remembered',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -120,
+      },
     ],
   },
 
@@ -193,11 +544,46 @@ const TEMPLATES = [
     widthMm: 700,
     heightMm: 500,
     inscriptions: [
-      { text: 'ENGINE COMPANY NO. 9', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 110 },
-      { text: 'CAPT. MICHAEL O\'CONNOR', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 35 },
-      { text: '30 YEARS OF FEARLESS DEDICATION', font: 'Garamond', sizeMm: 15, color: '#FFFFFF', xPos: 0, yPos: -5 },
-      { text: '1954 — 2021', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -55 },
-      { text: 'Answered His Final Alarm', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -100 },
+      {
+        text: 'ENGINE COMPANY NO. 9',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 110,
+      },
+      {
+        text: "CAPT. MICHAEL O'CONNOR",
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 35,
+      },
+      {
+        text: '30 YEARS OF FEARLESS DEDICATION',
+        font: 'Garamond',
+        sizeMm: 15,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -5,
+      },
+      {
+        text: '1954 — 2021',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -55,
+      },
+      {
+        text: 'Answered His Final Alarm',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -100,
+      },
     ],
   },
   {
@@ -210,11 +596,46 @@ const TEMPLATES = [
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: 'BRAVERY • HONOR • SACRIFICE', font: 'Garamond', sizeMm: 17, color: '#FFFFFF', xPos: 0, yPos: 170 },
-      { text: 'SEAN P. KELLY', font: 'Garamond', sizeMm: 28, color: '#FFFFFF', xPos: 0, yPos: 80 },
-      { text: 'FIREFIGHTER & PARAMEDIC', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 30 },
-      { text: '1978 — 2015', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -35 },
-      { text: 'Forever Our Guardian Angel', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -120 },
+      {
+        text: 'BRAVERY • HONOR • SACRIFICE',
+        font: 'Garamond',
+        sizeMm: 17,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 170,
+      },
+      {
+        text: 'SEAN P. KELLY',
+        font: 'Garamond',
+        sizeMm: 28,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 80,
+      },
+      {
+        text: 'FIREFIGHTER & PARAMEDIC',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 30,
+      },
+      {
+        text: '1978 — 2015',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -35,
+      },
+      {
+        text: 'Forever Our Guardian Angel',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -120,
+      },
     ],
   },
   {
@@ -227,11 +648,46 @@ const TEMPLATES = [
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: 'ETERNAL FLAME OF VALOR', font: 'Garamond', sizeMm: 17, color: '#FFFFFF', xPos: 0, yPos: 160 },
-      { text: 'LT. PATRICK SULLIVAN', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 70 },
-      { text: 'FALLEN IN THE LINE OF DUTY', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 20 },
-      { text: '1960 — 2018', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -45 },
-      { text: 'His Spirit Shines Forever', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -115 },
+      {
+        text: 'ETERNAL FLAME OF VALOR',
+        font: 'Garamond',
+        sizeMm: 17,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 160,
+      },
+      {
+        text: 'LT. PATRICK SULLIVAN',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 70,
+      },
+      {
+        text: 'FALLEN IN THE LINE OF DUTY',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 20,
+      },
+      {
+        text: '1960 — 2018',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -45,
+      },
+      {
+        text: 'His Spirit Shines Forever',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -115,
+      },
     ],
   },
   {
@@ -244,11 +700,46 @@ const TEMPLATES = [
     widthMm: 600,
     heightMm: 550,
     inscriptions: [
-      { text: 'SERVANT OF HEALING', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 130 },
-      { text: 'SARAH J. ANDERSON', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 55 },
-      { text: 'PARAMEDIC • 25 YEARS OF CARE', font: 'Garamond', sizeMm: 15, color: '#FFFFFF', xPos: 0, yPos: 20 },
-      { text: '1965 — 2020', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -40 },
-      { text: 'Forever Caring in God\'s Arms', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -95 },
+      {
+        text: 'SERVANT OF HEALING',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 130,
+      },
+      {
+        text: 'SARAH J. ANDERSON',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 55,
+      },
+      {
+        text: 'PARAMEDIC • 25 YEARS OF CARE',
+        font: 'Garamond',
+        sizeMm: 15,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 20,
+      },
+      {
+        text: '1965 — 2020',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -40,
+      },
+      {
+        text: "Forever Caring in God's Arms",
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -95,
+      },
     ],
   },
   {
@@ -261,30 +752,115 @@ const TEMPLATES = [
     widthMm: 600,
     heightMm: 600,
     inscriptions: [
-      { text: 'CHIEF OF', font: 'Garamond', sizeMm: 17, color: '#FFFFFF', xPos: 0, yPos: 160 },
-      { text: 'DEPARTMENT', font: 'Garamond', sizeMm: 17, color: '#FFFFFF', xPos: 0, yPos: 135 },
-      { text: 'EDWARD', font: 'Garamond', sizeMm: 21, color: '#FFFFFF', xPos: 0, yPos: 55 },
-      { text: 'R. CARTER', font: 'Garamond', sizeMm: 21, color: '#FFFFFF', xPos: 0, yPos: 30 },
-      { text: '1952', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -5 },
-      { text: '2019', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -30 },
-      { text: 'His Leadership Lives On', font: 'Great Vibes', sizeMm: 22, color: '#FFFFFF', xPos: 0, yPos: -110 },
+      {
+        text: 'CHIEF OF',
+        font: 'Garamond',
+        sizeMm: 17,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 160,
+      },
+      {
+        text: 'DEPARTMENT',
+        font: 'Garamond',
+        sizeMm: 17,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 135,
+      },
+      {
+        text: 'EDWARD',
+        font: 'Garamond',
+        sizeMm: 21,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 55,
+      },
+      {
+        text: 'R. CARTER',
+        font: 'Garamond',
+        sizeMm: 21,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 30,
+      },
+      {
+        text: '1952',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -5,
+      },
+      {
+        text: '2019',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -30,
+      },
+      {
+        text: 'His Leadership Lives On',
+        font: 'Great Vibes',
+        sizeMm: 22,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -110,
+      },
     ],
   },
   {
     shapeId: '76',
     shapeName: 'First Responder Doctor',
-    shapeUrl: '/shapes/headstones/first-responders/medical-doctor-profession-specialist-medic.svg',
+    shapeUrl:
+      '/shapes/headstones/first-responders/medical-doctor-profession-specialist-medic.svg',
     category: 'service-memorial',
     title: 'Physician & Healer Memorial',
     slug: 'physician-dr-elizabeth-chen',
     widthMm: 500,
     heightMm: 700,
     inscriptions: [
-      { text: 'HEALER & PHYSICIAN', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: 170 },
-      { text: 'DR. ELIZABETH CHEN', font: 'Garamond', sizeMm: 26, color: '#FFFFFF', xPos: 0, yPos: 80 },
-      { text: 'DEDICATED TO HEALING & HOPE', font: 'Garamond', sizeMm: 16, color: '#FFFFFF', xPos: 0, yPos: 30 },
-      { text: '1958 — 2022', font: 'Garamond', sizeMm: 18, color: '#FFFFFF', xPos: 0, yPos: -35 },
-      { text: 'Her Compassion Touched Countless Lives', font: 'Great Vibes', sizeMm: 20, color: '#FFFFFF', xPos: 0, yPos: -120 },
+      {
+        text: 'HEALER & PHYSICIAN',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 170,
+      },
+      {
+        text: 'DR. ELIZABETH CHEN',
+        font: 'Garamond',
+        sizeMm: 26,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 80,
+      },
+      {
+        text: 'DEDICATED TO HEALING & HOPE',
+        font: 'Garamond',
+        sizeMm: 16,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: 30,
+      },
+      {
+        text: '1958 — 2022',
+        font: 'Garamond',
+        sizeMm: 18,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -35,
+      },
+      {
+        text: 'Her Compassion Touched Countless Lives',
+        font: 'Great Vibes',
+        sizeMm: 20,
+        color: '#FFFFFF',
+        xPos: 0,
+        yPos: -120,
+      },
     ],
   },
 ];
@@ -295,14 +871,18 @@ async function createMcpClient() {
     args: [path.resolve('scripts/designer-mcp.mjs')],
     env: { ...process.env, DESIGNER_MCP_CDP_URL: cdpUrl },
   });
-  const client = new Client({ name: 'catalog-generator', version: '1.0.0' }, { capabilities: {} });
+  const client = new Client(
+    { name: 'catalog-generator', version: '1.0.0' },
+    { capabilities: {} },
+  );
   await client.connect(transport);
   return { client, transport };
 }
 
 function parseRes(res, stepName = 'tool') {
   if (res.isError) {
-    const msg = res.content?.find((c) => c.type === 'text')?.text || 'Unknown MCP error';
+    const msg =
+      res.content?.find((c) => c.type === 'text')?.text || 'Unknown MCP error';
     throw new Error(`[${stepName}] ${msg}`);
   }
   const textItem = res.content?.find((c) => c.type === 'text');
@@ -319,7 +899,10 @@ async function getPreviewWithRetry(client, maxAttempts = 10, delayMs = 1200) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     await new Promise((r) => setTimeout(r, delayMs));
     try {
-      const prev = await client.callTool({ name: 'get_preview', arguments: { expectedRevision: 'latest' } });
+      const prev = await client.callTool({
+        name: 'get_preview',
+        arguments: { expectedRevision: 'latest' },
+      });
       const textItem = prev.content?.find((c) => c.type === 'text');
       if (textItem) {
         const parsed = JSON.parse(textItem.text);
@@ -330,14 +913,20 @@ async function getPreviewWithRetry(client, maxAttempts = 10, delayMs = 1200) {
       lastResult = { error: err.message || String(err) };
     }
   }
-  throw new Error(`get_preview failed after ${maxAttempts} attempts: ${JSON.stringify(lastResult)}`);
+  throw new Error(
+    `get_preview failed after ${maxAttempts} attempts: ${JSON.stringify(lastResult)}`,
+  );
 }
 
 async function main() {
   console.log('====================================================');
   console.log('🎖️ FOREVER MEMORIAL — CATALOG DESIGN GENERATOR');
-  console.log(`Generating ${TEMPLATES.length} Military & First Responder Designs...`);
-  console.log('Material: Glory Black (ID 19, /textures/forever/l/Glory-Black-2.webp)');
+  console.log(
+    `Generating ${TEMPLATES.length} Military & First Responder Designs...`,
+  );
+  console.log(
+    'Material: Glory Black (ID 19, /textures/forever/l/Glory-Black-2.webp)',
+  );
   console.log('ProductSlug: laser-etched-headstone');
   console.log('====================================================\n');
 
@@ -357,16 +946,23 @@ async function main() {
   const previewSet = new Set(previewIds);
 
   const sourceManifestPath = path.resolve('lib/design-source-manifest.json');
-  const sourceManifest = JSON.parse(fs.readFileSync(sourceManifestPath, 'utf8'));
+  const sourceManifest = JSON.parse(
+    fs.readFileSync(sourceManifestPath, 'utf8'),
+  );
 
-  const personalizationManifestPath = path.resolve('lib/design-personalization-manifest.json');
-  const personalizationManifest = JSON.parse(fs.readFileSync(personalizationManifestPath, 'utf8'));
+  const personalizationManifestPath = path.resolve(
+    'lib/design-personalization-manifest.json',
+  );
+  const personalizationManifest = JSON.parse(
+    fs.readFileSync(personalizationManifestPath, 'utf8'),
+  );
 
   const p3dDir = path.resolve('public/designs/v2026-p3d');
   if (!fs.existsSync(p3dDir)) fs.mkdirSync(p3dDir, { recursive: true });
 
   const screenshotsDir = path.resolve('public/screenshots/v2026-3d');
-  if (!fs.existsSync(screenshotsDir)) fs.mkdirSync(screenshotsDir, { recursive: true });
+  if (!fs.existsSync(screenshotsDir))
+    fs.mkdirSync(screenshotsDir, { recursive: true });
 
   let baseId = 1762000000000;
   let successCount = 0;
@@ -376,7 +972,9 @@ async function main() {
     baseId += 1;
     const designId = String(baseId);
 
-    console.log(`[${i + 1}/${TEMPLATES.length}] Processing: ${tpl.shapeName} (${tpl.title})...`);
+    console.log(
+      `[${i + 1}/${TEMPLATES.length}] Processing: ${tpl.shapeName} (${tpl.title})...`,
+    );
 
     let client = null;
     let sessionId = null;
@@ -385,27 +983,45 @@ async function main() {
       client = conn.client;
 
       // 1. Create session on Product 4 (Laser-Etched Black Granite Headstone)
-      const s = await client.callTool({ name: 'create_local_session', arguments: { productId: '4' } });
+      const s = await client.callTool({
+        name: 'create_local_session',
+        arguments: { productId: '4' },
+      });
       sessionId = parseRes(s, 'create_local_session').sessionId;
       await new Promise((r) => setTimeout(r, 600));
 
       // 2. Select shape
-      await client.callTool({ name: 'set_shape', arguments: { shapeId: tpl.shapeId, expectedRevision: 'latest' } });
+      await client.callTool({
+        name: 'set_shape',
+        arguments: { shapeId: tpl.shapeId, expectedRevision: 'latest' },
+      });
 
       // 3. Set dimensions
       await client.callTool({
         name: 'set_dimensions',
-        arguments: { widthMm: tpl.widthMm, heightMm: tpl.heightMm, expectedRevision: 'latest' },
+        arguments: {
+          widthMm: tpl.widthMm,
+          heightMm: tpl.heightMm,
+          expectedRevision: 'latest',
+        },
       });
 
       // 4. Set material to Glory Black granite (materialId '19') for headstone and base
       await client.callTool({
         name: 'set_material',
-        arguments: { materialId: '19', target: 'headstone', expectedRevision: 'latest' },
+        arguments: {
+          materialId: '19',
+          target: 'headstone',
+          expectedRevision: 'latest',
+        },
       });
       await client.callTool({
         name: 'set_material',
-        arguments: { materialId: '19', target: 'base', expectedRevision: 'latest' },
+        arguments: {
+          materialId: '19',
+          target: 'base',
+          expectedRevision: 'latest',
+        },
       });
 
       // 5. Add inscriptions
@@ -476,15 +1092,8 @@ async function main() {
           inscriptions: tpl.inscriptions.map((line, idx) => ({
             id: `insc-${idx}`,
             text: line.text,
-            font: {
-              family: line.font,
-              size_mm: line.sizeMm,
-              weight: 400,
-            },
-            position: {
-              x_mm: line.xPos,
-              y_mm: line.yPos,
-            },
+            font: { family: line.font, size_mm: line.sizeMm, weight: 400 },
+            position: { x_mm: line.xPos, y_mm: line.yPos },
             rotation: { z_deg: 0 },
             color: line.color,
             align: 'center',
@@ -498,7 +1107,11 @@ async function main() {
       };
 
       const canonicalFile = path.join(p3dDir, `${designId}.json`);
-      fs.writeFileSync(canonicalFile, JSON.stringify(canonicalData, null, 2), 'utf8');
+      fs.writeFileSync(
+        canonicalFile,
+        JSON.stringify(canonicalData, null, 2),
+        'utf8',
+      );
 
       // 9. Generate Screenshots (_small.png and .png)
       if (saveData.previewPath && fs.existsSync(saveData.previewPath)) {
@@ -567,13 +1180,20 @@ async function main() {
 
       personalizationManifest.expectedProductIds[designId] = '4';
 
-      console.log(`  ✓ Success! Design ID: ${designId} -> /designs/laser-etched-headstone/${tpl.category}/${tpl.slug}`);
+      console.log(
+        `  ✓ Success! Design ID: ${designId} -> /designs/laser-etched-headstone/${tpl.category}/${tpl.slug}`,
+      );
       successCount++;
     } catch (err) {
       console.error(`  ✗ Error processing ${tpl.title}:`, err.message || err);
     } finally {
       if (sessionId && client) {
-        await client.callTool({ name: 'close_local_session', arguments: { sessionId, discardUnsavedChanges: true } }).catch(() => {});
+        await client
+          .callTool({
+            name: 'close_local_session',
+            arguments: { sessionId, discardUnsavedChanges: true },
+          })
+          .catch(() => {});
       }
       if (client) {
         await client.close().catch(() => {});
@@ -582,16 +1202,40 @@ async function main() {
   }
 
   // Persist updated registries to disk
-  fs.writeFileSync(savedDesignsPath, JSON.stringify(savedDesigns, null, 2), 'utf8');
+  fs.writeFileSync(
+    savedDesignsPath,
+    JSON.stringify(savedDesigns, null, 2),
+    'utf8',
+  );
   fs.writeFileSync(slugMapPath, JSON.stringify(slugMap, null, 2), 'utf8');
-  fs.writeFileSync(v2026IdsPath, JSON.stringify(Array.from(v2026Set), null, 2), 'utf8');
-  fs.writeFileSync(previewIdsPath, JSON.stringify(Array.from(previewSet), null, 2), 'utf8');
-  fs.writeFileSync(sourceManifestPath, JSON.stringify(sourceManifest, null, 2), 'utf8');
-  fs.writeFileSync(personalizationManifestPath, JSON.stringify(personalizationManifest, null, 2), 'utf8');
+  fs.writeFileSync(
+    v2026IdsPath,
+    JSON.stringify(Array.from(v2026Set), null, 2),
+    'utf8',
+  );
+  fs.writeFileSync(
+    previewIdsPath,
+    JSON.stringify(Array.from(previewSet), null, 2),
+    'utf8',
+  );
+  fs.writeFileSync(
+    sourceManifestPath,
+    JSON.stringify(sourceManifest, null, 2),
+    'utf8',
+  );
+  fs.writeFileSync(
+    personalizationManifestPath,
+    JSON.stringify(personalizationManifest, null, 2),
+    'utf8',
+  );
 
   console.log('\n====================================================');
-  console.log(`🎉 GENERATION COMPLETE: ${successCount}/${TEMPLATES.length} designs updated!`);
-  console.log(`Material: Glory Black applied across all 3D renders & manifests`);
+  console.log(
+    `🎉 GENERATION COMPLETE: ${successCount}/${TEMPLATES.length} designs updated!`,
+  );
+  console.log(
+    `Material: Glory Black applied across all 3D renders & manifests`,
+  );
   console.log(`Personalization enabled (source-ready & expectedProductId = 4)`);
   console.log('====================================================\n');
 }

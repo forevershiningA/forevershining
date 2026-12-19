@@ -64,7 +64,9 @@ test.describe('Save Design flow', () => {
     await expect(page.getByText('Please enter a design name')).toBeVisible();
 
     // Modal stays open
-    await expect(page.getByRole('heading', { name: 'Save Design' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Save Design' }),
+    ).toBeVisible();
   });
 
   test('save modal can be closed with X button', async ({ page }) => {
@@ -75,7 +77,9 @@ test.describe('Save Design flow', () => {
     await designer.openSaveModal();
     await page.getByRole('button', { name: 'Close', exact: true }).click();
 
-    await expect(page.getByRole('heading', { name: 'Save Design' })).toBeHidden();
+    await expect(
+      page.getByRole('heading', { name: 'Save Design' }),
+    ).toBeHidden();
   });
 });
 

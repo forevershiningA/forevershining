@@ -22,30 +22,43 @@ type AuditMetrics = {
     imageTransferSize: number;
     textureTransferSize: number;
     resourceCount: number;
-    largeResources: Array<{ name: string; size: number; duration: number; type: string }>;
-    slowResources: Array<{ name: string; size: number; duration: number; type: string }>;
+    largeResources: Array<{
+      name: string;
+      size: number;
+      duration: number;
+      type: string;
+    }>;
+    slowResources: Array<{
+      name: string;
+      size: number;
+      duration: number;
+      type: string;
+    }>;
   };
-  memory: {
-    usedJSHeapSize: number;
-    totalJSHeapSize: number;
-  } | null;
+  memory: { usedJSHeapSize: number; totalJSHeapSize: number } | null;
   consoleErrors: string[];
-  failedRequests: Array<{ url: string; method: string; failure: string | null }>;
+  failedRequests: Array<{
+    url: string;
+    method: string;
+    failure: string | null;
+  }>;
 };
 
 async function collectDesignerAudit(page: Page): Promise<AuditMetrics> {
   return page.evaluate(() => {
-    const viewport = {
-      width: window.innerWidth,
-      height: window.innerHeight,
-    };
+    const viewport = { width: window.innerWidth, height: window.innerHeight };
 
     const canvas = document.querySelector('canvas') as HTMLCanvasElement | null;
     let nonBlank = false;
     if (canvas) {
       const gl =
-        (window as unknown as { __r3fGL?: { getContext?: () => WebGLRenderingContext | WebGL2RenderingContext } })
-          .__r3fGL?.getContext?.() ?? canvas.getContext('webgl2');
+        (
+          window as unknown as {
+            __r3fGL?: {
+              getContext?: () => WebGLRenderingContext | WebGL2RenderingContext;
+            };
+          }
+        ).__r3fGL?.getContext?.() ?? canvas.getContext('webgl2');
       if (gl) {
         const samplePoints = [
           [0.5, 0.5],
@@ -70,8 +83,12 @@ async function collectDesignerAudit(page: Page): Promise<AuditMetrics> {
       }
     }
 
-    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+    const nav = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const resources = performance.getEntriesByType(
+      'resource',
+    ) as PerformanceResourceTiming[];
     const toResourceSummary = (entry: PerformanceResourceTiming) => ({
       name: entry.name.replace(window.location.origin, ''),
       size: entry.transferSize || 0,
@@ -83,9 +100,11 @@ async function collectDesignerAudit(page: Page): Promise<AuditMetrics> {
       /\/(textures|hdri|models|shapes)\//.test(entry.name),
     );
 
-    const memory = (performance as Performance & {
-      memory?: { usedJSHeapSize: number; totalJSHeapSize: number };
-    }).memory;
+    const memory = (
+      performance as Performance & {
+        memory?: { usedJSHeapSize: number; totalJSHeapSize: number };
+      }
+    ).memory;
 
     return {
       viewport,
@@ -100,19 +119,27 @@ async function collectDesignerAudit(page: Page): Promise<AuditMetrics> {
       navigation: nav
         ? {
             ttfb: Math.round(nav.responseStart - nav.requestStart),
-            domContentLoaded: Math.round(nav.domContentLoadedEventEnd - nav.startTime),
+            domContentLoaded: Math.round(
+              nav.domContentLoadedEventEnd - nav.startTime,
+            ),
             loadComplete: Math.round(nav.loadEventEnd - nav.startTime),
           }
         : null,
       resources: {
-        totalTransferSize: resources.reduce((sum, entry) => sum + (entry.transferSize || 0), 0),
+        totalTransferSize: resources.reduce(
+          (sum, entry) => sum + (entry.transferSize || 0),
+          0,
+        ),
         scriptTransferSize: resources
           .filter((entry) => entry.initiatorType === 'script')
           .reduce((sum, entry) => sum + (entry.transferSize || 0), 0),
         imageTransferSize: resources
           .filter((entry) => entry.initiatorType === 'img')
           .reduce((sum, entry) => sum + (entry.transferSize || 0), 0),
-        textureTransferSize: textureResources.reduce((sum, entry) => sum + (entry.transferSize || 0), 0),
+        textureTransferSize: textureResources.reduce(
+          (sum, entry) => sum + (entry.transferSize || 0),
+          0,
+        ),
         resourceCount: resources.length,
         largeResources: resources
           .filter((entry) => (entry.transferSize || 0) > 750_000)
@@ -182,11 +209,21 @@ async function runDesignerAudit(
 }
 
 test.describe('Designer performance and mobile audit', () => {
-  test('desktop designer renders without failed resources and reports performance metrics', async ({ page }, testInfo) => {
-    await runDesignerAudit(page, testInfo, 'desktop', { width: 1440, height: 900 });
+  test('desktop designer renders without failed resources and reports performance metrics', async ({
+    page,
+  }, testInfo) => {
+    await runDesignerAudit(page, testInfo, 'desktop', {
+      width: 1440,
+      height: 900,
+    });
   });
 
-  test('mobile designer renders without failed resources and reports performance metrics', async ({ page }, testInfo) => {
-    await runDesignerAudit(page, testInfo, 'mobile', { width: 390, height: 844 });
+  test('mobile designer renders without failed resources and reports performance metrics', async ({
+    page,
+  }, testInfo) => {
+    await runDesignerAudit(page, testInfo, 'mobile', {
+      width: 390,
+      height: 844,
+    });
   });
 });

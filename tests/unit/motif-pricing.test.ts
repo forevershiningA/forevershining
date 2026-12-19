@@ -16,7 +16,18 @@ function makePrice(
   retail: number,
   note = '',
 ): MotifPriceModel['prices'][0] {
-  return { id: '1', nr: '1', name: 'price', code: 'P', model, startQuantity: start, endQuantity: end, retailMultiplier: retail, wholesale: 0, note };
+  return {
+    id: '1',
+    nr: '1',
+    name: 'price',
+    code: 'P',
+    model,
+    startQuantity: start,
+    endQuantity: end,
+    retailMultiplier: retail,
+    wholesale: 0,
+    note,
+  };
 }
 
 describe('calculateMotifPrice', () => {
@@ -38,7 +49,10 @@ describe('calculateMotifPrice', () => {
     const model = makeMotifPriceModel('Surfacearea', [
       makePrice('136.90+0($q-1)', 0, 0, 1.3, 'Standard'),
     ]);
-    expect(calculateMotifPrice(100, '#000000', model)).toBeCloseTo(136.9 * 1.3, 2);
+    expect(calculateMotifPrice(100, '#000000', model)).toBeCloseTo(
+      136.9 * 1.3,
+      2,
+    );
   });
 
   it('selects Gold Gilding price tier for gold color', () => {

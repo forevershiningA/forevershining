@@ -17,7 +17,10 @@ export interface LoadDesignOptions {
 }
 
 type CanonicalPositionMode = 'legacy-stage-px' | 'surface-mm' | 'p3d-mm-center';
-type CanonicalHeadstonePlacement = 'legacy-stage-offset' | 'auto-center' | 'none';
+type CanonicalHeadstonePlacement =
+  | 'legacy-stage-offset'
+  | 'auto-center'
+  | 'none';
 type CanonicalFlipMode = 'invert-legacy-bools' | 'preserve';
 type CanonicalCoordinateSpace = 'css-stage' | 'buffer-px';
 export type CanonicalConversionConfidence = 'high' | 'medium' | 'low';
@@ -136,15 +139,9 @@ export type CanonicalDesignData = {
       sizeVariant?: number;
     }>;
   };
-  assets?: {
-    motifs?: Array<{ id: string; path: string }>;
-  };
+  assets?: { motifs?: Array<{ id: string; path: string }> };
   migration?: CanonicalConversionMetadata;
-  legacy?: {
-    raw?: SavedDesignData;
-    p3dFile?: string;
-    companionJson?: unknown;
-  };
+  legacy?: { raw?: SavedDesignData; p3dFile?: string; companionJson?: unknown };
 };
 
 const MIN_CANONICAL_INSCRIPTION_SIZE = 5;
@@ -192,26 +189,28 @@ export const resolveCanonicalLoadPolicy = async (
 
   return {
     mode: 'canonical',
-    reason:
-      fallbackReason
-        ? `canonical-only mode enabled (ignoring legacy fallback trigger: ${fallbackReason})`
-        : conversionConfidence
-          ? `canonical-only mode enabled (conversion confidence: ${conversionConfidence})`
-          : 'canonical-only mode enabled',
+    reason: fallbackReason
+      ? `canonical-only mode enabled (ignoring legacy fallback trigger: ${fallbackReason})`
+      : conversionConfidence
+        ? `canonical-only mode enabled (conversion confidence: ${conversionConfidence})`
+        : 'canonical-only mode enabled',
   };
 };
 
 type ShapeDirectory = 'headstones' | 'masks';
 
-const CANONICAL_SHAPE_MAP: Record<string, { file: string; directory?: ShapeDirectory }> = {
+const CANONICAL_SHAPE_MAP: Record<
+  string,
+  { file: string; directory?: ShapeDirectory }
+> = {
   // Plaques
   'bronze plaque': { file: 'landscape.svg', directory: 'headstones' },
   'stainless steel plaque': { file: 'square.svg', directory: 'headstones' },
   'full-colour plaque': { file: 'square.svg', directory: 'headstones' },
-  'plaque': { file: 'landscape.svg', directory: 'headstones' },
+  plaque: { file: 'landscape.svg', directory: 'headstones' },
 
   // Rectangles
-  'rectangle': { file: 'landscape.svg', directory: 'headstones' },
+  rectangle: { file: 'landscape.svg', directory: 'headstones' },
   'rectangle (landscape)': { file: 'landscape.svg', directory: 'headstones' },
   'rectangle (portrait)': { file: 'portrait.svg', directory: 'headstones' },
   'rectangle landscape': { file: 'landscape.svg', directory: 'headstones' },
@@ -229,7 +228,7 @@ const CANONICAL_SHAPE_MAP: Record<string, { file: string; directory?: ShapeDirec
   'square 125x125': { file: 'square.svg', directory: 'headstones' },
 
   // Ovals
-  'oval': { file: 'oval_horizontal.svg', directory: 'masks' },
+  oval: { file: 'oval_horizontal.svg', directory: 'masks' },
   'oval (landscape)': { file: 'oval_horizontal.svg', directory: 'masks' },
   'oval (portrait)': { file: 'oval_vertical.svg', directory: 'masks' },
   'oval landscape': { file: 'oval_horizontal.svg', directory: 'masks' },
@@ -237,8 +236,8 @@ const CANONICAL_SHAPE_MAP: Record<string, { file: string; directory?: ShapeDirec
   circle: { file: 'circle.svg', directory: 'masks' },
 
   // Pet shapes
-  'bone': { file: 'pet_bone.svg', directory: 'headstones' },
-  'paw': { file: 'pet_paw.svg', directory: 'headstones' },
+  bone: { file: 'pet_bone.svg', directory: 'headstones' },
+  paw: { file: 'pet_paw.svg', directory: 'headstones' },
   'cat bowl': { file: 'pet_bowl.svg', directory: 'headstones' },
 
   // Urns
@@ -246,21 +245,26 @@ const CANONICAL_SHAPE_MAP: Record<string, { file: string; directory?: ShapeDirec
   'urn rectangle': { file: 'landscape.svg', directory: 'headstones' },
 
   // Japanese shape names
-  '\u9577\u65b9\u5f62 300x150': { file: 'landscape.svg', directory: 'headstones' },
+  '\u9577\u65b9\u5f62 300x150': {
+    file: 'landscape.svg',
+    directory: 'headstones',
+  },
   '\u6b63\u65b9\u5f62 300x300': { file: 'square.svg', directory: 'headstones' },
 };
 
 const DEFAULT_SHAPE_FILE = 'serpentine.svg';
 
-const normalizeShapeKey = (value: string) => value.toLowerCase().replace(/\s+/g, ' ').trim();
+const normalizeShapeKey = (value: string) =>
+  value.toLowerCase().replace(/\s+/g, ' ').trim();
 
 const stripParenthetical = (value: string) =>
-  value.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  value
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 const sanitizeShapeSlug = (value: string) =>
-  value
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '');
+  value.replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 
 const resolveCanonicalShapeUrl = (shapeName?: string) => {
   if (!shapeName) {
@@ -273,7 +277,8 @@ const resolveCanonicalShapeUrl = (shapeName?: string) => {
   const normalized = normalizeShapeKey(shapeName);
   const normalizedWithoutParens = stripParenthetical(normalized) || normalized;
   const override =
-    CANONICAL_SHAPE_MAP[normalized] ?? CANONICAL_SHAPE_MAP[normalizedWithoutParens];
+    CANONICAL_SHAPE_MAP[normalized] ??
+    CANONICAL_SHAPE_MAP[normalizedWithoutParens];
 
   if (override) {
     const directory = override.directory ?? 'headstones';
@@ -287,22 +292,32 @@ const resolveCanonicalShapeUrl = (shapeName?: string) => {
 
 const clampCanonicalSize = (value?: number) => {
   if (typeof value !== 'number' || Number.isNaN(value)) return 40;
-  return Math.min(MAX_CANONICAL_INSCRIPTION_SIZE, Math.max(MIN_CANONICAL_INSCRIPTION_SIZE, Math.round(value)));
+  return Math.min(
+    MAX_CANONICAL_INSCRIPTION_SIZE,
+    Math.max(MIN_CANONICAL_INSCRIPTION_SIZE, Math.round(value)),
+  );
 };
 
 const clampCanonicalRotation = (value?: number) => {
   if (typeof value !== 'number' || Number.isNaN(value)) return 0;
-  return Math.max(MIN_CANONICAL_ROTATION, Math.min(MAX_CANONICAL_ROTATION, Math.round(value)));
+  return Math.max(
+    MIN_CANONICAL_ROTATION,
+    Math.min(MAX_CANONICAL_ROTATION, Math.round(value)),
+  );
 };
 
 const MIN_CANONICAL_MOTIF_HEIGHT = 20;
 const MAX_CANONICAL_MOTIF_HEIGHT = 800;
 const clampCanonicalMotifHeight = (value?: number) => {
   if (typeof value !== 'number' || Number.isNaN(value)) return 100;
-  return Math.min(MAX_CANONICAL_MOTIF_HEIGHT, Math.max(MIN_CANONICAL_MOTIF_HEIGHT, Math.round(value)));
+  return Math.min(
+    MAX_CANONICAL_MOTIF_HEIGHT,
+    Math.max(MIN_CANONICAL_MOTIF_HEIGHT, Math.round(value)),
+  );
 };
 
-const canonicalToRadians = (deg?: number) => (typeof deg === 'number' ? (deg * Math.PI) / 180 : 0);
+const canonicalToRadians = (deg?: number) =>
+  typeof deg === 'number' ? (deg * Math.PI) / 180 : 0;
 
 const normalizeDesignDpr = (rawDpr = 1, device: string = 'desktop') => {
   // Desktop designs sometimes persisted a >1 DPR when the user zoomed or had a high DPI display.
@@ -311,17 +326,26 @@ const normalizeDesignDpr = (rawDpr = 1, device: string = 'desktop') => {
     return rawDpr || 1;
   }
   const standards = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4];
-  return standards.reduce((closest, candidate) =>
-    Math.abs(candidate - rawDpr) < Math.abs(closest - rawDpr) ? candidate : closest,
-  standards[0]);
+  return standards.reduce(
+    (closest, candidate) =>
+      Math.abs(candidate - rawDpr) < Math.abs(closest - rawDpr)
+        ? candidate
+        : closest,
+    standards[0],
+  );
 };
 
-const detectPhysicalCoordinates = (items: SavedDesignData, initW: number, initH: number) => {
+const detectPhysicalCoordinates = (
+  items: SavedDesignData,
+  initW: number,
+  initH: number,
+) => {
   if (!initW || !initH) return false;
   const marginX = initW / 2 + 50;
   const marginY = initH / 2 + 50;
   return items.some((item) => {
-    if (!item || (item.type !== 'Inscription' && item.type !== 'Motif')) return false;
+    if (!item || (item.type !== 'Inscription' && item.type !== 'Motif'))
+      return false;
     const rawX = item.x ?? item.cx ?? 0;
     const rawY = item.y ?? item.cy ?? 0;
     return Math.abs(rawX) > marginX || Math.abs(rawY) > marginY;
@@ -375,9 +399,11 @@ const computeLegacyReplayRatios = (
     if (runtimeDpr > legacySavedDpr) {
       ratio = runtimeDpr / legacySavedDpr;
     } else if (legacySavedDpr > 2.5) {
-      ratio = ((initH / legacySavedDpr) / (runtimeH / runtimeDpr)) + (runtimeDpr / legacySavedDpr);
+      ratio =
+        initH / legacySavedDpr / (runtimeH / runtimeDpr) +
+        runtimeDpr / legacySavedDpr;
     } else if (legacySavedDpr > 1.5) {
-      ratio = (initH / legacySavedDpr) / (runtimeH / runtimeDpr);
+      ratio = initH / legacySavedDpr / (runtimeH / runtimeDpr);
     } else {
       ratio = runtimeDpr / legacySavedDpr;
     }
@@ -398,11 +424,16 @@ const computeLegacyReplayRatios = (
   };
 };
 
-const computeLegacyCanvasInfo = (designData: SavedDesignData, baseProduct?: any): LegacyCanvasInfo => {
-  const headstoneItem = designData.find((item) => item.type === 'Headstone') || baseProduct || {};
+const computeLegacyCanvasInfo = (
+  designData: SavedDesignData,
+  baseProduct?: any,
+): LegacyCanvasInfo => {
+  const headstoneItem =
+    designData.find((item) => item.type === 'Headstone') || baseProduct || {};
   const baseItem = designData.find((item) => item.type === 'Base');
 
-  const navigatorStr: string | undefined = headstoneItem.navigator || baseProduct?.navigator;
+  const navigatorStr: string | undefined =
+    headstoneItem.navigator || baseProduct?.navigator;
   let navW: number | undefined;
   let navH: number | undefined;
   if (typeof navigatorStr === 'string') {
@@ -413,20 +444,41 @@ const computeLegacyCanvasInfo = (designData: SavedDesignData, baseProduct?: any)
     }
   }
 
-  const initW = navW || headstoneItem.init_width || baseProduct?.init_width || headstoneItem.viewportWidth || 800;
-  const initH = navH || headstoneItem.init_height || baseProduct?.init_height || headstoneItem.viewportHeight || 600;
-  const designDpr = normalizeDesignDpr(headstoneItem.dpr ?? baseProduct?.dpr ?? 1, headstoneItem.device ?? baseProduct?.device ?? 'desktop');
-  const usesPhysicalCoords = detectPhysicalCoordinates(designData, initW, initH);
+  const initW =
+    navW ||
+    headstoneItem.init_width ||
+    baseProduct?.init_width ||
+    headstoneItem.viewportWidth ||
+    800;
+  const initH =
+    navH ||
+    headstoneItem.init_height ||
+    baseProduct?.init_height ||
+    headstoneItem.viewportHeight ||
+    600;
+  const designDpr = normalizeDesignDpr(
+    headstoneItem.dpr ?? baseProduct?.dpr ?? 1,
+    headstoneItem.device ?? baseProduct?.device ?? 'desktop',
+  );
+  const usesPhysicalCoords = detectPhysicalCoordinates(
+    designData,
+    initW,
+    initH,
+  );
 
   const headstoneWidthMm = headstoneItem.width || baseProduct?.width || 600;
   const headstoneHeightMm = headstoneItem.height || baseProduct?.height || 400;
   const baseWidthMm = baseItem?.width || headstoneWidthMm;
   const baseHeightMm = baseItem?.height || 100;
 
-  const mmPerPxXHeadstone = headstoneWidthMm && initW ? headstoneWidthMm / initW : 0.75;
-  const mmPerPxYHeadstone = headstoneHeightMm && initH ? headstoneHeightMm / initH : 0.75;
-  const mmPerPxXBase = baseWidthMm && initW ? baseWidthMm / initW : mmPerPxXHeadstone;
-  const mmPerPxYBase = baseHeightMm && initH ? baseHeightMm / initH : mmPerPxYHeadstone;
+  const mmPerPxXHeadstone =
+    headstoneWidthMm && initW ? headstoneWidthMm / initW : 0.75;
+  const mmPerPxYHeadstone =
+    headstoneHeightMm && initH ? headstoneHeightMm / initH : 0.75;
+  const mmPerPxXBase =
+    baseWidthMm && initW ? baseWidthMm / initW : mmPerPxXHeadstone;
+  const mmPerPxYBase =
+    baseHeightMm && initH ? baseHeightMm / initH : mmPerPxYHeadstone;
 
   return {
     initW,
@@ -449,16 +501,22 @@ const decodeHtmlEntities = (value?: string) => {
     .replace(/&amp;/g, '&');
 };
 
-const legacyMotifDimensionsCache = new Map<string, Promise<{ width: number; height: number }>>();
+const legacyMotifDimensionsCache = new Map<
+  string,
+  Promise<{ width: number; height: number }>
+>();
 
-const loadLegacyMotifDimensions = async (svgPath: string): Promise<{ width: number; height: number }> => {
+const loadLegacyMotifDimensions = async (
+  svgPath: string,
+): Promise<{ width: number; height: number }> => {
   if (!legacyMotifDimensionsCache.has(svgPath)) {
     legacyMotifDimensionsCache.set(
       svgPath,
       (async () => {
         try {
           const response = await fetch(svgPath, { cache: 'force-cache' });
-          if (!response.ok) throw new Error(`Failed to fetch motif SVG (${response.status})`);
+          if (!response.ok)
+            throw new Error(`Failed to fetch motif SVG (${response.status})`);
           const svgText = await response.text();
           const parser = new DOMParser();
           const doc = parser.parseFromString(svgText, 'image/svg+xml');
@@ -466,7 +524,13 @@ const loadLegacyMotifDimensions = async (svgPath: string): Promise<{ width: numb
           const viewBoxAttr = svgElement.getAttribute('viewBox');
           let width = parseFloat(svgElement.getAttribute('width') || '');
           let height = parseFloat(svgElement.getAttribute('height') || '');
-          if ((!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) && viewBoxAttr) {
+          if (
+            (!Number.isFinite(width) ||
+              width <= 0 ||
+              !Number.isFinite(height) ||
+              height <= 0) &&
+            viewBoxAttr
+          ) {
             const vb = viewBoxAttr
               .split(/[\s,]+/)
               .map((token) => parseFloat(token))
@@ -480,7 +544,11 @@ const loadLegacyMotifDimensions = async (svgPath: string): Promise<{ width: numb
           if (!Number.isFinite(height) || height <= 0) height = 100;
           return { width, height };
         } catch (error) {
-          console.warn('[loadSavedDesignIntoEditor] Failed to load motif SVG dimensions:', svgPath, error);
+          console.warn(
+            '[loadSavedDesignIntoEditor] Failed to load motif SVG dimensions:',
+            svgPath,
+            error,
+          );
           return { width: 100, height: 100 };
         }
       })(),
@@ -489,10 +557,13 @@ const loadLegacyMotifDimensions = async (svgPath: string): Promise<{ width: numb
   return legacyMotifDimensionsCache.get(svgPath)!;
 };
 
-const canonicalSurfaceTarget = (surface?: string): 'headstone' | 'base' | 'ledger' => {
+const canonicalSurfaceTarget = (
+  surface?: string,
+): 'headstone' | 'base' | 'ledger' => {
   const normalized = surface?.toLowerCase().trim();
   if (!normalized) return 'headstone';
-  if (normalized.includes('ledger') || normalized.includes('lid')) return 'ledger';
+  if (normalized.includes('ledger') || normalized.includes('lid'))
+    return 'ledger';
   if (normalized.includes('base')) return 'base';
   return 'headstone';
 };
@@ -505,13 +576,20 @@ const canonicalIdToLegacyItemId = (id?: string) => {
   return Number.isFinite(parsed) ? parsed : null;
 };
 
-const parseLegacyPhotoSizeMm = (value?: string): { width: number; height: number } | null => {
+const parseLegacyPhotoSizeMm = (
+  value?: string,
+): { width: number; height: number } | null => {
   if (!value) return null;
   const match = value.match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i);
   if (!match) return null;
   const width = Number(match[1]);
   const height = Number(match[2]);
-  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+  if (
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width <= 0 ||
+    height <= 0
+  ) {
     return null;
   }
   return { width, height };
@@ -564,19 +642,22 @@ const resolveCanonicalImageUrl = (
 
 const resolveCanonicalMaskShape = (shape?: string) => {
   if (!shape) return 'oval_vertical';
-  return shape
-    .replace(/\\/g, '/')
-    .replace(/^.*\/([^/]+)\.svg$/i, '$1')
-    .replace(/\.svg$/i, '')
-    .trim() || 'oval_vertical';
+  return (
+    shape
+      .replace(/\\/g, '/')
+      .replace(/^.*\/([^/]+)\.svg$/i, '$1')
+      .replace(/\.svg$/i, '')
+      .trim() || 'oval_vertical'
+  );
 };
 
 const asString = (value: unknown): string | undefined =>
   typeof value === 'string' ? value : undefined;
 
-
 const buildCanonicalMotifPathMap = (design?: CanonicalDesignData) =>
-  new Map((design?.assets?.motifs ?? []).map((asset) => [asset.id, asset.path]));
+  new Map(
+    (design?.assets?.motifs ?? []).map((asset) => [asset.id, asset.path]),
+  );
 
 const resolveCanonicalMotifPath = (
   assetId: string | undefined,
@@ -596,21 +677,25 @@ const resolveCanonicalMotifPath = (
  * Bronze texture mapping
  */
 const BRONZE_TEXTURES = [
-  { name: "Black", color: "#000000", img: "/textures/phoenix/s/01.webp" },
-  { name: "Brown", color: "#48280f", img: "/textures/phoenix/s/02.webp" },
-  { name: "Casino Blue", color: "#0c1137", img: "/textures/phoenix/s/03.webp" },
-  { name: "Dark Brown", color: "#24160b", img: "/textures/phoenix/s/04.webp" },
-  { name: "Dark Green", color: "#1a391a", img: "/textures/phoenix/s/05.webp" },
-  { name: "Grey", color: "#6d696a", img: "/textures/phoenix/s/06.webp" },
-  { name: "Holly Green", color: "#07723a", img: "/textures/phoenix/s/07.webp" },
-  { name: "Ice Blue", color: "#afcadb", img: "/textures/phoenix/s/08.webp" },
-  { name: "Maroon", color: "#4c0f1e", img: "/textures/phoenix/s/09.webp" },
-  { name: "Navy Blue", color: "#2c2c76", img: "/textures/phoenix/s/10.webp" },
-  { name: "Purple", color: "#513a68", img: "/textures/phoenix/s/11.webp" },
-  { name: "Red", color: "#c72028", img: "/textures/phoenix/s/12.webp" },
-  { name: "Sundance Pink", color: "#c99cb0", img: "/textures/phoenix/s/13.webp" },
-  { name: "Turquoise", color: "#295363", img: "/textures/phoenix/s/14.webp" },
-  { name: "White", color: "#ffffff", img: "/textures/phoenix/s/15.webp" }
+  { name: 'Black', color: '#000000', img: '/textures/phoenix/s/01.webp' },
+  { name: 'Brown', color: '#48280f', img: '/textures/phoenix/s/02.webp' },
+  { name: 'Casino Blue', color: '#0c1137', img: '/textures/phoenix/s/03.webp' },
+  { name: 'Dark Brown', color: '#24160b', img: '/textures/phoenix/s/04.webp' },
+  { name: 'Dark Green', color: '#1a391a', img: '/textures/phoenix/s/05.webp' },
+  { name: 'Grey', color: '#6d696a', img: '/textures/phoenix/s/06.webp' },
+  { name: 'Holly Green', color: '#07723a', img: '/textures/phoenix/s/07.webp' },
+  { name: 'Ice Blue', color: '#afcadb', img: '/textures/phoenix/s/08.webp' },
+  { name: 'Maroon', color: '#4c0f1e', img: '/textures/phoenix/s/09.webp' },
+  { name: 'Navy Blue', color: '#2c2c76', img: '/textures/phoenix/s/10.webp' },
+  { name: 'Purple', color: '#513a68', img: '/textures/phoenix/s/11.webp' },
+  { name: 'Red', color: '#c72028', img: '/textures/phoenix/s/12.webp' },
+  {
+    name: 'Sundance Pink',
+    color: '#c99cb0',
+    img: '/textures/phoenix/s/13.webp',
+  },
+  { name: 'Turquoise', color: '#295363', img: '/textures/phoenix/s/14.webp' },
+  { name: 'White', color: '#ffffff', img: '/textures/phoenix/s/15.webp' },
 ];
 
 /**
@@ -620,14 +705,14 @@ const MATERIAL_TEXTURES: Record<string, string> = {
   // Blue Pearl variants
   'blue-pearl': '/textures/forever/l/Blue-Pearl.webp',
   'blue pearl': '/textures/forever/l/Blue-Pearl.webp',
-  
+
   // Glory Gold Spots (material #17 — dark granite with golden speckle)
   'glory-gold-spots': '/textures/forever/l/Glory-Black-1.webp',
   'glory gold spots': '/textures/forever/l/Glory-Black-1.webp',
   // Glory Black (for laser etched - IDs 18 and 19)
   'glory-black': '/textures/forever/l/Glory-Black-2.webp',
   'glory black': '/textures/forever/l/Glory-Black-2.webp',
-  
+
   // White Carrara (legacy path includes dimensions suffix)
   'white-carrara': '/textures/forever/l/White-Carrara.webp',
   'white carrara': '/textures/forever/l/White-Carrara.webp',
@@ -644,16 +729,16 @@ const MATERIAL_TEXTURES: Record<string, string> = {
   'vizage-blue': '/textures/forever/l/Vizage-Blue.webp',
   'chinese-calca': '/textures/forever/l/Chinese-Calca.webp',
   'english-brown': '/textures/forever/l/English-Brown.webp',
-  'paradiso': '/textures/forever/l/Paradiso.webp',
-  'sandstone': '/textures/forever/l/Sandstone.webp',
+  paradiso: '/textures/forever/l/Paradiso.webp',
+  sandstone: '/textures/forever/l/Sandstone.webp',
   'saphire-brown': '/textures/forever/l/Saphire-Brown.webp',
   'sapphire-brown': '/textures/forever/l/Saphire-Brown.webp',
-  'g633': '/textures/forever/l/G633.webp',
-  'g439': '/textures/forever/l/G439.webp',
-  'g623': '/textures/forever/l/G623.webp',
-  'g654': '/textures/forever/l/G654.webp',
-  'g788': '/textures/forever/l/G788.webp',
-  'g942': '/textures/forever/l/G9426.webp',
+  g633: '/textures/forever/l/G633.webp',
+  g439: '/textures/forever/l/G439.webp',
+  g623: '/textures/forever/l/G623.webp',
+  g654: '/textures/forever/l/G654.webp',
+  g788: '/textures/forever/l/G788.webp',
+  g942: '/textures/forever/l/G9426.webp',
   'multicolour-red': '/textures/forever/l/Multicolour-red.webp',
   'multi-red': '/textures/forever/l/Multicolour-red.webp',
   'darwin-brown': '/textures/forever/l/Darwin-Brown.webp',
@@ -671,22 +756,22 @@ const NUMBERED_MATERIAL_TEXTURES: Record<string, string> = {
   '01': '/textures/forever/l/Sandstone.webp',
   '02': '/textures/forever/l/White-Carrara.webp',
   '03': '/textures/forever/l/G633.webp',
-  '04': '/textures/forever/l/White-Carrara.webp',   // Kashmire White — no exact file; White Carrara closest
+  '04': '/textures/forever/l/White-Carrara.webp', // Kashmire White — no exact file; White Carrara closest
   '05': '/textures/forever/l/G439.webp',
   '06': '/textures/forever/l/G623.webp',
   '08': '/textures/forever/l/G654.webp',
   '10': '/textures/forever/l/G788.webp',
-  '11': '/textures/forever/l/G9426.webp',            // G942
-  '12': '/textures/forever/l/Noble-Black.webp',      // Noble Grey — no grey file; Noble Black closest
+  '11': '/textures/forever/l/G9426.webp', // G942
+  '12': '/textures/forever/l/Noble-Black.webp', // Noble Grey — no grey file; Noble Black closest
   '13': '/textures/forever/l/Australian-Grandee.webp',
   '14': '/textures/forever/l/African-Black.webp',
   '17': '/textures/forever/l/Glory-Gold-Spots.webp',
-  '18': '/textures/forever/l/Glory-Black-2.webp',    // Glory Black
-  '19': '/textures/forever/l/Saphire-Brown.webp',    // Sapphire Brown
+  '18': '/textures/forever/l/Glory-Black-2.webp', // Glory Black
+  '19': '/textures/forever/l/Saphire-Brown.webp', // Sapphire Brown
   '20': '/textures/forever/l/African-Red.webp',
   '21': '/textures/forever/l/Balmoral-Red.webp',
   '22': '/textures/forever/l/Imperial-Red.webp',
-  '23': '/textures/forever/l/Balmoral-Red.webp',     // Rose Red — no exact file
+  '23': '/textures/forever/l/Balmoral-Red.webp', // Rose Red — no exact file
   '24': '/textures/forever/l/Multicolour-red.webp',
   '25': '/textures/forever/l/Noble-Red.webp',
   '26': '/textures/forever/l/Chinese-Calca.webp',
@@ -702,35 +787,38 @@ const NUMBERED_MATERIAL_TEXTURES: Record<string, string> = {
  */
 function mapTexture(texturePath: string, productId: string): string {
   if (!texturePath) return '';
-  
+
   // Check if it's a bronze plaque (productId 5)
   if (productId === '5') {
     // Handle paths like "src/bronzes/phoenix/l/04.webp" -> "/textures/phoenix/l/04.webp"
     if (texturePath.includes('phoenix')) {
-      const match = texturePath.match(/phoenix[\/\\](l|s)[\/\\](\d+)\.(jpg|webp)$/);
+      const match = texturePath.match(
+        /phoenix[\/\\](l|s)[\/\\](\d+)\.(jpg|webp)$/,
+      );
       if (match) {
         const size = match[1]; // 'l' or 's'
         const number = match[2];
         return `/textures/phoenix/${size}/${number}.webp`;
       }
     }
-    
+
     // Extract bronze color from path if possible (fallback)
     const bronzeMatch = texturePath.match(/[\/\\](\d+)\.(jpg|webp)$/);
     if (bronzeMatch) {
       const number = bronzeMatch[1];
       return `/textures/phoenix/l/${number}.webp`;
     }
-    
+
     // Default bronze
     return BRONZE_TEXTURES[0].img;
   }
-  
+
   // For headstones, map numbered forevershining textures to named materials
   // First: resolve the number from any legacy path format (e.g. "01", "src/granites/forever/01.jpg",
   // "/textures/forever/l/01.webp") before any other checks so we never serve a 2KB placeholder.
-  const numberedMatch = texturePath.match(/(?:^|[\/\\])(\d{2})\.(jpg|webp)$/) ??
-                        texturePath.match(/^(\d{2})$/);
+  const numberedMatch =
+    texturePath.match(/(?:^|[\/\\])(\d{2})\.(jpg|webp)$/) ??
+    texturePath.match(/^(\d{2})$/);
   if (numberedMatch) {
     const num = numberedMatch[1];
     if (NUMBERED_MATERIAL_TEXTURES[num]) {
@@ -738,21 +826,30 @@ function mapTexture(texturePath: string, productId: string): string {
     }
   }
 
-  if (texturePath.includes('/17.') || texturePath.includes('/17"') ||
-      texturePath.endsWith('17.jpg') || texturePath.endsWith('17.webp')) {
+  if (
+    texturePath.includes('/17.') ||
+    texturePath.includes('/17"') ||
+    texturePath.endsWith('17.jpg') ||
+    texturePath.endsWith('17.webp')
+  ) {
     return MATERIAL_TEXTURES['glory-gold-spots'];
   }
-  if (texturePath.includes('/18.') || texturePath.includes('/19.') ||
-      texturePath.includes('Glory-Black')) {
+  if (
+    texturePath.includes('/18.') ||
+    texturePath.includes('/19.') ||
+    texturePath.includes('Glory-Black')
+  ) {
     return MATERIAL_TEXTURES['glory-black'];
   }
-  
+
   // Check for Blue Pearl
-  if (texturePath.toLowerCase().includes('blue-pearl') || 
-      texturePath.toLowerCase().includes('bluepearl')) {
+  if (
+    texturePath.toLowerCase().includes('blue-pearl') ||
+    texturePath.toLowerCase().includes('bluepearl')
+  ) {
     return MATERIAL_TEXTURES['blue-pearl'];
   }
-  
+
   // Try to extract material name from texture path
   const pathLower = texturePath.toLowerCase();
   for (const [key, value] of Object.entries(MATERIAL_TEXTURES)) {
@@ -760,23 +857,24 @@ function mapTexture(texturePath: string, productId: string): string {
       return value;
     }
   }
-  
+
   // If path already looks valid, strip dimension suffixes (e.g. -600-x-600) and convert .jpg to .webp
   if (texturePath.startsWith('/textures/')) {
-    return texturePath
-      .replace(/-\d+-x-\d+/i, '')
-      .replace(/\.jpg$/i, '.webp');
+    return texturePath.replace(/-\d+-x-\d+/i, '').replace(/\.jpg$/i, '.webp');
   }
-  
+
   // Handle legacy paths like "src/granites/forever2/l/Blue-Pearl.jpg"
-  if (texturePath.includes('granites/forever') || texturePath.includes('forever2')) {
+  if (
+    texturePath.includes('granites/forever') ||
+    texturePath.includes('forever2')
+  ) {
     const match = texturePath.match(/[\/\\]([\w-]+)\.(jpg|webp)$/i);
     if (match) {
       const materialName = match[1].replace(/-\d+-x-\d+/i, '');
       return `/textures/forever/l/${materialName}.webp`;
     }
   }
-  
+
   // Default fallback - convert .jpg to .webp
   return texturePath.replace(/\.jpg$/i, '.webp');
 }
@@ -787,7 +885,7 @@ function mapTexture(texturePath: string, productId: string): string {
 export async function loadSavedDesignIntoEditor(
   designData: SavedDesignData,
   designId: string,
-  options: LoadDesignOptions = {}
+  options: LoadDesignOptions = {},
 ) {
   const store = useHeadstoneStore.getState();
   const { clearExisting = true } = options;
@@ -825,16 +923,16 @@ export async function loadSavedDesignIntoEditor(
 
   // Get the base product first (to determine product type)
   const baseProduct = designData.find(
-    item => item.type === 'Headstone' || item.type === 'Plaque'
+    (item) => item.type === 'Headstone' || item.type === 'Plaque',
   );
 
   // Set the correct product based on productid
   if (baseProduct && baseProduct.productid) {
     const productId = String(baseProduct.productid);
-    
+
     try {
       await store.setProductId(productId);
-      
+
       // IMPORTANT: Set dimensions AFTER product is loaded
       // The setProductId sets default init dimensions, so we need to override them
       if (baseProduct.width && baseProduct.height) {
@@ -848,9 +946,11 @@ export async function loadSavedDesignIntoEditor(
 
   // Ensure legacy loads also apply the saved headstone shape.
   const legacyShapeName =
-    typeof baseProduct?.shape === 'string' && baseProduct.shape.trim().length > 0
+    typeof baseProduct?.shape === 'string' &&
+    baseProduct.shape.trim().length > 0
       ? baseProduct.shape
-      : typeof baseProduct?.name === 'string' && baseProduct.type === 'Headstone'
+      : typeof baseProduct?.name === 'string' &&
+          baseProduct.type === 'Headstone'
         ? baseProduct.name
         : undefined;
   if (legacyShapeName) {
@@ -863,14 +963,17 @@ export async function loadSavedDesignIntoEditor(
     if (baseProduct.border) {
       store.setBorderName(baseProduct.border);
     }
-    
+
     // Set material/texture if available - with a small delay to ensure setProductId fully completes
     if (baseProduct.texture) {
-      const mappedTexture = mapTexture(baseProduct.texture, String(baseProduct.productid));
-      
+      const mappedTexture = mapTexture(
+        baseProduct.texture,
+        String(baseProduct.productid),
+      );
+
       // Wait a tick to ensure setProductId has fully completed
-      await new Promise(resolve => setTimeout(resolve, 100));
-      
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
       store.setHeadstoneMaterialUrl(mappedTexture);
     }
     // Note: Dimensions are set immediately after setProductId completes (see above)
@@ -878,7 +981,7 @@ export async function loadSavedDesignIntoEditor(
 
   // Add inscriptions
   const inscriptions = designData.filter(
-    item => item.type === 'Inscription' && item.label && item.label.trim()
+    (item) => item.type === 'Inscription' && item.label && item.label.trim(),
   );
 
   // Sort inscriptions by OLD Y position
@@ -902,7 +1005,11 @@ export async function loadSavedDesignIntoEditor(
   // against init_width/init_height (not "contain" fitting into a square).
   const useContainParityMapping = false;
   const legacyReplayRatios = useLegacyRatioHeightMapping
-    ? computeLegacyReplayRatios(canvasInfo.initW, canvasInfo.initH, canvasInfo.designDpr)
+    ? computeLegacyReplayRatios(
+        canvasInfo.initW,
+        canvasInfo.initH,
+        canvasInfo.designDpr,
+      )
     : { ratio: 1, ratioWidth: 1, ratioHeight: 1 };
 
   const mapCanvasPointToSurfaceMm = (
@@ -950,11 +1057,19 @@ export async function loadSavedDesignIntoEditor(
     const rawY = typeof insc.y === 'number' ? insc.y : 0;
     const legacyScaledX = Math.round(legacyReplayRatios.ratioHeight * rawX);
     const legacyScaledY = Math.round(legacyReplayRatios.ratioHeight * rawY);
-    const canvasX = canvasInfo.usesPhysicalCoords ? rawX / canvasInfo.designDpr : rawX;
-    const canvasY = canvasInfo.usesPhysicalCoords ? rawY / canvasInfo.designDpr : rawY;
+    const canvasX = canvasInfo.usesPhysicalCoords
+      ? rawX / canvasInfo.designDpr
+      : rawX;
+    const canvasY = canvasInfo.usesPhysicalCoords
+      ? rawY / canvasInfo.designDpr
+      : rawY;
 
-    const mmPerPxY = surfaceIsBase ? canvasInfo.mmPerPxYBase : canvasInfo.mmPerPxYHeadstone;
-    const mmPerPxX = surfaceIsBase ? canvasInfo.mmPerPxXBase : canvasInfo.mmPerPxXHeadstone;
+    const mmPerPxY = surfaceIsBase
+      ? canvasInfo.mmPerPxYBase
+      : canvasInfo.mmPerPxYHeadstone;
+    const mmPerPxX = surfaceIsBase
+      ? canvasInfo.mmPerPxXBase
+      : canvasInfo.mmPerPxXHeadstone;
     const mmPerPxLegacy = mmPerPxY;
 
     const mapped = useContainParityMapping
@@ -964,14 +1079,16 @@ export async function loadSavedDesignIntoEditor(
             xPos: legacyScaledX * mmPerPxLegacy,
             yPos: -(legacyScaledY * mmPerPxLegacy),
           }
-      : {
-          xPos: canvasX * mmPerPxX,
-          yPos: -(canvasY * mmPerPxY),
-        };
+        : { xPos: canvasX * mmPerPxX, yPos: -(canvasY * mmPerPxY) };
     const xPos = mapped.xPos;
     const yPos = mapped.yPos;
 
-    const canvasFontPx = fontPixels > 0 ? (canvasInfo.usesPhysicalCoords ? fontPixels / canvasInfo.designDpr : fontPixels) : 0;
+    const canvasFontPx =
+      fontPixels > 0
+        ? canvasInfo.usesPhysicalCoords
+          ? fontPixels / canvasInfo.designDpr
+          : fontPixels
+        : 0;
     let sizeMm = insc.font_size || 10;
     if (canvasFontPx > 0) {
       sizeMm = canvasFontPx * mmPerPxY;
@@ -989,33 +1106,39 @@ export async function loadSavedDesignIntoEditor(
   }
 
   // Load motifs
-  const motifs = designData.filter(
-    item => item.type === 'Motif' && item.src
-  );
+  const motifs = designData.filter((item) => item.type === 'Motif' && item.src);
 
   for (const motif of motifs) {
     const svgPath = `/shapes/motifs/${motif.src}.svg`;
     const color = motif.color || '#c99d44';
     const surfaceIsBase = (motif.part?.toLowerCase() || '') === 'base';
-    
+
     store.addMotif(svgPath);
-    
+
     const updatedState = useHeadstoneStore.getState();
     const addedMotifs = updatedState.selectedMotifs;
     if (addedMotifs.length > 0) {
       const newMotif = addedMotifs[addedMotifs.length - 1];
-      
+
       store.setMotifColor(newMotif.id, color);
-      
+
       const rawX = typeof motif.x === 'number' ? motif.x : 0;
       const rawY = typeof motif.y === 'number' ? motif.y : 0;
       const legacyScaledX = Math.round(legacyReplayRatios.ratioHeight * rawX);
       const legacyScaledY = Math.round(legacyReplayRatios.ratioHeight * rawY);
-      const canvasX = canvasInfo.usesPhysicalCoords ? rawX / canvasInfo.designDpr : rawX;
-      const canvasY = canvasInfo.usesPhysicalCoords ? rawY / canvasInfo.designDpr : rawY;
+      const canvasX = canvasInfo.usesPhysicalCoords
+        ? rawX / canvasInfo.designDpr
+        : rawX;
+      const canvasY = canvasInfo.usesPhysicalCoords
+        ? rawY / canvasInfo.designDpr
+        : rawY;
 
-      const mmPerPxY = surfaceIsBase ? canvasInfo.mmPerPxYBase : canvasInfo.mmPerPxYHeadstone;
-      const mmPerPxX = surfaceIsBase ? canvasInfo.mmPerPxXBase : canvasInfo.mmPerPxXHeadstone;
+      const mmPerPxY = surfaceIsBase
+        ? canvasInfo.mmPerPxYBase
+        : canvasInfo.mmPerPxYHeadstone;
+      const mmPerPxX = surfaceIsBase
+        ? canvasInfo.mmPerPxXBase
+        : canvasInfo.mmPerPxXHeadstone;
       const mmPerPxLegacy = mmPerPxY;
 
       const mapped = useContainParityMapping
@@ -1025,33 +1148,50 @@ export async function loadSavedDesignIntoEditor(
               xPos: legacyScaledX * mmPerPxLegacy,
               yPos: -(legacyScaledY * mmPerPxLegacy),
             }
-        : {
-            xPos: canvasX * mmPerPxX,
-            yPos: -(canvasY * mmPerPxY),
-          };
+          : { xPos: canvasX * mmPerPxX, yPos: -(canvasY * mmPerPxY) };
       const xPos = mapped.xPos;
       const yPos = mapped.yPos;
 
       let heightMm = 100;
-      if (useLegacyRatioHeightMapping && typeof motif.ratio === 'number' && motif.ratio > 0) {
+      if (
+        useLegacyRatioHeightMapping &&
+        typeof motif.ratio === 'number' &&
+        motif.ratio > 0
+      ) {
         const dims = await loadLegacyMotifDimensions(svgPath);
         const hasValidDpr = canvasInfo.designDpr > 1.1;
-        const canvasHeight = dims.height * motif.ratio * (hasValidDpr ? canvasInfo.designDpr : 1);
-        const legacyMappedHeight = Math.round(legacyReplayRatios.ratioHeight * canvasHeight);
+        const canvasHeight =
+          dims.height * motif.ratio * (hasValidDpr ? canvasInfo.designDpr : 1);
+        const legacyMappedHeight = Math.round(
+          legacyReplayRatios.ratioHeight * canvasHeight,
+        );
         heightMm = legacyMappedHeight * mmPerPxLegacy;
-      } else if (typeof motif.height === 'number' && motif.height > 0 && useLegacyRatioHeightMapping) {
-        const legacyMappedHeight = Math.round(legacyReplayRatios.ratioHeight * motif.height);
+      } else if (
+        typeof motif.height === 'number' &&
+        motif.height > 0 &&
+        useLegacyRatioHeightMapping
+      ) {
+        const legacyMappedHeight = Math.round(
+          legacyReplayRatios.ratioHeight * motif.height,
+        );
         heightMm = legacyMappedHeight * mmPerPxLegacy;
-      } else if (typeof motif.height === 'number' && motif.height > 10 && motif.height < 2000) {
+      } else if (
+        typeof motif.height === 'number' &&
+        motif.height > 10 &&
+        motif.height < 2000
+      ) {
         // Legacy payloads often persist motif.height in physical mm even when ratio is present.
         heightMm = motif.height;
       } else if (typeof motif.ratio === 'number' && motif.ratio > 0) {
         const dims = await loadLegacyMotifDimensions(svgPath);
         const hasValidDpr = canvasInfo.designDpr > 1.1;
-        const canvasHeight = dims.height * motif.ratio * (hasValidDpr ? canvasInfo.designDpr : 1);
+        const canvasHeight =
+          dims.height * motif.ratio * (hasValidDpr ? canvasInfo.designDpr : 1);
         heightMm = canvasHeight * mmPerPxY;
       } else if (typeof motif.height === 'number' && motif.height > 0) {
-        const canvasHeight = canvasInfo.usesPhysicalCoords ? motif.height / canvasInfo.designDpr : motif.height;
+        const canvasHeight = canvasInfo.usesPhysicalCoords
+          ? motif.height / canvasInfo.designDpr
+          : motif.height;
         heightMm = canvasHeight * mmPerPxY;
       }
       heightMm = Math.max(20, Math.min(800, heightMm));
@@ -1063,7 +1203,10 @@ export async function loadSavedDesignIntoEditor(
         xPos,
         yPos,
         scale: 1.0,
-        rotationZ: typeof motif.rotation === 'number' ? (motif.rotation * Math.PI) / 180 : 0,
+        rotationZ:
+          typeof motif.rotation === 'number'
+            ? (motif.rotation * Math.PI) / 180
+            : 0,
         heightMm,
         flipX,
         flipY,
@@ -1083,7 +1226,7 @@ export async function loadSavedDesignIntoEditor(
     inscriptionsLoaded: inscriptions.length,
     motifsLoaded: motifs.length,
   };
-  
+
   return result;
 }
 
@@ -1115,7 +1258,10 @@ export async function loadCanonicalDesignIntoEditor(
       const data = await response.json();
       return Array.isArray(data) ? (data as SavedDesignData) : null;
     } catch (error) {
-      console.warn('[loadCanonicalDesignIntoEditor] Failed to fetch legacy design fallback:', error);
+      console.warn(
+        '[loadCanonicalDesignIntoEditor] Failed to fetch legacy design fallback:',
+        error,
+      );
       return null;
     }
   };
@@ -1136,8 +1282,10 @@ export async function loadCanonicalDesignIntoEditor(
   const isP3dDesign = positionMode === 'p3d-mm-center';
   const coordinateSpace = coordinateSystem?.coordinateSpace ?? 'css-stage';
   const headstonePlacement =
-    coordinateSystem?.headstonePlacement ?? (isForevershining ? 'auto-center' : 'legacy-stage-offset');
-  const needsLegacyStageCompensation = headstonePlacement === 'legacy-stage-offset';
+    coordinateSystem?.headstonePlacement ??
+    (isForevershining ? 'auto-center' : 'legacy-stage-offset');
+  const needsLegacyStageCompensation =
+    headstonePlacement === 'legacy-stage-offset';
   let canonicalOutOfBounds = () => null as string | null;
 
   if (clearExisting) {
@@ -1147,7 +1295,9 @@ export async function loadCanonicalDesignIntoEditor(
       [...store.selectedMotifs].forEach((motif) => store.removeMotif(motif.id));
     }
     if (store.selectedAdditions.length) {
-      [...store.selectedAdditions].forEach((additionId) => store.removeAddition(additionId));
+      [...store.selectedAdditions].forEach((additionId) =>
+        store.removeAddition(additionId),
+      );
     }
     if (store.selectedImages.length) {
       [...store.selectedImages].forEach((image) => store.removeImage(image.id));
@@ -1164,19 +1314,25 @@ export async function loadCanonicalDesignIntoEditor(
     try {
       await store.setProductId(String(productId));
     } catch (error) {
-      console.warn('Failed to set product while loading canonical design', error);
+      console.warn(
+        'Failed to set product while loading canonical design',
+        error,
+      );
     }
   }
 
   // Set shape if available (check product.shape, then components.headstone.shape)
-  const shapeName = designData.product?.shape ?? designData.components?.headstone?.shape;
+  const shapeName =
+    designData.product?.shape ?? designData.components?.headstone?.shape;
   if (shapeName) {
     store.setShapeUrl(resolveCanonicalShapeUrl(shapeName));
   }
 
   // Early legacy headstone data extraction for dimension fallbacks
   const legacyRawHeadstoneItem = Array.isArray(designData.legacy?.raw)
-    ? designData.legacy.raw.find((item) => item?.type === 'Headstone' || item?.type === 'Plaque')
+    ? designData.legacy.raw.find(
+        (item) => item?.type === 'Headstone' || item?.type === 'Plaque',
+      )
     : null;
 
   if (headstone?.width_mm) {
@@ -1198,7 +1354,8 @@ export async function loadCanonicalDesignIntoEditor(
 
   // Set border from legacy data if available (e.g. "Border 4" for bronze plaques)
   const legacyBorderName =
-    typeof legacyRawHeadstoneItem?.border === 'string' && legacyRawHeadstoneItem.border.trim()
+    typeof legacyRawHeadstoneItem?.border === 'string' &&
+    legacyRawHeadstoneItem.border.trim()
       ? legacyRawHeadstoneItem.border.trim()
       : null;
   if (legacyBorderName) {
@@ -1209,12 +1366,14 @@ export async function loadCanonicalDesignIntoEditor(
     texture: string,
     attempt = 0,
   ) => {
-    const setter = type === 'headstone'
-      ? store.setHeadstoneMaterialUrl
-      : store.setBaseMaterialUrl;
-    const getter = type === 'headstone'
-      ? () => useHeadstoneStore.getState().headstoneMaterialUrl
-      : () => useHeadstoneStore.getState().baseMaterialUrl;
+    const setter =
+      type === 'headstone'
+        ? store.setHeadstoneMaterialUrl
+        : store.setBaseMaterialUrl;
+    const getter =
+      type === 'headstone'
+        ? () => useHeadstoneStore.getState().headstoneMaterialUrl
+        : () => useHeadstoneStore.getState().baseMaterialUrl;
 
     // Signal ShapeSwapper that this is a material change so it updates visibleTex
     store.setIsMaterialChange(true);
@@ -1226,21 +1385,29 @@ export async function loadCanonicalDesignIntoEditor(
       return;
     }
 
-    setTimeout(() => {
-      if (getter() !== texture) {
-        enforceTexture(type, texture, attempt + 1);
-      } else {
-        // Texture is set, clear the flag after a short delay
-        setTimeout(() => store.setIsMaterialChange(false), 300);
-      }
-    }, 150 + attempt * 75);
+    setTimeout(
+      () => {
+        if (getter() !== texture) {
+          enforceTexture(type, texture, attempt + 1);
+        } else {
+          // Texture is set, clear the flag after a short delay
+          setTimeout(() => store.setIsMaterialChange(false), 300);
+        }
+      },
+      150 + attempt * 75,
+    );
   };
 
   if (headstone?.texture) {
-    const mappedHeadstoneTexture = mapTexture(headstone.texture, String(productId ?? ''));
+    const mappedHeadstoneTexture = mapTexture(
+      headstone.texture,
+      String(productId ?? ''),
+    );
     enforceTexture('headstone', mappedHeadstoneTexture);
   } else {
-    console.warn('[loadCanonical] NO headstone.texture found in canonical data');
+    console.warn(
+      '[loadCanonical] NO headstone.texture found in canonical data',
+    );
   }
 
   if (base) {
@@ -1255,7 +1422,10 @@ export async function loadCanonicalDesignIntoEditor(
       store.setBaseThickness(base.depth_mm);
     }
     if (base.texture) {
-      const mappedBaseTexture = mapTexture(base.texture, String(productId ?? ''));
+      const mappedBaseTexture = mapTexture(
+        base.texture,
+        String(productId ?? ''),
+      );
       enforceTexture('base', mappedBaseTexture);
     }
   } else {
@@ -1301,7 +1471,10 @@ export async function loadCanonicalDesignIntoEditor(
       store.setKerbDepthMm(kerbComponent.depth_mm);
     }
     if (kerbComponent.texture) {
-      const mappedKerbTexture = mapTexture(kerbComponent.texture, String(productId ?? ''));
+      const mappedKerbTexture = mapTexture(
+        kerbComponent.texture,
+        String(productId ?? ''),
+      );
       store.setKerbsetMaterialUrl(mappedKerbTexture);
     }
   } else {
@@ -1311,7 +1484,10 @@ export async function loadCanonicalDesignIntoEditor(
   // Ensure non-full-monument products never have active editing/selection on ledger or kerbset
   if (!isFullMonument) {
     const currentEditingObject = useHeadstoneStore.getState().editingObject;
-    if (currentEditingObject === 'ledger' || currentEditingObject === 'kerbset') {
+    if (
+      currentEditingObject === 'ledger' ||
+      currentEditingObject === 'kerbset'
+    ) {
       store.setEditingObject('headstone');
     }
     const currentSelected = useHeadstoneStore.getState().selected;
@@ -1326,11 +1502,17 @@ export async function loadCanonicalDesignIntoEditor(
   const legacyWidthFallback = Number(legacyRawHeadstoneItem?.width);
   const legacyHeightFallback = Number(legacyRawHeadstoneItem?.height);
   const canonicalHeadstoneWidthMm =
-    headstone?.width_mm ?? designData.scene?.canvas?.width_mm
-    ?? (Number.isFinite(legacyWidthFallback) && legacyWidthFallback > 0 ? legacyWidthFallback : 0);
+    headstone?.width_mm ??
+    designData.scene?.canvas?.width_mm ??
+    (Number.isFinite(legacyWidthFallback) && legacyWidthFallback > 0
+      ? legacyWidthFallback
+      : 0);
   const canonicalHeadstoneHeightMm =
-    headstone?.height_mm ?? designData.scene?.canvas?.height_mm
-    ?? (Number.isFinite(legacyHeightFallback) && legacyHeightFallback > 0 ? legacyHeightFallback : 0);
+    headstone?.height_mm ??
+    designData.scene?.canvas?.height_mm ??
+    (Number.isFinite(legacyHeightFallback) && legacyHeightFallback > 0
+      ? legacyHeightFallback
+      : 0);
   const canonicalBaseWidthMm = base?.width_mm ?? canonicalHeadstoneWidthMm;
   const canonicalBaseHeightMm = base?.height_mm ?? 0;
   const canonicalLedgerWidthMm = ledgerComponent?.width_mm ?? 0;
@@ -1353,67 +1535,108 @@ export async function loadCanonicalDesignIntoEditor(
     designData.scene?.viewportPx?.height ??
     0;
   const canonicalViewportDpr = designData.scene?.viewportPx?.dpr ?? 1;
-  
+
   const bufferWidthPxFromMetadata = coordinateSystem?.bufferPx?.width;
   const bufferHeightPxFromMetadata = coordinateSystem?.bufferPx?.height;
   const canonicalViewportWidthPx =
-    (typeof bufferWidthPxFromMetadata === 'number' && bufferWidthPxFromMetadata > 0)
+    typeof bufferWidthPxFromMetadata === 'number' &&
+    bufferWidthPxFromMetadata > 0
       ? bufferWidthPxFromMetadata
       : canonicalViewportWidthCssPx > 0
         ? canonicalViewportWidthCssPx * canonicalViewportDpr
         : canonicalViewportWidthCssPx;
   const canonicalViewportHeightPx =
-    (typeof bufferHeightPxFromMetadata === 'number' && bufferHeightPxFromMetadata > 0)
+    typeof bufferHeightPxFromMetadata === 'number' &&
+    bufferHeightPxFromMetadata > 0
       ? bufferHeightPxFromMetadata
       : canonicalViewportHeightCssPx > 0
         ? canonicalViewportHeightCssPx * canonicalViewportDpr
         : canonicalViewportHeightCssPx;
 
-  const safeViewportWidthPx = Math.max(canonicalViewportWidthPx || canonicalViewportWidthCssPx || 1, 1);
-  const safeViewportHeightPx = Math.max(canonicalViewportHeightPx || canonicalViewportHeightCssPx || 1, 1);
+  const safeViewportWidthPx = Math.max(
+    canonicalViewportWidthPx || canonicalViewportWidthCssPx || 1,
+    1,
+  );
+  const safeViewportHeightPx = Math.max(
+    canonicalViewportHeightPx || canonicalViewportHeightCssPx || 1,
+    1,
+  );
   const useAuthoringDesignSpaceMapping = positionMode === 'legacy-stage-px';
-  const maxAbsLegacyStageYPx = positionMode === 'legacy-stage-px'
-    ? Math.max(
-        ...[
-          ...canonicalInscriptionSnapshot
-            .filter((line) => canonicalSurfaceTarget(line.surface) === 'headstone')
-            .map((line) => Math.abs(line.position?.y_px ?? 0)),
-          ...canonicalMotifSnapshot
-            .filter((motif) => canonicalSurfaceTarget(motif.surface) === 'headstone')
-            .map((motif) => Math.abs(motif.position?.y_px ?? 0)),
-          0,
-        ],
-      )
-    : 0;
+  const maxAbsLegacyStageYPx =
+    positionMode === 'legacy-stage-px'
+      ? Math.max(
+          ...[
+            ...canonicalInscriptionSnapshot
+              .filter(
+                (line) => canonicalSurfaceTarget(line.surface) === 'headstone',
+              )
+              .map((line) => Math.abs(line.position?.y_px ?? 0)),
+            ...canonicalMotifSnapshot
+              .filter(
+                (motif) =>
+                  canonicalSurfaceTarget(motif.surface) === 'headstone',
+              )
+              .map((motif) => Math.abs(motif.position?.y_px ?? 0)),
+            0,
+          ],
+        )
+      : 0;
   const shouldTreatCssStageAsBufferPx =
     positionMode === 'legacy-stage-px' &&
     coordinateSpace === 'css-stage' &&
     canonicalViewportDpr > 1 &&
     canonicalViewportHeightCssPx > 0 &&
     maxAbsLegacyStageYPx > canonicalViewportHeightCssPx * 0.6;
-  const effectiveCoordinateSpace = shouldTreatCssStageAsBufferPx ? 'buffer-px' : coordinateSpace;
+  const effectiveCoordinateSpace = shouldTreatCssStageAsBufferPx
+    ? 'buffer-px'
+    : coordinateSpace;
   if (shouldTreatCssStageAsBufferPx) {
-    console.info('[loadCanonicalDesignIntoEditor] Interpreting legacy-stage coordinates as buffer-px');
+    console.info(
+      '[loadCanonicalDesignIntoEditor] Interpreting legacy-stage coordinates as buffer-px',
+    );
   }
-  const sourceStageWidthPx = effectiveCoordinateSpace === 'buffer-px'
-    ? Math.max(canonicalViewportWidthPx || canonicalViewportWidthCssPx || 1, 1)
-    : Math.max(canonicalViewportWidthCssPx || 1, 1);
-  const sourceStageHeightPx = effectiveCoordinateSpace === 'buffer-px'
-    ? Math.max(canonicalViewportHeightPx || canonicalViewportHeightCssPx || 1, 1)
-    : Math.max(canonicalViewportHeightCssPx || 1, 1);
+  const sourceStageWidthPx =
+    effectiveCoordinateSpace === 'buffer-px'
+      ? Math.max(
+          canonicalViewportWidthPx || canonicalViewportWidthCssPx || 1,
+          1,
+        )
+      : Math.max(canonicalViewportWidthCssPx || 1, 1);
+  const sourceStageHeightPx =
+    effectiveCoordinateSpace === 'buffer-px'
+      ? Math.max(
+          canonicalViewportHeightPx || canonicalViewportHeightCssPx || 1,
+          1,
+        )
+      : Math.max(canonicalViewportHeightCssPx || 1, 1);
   const authoringCanvasWidthPx = Math.max(canonicalViewportWidthCssPx || 1, 1);
-  const authoringCanvasHeightPx = Math.max(canonicalViewportHeightCssPx || 1, 1);
-  const totalMonumentHeightMm = Math.max(canonicalHeadstoneHeightMm + Math.max(canonicalBaseHeightMm, 0), 1);
-  const totalMonumentWidthMm = Math.max(canonicalHeadstoneWidthMm || 0, canonicalBaseWidthMm || 0, 1);
+  const authoringCanvasHeightPx = Math.max(
+    canonicalViewportHeightCssPx || 1,
+    1,
+  );
+  const totalMonumentHeightMm = Math.max(
+    canonicalHeadstoneHeightMm + Math.max(canonicalBaseHeightMm, 0),
+    1,
+  );
+  const totalMonumentWidthMm = Math.max(
+    canonicalHeadstoneWidthMm || 0,
+    canonicalBaseWidthMm || 0,
+    1,
+  );
   // Legacy CreateJS fits the monument within a use×use pixel square (use = min(w,h)*0.975).
   // For landscape monuments (wider than tall), width constrains the fit, shrinking the draw height.
-  const maxMonumentDimensionMm = Math.max(totalMonumentWidthMm, totalMonumentHeightMm);
+  const maxMonumentDimensionMm = Math.max(
+    totalMonumentWidthMm,
+    totalMonumentHeightMm,
+  );
   // CreateJS uses canvas dims (init_width/init_height), NOT viewport dims.
   const legacyCanvasW = Number(legacyRawHeadstoneItem?.init_width);
   const legacyCanvasH = Number(legacyRawHeadstoneItem?.init_height);
   const hasLegacyCanvas =
-    Number.isFinite(legacyCanvasW) && legacyCanvasW > 0 &&
-    Number.isFinite(legacyCanvasH) && legacyCanvasH > 0;
+    Number.isFinite(legacyCanvasW) &&
+    legacyCanvasW > 0 &&
+    Number.isFinite(legacyCanvasH) &&
+    legacyCanvasH > 0;
   const legacyUsePx = hasLegacyCanvas
     ? Math.min(legacyCanvasW, legacyCanvasH) * 0.975
     : Math.min(safeViewportWidthPx, safeViewportHeightPx) * 0.975;
@@ -1431,12 +1654,17 @@ export async function loadCanonicalDesignIntoEditor(
     canonicalHeadstoneWidthMm > 0 && canonicalHeadstoneHeightMm > 0
       ? Math.min(
           legacyUsePx,
-          legacyHeadstoneDrawHeightPx * (canonicalHeadstoneWidthMm / canonicalHeadstoneHeightMm),
+          legacyHeadstoneDrawHeightPx *
+            (canonicalHeadstoneWidthMm / canonicalHeadstoneHeightMm),
         )
       : safeViewportWidthPx;
   const legacyBaseDrawWidthPx =
     canonicalBaseWidthMm > 0 && canonicalBaseHeightMm > 0
-      ? Math.min(legacyUsePx, legacyBaseDrawHeightPx * (canonicalBaseWidthMm / canonicalBaseHeightMm))
+      ? Math.min(
+          legacyUsePx,
+          legacyBaseDrawHeightPx *
+            (canonicalBaseWidthMm / canonicalBaseHeightMm),
+        )
       : safeViewportWidthPx;
 
   const HEADSTONE_MM_PER_PX_X_CANONICAL =
@@ -1463,25 +1691,32 @@ export async function loadCanonicalDesignIntoEditor(
     canonicalLedgerDepthMm > 0
       ? canonicalLedgerDepthMm / Math.max(safeViewportHeightPx, 1)
       : HEADSTONE_MM_PER_PX_Y_CANONICAL;
-  const HEADSTONE_HALF_MM = canonicalHeadstoneHeightMm ? canonicalHeadstoneHeightMm / 2 : 0;
+  const HEADSTONE_HALF_MM = canonicalHeadstoneHeightMm
+    ? canonicalHeadstoneHeightMm / 2
+    : 0;
   const BASE_HALF_MM = canonicalBaseHeightMm ? canonicalBaseHeightMm / 2 : 0;
   const BASE_CENTER_OFFSET_MM = HEADSTONE_HALF_MM + BASE_HALF_MM;
   const HEADSTONE_STAGE_OFFSET_MM = BASE_HALF_MM;
-  const HEADSTONE_VERTICAL_BIAS_MM = needsLegacyStageCompensation && canonicalHeadstoneHeightMm
-    ? canonicalHeadstoneHeightMm * 0.08
-    : 0;
+  const HEADSTONE_VERTICAL_BIAS_MM =
+    needsLegacyStageCompensation && canonicalHeadstoneHeightMm
+      ? canonicalHeadstoneHeightMm * 0.08
+      : 0;
   let HEADSTONE_STAGE_SCALE = 1;
 
   // Reuse early lookup (legacyRawHeadstoneItem defined above)
   const legacyHeadstoneItem = legacyRawHeadstoneItem;
   const legacyInscriptionFontPxByCanonicalId = new Map<string, number>();
   const legacyItemPartByCanonicalId = new Map<string, string>();
-  const legacyMotifFlipByCanonicalId = new Map<string, { x: boolean; y: boolean }>();
+  const legacyMotifFlipByCanonicalId = new Map<
+    string,
+    { x: boolean; y: boolean }
+  >();
   if (Array.isArray(designData.legacy?.raw)) {
     designData.legacy.raw.forEach((item) => {
       if (!item) return;
       const itemId = Number(item.itemID);
-      const partLower = typeof item.part === 'string' ? item.part.toLowerCase() : '';
+      const partLower =
+        typeof item.part === 'string' ? item.part.toLowerCase() : '';
       if (Number.isFinite(itemId) && partLower) {
         if (item.type === 'Inscription') {
           legacyItemPartByCanonicalId.set(`insc-${itemId}`, partLower);
@@ -1507,15 +1742,20 @@ export async function loadCanonicalDesignIntoEditor(
     });
   }
   const legacyInitWidth = Number(
-    legacyHeadstoneItem?.init_width ?? canonicalViewportWidthCssPx ?? Number.NaN,
+    legacyHeadstoneItem?.init_width ??
+      canonicalViewportWidthCssPx ??
+      Number.NaN,
   );
   const legacyInitHeight = Number(
-    legacyHeadstoneItem?.init_height ?? canonicalViewportHeightCssPx ?? Number.NaN,
+    legacyHeadstoneItem?.init_height ??
+      canonicalViewportHeightCssPx ??
+      Number.NaN,
   );
   const legacySavedDprRaw = Number(
     legacyHeadstoneItem?.dpr ?? designData.scene?.viewportPx?.dpr ?? Number.NaN,
   );
-  const hasLegacySavedDpr = Number.isFinite(legacySavedDprRaw) && legacySavedDprRaw > 0;
+  const hasLegacySavedDpr =
+    Number.isFinite(legacySavedDprRaw) && legacySavedDprRaw > 0;
   const applyLegacyStageCompensation =
     needsLegacyStageCompensation && !hasLegacySavedDpr;
   const inferLegacySavedDprHeuristic = () => {
@@ -1526,10 +1766,14 @@ export async function loadCanonicalDesignIntoEditor(
         .filter((line) => canonicalSurfaceTarget(line.surface) === 'headstone')
         .map((line) => Math.abs(line.position?.y_px ?? 0)),
       ...canonicalMotifSnapshot
-        .filter((motif) => canonicalSurfaceTarget(motif.surface) === 'headstone')
+        .filter(
+          (motif) => canonicalSurfaceTarget(motif.surface) === 'headstone',
+        )
         .map((motif) => Math.abs(motif.position?.y_px ?? 0)),
     ].filter((value) => Number.isFinite(value) && value > 0) as number[];
-    const maxAbsHeadstoneYPx = headstoneYValues.length ? Math.max(...headstoneYValues) : 0;
+    const maxAbsHeadstoneYPx = headstoneYValues.length
+      ? Math.max(...headstoneYValues)
+      : 0;
     if (maxAbsHeadstoneYPx <= 0 || HEADSTONE_HALF_MM <= 0) return 1;
 
     const targetSpreadMm = HEADSTONE_HALF_MM * 0.72;
@@ -1538,11 +1782,18 @@ export async function loadCanonicalDesignIntoEditor(
     let bestScore = Number.POSITIVE_INFINITY;
     for (const candidate of candidateDprs) {
       const ratios = computeLegacyReplayRatios(
-        Number.isFinite(legacyInitWidth) && legacyInitWidth > 0 ? legacyInitWidth : safeViewportWidthPx,
-        Number.isFinite(legacyInitHeight) && legacyInitHeight > 0 ? legacyInitHeight : safeViewportHeightPx,
+        Number.isFinite(legacyInitWidth) && legacyInitWidth > 0
+          ? legacyInitWidth
+          : safeViewportWidthPx,
+        Number.isFinite(legacyInitHeight) && legacyInitHeight > 0
+          ? legacyInitHeight
+          : safeViewportHeightPx,
         candidate,
       );
-      const spreadMm = maxAbsHeadstoneYPx * ratios.ratioHeight * HEADSTONE_MM_PER_PX_Y_CANONICAL;
+      const spreadMm =
+        maxAbsHeadstoneYPx *
+        ratios.ratioHeight *
+        HEADSTONE_MM_PER_PX_Y_CANONICAL;
       if (!Number.isFinite(spreadMm) || spreadMm <= 0) continue;
       const score = Math.abs(Math.log(spreadMm / targetSpreadMm));
       if (score < bestScore) {
@@ -1559,17 +1810,24 @@ export async function loadCanonicalDesignIntoEditor(
     if (!sourceId || !mlDir) return null;
     const standards = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4];
     const snapToStandard = (value: number) =>
-      standards.reduce((closest, candidate) =>
-        Math.abs(candidate - value) < Math.abs(closest - value) ? candidate : closest,
-      standards[0]);
+      standards.reduce(
+        (closest, candidate) =>
+          Math.abs(candidate - value) < Math.abs(closest - value)
+            ? candidate
+            : closest,
+        standards[0],
+      );
 
-    const savedAt = designData.source?.savedAt ? new Date(designData.source.savedAt) : null;
-    const fromDate = savedAt && !Number.isNaN(savedAt.getTime())
-      ? {
-          year: String(savedAt.getFullYear()),
-          month: String(savedAt.getMonth() + 1).padStart(2, '0'),
-        }
+    const savedAt = designData.source?.savedAt
+      ? new Date(designData.source.savedAt)
       : null;
+    const fromDate =
+      savedAt && !Number.isNaN(savedAt.getTime())
+        ? {
+            year: String(savedAt.getFullYear()),
+            month: String(savedAt.getMonth() + 1).padStart(2, '0'),
+          }
+        : null;
     const fromStamp = Number.isFinite(Number(sourceId))
       ? (() => {
           const dt = new Date(Number(sourceId));
@@ -1583,35 +1841,62 @@ export async function loadCanonicalDesignIntoEditor(
 
     const candidates = [fromDate, fromStamp]
       .filter((v): v is { year: string; month: string } => Boolean(v))
-      .map((v) => `/ml/${mlDir}/saved-designs/screenshots/${v.year}/${v.month}/${sourceId}_cropped.json`);
+      .map(
+        (v) =>
+          `/ml/${mlDir}/saved-designs/screenshots/${v.year}/${v.month}/${sourceId}_cropped.json`,
+      );
 
     for (const metadataPath of candidates) {
       try {
         const response = await fetch(metadataPath, { cache: 'force-cache' });
         if (!response.ok) continue;
-        const payload = await response.json() as {
+        const payload = (await response.json()) as {
           original?: { width?: number; height?: number };
         };
         const originalW = Number(payload?.original?.width ?? Number.NaN);
         const originalH = Number(payload?.original?.height ?? Number.NaN);
-        const initW = Number.isFinite(legacyInitWidth) && legacyInitWidth > 0 ? legacyInitWidth : Number.NaN;
-        const initH = Number.isFinite(legacyInitHeight) && legacyInitHeight > 0 ? legacyInitHeight : Number.NaN;
-        const xRatio = Number.isFinite(originalW) && Number.isFinite(initW) && initW > 0 ? originalW / initW : Number.NaN;
-        const yRatio = Number.isFinite(originalH) && Number.isFinite(initH) && initH > 0 ? originalH / initH : Number.NaN;
-        const snappedX = Number.isFinite(xRatio) ? snapToStandard(xRatio) : Number.NaN;
-        const snappedY = Number.isFinite(yRatio) ? snapToStandard(yRatio) : Number.NaN;
+        const initW =
+          Number.isFinite(legacyInitWidth) && legacyInitWidth > 0
+            ? legacyInitWidth
+            : Number.NaN;
+        const initH =
+          Number.isFinite(legacyInitHeight) && legacyInitHeight > 0
+            ? legacyInitHeight
+            : Number.NaN;
+        const xRatio =
+          Number.isFinite(originalW) && Number.isFinite(initW) && initW > 0
+            ? originalW / initW
+            : Number.NaN;
+        const yRatio =
+          Number.isFinite(originalH) && Number.isFinite(initH) && initH > 0
+            ? originalH / initH
+            : Number.NaN;
+        const snappedX = Number.isFinite(xRatio)
+          ? snapToStandard(xRatio)
+          : Number.NaN;
+        const snappedY = Number.isFinite(yRatio)
+          ? snapToStandard(yRatio)
+          : Number.NaN;
 
         // Width is usually the most deterministic signal for DPR in legacy captures;
         // height can include browser/toolbars and introduce extra blank stage space.
         let chosenDpr = Number.NaN;
         if (Number.isFinite(snappedX) && Math.abs(snappedX - xRatio) <= 0.2) {
           chosenDpr = snappedX;
-        } else if (Number.isFinite(snappedY) && Math.abs(snappedY - yRatio) <= 0.2) {
+        } else if (
+          Number.isFinite(snappedY) &&
+          Math.abs(snappedY - yRatio) <= 0.2
+        ) {
           chosenDpr = snappedY;
         } else {
-          const candidatesRaw = [xRatio, yRatio].filter((v) => Number.isFinite(v) && v >= 0.8 && v <= 4.5) as number[];
+          const candidatesRaw = [xRatio, yRatio].filter(
+            (v) => Number.isFinite(v) && v >= 0.8 && v <= 4.5,
+          ) as number[];
           if (!candidatesRaw.length) continue;
-          const raw = candidatesRaw.length === 2 ? (candidatesRaw[0] + candidatesRaw[1]) / 2 : candidatesRaw[0];
+          const raw =
+            candidatesRaw.length === 2
+              ? (candidatesRaw[0] + candidatesRaw[1]) / 2
+              : candidatesRaw[0];
           const snapped = snapToStandard(raw);
           if (Math.abs(snapped - raw) <= 0.35) {
             chosenDpr = snapped;
@@ -1641,8 +1926,7 @@ export async function loadCanonicalDesignIntoEditor(
     Number.isFinite(legacyInitHeight) &&
     legacyInitHeight > 0;
   const useDirectCssStageDesktopMapping =
-    positionMode === 'legacy-stage-px' &&
-    hasLegacyInitViewport;
+    positionMode === 'legacy-stage-px' && hasLegacyInitViewport;
   const shouldUseAuthoringViewportReplay =
     !hasLegacySavedDpr &&
     Number.isFinite(canonicalViewportWidthCssPx) &&
@@ -1651,27 +1935,34 @@ export async function loadCanonicalDesignIntoEditor(
     canonicalViewportHeightCssPx > 0 &&
     Number.isFinite(canonicalViewportDpr) &&
     canonicalViewportDpr > 0;
-  const legacyReplayRatios = positionMode === 'legacy-stage-px'
-    ? computeLegacyReplayRatios(
-        Number.isFinite(legacyInitWidth) && legacyInitWidth > 0 ? legacyInitWidth : safeViewportWidthPx,
-        Number.isFinite(legacyInitHeight) && legacyInitHeight > 0 ? legacyInitHeight : safeViewportHeightPx,
-        effectiveLegacySavedDpr,
-        shouldUseAuthoringViewportReplay
-          ? {
-              width: canonicalViewportWidthCssPx,
-              height: canonicalViewportHeightCssPx,
-              dpr: canonicalViewportDpr,
-            }
-          : undefined,
-      )
-    : { ratio: 1, ratioWidth: 1, ratioHeight: 1 };
+  const legacyReplayRatios =
+    positionMode === 'legacy-stage-px'
+      ? computeLegacyReplayRatios(
+          Number.isFinite(legacyInitWidth) && legacyInitWidth > 0
+            ? legacyInitWidth
+            : safeViewportWidthPx,
+          Number.isFinite(legacyInitHeight) && legacyInitHeight > 0
+            ? legacyInitHeight
+            : safeViewportHeightPx,
+          effectiveLegacySavedDpr,
+          shouldUseAuthoringViewportReplay
+            ? {
+                width: canonicalViewportWidthCssPx,
+                height: canonicalViewportHeightCssPx,
+                dpr: canonicalViewportDpr,
+              }
+            : undefined,
+        )
+      : { ratio: 1, ratioWidth: 1, ratioHeight: 1 };
   // Universal authoring-space pipeline: canonical legacy-stage coordinates are already
   // expressed in authoring CSS-pixel space. Do not replay DPR/runtime ratio scaling.
   const shouldApplyLegacyReplayRatioHeight = false;
   const legacyStagePositionScale = 1;
 
   function convertPositionToMm(
-    position: { x_mm?: number; y_mm?: number; x_px?: number; y_px?: number } | undefined,
+    position:
+      | { x_mm?: number; y_mm?: number; x_px?: number; y_px?: number }
+      | undefined,
     targetSurface: 'headstone' | 'base' | 'ledger',
   ) {
     const useBase = targetSurface === 'base';
@@ -1689,8 +1980,11 @@ export async function loadCanonicalDesignIntoEditor(
     // Legacy CreateJS uses uniform scaling: the monument fits inside
     // min(canvasW, canvasH) * DPR * 0.975 px. Use that for both X and Y.
     const legacyMonumentDrawPx =
-      Math.min(legacyInitWidth, legacyInitHeight) * effectiveLegacySavedDpr * 0.975;
-    const uniformMmPerPx = maxMonumentDimensionMm / Math.max(legacyMonumentDrawPx, 1);
+      Math.min(legacyInitWidth, legacyInitHeight) *
+      effectiveLegacySavedDpr *
+      0.975;
+    const uniformMmPerPx =
+      maxMonumentDimensionMm / Math.max(legacyMonumentDrawPx, 1);
     const mmPerPxX =
       useDirectCssStageDesktopMapping && !useLedger && hasLegacyInitViewport
         ? uniformMmPerPx
@@ -1700,18 +1994,15 @@ export async function loadCanonicalDesignIntoEditor(
         ? uniformMmPerPx
         : mmPerPxYDefault;
 
-    if (typeof position?.x_mm === 'number' || typeof position?.y_mm === 'number') {
-      return {
-        xMm: position?.x_mm ?? 0,
-        yMm: position?.y_mm ?? 0,
-      };
+    if (
+      typeof position?.x_mm === 'number' ||
+      typeof position?.y_mm === 'number'
+    ) {
+      return { xMm: position?.x_mm ?? 0, yMm: position?.y_mm ?? 0 };
     }
 
     if (positionMode === 'surface-mm') {
-      return {
-        xMm: position?.x_px ?? 0,
-        yMm: position?.y_px ?? 0,
-      };
+      return { xMm: position?.x_px ?? 0, yMm: position?.y_px ?? 0 };
     }
 
     const xPx = position?.x_px ?? 0;
@@ -1721,8 +2012,10 @@ export async function loadCanonicalDesignIntoEditor(
     const replayRatioHeight = shouldApplyLegacyReplayRatioHeight
       ? legacyReplayRatios.ratioHeight
       : 1;
-    const stageXMmRaw = xPx * mmPerPxX * replayRatioHeight * legacyStagePositionScale;
-    const stageYMmRaw = -yPx * mmPerPxY * replayRatioHeight * legacyStagePositionScale;
+    const stageXMmRaw =
+      xPx * mmPerPxX * replayRatioHeight * legacyStagePositionScale;
+    const stageYMmRaw =
+      -yPx * mmPerPxY * replayRatioHeight * legacyStagePositionScale;
     const stageXMm = stageXMmRaw;
     const stageYMm = stageYMmRaw;
     if (useLedger) {
@@ -1736,10 +2029,14 @@ export async function loadCanonicalDesignIntoEditor(
       needsLegacyStageCompensation &&
       effectiveCoordinateSpace === 'css-stage' &&
       !useDirectCssStageDesktopMapping;
-    const headstoneStageOffsetMm = shouldApplyHeadstoneStageOffset ? HEADSTONE_STAGE_OFFSET_MM : 0;
+    const headstoneStageOffsetMm = shouldApplyHeadstoneStageOffset
+      ? HEADSTONE_STAGE_OFFSET_MM
+      : 0;
     // Legacy 2D coordinates are center-origin on the headstone surface (0,0 = center).
     // Base elements still need base-center remap; headstone uses stage-offset normalization above.
-    let yMm = useBase ? stageYMm + BASE_CENTER_OFFSET_MM : stageYMm - headstoneStageOffsetMm;
+    let yMm = useBase
+      ? stageYMm + BASE_CENTER_OFFSET_MM
+      : stageYMm - headstoneStageOffsetMm;
     if (!useBase && applyLegacyStageCompensation) {
       yMm = yMm * HEADSTONE_STAGE_SCALE + HEADSTONE_VERTICAL_BIAS_MM;
     }
@@ -1752,7 +2049,8 @@ export async function loadCanonicalDesignIntoEditor(
     canonicalInscriptionId?: string,
   ) {
     if (typeof font?.size_mm === 'number') return font.size_mm;
-    if (isMillimetreCompanion && typeof font?.size_px === 'number') return font.size_px;
+    if (isMillimetreCompanion && typeof font?.size_px === 'number')
+      return font.size_px;
     const sizePx =
       (canonicalInscriptionId
         ? legacyInscriptionFontPxByCanonicalId.get(canonicalInscriptionId)
@@ -1785,7 +2083,8 @@ export async function loadCanonicalDesignIntoEditor(
     targetSurface: 'headstone' | 'base' | 'ledger',
   ) {
     if (typeof motif?.height_mm === 'number') return motif.height_mm;
-    if (isMillimetreCompanion && typeof motif?.height_px === 'number') return motif.height_px;
+    if (isMillimetreCompanion && typeof motif?.height_px === 'number')
+      return motif.height_px;
     if (typeof motif?.height_px === 'number') {
       // Forevershining legacy stores motif heights in mm (product catalog units),
       // not CSS pixels. The converter misnamed them as height_px.
@@ -1798,7 +2097,9 @@ export async function loadCanonicalDesignIntoEditor(
         legacyInitHeight > 0 &&
         canonicalHeadstoneHeightMm > 0
       ) {
-        return motif.height_px * canonicalHeadstoneHeightMm / legacyInitHeight;
+        return (
+          (motif.height_px * canonicalHeadstoneHeightMm) / legacyInitHeight
+        );
       }
       // Fallback when init_height is unavailable: use draw-px based conversion
       const mmPerPxY =
@@ -1820,14 +2121,17 @@ export async function loadCanonicalDesignIntoEditor(
     const headstoneLimit = stageHalf + tolerance;
     const baseLimit = stageHalf + tolerance;
 
-    const headstoneInscriptionMax = canonicalInscriptionSnapshot.reduce((max, line) => {
-      const target = canonicalSurfaceTarget(line.surface);
-      if (target !== 'headstone') {
-        return max;
-      }
-      const { yMm } = convertPositionToMm(line.position, target);
-      return Math.max(max, Math.abs(yMm));
-    }, 0);
+    const headstoneInscriptionMax = canonicalInscriptionSnapshot.reduce(
+      (max, line) => {
+        const target = canonicalSurfaceTarget(line.surface);
+        if (target !== 'headstone') {
+          return max;
+        }
+        const { yMm } = convertPositionToMm(line.position, target);
+        return Math.max(max, Math.abs(yMm));
+      },
+      0,
+    );
     if (headstoneInscriptionMax > headstoneLimit) {
       return 'inscriptions exceed headstone bounds';
     }
@@ -1872,8 +2176,12 @@ export async function loadCanonicalDesignIntoEditor(
   };
 
   const GLOBAL_LAYOUT_SCALE = 1;
-  const DEFAULT_HEADSTONE_Y_SHIFT_MM = applyLegacyStageCompensation ? HEADSTONE_HALF_MM / 2 : 0;
-  const BASE_Y_SHIFT_MM = applyLegacyStageCompensation ? HEADSTONE_HALF_MM / 2 : 0;
+  const DEFAULT_HEADSTONE_Y_SHIFT_MM = applyLegacyStageCompensation
+    ? HEADSTONE_HALF_MM / 2
+    : 0;
+  const BASE_Y_SHIFT_MM = applyLegacyStageCompensation
+    ? HEADSTONE_HALF_MM / 2
+    : 0;
   const INSCRIPTION_SIZE_SCALE = 0.85;
 
   type RangeTracker = { min: number; max: number; count: number };
@@ -1918,30 +2226,39 @@ export async function loadCanonicalDesignIntoEditor(
   };
 
   const fallbackReason = canonicalOutOfBounds();
-  const loadPolicy = await resolveCanonicalLoadPolicy(designData, fallbackReason);
+  const loadPolicy = await resolveCanonicalLoadPolicy(
+    designData,
+    fallbackReason,
+  );
   if (loadPolicy.mode === 'legacy-fallback') {
     console.warn(
       `[loadCanonicalDesignIntoEditor] ${loadPolicy.reason}; attempting legacy fallback via ${designData.source?.legacyFile ?? 'N/A'}`,
     );
     const legacyDesign = await fetchLegacyDesign();
     if (legacyDesign) {
-      await loadSavedDesignIntoEditor(legacyDesign, designData.source?.id ?? 'canonical', {
-        clearExisting,
-      });
+      await loadSavedDesignIntoEditor(
+        legacyDesign,
+        designData.source?.id ?? 'canonical',
+        { clearExisting },
+      );
       return {
         inscriptionsLoaded: canonicalInscriptionSnapshot.length,
         motifsLoaded: canonicalMotifSnapshot.length,
       };
     }
-    console.warn('[loadCanonicalDesignIntoEditor] Legacy fallback unavailable; proceeding with canonical data');
+    console.warn(
+      '[loadCanonicalDesignIntoEditor] Legacy fallback unavailable; proceeding with canonical data',
+    );
   } else {
-    logger.log(`[loadCanonicalDesignIntoEditor] Using canonical coordinates (${loadPolicy.reason})`);
+    logger.log(
+      `[loadCanonicalDesignIntoEditor] Using canonical coordinates (${loadPolicy.reason})`,
+    );
   }
 
   type PendingMotifData = {
     svgPath: string;
     color: string;
-  target: 'headstone' | 'base' | 'ledger';
+    target: 'headstone' | 'base' | 'ledger';
     xPos: number;
     yPos: number;
     heightMm: number;
@@ -1949,12 +2266,13 @@ export async function loadCanonicalDesignIntoEditor(
     flipX: boolean;
     flipY: boolean;
   };
-  
+
   // Calculate display ratio: how many pixels per mm in the current 3D view
   // This matches the legacy getRatio() logic: canvas_pixels / headstone_mm
   // CRITICAL: Legacy system uses TOTAL canvas height (headstone + base canvas pixels)
-  
-  const CANONICAL_TOTAL_HEIGHT_MM = canonicalHeadstoneHeightMm + canonicalBaseHeightMm;
+
+  const CANONICAL_TOTAL_HEIGHT_MM =
+    canonicalHeadstoneHeightMm + canonicalBaseHeightMm;
   if (applyLegacyStageCompensation) {
     HEADSTONE_STAGE_SCALE = CANONICAL_TOTAL_HEIGHT_MM
       ? canonicalHeadstoneHeightMm / CANONICAL_TOTAL_HEIGHT_MM
@@ -1962,22 +2280,25 @@ export async function loadCanonicalDesignIntoEditor(
   } else {
     HEADSTONE_STAGE_SCALE = 1;
   }
-  
+
   // Calculate base canvas height in pixels using the same ratio as headstone
-  const headstoneCanvasRatio = canonicalViewportHeightCssPx / canonicalHeadstoneHeightMm;
+  const headstoneCanvasRatio =
+    canonicalViewportHeightCssPx / canonicalHeadstoneHeightMm;
   const baseCanvasHeightPx = canonicalBaseHeightMm * headstoneCanvasRatio;
   const totalCanvasHeightPx = canonicalViewportHeightCssPx + baseCanvasHeightPx;
-  
-  const DISPLAY_RATIO = totalCanvasHeightPx / CANONICAL_TOTAL_HEIGHT_MM;
-  
-  const getMotifSizeScale = () => 1.2;
 
+  const DISPLAY_RATIO = totalCanvasHeightPx / CANONICAL_TOTAL_HEIGHT_MM;
+
+  const getMotifSizeScale = () => 1.2;
 
   const motifAssetMap = buildCanonicalMotifPathMap(designData);
   const headstoneRangeTracker = createRangeTracker();
   const headstoneInscriptionRangeTracker = createRangeTracker();
   const headstoneMotifRangeTracker = createRangeTracker();
-  const pendingLines: Array<{ target: 'headstone' | 'base' | 'ledger'; line: Line }> = [];
+  const pendingLines: Array<{
+    target: 'headstone' | 'base' | 'ledger';
+    line: Line;
+  }> = [];
   const pendingMotifs: PendingMotifData[] = [];
   const pendingImages: Array<{
     id: string;
@@ -2019,8 +2340,13 @@ export async function loadCanonicalDesignIntoEditor(
     // from legacy designs). Use 1.3× tolerance so only clearly off-screen items are
     // filtered while keeping a generous margin for legitimate edge positioning.
     if (targetSurface === 'headstone' && HEADSTONE_HALF_MM > 0) {
-      const halfW = canonicalHeadstoneWidthMm ? canonicalHeadstoneWidthMm / 2 : HEADSTONE_HALF_MM;
-      if (Math.abs(yMm) > HEADSTONE_HALF_MM * 1.3 || Math.abs(xMm) > halfW * 1.3) {
+      const halfW = canonicalHeadstoneWidthMm
+        ? canonicalHeadstoneWidthMm / 2
+        : HEADSTONE_HALF_MM;
+      if (
+        Math.abs(yMm) > HEADSTONE_HALF_MM * 1.3 ||
+        Math.abs(xMm) > halfW * 1.3
+      ) {
         return;
       }
     }
@@ -2039,8 +2365,12 @@ export async function loadCanonicalDesignIntoEditor(
           : HEADSTONE_Y_SCALE;
     const xPos = xMm * scaleX * GLOBAL_LAYOUT_SCALE;
     const baseYPos = yMm * scaleY * GLOBAL_LAYOUT_SCALE;
-    const baseSize = clampCanonicalSize(resolveFontSizeMm(inscription.font, targetSurface, id));
-    const scaledSize = clampCanonicalSize(baseSize * INSCRIPTION_SIZE_SCALE * GLOBAL_LAYOUT_SCALE);
+    const baseSize = clampCanonicalSize(
+      resolveFontSizeMm(inscription.font, targetSurface, id),
+    );
+    const scaledSize = clampCanonicalSize(
+      baseSize * INSCRIPTION_SIZE_SCALE * GLOBAL_LAYOUT_SCALE,
+    );
 
     if (targetSurface === 'headstone') {
       recordRangeValue(headstoneRangeTracker, baseYPos);
@@ -2068,7 +2398,11 @@ export async function loadCanonicalDesignIntoEditor(
 
   canonicalMotifs.forEach((motif, index) => {
     // P3d embedded PNGs and photo placeholders are loaded as images, not SVG motifs
-    if ((motif.assetType === 'embedded-png' || motif.assetType === 'photo-placeholder') && motif.asset) {
+    if (
+      (motif.assetType === 'embedded-png' ||
+        motif.assetType === 'photo-placeholder') &&
+      motif.asset
+    ) {
       const target = canonicalSurfaceTarget(motif.surface);
       const { xMm, yMm } = convertPositionToMm(motif.position, target);
       const xPos = xMm * GLOBAL_LAYOUT_SCALE;
@@ -2087,7 +2421,12 @@ export async function loadCanonicalDesignIntoEditor(
         id: motif.id ?? `p3d-motif-${index}`,
         typeId: 0,
         typeName: isPhoto ? 'p3d-photo' : 'p3d-motif',
-        imageUrls: [motif.asset.replace('vitreous-enamel-image.jpg', 'vitreous-enamel-image.png')],
+        imageUrls: [
+          motif.asset.replace(
+            'vitreous-enamel-image.jpg',
+            'vitreous-enamel-image.png',
+          ),
+        ],
         widthMm,
         heightMm,
         xPos,
@@ -2099,7 +2438,11 @@ export async function loadCanonicalDesignIntoEditor(
       return;
     }
 
-    const svgPath = resolveCanonicalMotifPath(motif.asset, motif.id ?? `motif-${index}`, motifAssetMap);
+    const svgPath = resolveCanonicalMotifPath(
+      motif.asset,
+      motif.id ?? `motif-${index}`,
+      motifAssetMap,
+    );
     const color = motif.color ?? DEFAULT_CANONICAL_COLOR;
     let target = canonicalSurfaceTarget(motif.surface);
     let { xMm, yMm } = convertPositionToMm(motif.position, target);
@@ -2130,12 +2473,18 @@ export async function loadCanonicalDesignIntoEditor(
           : HEADSTONE_Y_SCALE;
     const xPos = xMm * scaleX * GLOBAL_LAYOUT_SCALE;
     const baseYPos = yMm * scaleY * GLOBAL_LAYOUT_SCALE;
-    const canonicalHeight = clampCanonicalMotifHeight(resolveMotifHeightMm(motif, target));
-    const scaledHeight = clampCanonicalMotifHeight(canonicalHeight * GLOBAL_LAYOUT_SCALE);
+    const canonicalHeight = clampCanonicalMotifHeight(
+      resolveMotifHeightMm(motif, target),
+    );
+    const scaledHeight = clampCanonicalMotifHeight(
+      canonicalHeight * GLOBAL_LAYOUT_SCALE,
+    );
     const rotationZ = canonicalToRadians(motif.rotation?.z_deg);
     // Prefer legacy.raw flip values (handles both string/number types correctly).
     // Fall back to canonical flip bools when legacy.raw is unavailable.
-    const legacyFlip = motif.id ? legacyMotifFlipByCanonicalId.get(motif.id) : undefined;
+    const legacyFlip = motif.id
+      ? legacyMotifFlipByCanonicalId.get(motif.id)
+      : undefined;
     const flipX = legacyFlip ? legacyFlip.x : (motif.flip?.x ?? false);
     const flipY = legacyFlip ? legacyFlip.y : (motif.flip?.y ?? false);
 
@@ -2166,19 +2515,30 @@ export async function loadCanonicalDesignIntoEditor(
           return designData.legacy.raw
             .filter(
               (item) =>
-                !!item &&
-                (item.type === 'Photo' || item.type === 'Picture'),
+                !!item && (item.type === 'Photo' || item.type === 'Picture'),
             )
             .map((item) => {
-              const size = resolveLegacyPhotoSize(item.size, item.productid, item.width, item.height);
+              const size = resolveLegacyPhotoSize(
+                item.size,
+                item.productid,
+                item.width,
+                item.height,
+              );
               const widthMm = size?.width;
               const heightMm = size?.height;
-              const partStr = typeof item.part === 'string' ? item.part.toLowerCase() : 'headstone';
-              const sideStr = typeof item.side === 'string' ? item.side.toLowerCase() : 'front';
+              const partStr =
+                typeof item.part === 'string'
+                  ? item.part.toLowerCase()
+                  : 'headstone';
+              const sideStr =
+                typeof item.side === 'string'
+                  ? item.side.toLowerCase()
+                  : 'front';
               return {
                 id: `photo-${item.itemID ?? item.id ?? 0}`,
                 typeId: typeof item.productid === 'number' ? item.productid : 7,
-                typeName: typeof item.name === 'string' ? item.name : 'Ceramic Image',
+                typeName:
+                  typeof item.name === 'string' ? item.name : 'Ceramic Image',
                 surface: `${partStr}/${sideStr}`,
                 position: {
                   x_px: typeof item.x === 'number' ? item.x : 0,
@@ -2186,14 +2546,19 @@ export async function loadCanonicalDesignIntoEditor(
                 },
                 width_mm: widthMm,
                 height_mm: heightMm,
-                rotation: { z_deg: typeof item.rotation === 'number' ? item.rotation : 0 },
+                rotation: {
+                  z_deg: typeof item.rotation === 'number' ? item.rotation : 0,
+                },
                 source: {
                   item: typeof item.item === 'string' ? item.item : undefined,
                   src: typeof item.src === 'string' ? item.src : undefined,
                   path: typeof item.path === 'string' ? item.path : undefined,
                 },
                 mask: {
-                  shape: typeof item.shape_url === 'string' ? item.shape_url : undefined,
+                  shape:
+                    typeof item.shape_url === 'string'
+                      ? item.shape_url
+                      : undefined,
                 },
               };
             });
@@ -2208,16 +2573,22 @@ export async function loadCanonicalDesignIntoEditor(
       primaryImageUrl,
       (() => {
         const srcName = asString(photo.source?.src);
-        const pathName = normalizeLegacyRelativePath(asString(photo.source?.path));
+        const pathName = normalizeLegacyRelativePath(
+          asString(photo.source?.path),
+        );
         const mlDir = (designData.source?.mlDir ?? '').trim();
-        if (srcName && pathName && mlDir) return `/ml/${mlDir}/saved-designs/${pathName}/${srcName}`;
+        if (srcName && pathName && mlDir)
+          return `/ml/${mlDir}/saved-designs/${pathName}/${srcName}`;
         return '';
       })(),
       (() => {
         const itemName = asString(photo.source?.item);
-        const pathName = normalizeLegacyRelativePath(asString(photo.source?.path));
+        const pathName = normalizeLegacyRelativePath(
+          asString(photo.source?.path),
+        );
         const mlDir = (designData.source?.mlDir ?? '').trim();
-        if (itemName && pathName && mlDir) return `/ml/${mlDir}/saved-designs/${pathName}/${itemName}`;
+        if (itemName && pathName && mlDir)
+          return `/ml/${mlDir}/saved-designs/${pathName}/${itemName}`;
         return '';
       })(),
     ].filter((v): v is string => Boolean(v && v.trim()));
@@ -2227,42 +2598,46 @@ export async function loadCanonicalDesignIntoEditor(
     }
 
     const sourceSizeMm =
-      (typeof photo.size_mm?.width === 'number' && typeof photo.size_mm?.height === 'number')
+      typeof photo.size_mm?.width === 'number' &&
+      typeof photo.size_mm?.height === 'number'
         ? { width: photo.size_mm.width, height: photo.size_mm.height }
         : null;
     const sourceWidthPx = photo.width_px;
     const sourceHeightPx = photo.height_px;
-    const mmPerPxX = target === 'ledger'
-      ? LEDGER_MM_PER_PX_X_CANONICAL
-      : target === 'base'
-        ? BASE_MM_PER_PX_X_CANONICAL
-        : HEADSTONE_MM_PER_PX_X_CANONICAL;
-    const mmPerPxY = target === 'ledger'
-      ? LEDGER_MM_PER_PX_Z_CANONICAL
-      : target === 'base'
-        ? BASE_MM_PER_PX_Y_CANONICAL
-        : HEADSTONE_MM_PER_PX_Y_CANONICAL;
+    const mmPerPxX =
+      target === 'ledger'
+        ? LEDGER_MM_PER_PX_X_CANONICAL
+        : target === 'base'
+          ? BASE_MM_PER_PX_X_CANONICAL
+          : HEADSTONE_MM_PER_PX_X_CANONICAL;
+    const mmPerPxY =
+      target === 'ledger'
+        ? LEDGER_MM_PER_PX_Z_CANONICAL
+        : target === 'base'
+          ? BASE_MM_PER_PX_Y_CANONICAL
+          : HEADSTONE_MM_PER_PX_Y_CANONICAL;
     const widthMmRaw =
       typeof photo.width_mm === 'number'
         ? photo.width_mm
-        : sourceSizeMm?.width ??
-          (typeof sourceWidthPx === 'number' && sourceWidthPx > 0 ? sourceWidthPx * mmPerPxX : undefined) ??
-          180;
+        : (sourceSizeMm?.width ??
+          (typeof sourceWidthPx === 'number' && sourceWidthPx > 0
+            ? sourceWidthPx * mmPerPxX
+            : undefined) ??
+          180);
     const heightMmRaw =
       typeof photo.height_mm === 'number'
         ? photo.height_mm
-        : sourceSizeMm?.height ??
-          (typeof sourceHeightPx === 'number' && sourceHeightPx > 0 ? sourceHeightPx * mmPerPxY : undefined) ??
-          240;
+        : (sourceSizeMm?.height ??
+          (typeof sourceHeightPx === 'number' && sourceHeightPx > 0
+            ? sourceHeightPx * mmPerPxY
+            : undefined) ??
+          240);
     const widthMm = Math.max(20, Math.min(1200, widthMmRaw));
     const heightMm = Math.max(20, Math.min(1200, heightMmRaw));
 
     pendingImages.push({
       id: canonicalId,
-      typeId:
-        typeof photo.typeId === 'number'
-          ? photo.typeId
-          : 7,
+      typeId: typeof photo.typeId === 'number' ? photo.typeId : 7,
       typeName: photo.typeName ?? 'Ceramic Image',
       imageUrls: Array.from(new Set(imageUrlCandidates)),
       widthMm,
@@ -2275,8 +2650,7 @@ export async function loadCanonicalDesignIntoEditor(
         photo.croppedAspectRatio ??
         (heightMm > 0 ? widthMm / heightMm : undefined),
       maskShape: resolveCanonicalMaskShape(
-        asString(photo.mask?.shape) ??
-        asString(photo.mask?.shape_url),
+        asString(photo.mask?.shape) ?? asString(photo.mask?.shape_url),
       ),
       target,
     });
@@ -2290,14 +2664,15 @@ export async function loadCanonicalDesignIntoEditor(
       : headstoneRangeTracker.count > 0
         ? headstoneRangeTracker
         : headstoneMotifRangeTracker;
-  const headstoneShiftMm = useAuthoringDesignSpaceMapping || isP3dDesign
-    ? 0
-    : computeHeadstoneShift(
-        headstoneShiftSourceTracker,
-        HEADSTONE_HALF_MM,
-        DEFAULT_HEADSTONE_Y_SHIFT_MM,
-        headstonePlacement === 'auto-center' ? 'auto-center' : 'default',
-      );
+  const headstoneShiftMm =
+    useAuthoringDesignSpaceMapping || isP3dDesign
+      ? 0
+      : computeHeadstoneShift(
+          headstoneShiftSourceTracker,
+          HEADSTONE_HALF_MM,
+          DEFAULT_HEADSTONE_Y_SHIFT_MM,
+          headstonePlacement === 'auto-center' ? 'auto-center' : 'default',
+        );
   const rangeFitHeadstoneShiftMm =
     useAuthoringDesignSpaceMapping &&
     !useDirectCssStageDesktopMapping &&
@@ -2377,7 +2752,6 @@ export async function loadCanonicalDesignIntoEditor(
 
     store.setSelectedMotifId(null);
     store.setActivePanel(null);
-  
   } else {
     console.warn('[loadCanonicalDesignIntoEditor] No motif data available');
   }
@@ -2415,7 +2789,7 @@ export async function loadCanonicalDesignIntoEditor(
  * Replaces names with placeholders
  */
 export function anonymizeDesignData(
-  designData: SavedDesignData
+  designData: SavedDesignData,
 ): SavedDesignData {
   const namePatterns = [
     /\b[A-Z][a-z]+ [A-Z][a-z]+\b/g, // First Last
@@ -2433,7 +2807,7 @@ export function anonymizeDesignData(
 
   let replacementIndex = 0;
 
-  return designData.map(item => {
+  return designData.map((item) => {
     if (item.type !== 'Inscription' || !item.label) {
       return item;
     }
@@ -2441,9 +2815,10 @@ export function anonymizeDesignData(
     let anonymized = item.label;
 
     // Replace names with placeholders
-    namePatterns.forEach(pattern => {
+    namePatterns.forEach((pattern) => {
       anonymized = anonymized.replace(pattern, () => {
-        const replacement = replacements[replacementIndex % replacements.length];
+        const replacement =
+          replacements[replacementIndex % replacements.length];
         replacementIndex++;
         return replacement;
       });
@@ -2452,16 +2827,13 @@ export function anonymizeDesignData(
     // Replace dates in format DD/MM/YYYY or MM/DD/YYYY
     anonymized = anonymized.replace(
       /\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/g,
-      '01/01/2000'
+      '01/01/2000',
     );
 
     // Replace years
     anonymized = anonymized.replace(/\b(19|20)\d{2}\b/g, '2000');
 
-    return {
-      ...item,
-      label: anonymized,
-    };
+    return { ...item, label: anonymized };
   });
 }
 
@@ -2471,24 +2843,27 @@ export function anonymizeDesignData(
  */
 export function checkForDuplicates(
   designData: SavedDesignData,
-  existingDesigns: SavedDesignData[]
+  existingDesigns: SavedDesignData[],
 ): boolean {
   // Get all inscription text from new design
   const newTexts = designData
-    .filter(item => item.type === 'Inscription' && item.label)
-    .map(item => item.label?.toLowerCase().trim())
+    .filter((item) => item.type === 'Inscription' && item.label)
+    .map((item) => item.label?.toLowerCase().trim())
     .filter(Boolean);
 
   // Check against existing designs
   for (const existing of existingDesigns) {
     const existingTexts = existing
-      .filter(item => item.type === 'Inscription' && item.label)
-      .map(item => item.label?.toLowerCase().trim())
+      .filter((item) => item.type === 'Inscription' && item.label)
+      .map((item) => item.label?.toLowerCase().trim())
       .filter(Boolean);
 
     // Calculate similarity (simple approach: check overlap)
-    const overlap = newTexts.filter(text => existingTexts.includes(text)).length;
-    const similarity = overlap / Math.max(newTexts.length, existingTexts.length);
+    const overlap = newTexts.filter((text) =>
+      existingTexts.includes(text),
+    ).length;
+    const similarity =
+      overlap / Math.max(newTexts.length, existingTexts.length);
 
     // If more than 80% similar, consider it a duplicate
     if (similarity > 0.8) {
@@ -2498,4 +2873,3 @@ export function checkForDuplicates(
 
   return false;
 }
-

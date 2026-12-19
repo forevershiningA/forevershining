@@ -5,7 +5,13 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = { title: 'Orders' };
 import { ThumbnailModal } from './_components/ThumbnailModal';
 import { db } from '#/lib/db/index';
-import { accounts, orders, payments, profiles, projects } from '#/lib/db/schema';
+import {
+  accounts,
+  orders,
+  payments,
+  profiles,
+  projects,
+} from '#/lib/db/schema';
 import {
   EmptyState,
   FilterTab,
@@ -102,7 +108,7 @@ export default async function AdminOrdersPage({
         action={
           <Link
             href="/admin/orders/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
           >
             + Add Custom Order
           </Link>
@@ -132,13 +138,25 @@ export default async function AdminOrdersPage({
             <table className="min-w-full divide-y divide-gray-100 text-sm dark:divide-gray-700">
               <thead className="bg-gray-50 text-left text-xs text-gray-500 uppercase dark:bg-gray-700/50 dark:text-gray-400">
                 <tr>
-                  <th className="px-4 py-3 font-medium tracking-wide">Actions</th>
-                  <th className="px-4 py-3 font-medium tracking-wide">Design</th>
-                  <th className="px-4 py-3 font-medium tracking-wide">Invoice #</th>
-                  <th className="px-4 py-3 font-medium tracking-wide">Customer</th>
-                  <th className="px-4 py-3 font-medium tracking-wide">Status</th>
+                  <th className="px-4 py-3 font-medium tracking-wide">
+                    Actions
+                  </th>
+                  <th className="px-4 py-3 font-medium tracking-wide">
+                    Design
+                  </th>
+                  <th className="px-4 py-3 font-medium tracking-wide">
+                    Invoice #
+                  </th>
+                  <th className="px-4 py-3 font-medium tracking-wide">
+                    Customer
+                  </th>
+                  <th className="px-4 py-3 font-medium tracking-wide">
+                    Status
+                  </th>
                   <th className="px-4 py-3 font-medium tracking-wide">Total</th>
-                  <th className="px-4 py-3 font-medium tracking-wide">Ordered</th>
+                  <th className="px-4 py-3 font-medium tracking-wide">
+                    Ordered
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -217,13 +235,15 @@ export default async function AdminOrdersPage({
                         <div className="flex flex-col gap-1">
                           <StatusBadge status={order.status} />
                           {order.paidOrderId ? (
-                            <span className="text-xs text-green-600 dark:text-green-400">Paid ✓</span>
+                            <span className="text-xs text-green-600 dark:text-green-400">
+                              Paid ✓
+                            </span>
                           ) : null}
                         </div>
                       </td>
 
                       {/* Total */}
-                      <td className="px-4 py-3 text-gray-700 dark:text-gray-300 font-medium">
+                      <td className="px-4 py-3 font-medium text-gray-700 dark:text-gray-300">
                         {formatMoney(order.totalCents)}
                       </td>
 
@@ -242,5 +262,3 @@ export default async function AdminOrdersPage({
     </div>
   );
 }
-
-

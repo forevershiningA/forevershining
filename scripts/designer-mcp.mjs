@@ -62,7 +62,9 @@ async function getBrowser() {
     browserPromise = import('playwright')
       .then(async ({ chromium }) => {
         try {
-          return await chromium.connectOverCDP(endpoint.href, { timeout: 1500 });
+          return await chromium.connectOverCDP(endpoint.href, {
+            timeout: 1500,
+          });
         } catch {
           // Fallback: Launch Chromium so MCP works without requiring manual Chrome CDP startup
           return await chromium.launch({
@@ -277,7 +279,9 @@ async function pageForSession() {
     let origin = liveOrigin || process.env.DESIGNER_APP_ORIGIN;
     if (!origin) {
       try {
-        const res = await fetch('http://127.0.0.1:3104', { signal: AbortSignal.timeout(500) }).catch(() => null);
+        const res = await fetch('http://127.0.0.1:3104', {
+          signal: AbortSignal.timeout(500),
+        }).catch(() => null);
         origin = res ? 'http://127.0.0.1:3104' : 'http://127.0.0.1:3000';
       } catch {
         origin = 'http://127.0.0.1:3000';
@@ -285,9 +289,15 @@ async function pageForSession() {
     }
     const initialUrl = `${origin}/traditional-engraved-headstone/inscriptions`;
     const initialPage = await context.newPage();
-    await initialPage.goto(initialUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await initialPage.goto(initialUrl, {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000,
+    });
     await initialPage.waitForFunction(
-      () => Boolean(window.__designerAgentBridge?.read()?.productConfigurationReady),
+      () =>
+        Boolean(
+          window.__designerAgentBridge?.read()?.productConfigurationReady,
+        ),
       null,
       { timeout: 60000 },
     );
@@ -1965,14 +1975,14 @@ server.registerTool(
                   (isPlaque
                     ? Math.round(h * 0.12)
                     : isDivider
-                    ? 90
-                    : Math.min(80, Math.round(h * 0.09))),
+                      ? 90
+                      : Math.min(80, Math.round(h * 0.09))),
                 xPos: 0,
                 yPos: isPlaque
                   ? -Math.round(h * 0.33)
                   : isDivider
-                  ? -Math.round(h * 0.02)
-                  : -Math.min(Math.round(h * 0.23), 195),
+                    ? -Math.round(h * 0.02)
+                    : -Math.min(Math.round(h * 0.23), 195),
               });
             }
 
@@ -1982,8 +1992,7 @@ server.registerTool(
                 text: headerText,
                 font: headerFont || 'Garamond',
                 sizeMm:
-                  headerSizeMm ||
-                  (hasCenterMotif && !isDivider ? 28 : 32),
+                  headerSizeMm || (hasCenterMotif && !isDivider ? 28 : 32),
                 color: textColor,
                 xPos: 0,
                 yPos:
@@ -2022,7 +2031,9 @@ server.registerTool(
                 const names = resolvePersonNames(person);
                 const personName =
                   names?.singleName ||
-                  [names?.firstName, names?.lastName].filter(Boolean).join(' ') ||
+                  [names?.firstName, names?.lastName]
+                    .filter(Boolean)
+                    .join(' ') ||
                   person?.name ||
                   '';
                 const role = titleRole || person?.relation;
@@ -2187,13 +2198,10 @@ server.registerTool(
                   names?.lastName
                 ) {
                   inscriptionsToAdd.push({
-                    text:
-                      names.singleName || names.firstName || names.lastName,
+                    text: names.singleName || names.firstName || names.lastName,
                     font: person.nameFont || person.font || 'Garamond',
                     sizeMm:
-                      person.lastNameSizeMm ||
-                      person.firstNameSizeMm ||
-                      46,
+                      person.lastNameSizeMm || person.firstNameSizeMm || 46,
                     color: textColor,
                     xPos: 0,
                     yPos: Math.round(h * 0.06),
@@ -2237,7 +2245,10 @@ server.registerTool(
               preset === 'companion_left' ||
               preset === 'companion_both'
             ) {
-              const colX = Math.max(135, Math.round(Number(currentSnapshot.widthMm || 700) * 0.20));
+              const colX = Math.max(
+                135,
+                Math.round(Number(currentSnapshot.widthMm || 700) * 0.2),
+              );
 
               const addPersonColumn = (person, sign) => {
                 const posX = sign * colX;
@@ -2246,7 +2257,9 @@ server.registerTool(
                     categoryId: person.motifCategoryId || 'misc',
                     svgPath: person.motifSvgPath,
                     color: person.motifColor || textColor,
-                    heightMm: person.motifHeightMm || Math.min(50, Math.round(h * 0.08)),
+                    heightMm:
+                      person.motifHeightMm ||
+                      Math.min(50, Math.round(h * 0.08)),
                     xPos: posX,
                     yPos: -Math.round(h * 0.22),
                   });
@@ -2296,11 +2309,16 @@ server.registerTool(
                     target: 'headstone',
                     coordinateSpace: 'mm-center',
                   });
-                } else if (names?.singleName || names?.firstName || names?.lastName) {
+                } else if (
+                  names?.singleName ||
+                  names?.firstName ||
+                  names?.lastName
+                ) {
                   inscriptionsToAdd.push({
                     text: names.singleName || names.firstName || names.lastName,
                     font: person.nameFont || person.font || 'Garamond',
-                    sizeMm: person.lastNameSizeMm || person.firstNameSizeMm || 40,
+                    sizeMm:
+                      person.lastNameSizeMm || person.firstNameSizeMm || 40,
                     color: textColor,
                     xPos: posX,
                     yPos: singleNameY,
@@ -2338,7 +2356,10 @@ server.registerTool(
                         coordinateSpace: 'mm-center',
                       });
                     }
-                  } else if (rawDates.includes('†') || rawDates.includes('zm.')) {
+                  } else if (
+                    rawDates.includes('†') ||
+                    rawDates.includes('zm.')
+                  ) {
                     const sep = rawDates.includes('†') ? '†' : 'zm.';
                     const parts = rawDates.split(sep);
                     inscriptionsToAdd.push({
@@ -2394,7 +2415,8 @@ server.registerTool(
               };
 
               if (leftPerson) addPersonColumn(leftPerson, -1);
-              if (preset === 'companion_both' && rightPerson) addPersonColumn(rightPerson, 1);
+              if (preset === 'companion_both' && rightPerson)
+                addPersonColumn(rightPerson, 1);
             } else if (preset === 'companion_shared_surname') {
               const surnameText =
                 sharedSurname ||
@@ -2414,12 +2436,16 @@ server.registerTool(
                 coordinateSpace: 'mm-center',
               });
 
-              const colX = Math.max(130, Math.round(Number(currentSnapshot.widthMm || 800) * 0.20));
+              const colX = Math.max(
+                130,
+                Math.round(Number(currentSnapshot.widthMm || 800) * 0.2),
+              );
 
               const addPersonColumnShared = (person, sign) => {
                 const posX = sign * colX;
                 const names = resolvePersonNames(person);
-                const firstName = names?.firstName || names?.singleName || person.name;
+                const firstName =
+                  names?.firstName || names?.singleName || person.name;
 
                 if (firstName) {
                   inscriptionsToAdd.push({
@@ -2463,7 +2489,10 @@ server.registerTool(
                         coordinateSpace: 'mm-center',
                       });
                     }
-                  } else if (rawDates.includes('†') || rawDates.includes('zm.')) {
+                  } else if (
+                    rawDates.includes('†') ||
+                    rawDates.includes('zm.')
+                  ) {
                     const sep = rawDates.includes('†') ? '†' : 'zm.';
                     const parts = rawDates.split(sep);
                     inscriptionsToAdd.push({
@@ -2801,9 +2830,8 @@ server.registerTool(
           if (!bb) return { scale: 1, centerY: 0 };
           const meshH = bb.max.y - bb.min.y;
           const storeH =
-            Number(
-              window.__designerAgentBridge?.read()?.snapshot?.heightMm,
-            ) || meshH;
+            Number(window.__designerAgentBridge?.read()?.snapshot?.heightMm) ||
+            meshH;
           const scale = storeH > 0 ? meshH / storeH : 1;
           const centerY = (bb.min.y + bb.max.y) / 2;
           return { scale, centerY };

@@ -8,7 +8,9 @@ interface NavigationContextType {
   toggleMobileNav: () => void;
 }
 
-const NavigationContext = createContext<NavigationContextType | undefined>(undefined);
+const NavigationContext = createContext<NavigationContextType | undefined>(
+  undefined,
+);
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
@@ -18,7 +20,9 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <NavigationContext.Provider value={{ isMobileNavOpen, setIsMobileNavOpen, toggleMobileNav }}>
+    <NavigationContext.Provider
+      value={{ isMobileNavOpen, setIsMobileNavOpen, toggleMobileNav }}
+    >
       {children}
     </NavigationContext.Provider>
   );

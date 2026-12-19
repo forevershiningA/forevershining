@@ -34,7 +34,8 @@ export default function Page() {
   }, []);
 
   // Only show the full grid on mobile/tablet where the sidebar is hidden
-  const showGrid = getDesignerStepSlug(pathname) === 'select-emblems' && !isDesktop;
+  const showGrid =
+    getDesignerStepSlug(pathname) === 'select-emblems' && !isDesktop;
 
   if (!showGrid) {
     return null;

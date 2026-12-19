@@ -57,8 +57,8 @@ export function SavedDesignEmail({
         </Text>
         <Text style={heroCopy}>
           We&apos;ve saved <strong>&ldquo;{data.designName}&rdquo;</strong> to
-          your account. Your personalised estimate is below. You can return to it
-          whenever you are ready.
+          your account. Your personalised estimate is below. You can return to
+          it whenever you are ready.
         </Text>
       </Section>
 

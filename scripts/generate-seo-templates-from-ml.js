@@ -5,7 +5,9 @@ const fs = require('fs');
 const path = require('path');
 
 const mlDir = path.join(process.cwd(), 'public/ml/headstonesdesigner');
-const files = fs.readdirSync(mlDir).filter(f => f.startsWith('ml_') && f.endsWith('.json'));
+const files = fs
+  .readdirSync(mlDir)
+  .filter((f) => f.startsWith('ml_') && f.endsWith('.json'));
 
 console.log(`Found ${files.length} saved designs`);
 
@@ -15,10 +17,11 @@ const motifs = new Set();
 const names = new Set();
 
 // Parse all designs
-for (const file of files.slice(0, 100)) { // Process first 100 for now
+for (const file of files.slice(0, 100)) {
+  // Process first 100 for now
   try {
     const data = JSON.parse(fs.readFileSync(path.join(mlDir, file), 'utf8'));
-    
+
     designs.push({
       id: data.design_stampid,
       productName: data.product_name,
@@ -32,11 +35,10 @@ for (const file of files.slice(0, 100)) { // Process first 100 for now
       price: data.design_price,
       preview: data.preview,
     });
-    
+
     shapes.add(data.design_shape);
     motifs.add(data.ml_motif);
     if (data.design_name) names.add(data.design_name);
-    
   } catch (e) {
     console.error(`Error parsing ${file}:`, e.message);
   }
@@ -55,7 +57,7 @@ console.log('\n=== Motifs ===');
 console.log([...motifs].sort().join(', '));
 
 console.log('\n=== Sample Designs ===');
-designs.slice(0, 10).forEach(d => {
+designs.slice(0, 10).forEach((d) => {
   console.log(`\nDesign: ${d.designName}`);
   console.log(`  Shape: ${d.shape}, Motif: ${d.motif}`);
   console.log(`  Size: ${Math.round(d.width)}x${Math.round(d.height)}mm`);
@@ -70,20 +72,20 @@ const templates = [];
 
 designs.forEach((design, index) => {
   const slug = `${design.shape.toLowerCase().replace(/\s+/g, '-')}-${design.motif.toLowerCase().replace(/\s+/g, '-')}-${design.id}`;
-  
+
   // Extract name from tags or use design name
   let primaryName = design.designName || 'Memorial';
   let inscription = '';
-  
+
   if (design.tags) {
     // Try to extract name and dates
-    const lines = design.tags.split(/\s{2,}|\n/).filter(l => l.trim());
+    const lines = design.tags.split(/\s{2,}|\n/).filter((l) => l.trim());
     if (lines.length > 0) {
       primaryName = lines[0].substring(0, 50);
       inscription = lines.slice(1, 3).join(' ').substring(0, 100);
     }
   }
-  
+
   templates.push({
     id: `ml-${design.id}`,
     slug: slug,

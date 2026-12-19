@@ -16,22 +16,19 @@ interface MotifCategoryListProps {
   formula?: ProductFormula;
 }
 
-export function MotifCategoryList({ categoryIndex, formula }: MotifCategoryListProps) {
+export function MotifCategoryList({
+  categoryIndex,
+  formula,
+}: MotifCategoryListProps) {
   const category = data.motifs[categoryIndex];
-  
-  const {
-    files,
-    totalCount,
-    hasMore,
-    isLoading,
-    error,
-    loadMore,
-  } = useMotifCategory({
-    categoryIndex,
-    formula,
-    initialLimit: 50,
-    loadMoreIncrement: 50,
-  });
+
+  const { files, totalCount, hasMore, isLoading, error, loadMore } =
+    useMotifCategory({
+      categoryIndex,
+      formula,
+      initialLimit: 50,
+      loadMoreIncrement: 50,
+    });
 
   if (error) {
     return (
@@ -56,12 +53,14 @@ export function MotifCategoryList({ categoryIndex, formula }: MotifCategoryListP
       <div className="grid grid-cols-4 gap-4 md:grid-cols-6 lg:grid-cols-8">
         {files.map((fileName) => {
           const filePath = getMotifFilePath(categoryIndex, fileName);
-          
+
           return (
             <button
               key={fileName}
               className="group relative aspect-square overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-gray-400 hover:shadow-md"
-              onClick={() => {/* Selected motif */}}
+              onClick={() => {
+                /* Selected motif */
+              }}
             >
               <img
                 src={filePath}
@@ -111,7 +110,10 @@ export function MotifCategoryExample() {
     <div className="space-y-6">
       {/* Category Selector */}
       <div className="space-y-2">
-        <label htmlFor="category" className="block text-sm font-medium text-gray-700">
+        <label
+          htmlFor="category"
+          className="block text-sm font-medium text-gray-700"
+        >
           Select Motif Category
         </label>
         <select
@@ -136,17 +138,17 @@ export function MotifCategoryExample() {
 
 /**
  * Usage in your code:
- * 
+ *
  * // Instead of the old code:
  * // dyo.engine.motifs.getCategory(index)
- * 
+ *
  * // Use the new hook:
  * const { files, hasMore, loadMore } = useMotifCategory({
  *   categoryIndex: index,
  *   formula: 'Laser',
  *   initialLimit: 50
  * });
- * 
+ *
  * // Files are automatically loaded and available in the `files` array
  * // To load more: await loadMore()
  */

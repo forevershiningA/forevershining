@@ -1,6 +1,6 @@
 /**
  * Example integration of saved designs with the DYO tool
- * 
+ *
  * This shows how to load a saved design and populate the DYO editor
  */
 
@@ -8,13 +8,17 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useSavedDesign, convertSavedDesignToDYO, SavedDesignData } from '#/components/projects/SavedDesignLoader';
+import {
+  useSavedDesign,
+  convertSavedDesignToDYO,
+  SavedDesignData,
+} from '#/components/projects/SavedDesignLoader';
 
 // Example DYO Editor integration
 export function DYOEditorWithSavedDesigns() {
   const searchParams = useSearchParams();
   const designId = searchParams.get('design'); // e.g., ?design=1577938315050
-  
+
   const { design, loading, error } = useSavedDesign(designId);
   const [editorReady, setEditorReady] = useState(false);
 
@@ -26,7 +30,7 @@ export function DYOEditorWithSavedDesigns() {
 
   async function loadDesignIntoEditor(savedDesign: SavedDesignData) {
     const dyoFormat = convertSavedDesignToDYO(savedDesign);
-    
+
     // 1. Set base product
     if (dyoFormat.product) {
       await setProduct({
@@ -36,8 +40,8 @@ export function DYOEditorWithSavedDesigns() {
         texture: dyoFormat.product.texture,
         dimensions: {
           width: dyoFormat.product.width,
-          height: dyoFormat.product.height
-        }
+          height: dyoFormat.product.height,
+        },
       });
     }
 
@@ -48,13 +52,10 @@ export function DYOEditorWithSavedDesigns() {
         fontFamily: inscription.fontFamily,
         fontSize: inscription.fontSize,
         color: inscription.color,
-        position: {
-          x: inscription.x,
-          y: inscription.y
-        },
+        position: { x: inscription.x, y: inscription.y },
         rotation: inscription.rotation,
         part: inscription.part, // 'Headstone', 'Base', etc.
-        side: inscription.side  // 'Front', 'Back', etc.
+        side: inscription.side, // 'Front', 'Back', etc.
       });
     }
 
@@ -63,7 +64,7 @@ export function DYOEditorWithSavedDesigns() {
       await addPhoto({
         position: { x: photo.x, y: photo.y },
         dimensions: { width: photo.width, height: photo.height },
-        rotation: photo.rotation
+        rotation: photo.rotation,
       });
     }
 
@@ -72,7 +73,7 @@ export function DYOEditorWithSavedDesigns() {
       await addLogo({
         position: { x: logo.x, y: logo.y },
         dimensions: { width: logo.width, height: logo.height },
-        rotation: logo.rotation
+        rotation: logo.rotation,
       });
     }
   }
@@ -101,7 +102,7 @@ export function DYOEditorWithSavedDesigns() {
           <p>Loading saved design...</p>
         </div>
       )}
-      
+
       {error && (
         <div className="error-message">
           <p>Error loading design: {error}</p>
@@ -119,12 +120,14 @@ export function DYOEditorWithSavedDesigns() {
 // Alternative: Direct function to load design
 export async function loadSavedDesignById(designId: string) {
   try {
-    const response = await fetch(`/ml/forevershining/saved-designs/json/${designId}.json`);
+    const response = await fetch(
+      `/ml/forevershining/saved-designs/json/${designId}.json`,
+    );
     if (!response.ok) throw new Error('Design not found');
-    
+
     const design = await response.json();
     const dyoFormat = convertSavedDesignToDYO(design);
-    
+
     return dyoFormat;
   } catch (error) {
     console.error('Failed to load design:', error);
@@ -133,14 +136,20 @@ export async function loadSavedDesignById(designId: string) {
 }
 
 // Example: Create a "Start from Template" button
-export function StartFromTemplateButton({ designId, designTitle }: { designId: string; designTitle: string }) {
+export function StartFromTemplateButton({
+  designId,
+  designTitle,
+}: {
+  designId: string;
+  designTitle: string;
+}) {
   const handleClick = async () => {
     try {
       const design = await loadSavedDesignById(designId);
-      
+
       // Redirect to editor with design ID
       window.location.href = `/design?product=headstone&design=${designId}`;
-      
+
       // Or load directly if already on editor page
       // await loadDesignIntoEditor(design);
     } catch (error) {
@@ -149,9 +158,9 @@ export function StartFromTemplateButton({ designId, designTitle }: { designId: s
   };
 
   return (
-    <button 
+    <button
       onClick={handleClick}
-      className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+      className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
     >
       Start from: {designTitle}
     </button>
@@ -175,37 +184,42 @@ export function SavedDesignGallery() {
   if (loading) return <div>Loading designs...</div>;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {designs.map(design => (
-        <div key={design.id} className="border rounded-lg p-4 hover:shadow-lg transition">
-          <div className="aspect-square bg-gray-100 rounded mb-3">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {designs.map((design) => (
+        <div
+          key={design.id}
+          className="rounded-lg border p-4 transition hover:shadow-lg"
+        >
+          <div className="mb-3 aspect-square rounded bg-gray-100">
             {/* Thumbnail would go here */}
-            <div className="w-full h-full flex items-center justify-center text-gray-400">
+            <div className="flex h-full w-full items-center justify-center text-gray-400">
               Preview
             </div>
           </div>
-          
-          <h3 className="font-semibold mb-2 line-clamp-2">{design.title}</h3>
-          <p className="text-sm text-gray-600 mb-3 line-clamp-2">{design.description}</p>
-          
+
+          <h3 className="mb-2 line-clamp-2 font-semibold">{design.title}</h3>
+          <p className="mb-3 line-clamp-2 text-sm text-gray-600">
+            {design.description}
+          </p>
+
           <div className="flex gap-2">
-            <StartFromTemplateButton 
-              designId={design.id} 
+            <StartFromTemplateButton
+              designId={design.id}
               designTitle={design.title}
             />
-            <a 
+            <a
               href={`/select-product/headstone/headstone/${design.slug}`}
-              className="text-blue-600 hover:underline text-sm"
+              className="text-sm text-blue-600 hover:underline"
             >
               View Details
             </a>
           </div>
-          
+
           <div className="mt-3 flex flex-wrap gap-1">
             {design.keywords.slice(0, 3).map((keyword: string) => (
-              <span 
+              <span
                 key={keyword}
-                className="text-xs bg-gray-100 px-2 py-1 rounded"
+                className="rounded bg-gray-100 px-2 py-1 text-xs"
               >
                 {keyword}
               </span>
@@ -218,14 +232,20 @@ export function SavedDesignGallery() {
 }
 
 // Example: Related Designs Component
-export function RelatedDesigns({ currentDesignId, category }: { currentDesignId: string; category: string }) {
+export function RelatedDesigns({
+  currentDesignId,
+  category,
+}: {
+  currentDesignId: string;
+  category: string;
+}) {
   const [related, setRelated] = useState<any[]>([]);
 
   useEffect(() => {
     import('#/lib/saved-designs-data').then(({ getDesignsByCategory }) => {
       const categoryDesigns = getDesignsByCategory(category as any);
       const filtered = categoryDesigns
-        .filter(d => d.id !== currentDesignId)
+        .filter((d) => d.id !== currentDesignId)
         .slice(0, 4);
       setRelated(filtered);
     });
@@ -233,16 +253,16 @@ export function RelatedDesigns({ currentDesignId, category }: { currentDesignId:
 
   return (
     <div className="mt-8">
-      <h2 className="text-2xl font-bold mb-4">Related Designs</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {related.map(design => (
-          <a 
+      <h2 className="mb-4 text-2xl font-bold">Related Designs</h2>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {related.map((design) => (
+          <a
             key={design.id}
             href={`/select-product/headstone/headstone/${design.slug}`}
-            className="block border rounded-lg p-3 hover:shadow-md transition"
+            className="block rounded-lg border p-3 transition hover:shadow-md"
           >
-            <div className="aspect-square bg-gray-100 rounded mb-2" />
-            <h3 className="font-medium text-sm line-clamp-2">{design.title}</h3>
+            <div className="mb-2 aspect-square rounded bg-gray-100" />
+            <h3 className="line-clamp-2 text-sm font-medium">{design.title}</h3>
           </a>
         ))}
       </div>
@@ -257,14 +277,19 @@ export function DesignSearchAndFilter() {
   const [category, setCategory] = useState<string>('all');
 
   const handleSearch = async () => {
-    const { searchDesigns, getDesignsByCategory, DESIGN_CATEGORIES } = await import('#/lib/saved-designs-data');
-    
-    let designs = query ? searchDesigns(query) : Object.values(await import('#/lib/saved-designs-data').then(m => m.SAVED_DESIGNS));
-    
+    const { searchDesigns, getDesignsByCategory, DESIGN_CATEGORIES } =
+      await import('#/lib/saved-designs-data');
+
+    let designs = query
+      ? searchDesigns(query)
+      : Object.values(
+          await import('#/lib/saved-designs-data').then((m) => m.SAVED_DESIGNS),
+        );
+
     if (category !== 'all') {
-      designs = designs.filter(d => d.category === category);
+      designs = designs.filter((d) => d.category === category);
     }
-    
+
     setResults(designs.slice(0, 20));
   };
 
@@ -274,16 +299,16 @@ export function DesignSearchAndFilter() {
         <input
           type="text"
           value={query}
-          onChange={e => setQuery(e.target.value)}
-          onKeyPress={e => e.key === 'Enter' && handleSearch()}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
           placeholder="Search designs..."
-          className="flex-1 px-4 py-2 border rounded"
+          className="flex-1 rounded border px-4 py-2"
         />
-        
-        <select 
+
+        <select
           value={category}
-          onChange={e => setCategory(e.target.value)}
-          className="px-4 py-2 border rounded"
+          onChange={(e) => setCategory(e.target.value)}
+          className="rounded border px-4 py-2"
         >
           <option value="all">All Categories</option>
           <option value="headstone">Headstones</option>
@@ -291,10 +316,10 @@ export function DesignSearchAndFilter() {
           <option value="pet-plaque">Pet Plaques</option>
           {/* Add more categories */}
         </select>
-        
-        <button 
+
+        <button
           onClick={handleSearch}
-          className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+          className="rounded bg-blue-600 px-6 py-2 text-white hover:bg-blue-700"
         >
           Search
         </button>

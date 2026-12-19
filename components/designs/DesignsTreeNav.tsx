@@ -33,10 +33,10 @@ interface DesignTreeNode {
  */
 function formatSlugForDisplay(slug: string): string {
   if (!slug) return 'Memorial Design';
-  
+
   return slug
     .split('-')
-    .map(word => {
+    .map((word) => {
       // Don't capitalize very short words (articles, prepositions) unless they're the first word
       if (word.length <= 2 && word !== slug.split('-')[0]) {
         return word;
@@ -52,10 +52,10 @@ function formatSlugForDisplay(slug: string): string {
  */
 function formatShapeName(shapeName: string): string {
   if (!shapeName) return '';
-  
+
   return shapeName
     .split(' ')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
 
@@ -66,7 +66,7 @@ function formatShapeName(shapeName: string): string {
  */
 function buildDesignTitle(shapeName: string | undefined, slug: string): string {
   let processedSlug = slug;
-  
+
   // Remove shape name from the beginning of slug if it exists
   if (shapeName) {
     const shapeKebab = shapeName.toLowerCase().replace(/\s+/g, '-');
@@ -77,14 +77,14 @@ function buildDesignTitle(shapeName: string | undefined, slug: string): string {
       processedSlug = 'memorial';
     }
   }
-  
+
   const slugTitle = formatSlugForDisplay(processedSlug);
-  
+
   if (shapeName) {
     const formattedShape = formatShapeName(shapeName);
     return `${formattedShape} - ${slugTitle}`;
   }
-  
+
   return slugTitle;
 }
 
@@ -94,7 +94,7 @@ export default function DesignsTreeNav() {
   const [treeData, setTreeData] = useState<DesignTreeNode[]>([]);
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
-  
+
   // Get catalog info
   const catalog = useHeadstoneStore((s) => s.catalog);
   const productId = useHeadstoneStore((s) => s.productId);
@@ -123,39 +123,41 @@ export default function DesignsTreeNav() {
     baseThickness,
   });
   const price = headstonePrice + basePrice;
-  
+
   // Safe product name with ID check
-  const displayProductName = catalog?.product?.name && catalog.product.id === productId
-    ? catalog.product.name
-    : (productId ? data.products.find((p) => p.id === productId)?.name : undefined) ?? 'Design Your Own Headstone';
+  const displayProductName =
+    catalog?.product?.name && catalog.product.id === productId
+      ? catalog.product.name
+      : ((productId
+          ? data.products.find((p) => p.id === productId)?.name
+          : undefined) ?? 'Design Your Own Headstone');
 
   useEffect(() => {
     // Load all designs and organize into tree structure
     const allDesigns = getPublishedDesigns();
-    
+
     // Group by productSlug and category
     const tree: { [productSlug: string]: DesignTreeNode } = {};
-    
+
     allDesigns.forEach((design) => {
       const productSlug = design.productSlug || 'uncategorized';
       const productType = design.productType || 'uncategorized';
       const category = design.category || 'uncategorized';
-      
+
       if (!tree[productSlug]) {
-        tree[productSlug] = {
-          productType,
-          productSlug,
-          categories: {},
-        };
+        tree[productSlug] = { productType, productSlug, categories: {} };
       }
-      
+
       if (!tree[productSlug].categories[category]) {
         tree[productSlug].categories[category] = {
-          name: category.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+          name: category
+            .split('-')
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(' '),
           designs: [],
         };
       }
-      
+
       tree[productSlug].categories[category].designs.push({
         id: design.id,
         slug: design.slug,
@@ -164,16 +166,16 @@ export default function DesignsTreeNav() {
         title: buildDesignTitle(design.shapeName, design.slug),
       });
     });
-    
+
     // Sort designs alphabetically by title within each category
-    Object.values(tree).forEach(productNode => {
-      Object.values(productNode.categories).forEach(categoryData => {
+    Object.values(tree).forEach((productNode) => {
+      Object.values(productNode.categories).forEach((categoryData) => {
         categoryData.designs.sort((a, b) => a.title.localeCompare(b.title));
       });
     });
-    
+
     setTreeData(Object.values(tree));
-    
+
     // Auto-expand the current path
     if (pathname) {
       const parts = pathname.split('/').filter(Boolean);
@@ -186,7 +188,7 @@ export default function DesignsTreeNav() {
         setExpandedNodes(newExpanded);
       }
     }
-    
+
     setLoading(false);
   }, [pathname]);
 
@@ -215,7 +217,7 @@ export default function DesignsTreeNav() {
 
   if (loading) {
     return (
-      <div className="bg-white h-full p-6 text-sm text-slate-400 font-light">
+      <div className="h-full bg-white p-6 text-sm font-light text-slate-400">
         Loading memorial designs...
       </div>
     );
@@ -223,135 +225,158 @@ export default function DesignsTreeNav() {
 
   if (treeData.length === 0) {
     return (
-      <div className="bg-white h-full p-6 text-sm text-slate-400 font-light">
+      <div className="h-full bg-white p-6 text-sm font-light text-slate-400">
         No designs found.
       </div>
     );
   }
 
   return (
-    <nav className="overflow-y-auto h-full bg-white [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-track]:bg-transparent">
+    <nav className="h-full overflow-y-auto bg-white [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-track]:bg-transparent">
       {/* Product Header - shown when catalog is loaded AND not on design gallery pages */}
       {catalog && !pathname?.startsWith('/designs') && (
         <div className="border-b border-slate-200 bg-slate-50 p-4">
           <h1 className="text-lg font-semibold text-slate-900">
             {displayProductName}
             <br />
-            <span className="text-slate-500 font-normal">{widthMm} x {heightMm} mm (${price.toFixed(2)})</span>
+            <span className="font-normal text-slate-500">
+              {widthMm} x {heightMm} mm (${price.toFixed(2)})
+            </span>
           </h1>
         </div>
       )}
 
       {/* Header */}
-      <div className="px-6 border-b border-slate-200">
-        <Link href="/designs" className="transition-opacity hover:opacity-80 block">
+      <div className="border-b border-slate-200 px-6">
+        <Link
+          href="/designs"
+          className="block transition-opacity hover:opacity-80"
+        >
           <Image
             src="/ico/forever-transparent-logo-bw.png"
             alt="Forever Shining"
             width={400}
             height={246}
-            className="w-full h-auto"
+            className="h-auto w-full"
             priority
           />
         </Link>
-        <div className="h-px bg-slate-200 rounded-full mb-4" />
+        <div className="mb-4 h-px rounded-full bg-slate-200" />
         <div className="flex items-center justify-between pb-4">
-          <h2 className="text-sm font-semibold text-stone-800 uppercase tracking-widest">
+          <h2 className="text-sm font-semibold tracking-widest text-stone-800 uppercase">
             Memorial Designs
           </h2>
           <LoadDesignButton label="Load Design" variant="nav" />
         </div>
       </div>
-      
-      <div className="px-3 pb-6 pt-4 space-y-1">
+
+      <div className="space-y-1 px-3 pt-4 pb-6">
         {treeData.map((productNode) => {
           const productKey = productNode.productSlug;
           const isProductExpanded = expandedNodes.has(productKey);
           const productPath = `/designs/${productNode.productSlug}`;
-          const productLabel = productNode.productSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-          
+          const productLabel = productNode.productSlug
+            .split('-')
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(' ');
+
           return (
             <div key={productKey}>
               {/* Product Type Level */}
               <button
                 onClick={() => handleProductSelect(productKey, productPath)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[15px] transition-all ${
-                  isActive(productPath) 
-                    ? 'bg-stone-100 text-stone-950 font-semibold' 
-                    : 'text-stone-800 hover:bg-stone-100 font-normal'
+                className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-[15px] transition-all ${
+                  isActive(productPath)
+                    ? 'bg-stone-100 font-semibold text-stone-950'
+                    : 'font-normal text-stone-800 hover:bg-stone-100'
                 }`}
                 aria-expanded={isProductExpanded}
               >
                 {isProductExpanded ? (
-                  <ChevronDownIcon className="w-4 h-4 flex-shrink-0 text-stone-600" />
+                  <ChevronDownIcon className="h-4 w-4 flex-shrink-0 text-stone-600" />
                 ) : (
-                  <ChevronRightIcon className="w-4 h-4 flex-shrink-0 text-stone-600" />
+                  <ChevronRightIcon className="h-4 w-4 flex-shrink-0 text-stone-600" />
                 )}
                 <span className="flex-1 text-left">{productLabel}</span>
-                <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                  isActive(productPath) ? 'bg-stone-200 text-stone-700' : 'bg-stone-100 text-stone-600'
-                }`}>
-                  {Object.values(productNode.categories).reduce((sum, cat) => sum + cat.designs.length, 0)}
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                    isActive(productPath)
+                      ? 'bg-stone-200 text-stone-700'
+                      : 'bg-stone-100 text-stone-600'
+                  }`}
+                >
+                  {Object.values(productNode.categories).reduce(
+                    (sum, cat) => sum + cat.designs.length,
+                    0,
+                  )}
                 </span>
               </button>
-              
+
               {/* Categories */}
               {isProductExpanded && (
-                <div className="ml-4 mt-1 mb-2 border-l border-slate-200 pl-3 space-y-0.5">
-                  {Object.entries(productNode.categories).map(([categoryKey, categoryData]) => {
-                    const categoryNodeKey = `${productKey}/${categoryKey}`;
-                    const isCategoryExpanded = expandedNodes.has(categoryNodeKey);
-                    const categoryPath = `/designs/${productNode.productSlug}/${categoryKey}`;
-                    
-                    return (
-                      <div key={categoryNodeKey}>
-                        {/* Category Level */}
-                        <button
-                          onClick={() => toggleNode(categoryNodeKey)}
-                          className={`w-full flex items-center gap-2 px-3 py-2 rounded-md text-[14px] transition-all ${
-                            isActive(categoryPath) && !pathname?.includes(categoryPath + '/') 
-                              ? 'bg-stone-100 text-stone-950 font-semibold' 
-                              : 'text-stone-700 hover:bg-stone-50 hover:text-stone-950 font-normal'
-                          }`}
-                          aria-expanded={isCategoryExpanded}
-                        >
-                          {isCategoryExpanded ? (
-                            <ChevronDownIcon className="w-3.5 h-3.5 flex-shrink-0 text-stone-500" />
-                          ) : (
-                            <ChevronRightIcon className="w-3.5 h-3.5 flex-shrink-0 text-stone-500" />
-                          )}
-                          <span className="flex-1 text-left">{categoryData.name}</span>
-                          <span className="text-[11px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 font-medium">
-                            {categoryData.designs.length}
-                          </span>
-                        </button>
-                        
-                        {/* Designs */}
-                        {isCategoryExpanded && (
-                          <div className="ml-3 mt-0.5 mb-1 border-l border-slate-100 pl-3 space-y-0.5">
-                            {categoryData.designs.map((design, index) => {
-                              const designPath = `/designs/${productNode.productSlug}/${categoryKey}/${design.slug}`;
-                              const isDesignActive = pathname === designPath;
+                <div className="mt-1 mb-2 ml-4 space-y-0.5 border-l border-slate-200 pl-3">
+                  {Object.entries(productNode.categories).map(
+                    ([categoryKey, categoryData]) => {
+                      const categoryNodeKey = `${productKey}/${categoryKey}`;
+                      const isCategoryExpanded =
+                        expandedNodes.has(categoryNodeKey);
+                      const categoryPath = `/designs/${productNode.productSlug}/${categoryKey}`;
 
-                              return (
-                                <Link
-                                  key={`${productNode.productSlug}-${categoryKey}-${design.id}-${index}`}
-                                  href={designPath}
-                                  className={`block px-3 py-1.5 rounded-md text-sm leading-relaxed transition-all ${
-                                    isDesignActive 
-                                      ? 'border-l-2 border-[#8a6b1f] bg-stone-50 text-stone-950 font-semibold pl-[10px]' 
-                                      : 'text-stone-700 hover:bg-stone-50 hover:text-stone-950 font-normal'
-                                  }`}
-                                >
-                                  <span className="line-clamp-2">{design.title}</span>
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                      return (
+                        <div key={categoryNodeKey}>
+                          {/* Category Level */}
+                          <button
+                            onClick={() => toggleNode(categoryNodeKey)}
+                            className={`flex w-full items-center gap-2 rounded-md px-3 py-2 text-[14px] transition-all ${
+                              isActive(categoryPath) &&
+                              !pathname?.includes(categoryPath + '/')
+                                ? 'bg-stone-100 font-semibold text-stone-950'
+                                : 'font-normal text-stone-700 hover:bg-stone-50 hover:text-stone-950'
+                            }`}
+                            aria-expanded={isCategoryExpanded}
+                          >
+                            {isCategoryExpanded ? (
+                              <ChevronDownIcon className="h-3.5 w-3.5 flex-shrink-0 text-stone-500" />
+                            ) : (
+                              <ChevronRightIcon className="h-3.5 w-3.5 flex-shrink-0 text-stone-500" />
+                            )}
+                            <span className="flex-1 text-left">
+                              {categoryData.name}
+                            </span>
+                            <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[11px] font-medium text-stone-600">
+                              {categoryData.designs.length}
+                            </span>
+                          </button>
+
+                          {/* Designs */}
+                          {isCategoryExpanded && (
+                            <div className="mt-0.5 mb-1 ml-3 space-y-0.5 border-l border-slate-100 pl-3">
+                              {categoryData.designs.map((design, index) => {
+                                const designPath = `/designs/${productNode.productSlug}/${categoryKey}/${design.slug}`;
+                                const isDesignActive = pathname === designPath;
+
+                                return (
+                                  <Link
+                                    key={`${productNode.productSlug}-${categoryKey}-${design.id}-${index}`}
+                                    href={designPath}
+                                    className={`block rounded-md px-3 py-1.5 text-sm leading-relaxed transition-all ${
+                                      isDesignActive
+                                        ? 'border-l-2 border-[#8a6b1f] bg-stone-50 pl-[10px] font-semibold text-stone-950'
+                                        : 'font-normal text-stone-700 hover:bg-stone-50 hover:text-stone-950'
+                                    }`}
+                                  >
+                                    <span className="line-clamp-2">
+                                      {design.title}
+                                    </span>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    },
+                  )}
                 </div>
               )}
             </div>

@@ -93,7 +93,7 @@ export default function BoxOutline<T extends THREE.Object3D = THREE.Object3D>({
     if (!obj || !helper) return;
 
     obj.updateWorldMatrix(true, true);
-    
+
     if (excludeAdditions) {
       // Calculate bounding box excluding addition models and text
       const box = new THREE.Box3();
@@ -104,13 +104,16 @@ export default function BoxOutline<T extends THREE.Object3D = THREE.Object3D>({
           // Exclude: text meshes (check if geometry is a TextGeometry or if it's a Text component)
           const parentName = child.parent?.name || '';
           const childName = child.name || '';
-          
-          const isAddition = parentName.startsWith('addition-') || childName.startsWith('addition-');
-          const isText = child.geometry.type === 'TextGeometry' || 
-                        childName.includes('text') || 
-                        parentName.includes('text') ||
-                        child.userData?.isText;
-          
+
+          const isAddition =
+            parentName.startsWith('addition-') ||
+            childName.startsWith('addition-');
+          const isText =
+            child.geometry.type === 'TextGeometry' ||
+            childName.includes('text') ||
+            parentName.includes('text') ||
+            child.userData?.isText;
+
           if (!isAddition && !isText) {
             const childBox = new THREE.Box3().setFromObject(child);
             box.union(childBox);

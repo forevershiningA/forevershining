@@ -39,9 +39,7 @@ export default function InscriptionOverlayPanel() {
   const inscriptionMinHeight = useHeadstoneStore((s) => s.inscriptionMinHeight);
   const inscriptionMaxHeight = useHeadstoneStore((s) => s.inscriptionMaxHeight);
   const setFontLoading = useHeadstoneStore((s) => s.setFontLoading);
-  const showInscriptionColor = useHeadstoneStore(
-    (s) => s.showInscriptionColor,
-  );
+  const showInscriptionColor = useHeadstoneStore((s) => s.showInscriptionColor);
   const inscriptionCost = useHeadstoneStore((s) => s.inscriptionCost);
   const productId = useHeadstoneStore((s) => s.productId);
   const catalog = useHeadstoneStore((s) => s.catalog);
@@ -52,7 +50,12 @@ export default function InscriptionOverlayPanel() {
   const defaultFont = getDefaultInscriptionFont(productId, catalog);
   const usesStencilFonts = isStainlessHeadstoneProduct(productId, catalog);
   const availableFonts = React.useMemo(
-    () => FONTS.filter((font) => (usesStencilFonts ? font.category === 'stencil' : font.category !== 'stencil')),
+    () =>
+      FONTS.filter((font) =>
+        usesStencilFonts
+          ? font.category === 'stencil'
+          : font.category !== 'stencil',
+      ),
     [usesStencilFonts],
   );
 
@@ -140,7 +143,7 @@ export default function InscriptionOverlayPanel() {
       isOpen={shouldBeOpen}
       onClose={closeInscriptions}
     >
-      <div className="bg-gray-900/50 p-4 space-y-4">
+      <div className="space-y-4 bg-gray-900/50 p-4">
         <div>
           <label
             htmlFor="inscriptionTextInput"
@@ -200,12 +203,12 @@ export default function InscriptionOverlayPanel() {
         {/* Tabs for font and color (only show tabs if color is available) */}
         {showInscriptionColor && (
           <div>
-            <div className="flex gap-2 border-b border-white/20 day:border-gray-200">
+            <div className="day:border-gray-200 flex gap-2 border-b border-white/20">
               <button
                 className={`px-4 py-2 text-sm font-medium transition-colors ${
                   activeTab === 'font'
-                    ? 'border-b-2 border-violet-400 text-violet-300 day:border-amber-500 day:text-amber-600'
-                    : 'text-white/70 hover:text-white day:text-gray-500 day:hover:text-gray-900'
+                    ? 'day:border-amber-500 day:text-amber-600 border-b-2 border-violet-400 text-violet-300'
+                    : 'day:text-gray-500 day:hover:text-gray-900 text-white/70 hover:text-white'
                 }`}
                 onClick={() => setActiveTab('font')}
               >
@@ -214,8 +217,8 @@ export default function InscriptionOverlayPanel() {
               <button
                 className={`px-4 py-2 text-sm font-medium transition-colors ${
                   activeTab === 'color'
-                    ? 'border-b-2 border-violet-400 text-violet-300 day:border-amber-500 day:text-amber-600'
-                    : 'text-white/70 hover:text-white day:text-gray-500 day:hover:text-gray-900'
+                    ? 'day:border-amber-500 day:text-amber-600 border-b-2 border-violet-400 text-violet-300'
+                    : 'day:text-gray-500 day:hover:text-gray-900 text-white/70 hover:text-white'
                 }`}
                 onClick={() => setActiveTab('color')}
               >
@@ -237,7 +240,7 @@ export default function InscriptionOverlayPanel() {
             <div className="relative">
               <select
                 id="inscriptionFontSelect"
-                className="w-full appearance-none rounded-md border border-white/15 bg-neutral-900 px-3 py-2 pr-8 text-sm text-white outline-none day:bg-white day:text-gray-900"
+                className="day:bg-white day:text-gray-900 w-full appearance-none rounded-md border border-white/15 bg-neutral-900 px-3 py-2 pr-8 text-sm text-white outline-none"
                 value={active?.font ?? selectedFont}
                 onChange={async (e) => {
                   const font = e.target.value;
@@ -264,7 +267,11 @@ export default function InscriptionOverlayPanel() {
                 }}
               >
                 {availableFonts.map((f) => (
-                  <option key={f.id} value={f.name} className="bg-white text-gray-900">
+                  <option
+                    key={f.id}
+                    value={f.name}
+                    className="bg-white text-gray-900"
+                  >
                     {f.name}
                   </option>
                 ))}
@@ -278,9 +285,9 @@ export default function InscriptionOverlayPanel() {
                 <Loader />
               </div>
             )}
-            
+
             {/* Size and Rotation sliders in the font tab */}
-            <div className="space-y-4 mt-4">
+            <div className="mt-4 space-y-4">
               <TailwindSlider
                 label="Size"
                 value={active?.sizeMm ?? 30}
@@ -296,7 +303,9 @@ export default function InscriptionOverlayPanel() {
                 min={-180}
                 max={180}
                 step={1}
-                onChange={(v) => active && updateLine(active.id, { rotationDeg: v })}
+                onChange={(v) =>
+                  active && updateLine(active.id, { rotationDeg: v })
+                }
                 unit="°"
               />
             </div>
@@ -306,7 +315,7 @@ export default function InscriptionOverlayPanel() {
         {/* Color Selection - only show if color tab is active */}
         {showInscriptionColor && activeTab === 'color' && (
           <div>
-            <div className="grid grid-cols-2 gap-1 mb-4">
+            <div className="mb-4 grid grid-cols-2 gap-1">
               <div
                 className="flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border border-white/20 p-2 transition-colors hover:bg-white/10"
                 onClick={() => {

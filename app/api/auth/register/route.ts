@@ -12,7 +12,9 @@ export async function POST(request: NextRequest) {
   try {
     const { email, password } = await request.json();
 
-    const normalizedEmail = String(email ?? '').toLowerCase().trim();
+    const normalizedEmail = String(email ?? '')
+      .toLowerCase()
+      .trim();
     const normalizedPassword = String(password ?? '');
 
     if (!normalizedEmail || !normalizedPassword) {
@@ -24,7 +26,9 @@ export async function POST(request: NextRequest) {
 
     if (normalizedPassword.length < MIN_PASSWORD_LENGTH) {
       return NextResponse.json(
-        { error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters` },
+        {
+          error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters`,
+        },
         { status: 400 },
       );
     }
@@ -53,9 +57,7 @@ export async function POST(request: NextRequest) {
         })
         .returning();
 
-      await tx.insert(profiles).values({
-        accountId: account.id,
-      });
+      await tx.insert(profiles).values({ accountId: account.id });
 
       return account;
     });

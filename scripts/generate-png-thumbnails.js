@@ -13,15 +13,27 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-const SCREENSHOT_DIR = path.join(__dirname, '..', 'public', 'screenshots', 'v2026-3d');
+const SCREENSHOT_DIR = path.join(
+  __dirname,
+  '..',
+  'public',
+  'screenshots',
+  'v2026-3d',
+);
 
 // Parse CLI args
 const args = process.argv.slice(2);
 const skipExisting = args.includes('--skip-existing');
 const idsIdx = args.indexOf('--ids');
-const requestedIds = idsIdx !== -1 && args[idsIdx + 1]
-  ? new Set(args[idsIdx + 1].split(',').map(id => id.trim()).filter(Boolean))
-  : null;
+const requestedIds =
+  idsIdx !== -1 && args[idsIdx + 1]
+    ? new Set(
+        args[idsIdx + 1]
+          .split(',')
+          .map((id) => id.trim())
+          .filter(Boolean),
+      )
+    : null;
 const widthIdx = args.indexOf('--width');
 const THUMB_WIDTH = widthIdx !== -1 ? parseInt(args[widthIdx + 1], 10) : 300;
 const concIdx = args.indexOf('--concurrency');
@@ -29,14 +41,16 @@ const CONCURRENCY = concIdx !== -1 ? parseInt(args[concIdx + 1], 10) : 8;
 
 async function main() {
   const allFiles = fs.readdirSync(SCREENSHOT_DIR);
-  const fullPngs = allFiles.filter(f => {
+  const fullPngs = allFiles.filter((f) => {
     if (!f.endsWith('.png') || f.includes('_small')) return false;
     if (!requestedIds) return true;
     return requestedIds.has(f.replace('.png', ''));
   });
 
   console.log(`Found ${fullPngs.length} full-size PNGs in ${SCREENSHOT_DIR}`);
-  console.log(`Thumbnail width: ${THUMB_WIDTH}px | Concurrency: ${CONCURRENCY} | Skip existing: ${skipExisting}`);
+  console.log(
+    `Thumbnail width: ${THUMB_WIDTH}px | Concurrency: ${CONCURRENCY} | Skip existing: ${skipExisting}`,
+  );
 
   let created = 0;
   let skipped = 0;
@@ -74,17 +88,21 @@ async function main() {
     // Progress every 200
     const done = Math.min(i + CONCURRENCY, fullPngs.length);
     if (done % 200 < CONCURRENCY || done === fullPngs.length) {
-      console.log(`  Progress: ${done}/${fullPngs.length} (created: ${created}, skipped: ${skipped}, failed: ${failed})`);
+      console.log(
+        `  Progress: ${done}/${fullPngs.length} (created: ${created}, skipped: ${skipped}, failed: ${failed})`,
+      );
     }
   }
 
-  console.log(`\nDone! Created: ${created} | Skipped: ${skipped} | Failed: ${failed}`);
+  console.log(
+    `\nDone! Created: ${created} | Skipped: ${skipped} | Failed: ${failed}`,
+  );
   if (failures.length > 0) {
     console.log('Failures:', JSON.stringify(failures, null, 2));
   }
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error('Fatal error:', err);
   process.exit(1);
 });

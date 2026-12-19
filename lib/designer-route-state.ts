@@ -19,7 +19,9 @@ export type DesignerStepSlug = (typeof DESIGNER_STEP_SLUGS)[number];
 
 const DESIGNER_STEP_SLUG_SET = new Set<string>(DESIGNER_STEP_SLUGS);
 
-export function isDesignerStepSlug(value: string | null | undefined): value is DesignerStepSlug {
+export function isDesignerStepSlug(
+  value: string | null | undefined,
+): value is DesignerStepSlug {
   return Boolean(value && DESIGNER_STEP_SLUG_SET.has(value));
 }
 

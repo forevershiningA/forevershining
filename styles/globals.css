@@ -683,7 +683,9 @@ html[data-theme='day'] {
   background: #d6cebf;
 }
 [data-theme='day'] .fs-designer-nav::-webkit-scrollbar-thumb:hover,
-[data-theme='day'] .fs-designer-nav .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+[data-theme='day']
+  .fs-designer-nav
+  .overflow-y-auto::-webkit-scrollbar-thumb:hover {
   background: #bfb4a0;
 }
 [data-theme='day'] .custom-scrollbar::-webkit-scrollbar-track {

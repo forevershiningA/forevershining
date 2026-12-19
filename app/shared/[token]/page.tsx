@@ -21,31 +21,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!share) {
       return {
         title: 'Shared Design | Forever Shining',
-        robots: {
-          index: false,
-          follow: false,
-        },
+        robots: { index: false, follow: false },
       };
     }
     return {
       title: 'Shared Design | Forever Shining',
-      description: 'A personalised memorial design created with Forever Shining.',
-      robots: {
-        index: false,
-        follow: false,
-      },
+      description:
+        'A personalised memorial design created with Forever Shining.',
+      robots: { index: false, follow: false },
       openGraph: {
         title: 'Shared Design | Forever Shining',
-        description: 'A personalised memorial design created with Forever Shining.',
+        description:
+          'A personalised memorial design created with Forever Shining.',
       },
     };
   } catch {
     return {
       title: 'Shared Design | Forever Shining',
-      robots: {
-        index: false,
-        follow: false,
-      },
+      robots: { index: false, follow: false },
     };
   }
 }
@@ -89,7 +82,8 @@ export default async function SharedDesignPage({ params }: Props) {
     .where(eq(sharedDesigns.id, share.id))
     .catch(() => {});
 
-  const thumbnail = project.thumbnailPath || project.screenshotPath || '/screen.png';
+  const thumbnail =
+    project.thumbnailPath || project.screenshotPath || '/screen.png';
   const priceQuote = buildPdfQuoteFromProject(
     project as Parameters<typeof buildPdfQuoteFromProject>[0],
   );
@@ -114,12 +108,15 @@ export default async function SharedDesignPage({ params }: Props) {
       <div className="relative mx-auto w-full max-w-4xl px-6 py-12">
         {/* Brand header */}
         <div className="mb-10 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold tracking-tight text-[#D4A84F]">
+          <Link
+            href="/"
+            className="text-lg font-semibold tracking-tight text-[#D4A84F]"
+          >
             Forever Shining
           </Link>
           <Link
             href="/select-product"
-            className="rounded-lg px-4 py-2 text-sm font-medium text-black transition cursor-pointer"
+            className="cursor-pointer rounded-lg px-4 py-2 text-sm font-medium text-black transition"
             style={{ backgroundColor: '#D4A84F' }}
           >
             Create Your Own
@@ -129,8 +126,12 @@ export default async function SharedDesignPage({ params }: Props) {
         <div className="rounded-[32px] border border-white/10 bg-[#0c0805]/85 px-8 py-8 shadow-[0_25px_65px_rgba(0,0,0,0.6)] backdrop-blur-2xl">
           {/* Title */}
           <div className="mb-6 border-b border-white/5 pb-6">
-            <p className="text-xs uppercase tracking-[0.4em] text-white/40">Shared Memorial Design</p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight">{project.title}</h1>
+            <p className="text-xs tracking-[0.4em] text-white/40 uppercase">
+              Shared Memorial Design
+            </p>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight">
+              {project.title}
+            </h1>
             {priceLabel && (
               <p className="mt-1 text-sm text-[#D4A84F]">{priceLabel}</p>
             )}
@@ -139,7 +140,7 @@ export default async function SharedDesignPage({ params }: Props) {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             {/* Thumbnail */}
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-widest text-white/40">
+              <p className="mb-2 text-xs font-medium tracking-widest text-white/40 uppercase">
                 Design Preview
               </p>
               <div className="overflow-hidden rounded-xl bg-black/40">
@@ -153,12 +154,12 @@ export default async function SharedDesignPage({ params }: Props) {
             </div>
 
             {/* Quote */}
-              <div className="flex flex-col gap-2">
-                <p className="text-xs font-medium uppercase tracking-widest text-white/40">
-                  Price Quote
-                </p>
-                <PriceQuoteDisplay quote={priceQuote} />
-              </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-medium tracking-widest text-white/40 uppercase">
+                Price Quote
+              </p>
+              <PriceQuoteDisplay quote={priceQuote} />
+            </div>
           </div>
 
           {/* CTA */}
@@ -167,11 +168,12 @@ export default async function SharedDesignPage({ params }: Props) {
               Inspired by this design?
             </p>
             <p className="mb-4 text-xs text-white/60">
-              Create and customise your own memorial with our 3D designer — free, no account required to start.
+              Create and customise your own memorial with our 3D designer —
+              free, no account required to start.
             </p>
             <Link
               href="/select-product"
-              className="inline-block rounded-lg px-6 py-2.5 text-sm font-medium text-black transition cursor-pointer"
+              className="inline-block cursor-pointer rounded-lg px-6 py-2.5 text-sm font-medium text-black transition"
               style={{ backgroundColor: '#D4A84F' }}
             >
               Start Designing →

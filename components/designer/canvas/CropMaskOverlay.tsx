@@ -7,7 +7,11 @@ interface CropMaskOverlayProps {
   cropArea: { x: number; y: number; width: number; height: number };
   selectedMask: string;
   getMaskUrl: (mask: string) => string | undefined;
-  onHandlePointerDown: (handle: 'nw' | 'ne' | 'sw' | 'se', clientX: number, clientY: number) => void;
+  onHandlePointerDown: (
+    handle: 'nw' | 'ne' | 'sw' | 'se',
+    clientX: number,
+    clientY: number,
+  ) => void;
   onRectPointerDown: (clientX: number, clientY: number) => void;
   strokeWidth?: number;
   maskViewBoxOverrides?: Record<string, string>;
@@ -23,7 +27,10 @@ export default function CropMaskOverlay({
   strokeWidth = 4,
   maskViewBoxOverrides = {},
 }: CropMaskOverlayProps) {
-  const [maskNaturalSize, setMaskNaturalSize] = useState<{ w: number; h: number } | null>(null);
+  const [maskNaturalSize, setMaskNaturalSize] = useState<{
+    w: number;
+    h: number;
+  } | null>(null);
 
   // Preload mask image to get natural dimensions
   useEffect(() => {
@@ -49,11 +56,11 @@ export default function CropMaskOverlay({
     if (!viewBox) {
       return { xOffset: 0, yOffset: 0, widthScale: 1, heightScale: 1 };
     }
-    
+
     const [x, y, width, height] = viewBox.split(' ').map(Number);
     const totalWidth = 500;
     const totalHeight = 500;
-    
+
     return {
       xOffset: x / totalWidth,
       yOffset: y / totalHeight,
@@ -63,7 +70,10 @@ export default function CropMaskOverlay({
   };
 
   // Calculate transform to fit mask into viewBox preserving aspect
-  const maskTransformForBox = (natural: { w: number; h: number } | null, box = 500) => {
+  const maskTransformForBox = (
+    natural: { w: number; h: number } | null,
+    box = 500,
+  ) => {
     if (!natural) return { sx: 1, sy: 1, tx: 0, ty: 0 };
     const aw = natural.w;
     const ah = natural.h;
@@ -129,8 +139,10 @@ export default function CropMaskOverlay({
 
         {/* Gold selection rectangle - respects mask bounds */}
         <rect
-          x={((cropArea.x / 100) + bounds.xOffset * (cropArea.width / 100)) * BOX}
-          y={((cropArea.y / 100) + bounds.yOffset * (cropArea.height / 100)) * BOX}
+          x={(cropArea.x / 100 + bounds.xOffset * (cropArea.width / 100)) * BOX}
+          y={
+            (cropArea.y / 100 + bounds.yOffset * (cropArea.height / 100)) * BOX
+          }
           width={(cropArea.width / 100) * bounds.widthScale * BOX}
           height={(cropArea.height / 100) * bounds.heightScale * BOX}
           fill="none"
@@ -144,8 +156,8 @@ export default function CropMaskOverlay({
       <div
         className="absolute"
         style={{
-          left: imageBox.left + (imageBox.width * (cropArea.x / 100)),
-          top: imageBox.top + (imageBox.height * (cropArea.y / 100)),
+          left: imageBox.left + imageBox.width * (cropArea.x / 100),
+          top: imageBox.top + imageBox.height * (cropArea.y / 100),
           width: imageBox.width * (cropArea.width / 100),
           height: imageBox.height * (cropArea.height / 100),
           pointerEvents: 'auto',
@@ -158,7 +170,7 @@ export default function CropMaskOverlay({
             <>
               {/* Top-left handle */}
               <div
-                className="absolute w-4 h-4 bg-[#D7B356] border-2 border-white rounded-full cursor-nw-resize"
+                className="absolute h-4 w-4 cursor-nw-resize rounded-full border-2 border-white bg-[#D7B356]"
                 style={{
                   top: `${bounds.yOffset * 100}%`,
                   left: `${bounds.xOffset * 100}%`,
@@ -172,7 +184,7 @@ export default function CropMaskOverlay({
               />
               {/* Top-right handle */}
               <div
-                className="absolute w-4 h-4 bg-[#D7B356] border-2 border-white rounded-full cursor-ne-resize"
+                className="absolute h-4 w-4 cursor-ne-resize rounded-full border-2 border-white bg-[#D7B356]"
                 style={{
                   top: `${bounds.yOffset * 100}%`,
                   left: `${(bounds.xOffset + bounds.widthScale) * 100}%`,
@@ -186,7 +198,7 @@ export default function CropMaskOverlay({
               />
               {/* Bottom-right handle */}
               <div
-                className="absolute w-4 h-4 bg-[#D7B356] border-2 border-white rounded-full cursor-se-resize"
+                className="absolute h-4 w-4 cursor-se-resize rounded-full border-2 border-white bg-[#D7B356]"
                 style={{
                   top: `${(bounds.yOffset + bounds.heightScale) * 100}%`,
                   left: `${(bounds.xOffset + bounds.widthScale) * 100}%`,
@@ -200,7 +212,7 @@ export default function CropMaskOverlay({
               />
               {/* Bottom-left handle */}
               <div
-                className="absolute w-4 h-4 bg-[#D7B356] border-2 border-white rounded-full cursor-sw-resize"
+                className="absolute h-4 w-4 cursor-sw-resize rounded-full border-2 border-white bg-[#D7B356]"
                 style={{
                   top: `${(bounds.yOffset + bounds.heightScale) * 100}%`,
                   left: `${bounds.xOffset * 100}%`,

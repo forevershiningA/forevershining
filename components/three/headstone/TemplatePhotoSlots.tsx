@@ -17,7 +17,12 @@ export default function TemplatePhotoSlots({
   const height = useHeadstoneStore((state) => state.heightMm);
   const catalog = useHeadstoneStore((state) => state.catalog);
   const shapeUrl = useHeadstoneStore((state) => state.shapeUrl);
-  const slots = getAvailableTemplatePhotoSlots(inscriptions, catalog, images, shapeUrl);
+  const slots = getAvailableTemplatePhotoSlots(
+    inscriptions,
+    catalog,
+    images,
+    shapeUrl,
+  );
   if (!slots.length) return null;
 
   const box = headstone.mesh.current?.geometry.boundingBox;

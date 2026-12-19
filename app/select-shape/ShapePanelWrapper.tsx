@@ -9,15 +9,17 @@ import ShapeTitle from './ShapeTitle';
 type Shape = { id: string; name: string; image: string; category: string };
 type Product = { id: string; name: string; image: string; category: string };
 
-export default function ShapePanelWrapper({ 
+export default function ShapePanelWrapper({
   shapes,
-  products 
-}: { 
+  products,
+}: {
   shapes: Shape[];
   products: Product[];
 }) {
   const activePanel = useHeadstoneStore((s) => s.activePanel);
-  const setSelectedAdditionId = useHeadstoneStore((s) => s.setSelectedAdditionId);
+  const setSelectedAdditionId = useHeadstoneStore(
+    (s) => s.setSelectedAdditionId,
+  );
   const setActivePanel = useHeadstoneStore((s) => s.setActivePanel);
 
   // Close addition panel when this panel mounts
@@ -29,10 +31,17 @@ export default function ShapePanelWrapper({
   }, []); // Run once on mount
 
   // Hide this panel when addition, motif, or inscription panels are active
-  const isOpen = activePanel !== 'addition' && activePanel !== 'motif' && activePanel !== 'inscription';
+  const isOpen =
+    activePanel !== 'addition' &&
+    activePanel !== 'motif' &&
+    activePanel !== 'inscription';
 
   return (
-    <SceneOverlayController section="shape" title="Select Shape" isOpen={isOpen}>
+    <SceneOverlayController
+      section="shape"
+      title="Select Shape"
+      isOpen={isOpen}
+    >
       <ShapeTitle products={products} />
       <div className="mb-3 text-sm leading-relaxed md:text-gray-700">
         Pick a headstone outline. Click any shape to apply it.

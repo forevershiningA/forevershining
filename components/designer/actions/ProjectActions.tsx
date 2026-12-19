@@ -3,8 +3,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
-import { captureDesignSnapshot, applyDesignSnapshot } from '#/lib/project-serializer';
-import type { PricingBreakdown, ProjectSummary, ProjectRecordWithState } from '#/lib/project-schemas';
+import {
+  captureDesignSnapshot,
+  applyDesignSnapshot,
+} from '#/lib/project-serializer';
+import type {
+  PricingBreakdown,
+  ProjectSummary,
+  ProjectRecordWithState,
+} from '#/lib/project-schemas';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 
@@ -27,7 +34,9 @@ const formatTimestamp = (value: string) => {
   });
 };
 
-const mapPricingBreakdown = (pricing: ProjectActionsProps['pricing']): PricingBreakdown => ({
+const mapPricingBreakdown = (
+  pricing: ProjectActionsProps['pricing'],
+): PricingBreakdown => ({
   headstonePrice: pricing.headstonePrice,
   basePrice: pricing.basePrice,
   additionsPrice: pricing.additionsPrice,
@@ -110,7 +119,10 @@ export default function ProjectActions({ pricing }: ProjectActionsProps) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          projectId: snapshot.metadata?.currentProjectId ?? currentProjectId ?? undefined,
+          projectId:
+            snapshot.metadata?.currentProjectId ??
+            currentProjectId ??
+            undefined,
           title: resolvedTitle,
           totalPriceCents: Math.round(pricing.total * 100),
           currency: 'AUD',
@@ -136,41 +148,49 @@ export default function ProjectActions({ pricing }: ProjectActionsProps) {
     }
   }, [currentProjectId, pricing, refreshProjects, setProjectMeta, title]);
 
-  const handleLoad = useCallback(async (projectId: string) => {
-    try {
-      setLoadingProjectId(projectId);
-      const response = await fetch(`/api/projects/${projectId}`);
-      if (!response.ok) {
-        throw new Error('Unable to load project');
+  const handleLoad = useCallback(
+    async (projectId: string) => {
+      try {
+        setLoadingProjectId(projectId);
+        const response = await fetch(`/api/projects/${projectId}`);
+        if (!response.ok) {
+          throw new Error('Unable to load project');
+        }
+        const data = (await response.json()) as {
+          project: ProjectRecordWithState;
+        };
+
+        const snapshot = {
+          ...data.project.designState,
+          metadata: {
+            ...data.project.designState.metadata,
+            currentProjectId: data.project.id,
+            currentProjectTitle: data.project.title,
+          },
+        };
+
+        await applyDesignSnapshot(snapshot);
+        setProjectMeta({
+          projectId: data.project.id,
+          title: data.project.title,
+        });
+        setStatusMessage(`Loaded "${data.project.title}"`);
+        router.push(
+          getDesignerProductStepHref(
+            'select-size',
+            useHeadstoneStore.getState().productId,
+          ),
+        );
+      } catch (error) {
+        console.error('[ProjectActions] Failed to load project', error);
+        setStatusMessage('Unable to load that design.');
+      } finally {
+        setLoadingProjectId(null);
+        setTimeout(() => setStatusMessage(null), 4000);
       }
-      const data = (await response.json()) as { project: ProjectRecordWithState };
-
-      const snapshot = {
-        ...data.project.designState,
-        metadata: {
-          ...data.project.designState.metadata,
-          currentProjectId: data.project.id,
-          currentProjectTitle: data.project.title,
-        },
-      };
-
-      await applyDesignSnapshot(snapshot);
-      setProjectMeta({ projectId: data.project.id, title: data.project.title });
-      setStatusMessage(`Loaded "${data.project.title}"`);
-      router.push(
-        getDesignerProductStepHref(
-          'select-size',
-          useHeadstoneStore.getState().productId,
-        ),
-      );
-    } catch (error) {
-      console.error('[ProjectActions] Failed to load project', error);
-      setStatusMessage('Unable to load that design.');
-    } finally {
-      setLoadingProjectId(null);
-      setTimeout(() => setStatusMessage(null), 4000);
-    }
-  }, [router, setProjectMeta]);
+    },
+    [router, setProjectMeta],
+  );
 
   const isSaveDisabled = isSaving || pricing.total <= 0;
 
@@ -178,112 +198,128 @@ export default function ProjectActions({ pricing }: ProjectActionsProps) {
 
   const projectList = useMemo(() => projects.slice(0, 5), [projects]);
 
-  const savingOverlay = isSaving && typeof document !== 'undefined'
-    ? createPortal(
-        <div className="pointer-events-none fixed inset-0 z-[10000] flex items-center justify-center bg-black/80">
-          <div className="flex flex-col items-center gap-4 text-white">
-            <div className="h-16 w-16 animate-spin rounded-full border-[6px] border-white/30 border-t-white" />
-            <div className="font-mono text-sm opacity-90">Saving design…</div>
-          </div>
-        </div>,
-        document.body
-      )
-    : null;
+  const savingOverlay =
+    isSaving && typeof document !== 'undefined'
+      ? createPortal(
+          <div className="pointer-events-none fixed inset-0 z-[10000] flex items-center justify-center bg-black/80">
+            <div className="flex flex-col items-center gap-4 text-white">
+              <div className="h-16 w-16 animate-spin rounded-full border-[6px] border-white/30 border-t-white" />
+              <div className="font-mono text-sm opacity-90">Saving design…</div>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
 
   return (
     <>
       {savingOverlay}
       <div className="space-y-4">
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-4 day:border-gray-200 day:bg-gray-50">
-        <div className="mb-3">
-          <label className="text-xs uppercase tracking-wide text-gray-400 day:text-gray-500">Project Title</label>
-          <input
-            type="text"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            placeholder="e.g. Oak Tree Memorial"
-            className="mt-1 w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/50 focus:border-amber-400 focus:outline-none day:border-gray-300 day:bg-white day:text-gray-900 day:placeholder:text-gray-400"
-          />
-        </div>
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={isSaveDisabled}
-          className={`w-full rounded-full px-6 py-3 text-sm font-semibold transition-all ${
-            isSaveDisabled
-              ? 'bg-white/10 text-white/60 cursor-not-allowed day:bg-gray-200 day:text-gray-400'
-              : 'bg-white text-slate-900 hover:scale-[1.01] day:bg-gray-900 day:text-white'
-          }`}
-        >
-          {isSaving ? 'Saving…' : currentId ? 'Save Changes' : 'Save Design'}
-        </button>
-        {statusMessage && (
-          <p className="mt-3 text-center text-xs text-amber-200 day:text-amber-600" role="status">
-            {statusMessage}
-          </p>
-        )}
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-4 day:border-gray-200 day:bg-gray-50">
-        <div className="mb-3 flex items-center justify-between">
-          <div>
-            <p className="text-sm font-semibold text-white day:text-gray-900">Saved Designs</p>
-            <p className="text-xs text-gray-400 day:text-gray-500">Load a previous design to continue editing</p>
+        <div className="day:border-gray-200 day:bg-gray-50 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div className="mb-3">
+            <label className="day:text-gray-500 text-xs tracking-wide text-gray-400 uppercase">
+              Project Title
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder="e.g. Oak Tree Memorial"
+              className="day:border-gray-300 day:bg-white day:text-gray-900 day:placeholder:text-gray-400 mt-1 w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/50 focus:border-amber-400 focus:outline-none"
+            />
           </div>
           <button
             type="button"
-            onClick={refreshProjects}
-            disabled={isLoadingList}
-            className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/80 hover:border-white/40 disabled:cursor-not-allowed disabled:opacity-60 day:border-gray-300 day:text-gray-600 day:hover:border-gray-400"
+            onClick={handleSave}
+            disabled={isSaveDisabled}
+            className={`w-full rounded-full px-6 py-3 text-sm font-semibold transition-all ${
+              isSaveDisabled
+                ? 'day:bg-gray-200 day:text-gray-400 cursor-not-allowed bg-white/10 text-white/60'
+                : 'day:bg-gray-900 day:text-white bg-white text-slate-900 hover:scale-[1.01]'
+            }`}
           >
-            {isLoadingList ? 'Refreshing…' : 'Refresh'}
+            {isSaving ? 'Saving…' : currentId ? 'Save Changes' : 'Save Design'}
           </button>
+          {statusMessage && (
+            <p
+              className="day:text-amber-600 mt-3 text-center text-xs text-amber-200"
+              role="status"
+            >
+              {statusMessage}
+            </p>
+          )}
         </div>
 
-        {listError && (
-          <p className="text-xs text-red-300 day:text-red-600">{listError}</p>
-        )}
+        <div className="day:border-gray-200 day:bg-gray-50 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div className="mb-3 flex items-center justify-between">
+            <div>
+              <p className="day:text-gray-900 text-sm font-semibold text-white">
+                Saved Designs
+              </p>
+              <p className="day:text-gray-500 text-xs text-gray-400">
+                Load a previous design to continue editing
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={refreshProjects}
+              disabled={isLoadingList}
+              className="day:border-gray-300 day:text-gray-600 day:hover:border-gray-400 rounded-full border border-white/20 px-3 py-1 text-xs text-white/80 hover:border-white/40 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isLoadingList ? 'Refreshing…' : 'Refresh'}
+            </button>
+          </div>
 
-        {projectList.length === 0 && !listError && !isLoadingList && (
-          <p className="text-sm text-gray-400 day:text-gray-500">No saved designs yet.</p>
-        )}
+          {listError && (
+            <p className="day:text-red-600 text-xs text-red-300">{listError}</p>
+          )}
 
-        <ul className="space-y-3">
-          {projectList.map((project) => {
-            const isCurrent = project.id === currentId;
-            const projectTotal = typeof project.totalPriceCents === 'number'
-              ? formatCurrency(project.totalPriceCents / 100)
-              : '—';
+          {projectList.length === 0 && !listError && !isLoadingList && (
+            <p className="day:text-gray-500 text-sm text-gray-400">
+              No saved designs yet.
+            </p>
+          )}
 
-            return (
-              <li
-                key={project.id}
-                className={`rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white day:border-gray-200 day:bg-white day:text-gray-900 ${
-                  isCurrent ? 'ring-1 ring-amber-400/60' : ''
-                }`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-semibold text-white day:text-gray-900">{project.title}</p>
-                    <p className="text-xs text-gray-400 day:text-gray-500">
-                      {projectTotal} · Updated {formatTimestamp(project.updatedAt)}
-                    </p>
+          <ul className="space-y-3">
+            {projectList.map((project) => {
+              const isCurrent = project.id === currentId;
+              const projectTotal =
+                typeof project.totalPriceCents === 'number'
+                  ? formatCurrency(project.totalPriceCents / 100)
+                  : '—';
+
+              return (
+                <li
+                  key={project.id}
+                  className={`day:border-gray-200 day:bg-white day:text-gray-900 rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white ${
+                    isCurrent ? 'ring-1 ring-amber-400/60' : ''
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="day:text-gray-900 font-semibold text-white">
+                        {project.title}
+                      </p>
+                      <p className="day:text-gray-500 text-xs text-gray-400">
+                        {projectTotal} · Updated{' '}
+                        {formatTimestamp(project.updatedAt)}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleLoad(project.id)}
+                      disabled={loadingProjectId === project.id}
+                      className="day:border-gray-300 day:text-gray-600 day:hover:border-gray-400 rounded-full border border-white/30 px-3 py-1 text-xs text-white/80 hover:border-white disabled:cursor-not-allowed"
+                    >
+                      {loadingProjectId === project.id ? 'Loading…' : 'Load'}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleLoad(project.id)}
-                    disabled={loadingProjectId === project.id}
-                    className="rounded-full border border-white/30 px-3 py-1 text-xs text-white/80 hover:border-white disabled:cursor-not-allowed day:border-gray-300 day:text-gray-600 day:hover:border-gray-400"
-                  >
-                    {loadingProjectId === project.id ? 'Loading…' : 'Load'}
-                  </button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-      <QuickEnquiryForm projectId={currentProjectId} />
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <QuickEnquiryForm projectId={currentProjectId} />
       </div>
     </>
   );

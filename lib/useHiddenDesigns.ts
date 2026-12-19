@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 
 const isLocalhost =
   typeof window !== 'undefined' &&
-  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  (window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1');
 
 let favoriteIdsCache: string[] | null = null;
 let favoriteIdsPromise: Promise<string[]> | null = null;
@@ -61,7 +62,9 @@ export function useHiddenDesigns() {
   const hideDesign = useCallback(async (id: string) => {
     if (!isLocalhost) return;
     setHiddenIds((prev) => new Set(prev).add(id));
-    hiddenIdsCache = hiddenIdsCache ? Array.from(new Set([...hiddenIdsCache, id])) : null;
+    hiddenIdsCache = hiddenIdsCache
+      ? Array.from(new Set([...hiddenIdsCache, id]))
+      : null;
     await fetch('/api/hidden-designs', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -87,4 +90,3 @@ export function useHiddenDesigns() {
 
   return { isLocalhost, hiddenIds, hideDesign, favoriteIds, toggleFavorite };
 }
-

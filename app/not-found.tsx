@@ -2,23 +2,25 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#050301] flex items-center justify-center px-6">
-      <div className="text-center max-w-md">
-        <p className="text-[#D4A84F] text-sm uppercase tracking-[0.4em] mb-4">404</p>
-        <h1 className="text-4xl font-serif text-white mb-3">Page not found</h1>
-        <p className="text-white/50 mb-8 text-sm leading-relaxed">
+    <div className="flex min-h-screen items-center justify-center bg-[#050301] px-6">
+      <div className="max-w-md text-center">
+        <p className="mb-4 text-sm tracking-[0.4em] text-[#D4A84F] uppercase">
+          404
+        </p>
+        <h1 className="mb-3 font-serif text-4xl text-white">Page not found</h1>
+        <p className="mb-8 text-sm leading-relaxed text-white/50">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <div className="flex gap-3 justify-center">
+        <div className="flex justify-center gap-3">
           <Link
             href="/my-account"
-            className="px-5 py-2.5 rounded-lg bg-[#D4A84F] text-[#1a0f05] text-sm font-semibold hover:bg-[#e8bc5e] transition-colors"
+            className="rounded-lg bg-[#D4A84F] px-5 py-2.5 text-sm font-semibold text-[#1a0f05] transition-colors hover:bg-[#e8bc5e]"
           >
             My Account
           </Link>
           <Link
             href="/select-product"
-            className="px-5 py-2.5 rounded-lg border border-white/20 text-white/70 text-sm hover:border-white/40 hover:text-white transition-colors"
+            className="rounded-lg border border-white/20 px-5 py-2.5 text-sm text-white/70 transition-colors hover:border-white/40 hover:text-white"
           >
             Design Studio
           </Link>

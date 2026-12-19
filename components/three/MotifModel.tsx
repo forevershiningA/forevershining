@@ -9,7 +9,10 @@ import type { HeadstoneAPI } from './headstone/SvgHeadstone';
 import SelectionBox from './ObjectSelectionBox';
 import { useRouter, usePathname } from 'next/navigation';
 import { data } from '#/app/_internal/_data';
-import { createStainlessTextureSet, type StainlessFinish } from '#/lib/stainless-texture';
+import {
+  createStainlessTextureSet,
+  type StainlessFinish,
+} from '#/lib/stainless-texture';
 
 type Props = {
   id: string; // unique motif ID
@@ -55,7 +58,8 @@ function applySolidSilhouetteMask(imageData: ImageData) {
     const alpha = pixels[offset + 3];
     if (alpha <= SILHOUETTE_ALPHA_THRESHOLD) return true;
 
-    const luminance = (pixels[offset] + pixels[offset + 1] + pixels[offset + 2]) / 3;
+    const luminance =
+      (pixels[offset] + pixels[offset + 1] + pixels[offset + 2]) / 3;
     return luminance >= SILHOUETTE_BACKGROUND_LUMINANCE;
   };
 
@@ -113,20 +117,21 @@ export default function MotifModel({
   const maxTextureAnisotropy = size.width < 1024 ? 4 : 8;
   const router = useRouter();
   const pathname = usePathname();
-  
+
   // Check if this is a Traditional Engraved product (sandblasted effect)
   const productId = useHeadstoneStore((s) => s.productId);
   const catalog = useHeadstoneStore((s) => s.catalog);
   const product = React.useMemo(() => {
     if (!productId) return null;
-    return data.products.find(p => p.id === productId);
+    return data.products.find((p) => p.id === productId);
   }, [productId]);
-  const isTraditionalEngraved = product?.name.includes('Traditional Engraved') ?? false;
+  const isTraditionalEngraved =
+    product?.name.includes('Traditional Engraved') ?? false;
   const isStainlessSteelMotif =
     Boolean(productId && STAINLESS_MOTIF_PRODUCT_IDS.has(productId)) ||
     (catalog?.product.type === 'headstone' &&
       catalog.product.formula?.toLowerCase() === 'steel');
-  
+
   const setMotifRef = useHeadstoneStore((s) => s.setMotifRef);
   const motifOffsets = useHeadstoneStore((s) => s.motifOffsets);
   const setSelectedMotifId = useHeadstoneStore((s) => s.setSelectedMotifId);
@@ -139,34 +144,47 @@ export default function MotifModel({
   const ref = React.useRef<THREE.Group>(null!);
   const [dragging, setDragging] = React.useState(false);
   const [showCenterGuide, setShowCenterGuide] = React.useState(false);
-  const [showHorizontalCenterGuide, setShowHorizontalCenterGuide] = React.useState(false);
+  const [showHorizontalCenterGuide, setShowHorizontalCenterGuide] =
+    React.useState(false);
   const guideProgressRef = React.useRef(0);
   const horizontalGuideProgressRef = React.useRef(0);
   const [guideProgress, setGuideProgress] = React.useState(0);
-  const [horizontalGuideProgress, setHorizontalGuideProgress] = React.useState(0);
-  const dragPositionRef = React.useRef<{ xPos: number; yPos: number } | null>(null);
+  const [horizontalGuideProgress, setHorizontalGuideProgress] =
+    React.useState(0);
+  const dragPositionRef = React.useRef<{ xPos: number; yPos: number } | null>(
+    null,
+  );
   const animationFrameRef = React.useRef<number | null>(null);
   const transferringRef = React.useRef(false);
   const baseOffsetDefaults = React.useMemo(
-    () => ({
-      xPos: 0,
-      yPos: 0,
-      scale: 1,
-      rotationZ: 0,
-      heightMm: 100,
-    }),
+    () => ({ xPos: 0, yPos: 0, scale: 1, rotationZ: 0, heightMm: 100 }),
     [],
   );
-  const dragPlane = React.useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), []);
+  const dragPlane = React.useMemo(
+    () => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0),
+    [],
+  );
   const fallbackIntersection = React.useMemo(() => new THREE.Vector3(), []);
-  const [textureInfo, setTextureInfo] = React.useState<{ texture: THREE.CanvasTexture; alphaTexture: THREE.CanvasTexture; aspect: number; sourcePath: string; stainless: boolean; dimension: number } | null>(null);
+  const [textureInfo, setTextureInfo] = React.useState<{
+    texture: THREE.CanvasTexture;
+    alphaTexture: THREE.CanvasTexture;
+    aspect: number;
+    sourcePath: string;
+    stainless: boolean;
+    dimension: number;
+  } | null>(null);
   const planeGeometry = React.useMemo(() => new THREE.PlaneGeometry(1, 1), []);
   const pointerCaptureTargetRef = React.useRef<HTMLElement | null>(null);
   const isLedgerSurface = surface === 'ledger';
   const isBaseSurface = surface === 'base';
-  const stainlessFinish: StainlessFinish = headstoneMaterialUrl?.includes('high-polished-ss-swatch') ? 'polished' : 'brushed';
+  const stainlessFinish: StainlessFinish = headstoneMaterialUrl?.includes(
+    'high-polished-ss-swatch',
+  )
+    ? 'polished'
+    : 'brushed';
   const stainlessMaps = React.useMemo(
-    () => (isStainlessSteelMotif ? createStainlessTextureSet(stainlessFinish) : null),
+    () =>
+      isStainlessSteelMotif ? createStainlessTextureSet(stainlessFinish) : null,
     [isStainlessSteelMotif, stainlessFinish],
   );
 
@@ -221,7 +239,13 @@ export default function MotifModel({
         const viewBoxAttr = svgElement.getAttribute('viewBox');
         let width = parseFloat(svgElement.getAttribute('width') || '');
         let height = parseFloat(svgElement.getAttribute('height') || '');
-        if ((!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) && viewBoxAttr) {
+        if (
+          (!Number.isFinite(width) ||
+            width <= 0 ||
+            !Number.isFinite(height) ||
+            height <= 0) &&
+          viewBoxAttr
+        ) {
           const vb = viewBoxAttr.split(/[\s,]+/).map(parseFloat);
           if (vb.length === 4) {
             width = vb[2];
@@ -240,7 +264,10 @@ export default function MotifModel({
         }
         svgElement.setAttribute('width', `${targetWidth}`);
         svgElement.setAttribute('height', `${targetHeight}`);
-        svgElement.setAttribute('preserveAspectRatio', svgElement.getAttribute('preserveAspectRatio') || 'xMidYMid meet');
+        svgElement.setAttribute(
+          'preserveAspectRatio',
+          svgElement.getAttribute('preserveAspectRatio') || 'xMidYMid meet',
+        );
         const serializer = new XMLSerializer();
         const serialized = serializer.serializeToString(svgElement);
         const blob = new Blob([serialized], { type: 'image/svg+xml' });
@@ -260,7 +287,7 @@ export default function MotifModel({
           if (!ctx) throw new Error('Failed to create canvas context');
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-          
+
           // Convert motif art into an alpha mask. Stainless motifs use a solid
           // outside-contour silhouette so fabrication does not imply tiny cuts.
           const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -275,8 +302,12 @@ export default function MotifModel({
           alphaCanvas.width = canvas.width;
           alphaCanvas.height = canvas.height;
           const alphaCtx = alphaCanvas.getContext('2d');
-          if (!alphaCtx) throw new Error('Failed to create alpha canvas context');
-          const alphaImageData = alphaCtx.createImageData(canvas.width, canvas.height);
+          if (!alphaCtx)
+            throw new Error('Failed to create alpha canvas context');
+          const alphaImageData = alphaCtx.createImageData(
+            canvas.width,
+            canvas.height,
+          );
           const alphaPixels = alphaImageData.data;
           for (let i = 0; i < imageData.data.length; i += 4) {
             const alpha = imageData.data[i + 3];
@@ -286,7 +317,7 @@ export default function MotifModel({
             alphaPixels[i + 3] = 255;
           }
           alphaCtx.putImageData(alphaImageData, 0, 0);
-          
+
           activeTexture = new THREE.CanvasTexture(canvas);
           activeAlphaTexture = new THREE.CanvasTexture(alphaCanvas);
           activeTexture.flipY = false;
@@ -325,7 +356,11 @@ export default function MotifModel({
           URL.revokeObjectURL(blobUrl);
         }
       } catch (error) {
-        console.error('[MotifModel] Failed to rasterize SVG motif', svgPath, error);
+        console.error(
+          '[MotifModel] Failed to rasterize SVG motif',
+          svgPath,
+          error,
+        );
         if (!disposed) setTextureInfo(null);
       }
     }
@@ -348,7 +383,6 @@ export default function MotifModel({
     maxTextureAnisotropy,
     textureDimension,
   ]);
-
 
   const placeOnVerticalSurface = React.useCallback(
     (clientX: number, clientY: number) => {
@@ -381,7 +415,8 @@ export default function MotifModel({
 
       const localPt = targetMesh.worldToLocal(worldPoint);
 
-      if (!targetMesh.geometry.boundingBox) targetMesh.geometry.computeBoundingBox();
+      if (!targetMesh.geometry.boundingBox)
+        targetMesh.geometry.computeBoundingBox();
       const bbox = targetMesh.geometry.boundingBox!;
       const inset = 0.01;
       const spanY = bbox.max.y - bbox.min.y;
@@ -391,14 +426,31 @@ export default function MotifModel({
       const maxY = bbox.max.y - inset;
 
       // Transfer headstone → base / ledger when motif dragged below stone
-      if (!isBaseSurface && !isLedgerSurface && !transferringRef.current && localPt.y < minY) {
+      if (
+        !isBaseSurface &&
+        !isLedgerSurface &&
+        !transferringRef.current &&
+        localPt.y < minY
+      ) {
         transferringRef.current = true;
         const state = useHeadstoneStore.getState();
         const isFullMonument = state.catalog?.product.type === 'full-monument';
         if (isFullMonument && state.showLedger) {
-          setMotifOffset(id, { ...(motifOffsets[id] ?? baseOffsetDefaults), target: 'ledger', xPos: 0, yPos: 0, coordinateSpace: 'offset' });
+          setMotifOffset(id, {
+            ...(motifOffsets[id] ?? baseOffsetDefaults),
+            target: 'ledger',
+            xPos: 0,
+            yPos: 0,
+            coordinateSpace: 'offset',
+          });
         } else if (!isFullMonument && state.showBase) {
-          setMotifOffset(id, { ...(motifOffsets[id] ?? baseOffsetDefaults), target: 'base', xPos: 0, yPos: 0, coordinateSpace: 'mm-center' });
+          setMotifOffset(id, {
+            ...(motifOffsets[id] ?? baseOffsetDefaults),
+            target: 'base',
+            xPos: 0,
+            yPos: 0,
+            coordinateSpace: 'mm-center',
+          });
         }
         return;
       }
@@ -406,7 +458,13 @@ export default function MotifModel({
       // Transfer base → headstone when motif dragged above base top
       if (isBaseSurface && !transferringRef.current && localPt.y > maxY) {
         transferringRef.current = true;
-        setMotifOffset(id, { ...(motifOffsets[id] ?? baseOffsetDefaults), target: 'headstone', xPos: 0, yPos: 0, coordinateSpace: 'offset' });
+        setMotifOffset(id, {
+          ...(motifOffsets[id] ?? baseOffsetDefaults),
+          target: 'headstone',
+          xPos: 0,
+          yPos: 0,
+          coordinateSpace: 'offset',
+        });
         return;
       }
 
@@ -425,20 +483,24 @@ export default function MotifModel({
           : 1000;
       const centerSnapThreshold = isBaseSurface
         ? 0.018
-        : Math.max(8 * safeUnitsPerMeter / 1000, (maxX - minX) * 0.018);
+        : Math.max((8 * safeUnitsPerMeter) / 1000, (maxX - minX) * 0.018);
       const horizontalSnapThreshold = isBaseSurface
         ? 0.018
-        : Math.max(8 * safeUnitsPerMeter / 1000, (maxY - minY) * 0.018);
+        : Math.max((8 * safeUnitsPerMeter) / 1000, (maxY - minY) * 0.018);
       const isNearCenter = Math.abs(localPt.x - centerX) <= centerSnapThreshold;
-      const isNearHorizontalCenter = Math.abs(localPt.y - centerY) <= horizontalSnapThreshold;
+      const isNearHorizontalCenter =
+        Math.abs(localPt.y - centerY) <= horizontalSnapThreshold;
       localPt.x = isNearCenter ? centerX : localPt.x;
       localPt.y = isNearHorizontalCenter ? centerY : localPt.y;
       setShowCenterGuide(isNearCenter);
       setShowHorizontalCenterGuide(isNearHorizontalCenter);
 
       const currentOffset = motifOffsets[id] ?? baseOffsetDefaults;
-      const coordinateSpace = currentOffset.coordinateSpace ?? (currentOffset.target !== undefined ? 'absolute' : 'offset');
-      const isCanonical = coordinateSpace === 'absolute' || coordinateSpace === 'mm-center';
+      const coordinateSpace =
+        currentOffset.coordinateSpace ??
+        (currentOffset.target !== undefined ? 'absolute' : 'offset');
+      const isCanonical =
+        coordinateSpace === 'absolute' || coordinateSpace === 'mm-center';
 
       if (isBaseSurface && isCanonical) {
         // Base mesh is a unit cube: localPt is ±0.5. Convert to mm offsets
@@ -448,10 +510,7 @@ export default function MotifModel({
           yPos: localPt.y * targetMesh.scale.y * 1000,
         };
       } else if (isCanonical) {
-        dragPositionRef.current = {
-          xPos: localPt.x,
-          yPos: localPt.y,
-        };
+        dragPositionRef.current = { xPos: localPt.x, yPos: localPt.y };
       } else {
         dragPositionRef.current = {
           xPos: localPt.x - centerX,
@@ -466,7 +525,11 @@ export default function MotifModel({
               ...currentOffset,
               ...dragPositionRef.current,
               // Keep mm-center for base so z is computed from mesh position
-              coordinateSpace: isBaseSurface ? 'mm-center' : (isCanonical ? 'absolute' : 'offset'),
+              coordinateSpace: isBaseSurface
+                ? 'mm-center'
+                : isCanonical
+                  ? 'absolute'
+                  : 'offset',
               target: surface,
             });
           }
@@ -521,7 +584,8 @@ export default function MotifModel({
       if (!hit) return;
 
       const localPt = targetMesh.worldToLocal(hit.point.clone());
-      if (!targetMesh.geometry.boundingBox) targetMesh.geometry.computeBoundingBox();
+      if (!targetMesh.geometry.boundingBox)
+        targetMesh.geometry.computeBoundingBox();
       const bbox = targetMesh.geometry.boundingBox!;
       const spanX = bbox.max.x - bbox.min.x;
       const spanZ = bbox.max.z - bbox.min.z;
@@ -535,7 +599,13 @@ export default function MotifModel({
       // Transfer ledger → headstone when motif dragged past the back edge
       if (!transferringRef.current && localPt.z < minZ) {
         transferringRef.current = true;
-        setMotifOffset(id, { ...(motifOffsets[id] ?? baseOffsetDefaults), target: 'headstone', xPos: 0, yPos: 0, coordinateSpace: 'offset' });
+        setMotifOffset(id, {
+          ...(motifOffsets[id] ?? baseOffsetDefaults),
+          target: 'headstone',
+          xPos: 0,
+          yPos: 0,
+          coordinateSpace: 'offset',
+        });
         return;
       }
 
@@ -598,14 +668,16 @@ export default function MotifModel({
   );
 
   const selectMotif = React.useCallback(() => {
-      setSelectedMotifId(id);
-      setActivePanel('motif');
+    setSelectedMotifId(id);
+    setActivePanel('motif');
 
-      // Open motifs fullscreen panel
-      window.dispatchEvent(new CustomEvent('openFullscreenPanel', { detail: { panel: 'select-motifs' } }));
-    },
-    [id, setSelectedMotifId, setActivePanel]
-  );
+    // Open motifs fullscreen panel
+    window.dispatchEvent(
+      new CustomEvent('openFullscreenPanel', {
+        detail: { panel: 'select-motifs' },
+      }),
+    );
+  }, [id, setSelectedMotifId, setActivePanel]);
 
   const handleClick = React.useCallback(
     (e: any) => {
@@ -616,17 +688,24 @@ export default function MotifModel({
     [selectMotif],
   );
 
-  const handlePointerDown = React.useCallback((e: any) => {
-    e.stopPropagation();
-    e.nativeEvent?.stopImmediatePropagation?.();
-    selectMotif();
-    setDragging(true);
-    const targetElement = e.target as HTMLElement | null;
-    if (targetElement && typeof targetElement.setPointerCapture === 'function' && e.pointerId !== undefined) {
-      targetElement.setPointerCapture(e.pointerId);
-      pointerCaptureTargetRef.current = targetElement;
-    }
-  }, [selectMotif]);
+  const handlePointerDown = React.useCallback(
+    (e: any) => {
+      e.stopPropagation();
+      e.nativeEvent?.stopImmediatePropagation?.();
+      selectMotif();
+      setDragging(true);
+      const targetElement = e.target as HTMLElement | null;
+      if (
+        targetElement &&
+        typeof targetElement.setPointerCapture === 'function' &&
+        e.pointerId !== undefined
+      ) {
+        targetElement.setPointerCapture(e.pointerId);
+        pointerCaptureTargetRef.current = targetElement;
+      }
+    },
+    [selectMotif],
+  );
 
   const handlePointerOver = React.useCallback(() => {
     if (gl?.domElement) {
@@ -655,7 +734,7 @@ export default function MotifModel({
 
     const onUp = (e: PointerEvent) => {
       e.preventDefault();
-      
+
       // Cancel any pending animation frame
       if (animationFrameRef.current !== null) {
         cancelAnimationFrame(animationFrameRef.current);
@@ -682,8 +761,10 @@ export default function MotifModel({
           });
         } else {
           const coordinateSpace =
-            currentOffset.coordinateSpace ?? (currentOffset.target !== undefined ? 'absolute' : 'offset');
-          const isCanonical = coordinateSpace === 'absolute' || coordinateSpace === 'mm-center';
+            currentOffset.coordinateSpace ??
+            (currentOffset.target !== undefined ? 'absolute' : 'offset');
+          const isCanonical =
+            coordinateSpace === 'absolute' || coordinateSpace === 'mm-center';
           setMotifOffset(id, {
             ...currentOffset,
             ...dragPositionRef.current,
@@ -693,7 +774,7 @@ export default function MotifModel({
         }
         dragPositionRef.current = null;
       }
-      
+
       setDragging(false);
       setShowCenterGuide(false);
       setShowHorizontalCenterGuide(false);
@@ -742,15 +823,19 @@ export default function MotifModel({
   // Get headstone bounds and calculate center (like inscriptions)
   if (!stone.geometry.boundingBox) stone.geometry.computeBoundingBox();
   const bbox = stone.geometry.boundingBox!.clone();
-  
+
   const centerX = (bbox.min.x + bbox.max.x) / 2;
   const centerY = (bbox.min.y + bbox.max.y) / 2;
-  const unitsPerMeter = Math.abs(headstone.unitsPerMeter) > 1e-6 ? Math.abs(headstone.unitsPerMeter) : 1000;
+  const unitsPerMeter =
+    Math.abs(headstone.unitsPerMeter) > 1e-6
+      ? Math.abs(headstone.unitsPerMeter)
+      : 1000;
   const mmToLocalUnits = unitsPerMeter / 1000;
   const layerLift = layer * 0.0002;
   const elementRenderOrder = 100 + layer;
   const frontSurfaceLift = 0.05 * mmToLocalUnits;
-  const centerZ = headstone.frontZ + frontSurfaceLift + layerLift + (index ?? 0) * 0.00002;
+  const centerZ =
+    headstone.frontZ + frontSurfaceLift + layerLift + (index ?? 0) * 0.00002;
   // For ledger: the mesh is a unit cube (geometry ±0.5) with position+scale applied.
   // Use stone.position/scale to get the real monument-local bounds, not the geometry bbox.
   const ledgerCenterX = stone.position.x;
@@ -787,7 +872,7 @@ export default function MotifModel({
 
   const flipX = offset.flipX ?? false;
   const flipY = offset.flipY ?? false;
-  
+
   const scaleX = planeWidthUnits * (flipX ? -1 : 1);
   // Canvas Y-down origin maps to GL V=0 (bottom of PlaneGeometry), rendering
   // the texture upside-down by default.  Negate scaleY so non-flipped motifs
@@ -809,14 +894,15 @@ export default function MotifModel({
   // THREE FORMATS:
   // 1. Legacy: positions stored as offsets from centerY (Y-down format)
   //    - Uses: displayY = centerY - yPos
-  // 2. Canonical: positions are absolute world coords (Y-up format) 
+  // 2. Canonical: positions are absolute world coords (Y-up format)
   //    - Uses: displayY = yPos
   // 3. mm-center: mm offsets from headstone center (Y-up, from canonical loader)
   //    - Uses: displayY = centerY + yPos * mmToLocalUnits
   //
   // Detection: explicit coordinateSpace flag (fallback to legacy heuristic)
   const coordinateSpace =
-    offset.coordinateSpace ?? (offset.target !== undefined ? 'absolute' : 'offset');
+    offset.coordinateSpace ??
+    (offset.target !== undefined ? 'absolute' : 'offset');
   const isCanonical = coordinateSpace === 'absolute';
   const isMmCenter = coordinateSpace === 'mm-center';
 
@@ -836,7 +922,12 @@ export default function MotifModel({
     // Anchor mm offsets to the base mesh's world position.
     const absX = stone.position.x + scaledOffsetX * mmToLocalUnits;
     const absY = stone.position.y + scaledOffsetY * mmToLocalUnits;
-    const baseFrontZ = stone.position.z + stone.scale.z / 2 + 0.001 + layerLift + (index ?? 0) * 0.00002;
+    const baseFrontZ =
+      stone.position.z +
+      stone.scale.z / 2 +
+      0.001 +
+      layerLift +
+      (index ?? 0) * 0.00002;
     groupPosition = [absX, absY, baseFrontZ];
     groupRotation = [0, 0, offset.rotationZ || 0];
   } else if (isMmCenter) {
@@ -855,18 +946,33 @@ export default function MotifModel({
   return (
     <>
       {/* Parent group for positioning - same coordinate system as inscriptions */}
-      <group position={groupPosition} rotation={groupRotation} userData={{ previewMotifId: id, previewMotifPath: textureInfo.sourcePath, previewMotifSurface: surface ?? 'headstone', previewMotifReady: textureInfo.stainless === isStainlessSteelMotif && textureInfo.dimension === textureDimension }}>
+      <group
+        position={groupPosition}
+        rotation={groupRotation}
+        userData={{
+          previewMotifId: id,
+          previewMotifPath: textureInfo.sourcePath,
+          previewMotifSurface: surface ?? 'headstone',
+          previewMotifReady:
+            textureInfo.stainless === isStainlessSteelMotif &&
+            textureInfo.dimension === textureDimension,
+        }}
+      >
         {!isLedgerSurface && guideProgress > 0.01 && (
           <Line
             points={[
               new THREE.Vector3(
                 (isBaseSurface ? stone.position.x : centerX) - groupPosition[0],
-                (isBaseSurface ? stone.position.y - stone.scale.y * 0.48 : minY) - groupPosition[1],
+                (isBaseSurface
+                  ? stone.position.y - stone.scale.y * 0.48
+                  : minY) - groupPosition[1],
                 0.02,
               ),
               new THREE.Vector3(
                 (isBaseSurface ? stone.position.x : centerX) - groupPosition[0],
-                (isBaseSurface ? stone.position.y + stone.scale.y * 0.48 : maxY) - groupPosition[1],
+                (isBaseSurface
+                  ? stone.position.y + stone.scale.y * 0.48
+                  : maxY) - groupPosition[1],
                 0.02,
               ),
             ]}
@@ -882,12 +988,16 @@ export default function MotifModel({
           <Line
             points={[
               new THREE.Vector3(
-                (isBaseSurface ? stone.position.x - stone.scale.x * 0.48 : minX) - groupPosition[0],
+                (isBaseSurface
+                  ? stone.position.x - stone.scale.x * 0.48
+                  : minX) - groupPosition[0],
                 (isBaseSurface ? stone.position.y : centerY) - groupPosition[1],
                 0.02,
               ),
               new THREE.Vector3(
-                (isBaseSurface ? stone.position.x + stone.scale.x * 0.48 : maxX) - groupPosition[0],
+                (isBaseSurface
+                  ? stone.position.x + stone.scale.x * 0.48
+                  : maxX) - groupPosition[0],
                 (isBaseSurface ? stone.position.y : centerY) - groupPosition[1],
                 0.02,
               ),
@@ -922,42 +1032,47 @@ export default function MotifModel({
           </mesh>
         )}
 
-        {isStainlessSteelMotif && STAINLESS_MOTIF_RAISED_LAYERS.map((layer) => (
-          <mesh
-            key={`motif-${id}-raised-${layer}`}
-            geometry={planeGeometry}
-            scale={[scaleX, scaleY, 1]}
-            position={[
-              raisedEdgeOffset * layer,
-              -raisedEdgeOffset * layer,
-              -raisedThicknessUnits * layer,
-            ]}
-            name={`motif-${id}-raised-body-${layer}`}
-            renderOrder={elementRenderOrder - 1}
-          >
-            <meshPhysicalMaterial
-              color={stainlessFinish === 'polished' ? '#cbd2d4' : '#bcc5c7'}
-              alphaMap={textureInfo.alphaTexture}
-              roughnessMap={stainlessMaps?.roughnessMap}
-              normalMap={stainlessMaps?.normalMap}
-              normalScale={stainlessFinish === 'polished' ? new THREE.Vector2(0.04, 0.01) : new THREE.Vector2(0.09, 0.024)}
-              metalness={stainlessFinish === 'polished' ? 0.68 : 0.58}
-              roughness={stainlessFinish === 'polished' ? 0.2 : 0.46}
-              clearcoat={stainlessFinish === 'polished' ? 0.8 : 0.35}
-              clearcoatRoughness={stainlessFinish === 'polished' ? 0.1 : 0.34}
-              envMapIntensity={stainlessFinish === 'polished' ? 2.2 : 1.9}
-              transparent
-              opacity={0.94}
-              depthWrite={false}
-              depthTest
-              side={THREE.FrontSide}
-              alphaTest={0.01}
-              polygonOffset
-              polygonOffsetFactor={-1}
-              polygonOffsetUnits={-1}
-            />
-          </mesh>
-        ))}
+        {isStainlessSteelMotif &&
+          STAINLESS_MOTIF_RAISED_LAYERS.map((layer) => (
+            <mesh
+              key={`motif-${id}-raised-${layer}`}
+              geometry={planeGeometry}
+              scale={[scaleX, scaleY, 1]}
+              position={[
+                raisedEdgeOffset * layer,
+                -raisedEdgeOffset * layer,
+                -raisedThicknessUnits * layer,
+              ]}
+              name={`motif-${id}-raised-body-${layer}`}
+              renderOrder={elementRenderOrder - 1}
+            >
+              <meshPhysicalMaterial
+                color={stainlessFinish === 'polished' ? '#cbd2d4' : '#bcc5c7'}
+                alphaMap={textureInfo.alphaTexture}
+                roughnessMap={stainlessMaps?.roughnessMap}
+                normalMap={stainlessMaps?.normalMap}
+                normalScale={
+                  stainlessFinish === 'polished'
+                    ? new THREE.Vector2(0.04, 0.01)
+                    : new THREE.Vector2(0.09, 0.024)
+                }
+                metalness={stainlessFinish === 'polished' ? 0.68 : 0.58}
+                roughness={stainlessFinish === 'polished' ? 0.2 : 0.46}
+                clearcoat={stainlessFinish === 'polished' ? 0.8 : 0.35}
+                clearcoatRoughness={stainlessFinish === 'polished' ? 0.1 : 0.34}
+                envMapIntensity={stainlessFinish === 'polished' ? 2.2 : 1.9}
+                transparent
+                opacity={0.94}
+                depthWrite={false}
+                depthTest
+                side={THREE.FrontSide}
+                alphaTest={0.01}
+                polygonOffset
+                polygonOffsetFactor={-1}
+                polygonOffsetUnits={-1}
+              />
+            </mesh>
+          ))}
 
         {/* Motif mesh rendered as textured plane */}
         <mesh
@@ -978,7 +1093,11 @@ export default function MotifModel({
               alphaMap={textureInfo.alphaTexture}
               roughnessMap={stainlessMaps?.roughnessMap}
               normalMap={stainlessMaps?.normalMap}
-              normalScale={stainlessFinish === 'polished' ? new THREE.Vector2(0.05, 0.012) : new THREE.Vector2(0.13, 0.035)}
+              normalScale={
+                stainlessFinish === 'polished'
+                  ? new THREE.Vector2(0.05, 0.012)
+                  : new THREE.Vector2(0.13, 0.035)
+              }
               metalness={stainlessFinish === 'polished' ? 0.72 : 0.62}
               roughness={stainlessFinish === 'polished' ? 0.16 : 0.42}
               clearcoat={stainlessFinish === 'polished' ? 1 : 0.48}
@@ -1006,7 +1125,7 @@ export default function MotifModel({
             />
           )}
         </mesh>
-        
+
         {/* Selection box without scale - sibling to motif */}
         {isSelected && (
           <SelectionBox
@@ -1033,7 +1152,8 @@ export default function MotifModel({
               }
               if (data.rotationDeg !== undefined) {
                 // Add rotation delta to current rotation
-                const newRotation = (offset.rotationZ || 0) + (data.rotationDeg * Math.PI) / 180;
+                const newRotation =
+                  (offset.rotationZ || 0) + (data.rotationDeg * Math.PI) / 180;
                 setMotifOffset(id, {
                   ...offset,
                   rotationZ: newRotation,

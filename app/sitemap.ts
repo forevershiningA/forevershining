@@ -1,4 +1,7 @@
-import { cemeteryRegions, cemeteryRequirementsPath } from '#/lib/cemetery-requirements';
+import {
+  cemeteryRegions,
+  cemeteryRequirementsPath,
+} from '#/lib/cemetery-requirements';
 import { MetadataRoute } from 'next';
 import { memorialTypePages } from '#/lib/memorial-product-pages';
 import {

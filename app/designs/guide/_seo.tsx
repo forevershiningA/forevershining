@@ -2,21 +2,19 @@ import type { Metadata } from 'next';
 
 const BASE_URL = 'https://forevershining.org';
 
-type GuideSeoInput = {
-  slug: string;
-  title: string;
-  description: string;
-};
+type GuideSeoInput = { slug: string; title: string; description: string };
 
-export function guideMetadata({ slug, title, description }: GuideSeoInput): Metadata {
+export function guideMetadata({
+  slug,
+  title,
+  description,
+}: GuideSeoInput): Metadata {
   const url = `${BASE_URL}/designs/guide/${slug}`;
 
   return {
     title,
     description,
-    alternates: {
-      canonical: url,
-    },
+    alternates: { canonical: url },
     openGraph: {
       title,
       description,
@@ -42,7 +40,11 @@ export function guideMetadata({ slug, title, description }: GuideSeoInput): Meta
   };
 }
 
-export function GuideStructuredData({ slug, title, description }: GuideSeoInput) {
+export function GuideStructuredData({
+  slug,
+  title,
+  description,
+}: GuideSeoInput) {
   const url = `${BASE_URL}/designs/guide/${slug}`;
   const structuredData: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -53,20 +55,13 @@ export function GuideStructuredData({ slug, title, description }: GuideSeoInput)
         headline: title,
         description,
         mainEntityOfPage: url,
-        publisher: {
-          '@id': `${BASE_URL}#organization`,
-        },
+        publisher: { '@id': `${BASE_URL}#organization` },
       },
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
         itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: BASE_URL,
-          },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
           {
             '@type': 'ListItem',
             position: 2,

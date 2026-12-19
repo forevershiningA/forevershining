@@ -270,7 +270,10 @@ export async function listProjectSummaries(
         createdAt: projects.createdAt,
       })
       .from(projects)
-      .leftJoin(creatorPublications, eq(creatorPublications.projectId, projects.id))
+      .leftJoin(
+        creatorPublications,
+        eq(creatorPublications.projectId, projects.id),
+      )
       .where(eq(projects.accountId, accountId))
       .orderBy(desc(projects.updatedAt))
       .limit(limit);
@@ -292,7 +295,10 @@ export async function listProjectSummaries(
         createdAt: projects.createdAt,
       })
       .from(projects)
-      .leftJoin(creatorPublications, eq(creatorPublications.projectId, projects.id))
+      .leftJoin(
+        creatorPublications,
+        eq(creatorPublications.projectId, projects.id),
+      )
       .where(eq(projects.accountId, accountId))
       .orderBy(desc(projects.updatedAt))
       .limit(limit);

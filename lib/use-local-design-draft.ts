@@ -90,7 +90,9 @@ export function useLocalDesignDraft() {
         let draft: DesignerSnapshot | null = null;
         if (draftId) {
           try {
-            const res = await fetch(`/api/virtual-assistant?draftId=${encodeURIComponent(draftId)}&format=json`);
+            const res = await fetch(
+              `/api/virtual-assistant?draftId=${encodeURIComponent(draftId)}&format=json`,
+            );
             if (res.ok) {
               const data = await res.json();
               if (data?.snapshot) {

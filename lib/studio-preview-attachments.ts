@@ -51,11 +51,11 @@ export function findUnsupportedStudioAttachments(scene: Object3D) {
       if (data.studioAttachmentStandsOnSurface) outward.set(0, 1, 0);
       else outward.set(0, 0, 1);
       outward.transformDirection(object.matrixWorld);
-      const halfDepth = (
-        Math.abs(outward.x) * size.x +
-        Math.abs(outward.y) * size.y +
-        Math.abs(outward.z) * size.z
-      ) / 2;
+      const halfDepth =
+        (Math.abs(outward.x) * size.x +
+          Math.abs(outward.y) * size.y +
+          Math.abs(outward.z) * size.z) /
+        2;
       const reach = halfDepth + SURFACE_GAP;
       raycaster.set(center.addScaledVector(outward, reach), outward.negate());
       raycaster.far = reach * 2;

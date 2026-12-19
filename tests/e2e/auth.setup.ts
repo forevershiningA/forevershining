@@ -28,7 +28,9 @@ setup('authenticate', async ({ request }) => {
   });
 
   if (!login.ok()) {
-    throw new Error(`API login failed: ${login.status()} ${await login.text()}`);
+    throw new Error(
+      `API login failed: ${login.status()} ${await login.text()}`,
+    );
   }
 
   const session = await request.get('/api/auth/session');

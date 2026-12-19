@@ -1,7 +1,11 @@
 import { getMaterialNameFromUrl } from '#/lib/material-utils';
 import { parseCatalogXML, type CatalogData } from '#/lib/xml-parser';
 
-export type ExpandableSection = 'inscriptions' | 'motifs' | 'images' | 'additions';
+export type ExpandableSection =
+  | 'inscriptions'
+  | 'motifs'
+  | 'images'
+  | 'additions';
 
 export const SECTION_DEFAULT_STATE: Record<ExpandableSection, boolean> = {
   inscriptions: true,
@@ -75,10 +79,14 @@ export const formatMmAsImperial = (mm: number) => {
   numerator /= divisor;
   denominator /= divisor;
 
-  return whole > 0 ? `${whole} ${numerator}/${denominator}"` : `${numerator}/${denominator}"`;
+  return whole > 0
+    ? `${whole} ${numerator}/${denominator}"`
+    : `${numerator}/${denominator}"`;
 };
 
-export async function loadCatalogForProduct(productId: string): Promise<CatalogData | null> {
+export async function loadCatalogForProduct(
+  productId: string,
+): Promise<CatalogData | null> {
   if (!productId || typeof window === 'undefined') return null;
   try {
     const response = await fetch(`/xml/catalog-id-${productId}.xml`);

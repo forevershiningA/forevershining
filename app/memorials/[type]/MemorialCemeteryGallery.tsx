@@ -11,10 +11,7 @@ export type GalleryImage = {
   height: number;
 };
 
-type MemorialCemeteryGalleryProps = {
-  title: string;
-  images: GalleryImage[];
-};
+type MemorialCemeteryGalleryProps = { title: string; images: GalleryImage[] };
 
 export default function MemorialCemeteryGallery({
   title,

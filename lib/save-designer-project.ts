@@ -29,13 +29,18 @@ async function waitForPreview() {
     const serialized = JSON.stringify(snapshot);
     const state = useHeadstoneStore.getState();
     const scene = (window as unknown as { __r3fScene?: Object3D }).__r3fScene;
-    const structuralReadiness = scene ? getTraditionalHeadstoneReadiness(scene, snapshot) : { supported: false as const };
+    const structuralReadiness = scene
+      ? getTraditionalHeadstoneReadiness(scene, snapshot)
+      : { supported: false as const };
     const ready =
       scene &&
       !state.loading &&
       !state.baseSwapping &&
       !state.fontLoading &&
-      (!structuralReadiness.supported || (structuralReadiness.shapeReady && structuralReadiness.headstoneMaterialReady && structuralReadiness.baseReady)) &&
+      (!structuralReadiness.supported ||
+        (structuralReadiness.shapeReady &&
+          structuralReadiness.headstoneMaterialReady &&
+          structuralReadiness.baseReady)) &&
       areDesignerAdditionsReady(
         scene,
         snapshot.selectedAdditions
@@ -107,7 +112,12 @@ async function waitForPreview() {
           throw new Error(
             'Could not capture your preview. Please try saving again.',
           );
-        return { snapshot, screenshot, structuralReadiness, motifLayout: assessHeadstoneMotifLayout(scene, snapshot) };
+        return {
+          snapshot,
+          screenshot,
+          structuralReadiness,
+          motifLayout: assessHeadstoneMotifLayout(scene, snapshot),
+        };
       } catch (error) {
         // A newly mounted scene can finish its glyphs before AutoFit frames
         // the product. Keep the scene mounted and wait for that first frame.
@@ -162,7 +172,8 @@ export async function prepareDesignerPreview() {
   let structuralReadiness: ReturnType<typeof getTraditionalHeadstoneReadiness>;
   let motifLayout: ReturnType<typeof assessHeadstoneMotifLayout>;
   try {
-    ({ snapshot, screenshot, structuralReadiness, motifLayout } = await waitForPreview());
+    ({ snapshot, screenshot, structuralReadiness, motifLayout } =
+      await waitForPreview());
     estimatedPricing = calculateEstimatedDesignPricing(
       useHeadstoneStore.getState(),
     );
@@ -175,7 +186,13 @@ export async function prepareDesignerPreview() {
     useHeadstoneStore.getState().setScreenshotMode(false);
   }
 
-  return { snapshot, screenshot, estimatedPricing, structuralReadiness, motifLayout };
+  return {
+    snapshot,
+    screenshot,
+    estimatedPricing,
+    structuralReadiness,
+    motifLayout,
+  };
 }
 
 export async function saveDesignerProject(

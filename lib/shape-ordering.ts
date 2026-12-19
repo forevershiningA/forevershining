@@ -9,7 +9,11 @@ function isSerpentineShape(shape: ShapeLike) {
   const image = shape.image?.toLowerCase().split('/').pop() ?? '';
   const preview = shape.previewUrl?.toLowerCase().split('/').pop() ?? '';
 
-  return name === 'serpentine' || image === 'serpentine.svg' || preview === 'serpentine.svg';
+  return (
+    name === 'serpentine' ||
+    image === 'serpentine.svg' ||
+    preview === 'serpentine.svg'
+  );
 }
 
 export function putSerpentineFirst<T extends ShapeLike>(shapes: T[]) {
