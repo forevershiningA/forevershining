@@ -208,7 +208,7 @@ export default function InscriptionEditPanel() {
               aria-pressed={isActive}
               className={`w-full rounded-lg px-1 py-1.5 text-center font-sans text-xs font-semibold tracking-wide transition-all sm:px-3 ${
                 isActive
-                  ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                  ? 'day:border-[#856325] day:bg-[#856325] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
                   : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/10 hover:text-white'
               }`}
             >
@@ -326,7 +326,7 @@ export default function InscriptionEditPanel() {
                 aria-pressed={activeTab === 'font'}
                 className={`w-full rounded-lg px-3 py-1.5 text-center font-sans text-xs font-semibold tracking-wide transition-all ${
                   activeTab === 'font'
-                    ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                    ? 'day:border-[#856325] day:bg-[#856325] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
                     : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/10 hover:text-white'
                 }`}
                 onClick={() => setActiveTab('font')}
@@ -338,7 +338,7 @@ export default function InscriptionEditPanel() {
                 aria-pressed={activeTab === 'color'}
                 className={`w-full rounded-lg px-3 py-1.5 text-center font-sans text-xs font-semibold tracking-wide transition-all ${
                   activeTab === 'color'
-                    ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                    ? 'day:border-[#856325] day:bg-[#856325] day:text-white border border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
                     : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/10 hover:text-white'
                 }`}
                 onClick={() => setActiveTab('color')}
@@ -504,7 +504,7 @@ export default function InscriptionEditPanel() {
             type="button"
             onClick={handleAddInscription}
             disabled={!canAddInscription}
-            className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2.5 font-sans text-sm font-semibold text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-40"
+            className="day:border-[#856325] day:bg-[#856325] day:text-white day:hover:bg-[#856325] mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2.5 font-sans text-sm font-semibold text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span aria-hidden="true">+</span>
             Add Inscription

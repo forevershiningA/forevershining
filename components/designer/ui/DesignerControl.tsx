@@ -60,7 +60,7 @@ export function DesignerOptionButton({
 }: DesignerOptionButtonProps) {
   const selectedClass =
     variant === 'solid'
-      ? 'border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#9a742f] day:bg-[#9a742f] day:text-white'
+      ? 'border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm day:border-[#856325] day:bg-[#856325] day:text-white'
       : 'border-2 border-[#c49a45] bg-[#c49a45]/15 text-[#f0d89f] font-semibold day:border-[#9a742f] day:bg-[#9a742f]/15 day:text-[#78541c]';
 
   return (

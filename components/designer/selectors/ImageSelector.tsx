@@ -1443,7 +1443,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
             <h3 className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
               Select image type
             </h3>
-            <span className="day:text-[#786e61] font-sans text-xs font-medium text-white/60">
+            <span className="day:text-[#6a6156] font-sans text-xs font-medium text-white/60">
               {imageTypes.length} types
             </span>
           </div>

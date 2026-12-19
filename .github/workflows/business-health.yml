@@ -29,7 +29,7 @@ jobs:
       github.event_name == 'push' ||
       inputs.suite == 'full' || inputs.suite == 'operations' || inputs.suite == 'journey' ||
       github.event.schedule == '7 3 * * *' || github.event.schedule == '7 9,15,21 * * *'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     services:
       postgres:
@@ -61,11 +61,11 @@ jobs:
       - name: Validate synthetic quote offline
         run: pnpm health:inbox
       - name: Capture the deployed designer and save to disposable PostgreSQL
-        if: inputs.suite == 'full' || github.event.schedule == '7 3 * * *'
+        if: github.event_name == 'push' || inputs.suite == 'full' || github.event.schedule == '7 3 * * *'
         env:
           HEALTH_DATABASE_URL: postgresql://postgres:disposable@127.0.0.1:${{ job.services.postgres.ports[5432] }}/health
         run: |
-          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright install --with-deps --only-shell chromium
           pnpm health:designer
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
