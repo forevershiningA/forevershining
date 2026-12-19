@@ -507,45 +507,6 @@ export default async function SavedDesignPage({
           availableLanguage: ['English'],
         },
       },
-      // FAQPage Schema
-      {
-        '@type': 'FAQPage',
-        '@id': `${canonicalUrl}#faq`,
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: `What inscription length fits on the ${categoryTitle}${shapeName ? ` (${shapeName})` : ''}?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `This ${categoryTitle.toLowerCase()} design accommodates ${design.inscriptionCount <= 2 ? 'short to medium' : design.inscriptionCount <= 4 ? 'medium length' : 'multiple'} inscriptions comfortably. We recommend keeping individual lines to 30-40 characters for optimal readability.`,
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I change fonts and motifs on this design?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. You can choose from 10+ professional memorial fonts, adjust text sizes, and select from over 5,000 motifs in the interactive 3D design studio with instant preview.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: `How long does ${material.toLowerCase()} last outdoors?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `${material} memorials are built for lasting outdoor durability in cemetery environments, with minimal annual maintenance required.`,
-            },
-          },
-          {
-            '@type': 'Question',
-            name: "What's the typical lead time and delivery process?",
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Standard production time is typically 2-4 weeks after proof approval, with delivery and installation options confirmed with your quote.',
-            },
-          },
-        ],
-      },
     ],
   };
 

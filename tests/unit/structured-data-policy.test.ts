@@ -16,7 +16,8 @@ describe('structured data policy', () => {
     const pages = [
       'app/designs/[productType]/[category]/[slug]/page.tsx',
       'app/memorials/[type]/page.tsx',
-      'app/products/[productSlug]/[templateType]/[venue]/[inscription]/page.tsx',
+      'app/[productSlug]/[designerStep]/page.tsx',
+      'app/[productSlug]/select-shape/page.tsx',
     ];
 
     for (const page of pages) {
