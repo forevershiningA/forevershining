@@ -4,7 +4,7 @@
 
 ## Local pilot
 
-In development, open Select Shape → Custom Projects → Pediment & Twin Pillars for product 100 or 101. For a preview build set `NEXT_PUBLIC_MONUMENT_PILOT=1` at build time. Leave it unset for normal production builds. Source drawings stay in `private/dwg`.
+Open Select Shape → Custom Projects → Pediment & Twin Pillars for product 100 or 101. Both development and production builds include this category by default. Source drawings stay in `private/dwg`.
 
 The pilot stores `pediment-single` revision 1 and overall dimensions in millimetres. It uses the existing tablet editor and additions. On 21 December the pilot adopted per-component catalogue pricing. Independent editing of multiple faces remains open.
 

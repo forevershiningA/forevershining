@@ -1,15 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-// Run with the local dev server, or a preview built with NEXT_PUBLIC_MONUMENT_PILOT=1.
 for (const [style, label, width] of [
   ['traditional-engraved', 'Traditional', 1440],
   ['laser-etched-black-granite', 'Laser-Etched', 390],
 ] as const) {
   test('Custom Projects full monument · ' + label, async ({ page }) => {
-    test.skip(
-      !!process.env.CI && process.env.NEXT_PUBLIC_MONUMENT_PILOT !== '1',
-      'Internal pilot',
-    );
     test.setTimeout(180000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/' + style + '-full-monument/select-shape');

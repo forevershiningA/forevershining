@@ -1,8 +1,8 @@
 # Forever Shining | 2027 engineering handoff
 
-Updated 21 December 2026. Last recorded production checks were on 19 December. The Custom Projects changes are local and uncommitted.
+Updated 21 December 2026. Last recorded production checks were on 19 December. Verify the deployed revision before checking Custom Projects on the live site.
 
-**Next session.** Validate the current pilot in a local production build before importing another DWG. Follow the [pilot build checklist](#pilot-build-checklist). No deployment is planned for this check.
+**Next session.** Review the [production build checklist](#production-build-checklist) before importing another DWG.
 
 [2026 archive](STARTER_2026.md) · [Active backlog](docs/backlog/current.md) · [Business health](docs/operations/business-health.md) · [CI](.github/workflows/ci.yml)
 
@@ -44,9 +44,9 @@ Open [Select Product](http://localhost:3000/select-product). For browser checks,
 
 **Geometry and assets.** Keep the mesh stable during material changes. Clone shared texture maps before configuring sRGB and repeat wrapping. Dispose owned resources on cleanup. Preserve `scene.coordinateSystem` when importing legacy designs. Check text, images, motifs and additions on the intended surface after resizing and reloading. Use catalogue decorations in renders and keep customer inscriptions out of public metadata.
 
-## Full Monuments · local construction pilot
+## Full Monuments · Custom Projects
 
-In development, open **Select Shape → Custom Projects → Pediment & Twin Pillars** under Laser-Etched Black Granite (`100`) or Traditional Engraved (`101`). Choosing a template opens **Select Size** with overall width, length and height. The separate Custom tab accepts SVG uploads. The hidden Polish demonstrator (`103`) is independent of the DWGs.
+Open **Select Shape → Custom Projects → Pediment & Twin Pillars** under Laser-Etched Black Granite (`100`) or Traditional Engraved (`101`). Both development and production builds include the category by default. Choosing a template opens **Select Size** with overall width, length and height. The separate Custom tab accepts SVG uploads. The hidden Polish demonstrator (`103`) is independent of the DWGs.
 
 - `lib/monument-construction.ts` resolves `pediment-single` revision 1. The optional `construction` snapshot stores overall width × length × height in millimetres, initially 895 × 2435 × 1600. Derive surface dimensions from these values. Preserve legacy SVG saves and clear construction when switching to a standard shape.
 - `components/three/headstone/StructuralStones.tsx` renders the structure. Keep the existing tablet editor, `FullMonumentFit` camera transitions and 3D Additions. Preserve accessory instance IDs, mounting surfaces, offsets and purchasable sizes.
@@ -54,14 +54,13 @@ In development, open **Select Shape → Custom Projects → Pediment & Twin Pill
 
 Changing length alone does not affect the width-based rates. The pilot uses the standard purchase flow. Live payment, mounting, drilling and fabrication tolerances remain unverified. After the build and commit, choose a DWG with two independently editable tablets. Verify per-tablet content, selection, resizing and save/reopen before adapting further drawings. See the [assembly plan](docs/implementation/full-monument-assemblies.md).
 
-### Pilot build checklist
+### Production build checklist
 
 1. Review `git status --short`. Run the release checks below. Keep the separate TypeScript check because `next.config.ts` sets `ignoreBuildErrors: true`.
-2. For the pilot, replace the ordinary build command with the following PowerShell sequence. The public flag must be set during compilation. Leave it unset for normal releases.
+2. Build and start the app locally in PowerShell. No feature flag is required.
 
 ```powershell
-$env:NEXT_PUBLIC_MONUMENT_PILOT = '1'
-try { pnpm build } finally { Remove-Item Env:NEXT_PUBLIC_MONUMENT_PILOT }
+pnpm build
 if ($LASTEXITCODE -eq 0) { pnpm start -p 3100 }
 ```
 
@@ -97,11 +96,15 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 
 Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
 
+### 21 December 2026 · Custom Projects in production builds
+
+Removed the development-only gate in `lib/monument-construction.ts` and `app/select-shape/_ui/ShapeSelectionGrid.tsx` and the matching CI skip. The category and shape are available by default for products 100 and 101. TypeScript, a standard local production build and both Playwright scenarios on port 3100 passed. No deployment. Check the deployed revision after release.
+
 ### 21 December 2026 · Gallery, camera and editing
 
 - `lib/studio-products.ts` and `components/designer/TemplateSelectionGallery.tsx` now select 24 WebP renders, 12 per style, under `public/images/template-previews/studio/{laser-monument,traditional-monument}/pediment-single/`. The category CTA in `app/memorials/[type]/page.tsx` reads “Design now”.
 - `components/three/FullMonumentFit.tsx` frames the complete monument roughly 30% closer in Select Size. Double-clicking empty scenery clears selection and restores the overview. `HeadstoneInscription.tsx` and `ObjectSelectionBox.tsx` use local units for the inscription controls so they stay aligned on the horizontal ledger.
-- The full unit suite passed 216 tests after pricing changes. After gallery and camera changes, TypeScript, 21 focused unit tests and both desktop and mobile Playwright scenarios passed locally. Full lint, a fresh full suite and the production-mode pilot build remain pending. No deployment.
+- The full unit suite passed 216 tests after pricing changes. After gallery and camera changes, TypeScript, 21 focused unit tests and both desktop and mobile Playwright scenarios passed locally. Full lint and a fresh full suite remain pending. No deployment.
 
 ### 21 December 2026 · Custom Projects pricing
 

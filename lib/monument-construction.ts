@@ -9,9 +9,6 @@ export const pediment = {
 export const pedimentUrl = '/shapes/headstones/' + pediment.image;
 export const supportsConstruction = (id?: string | null) =>
   id === '100' || id === '101';
-export const showConstructionPilot =
-  process.env.NODE_ENV === 'development' ||
-  process.env.NEXT_PUBLIC_MONUMENT_PILOT === '1';
 
 export type Construction = {
   id: typeof pediment.id;

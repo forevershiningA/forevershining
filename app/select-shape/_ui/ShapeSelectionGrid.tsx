@@ -3,7 +3,6 @@
 import {
   createPediment,
   pediment,
-  showConstructionPilot,
   supportsConstruction,
 } from '#/lib/monument-construction';
 import { useEffect, useRef, useState } from 'react';
@@ -256,7 +255,6 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     if (shape.id === pediment.id) {
       const state = useHeadstoneStore.getState();
       if (
-        !showConstructionPilot ||
         !supportsConstruction(productId) ||
         state.productConfigurationReadyId !== productId ||
         state.productId !== productId
@@ -540,16 +538,15 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     return acc;
   }, [] as Shape[]);
 
-  const pilot =
-    showConstructionPilot &&
+  const showCustomProjects =
     supportsConstruction(productId) &&
     (!presetProductId || presetProductId === productId);
-  if (pilot) uniqueShapes.push(pediment);
+  if (showCustomProjects) uniqueShapes.push(pediment);
   const visibleShapeCategories = (
     isTraditionalShapesOnly ? petMiniHeadstoneShapeCategories : shapeCategories
   ).filter(
     (category) =>
-      (category.id !== pediment.category || pilot) &&
+      (category.id !== pediment.category || showCustomProjects) &&
       (category.id !== 'custom' || canUseShapeCategoryFilters),
   );
   const normalizedShapeQuery = shapeQuery.trim().toLocaleLowerCase();
