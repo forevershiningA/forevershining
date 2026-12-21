@@ -97,7 +97,7 @@ export default function SelectionBox({
 
   // Thickness - proportional to handle size
   const handleThickness = fixedHandleSize * 0.15; // 15% of handle size for depth
-  const handleZOffset = 0.02; // Move handles further forward in Z
+  const handleZOffset = objectType === 'inscription' ? 0.02 * mmToUnits : 0.02;
 
   const usesSubtleOutline =
     objectType === 'inscription' ||

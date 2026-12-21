@@ -92,3 +92,6 @@ text.txt
 # Uploaded backgrounds (user-generated, not committed)
 /public/uploads/*
 !/public/uploads/.gitkeep
+
+# Private CAD drawings
+/private/dwg/

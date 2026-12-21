@@ -81,6 +81,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
   const showLedger = useHeadstoneStore((s) => s.showLedger);
   const showKerbset = useHeadstoneStore((s) => s.showKerbset);
   const selected = useHeadstoneStore((s) => s.selected);
+  const overviewRequest = useHeadstoneStore((s) => s.overviewRequest);
   const editingObject = useHeadstoneStore((s) => s.editingObject);
   const activePanel = useHeadstoneStore((s) => s.activePanel);
   const selectedInscriptionId = useHeadstoneStore(
@@ -101,7 +102,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
   );
   const pathname = usePathname();
   const isMobileMaterialStep = pathname?.endsWith('/select-material') ?? false;
-  const isMobileSizeStep = pathname?.endsWith('/select-size') ?? false;
+  const isSizeStep = pathname?.endsWith('/select-size') ?? false;
   const isMobileInscriptionStep = pathname?.endsWith('/inscriptions') ?? false;
   const isMobileSheetCompact =
     isSizeAdjustmentCompact || isBottomSheetCollapsed;
@@ -135,6 +136,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
   // Content selection takes precedence. An empty inscription editor has no
   // selected line yet, but it still needs a close, readable upright view.
   // Otherwise frame the active size-panel tab.
+  const construction = useHeadstoneStore((s) => s.construction);
   const focusedSurface =
     assembly === 'polish-traditional-double'
       ? 'ledger'
@@ -142,6 +144,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
         selectedAdditionSurface ??
         selectedMotifSurface ??
         selectedImageSurface ??
+        (overviewRequest ? 'overview' : null) ??
         (activePanel === 'inscription' ? 'headstone' : editingObject));
   const shouldFocusHeadstone = focusedSurface === 'headstone';
   const shouldFocusBase = focusedSurface === 'base';
@@ -153,6 +156,8 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
   const lastAppliedBoxRef = React.useRef<THREE.Box3 | null>(null);
   const lastZoomModeRef = React.useRef<boolean | null>(null);
   const fitKey = [
+    construction && isSizeStep ? 'assembly-size' : '',
+    overviewRequest,
     ledgerWidthMm,
     ledgerHeightMm,
     ledgerDepthMm,
@@ -178,7 +183,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
     // Re-fitting the camera for every slider event fights the live geometry
     // interpolation. Hold the current view during the drag and fit once after
     // the interaction finishes.
-    if (isSizeAdjustmentActive) return;
+    if (isSizeAdjustmentActive || (construction && !controls)) return;
 
     let retryRafId: number | null = null;
     const previousZoomIn = lastSelectedRef.current;
@@ -262,7 +267,8 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
 
       const elevation = THREE.MathUtils.degToRad(zoomToHeadstone ? 10 : 12);
       const fallbackDirection =
-        assembly === 'polish-traditional-double'
+        assembly === 'polish-traditional-double' ||
+        (construction && !zoomToHeadstone)
           ? new THREE.Vector3(
               0.48,
               Math.sin(elevation + 0.08),
@@ -305,15 +311,18 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
         center.z,
       );
       if (mobileSheetVisible && window.innerWidth < 768) {
+        const sphere = box.getBoundingSphere(new THREE.Sphere());
+        if (construction && isSizeStep && !zoomToHeadstone)
+          sphere.radius /= 1.3;
         const mobile = fitMobilePreview(
-          box.getBoundingSphere(new THREE.Sphere()),
+          sphere,
           dir,
           camera.fov,
           size.width,
           size.height,
           isBottomSheetCollapsed,
           isSizeAdjustmentCompact,
-          isMobileSizeStep
+          isSizeStep
             ? 0.44
             : isMobileMaterialStep
               ? 0.48
@@ -323,6 +332,32 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
         );
         distance = mobile.distance;
         target.copy(mobile.target);
+      }
+      if (construction && !zoomToHeadstone && !mobileSheetVisible) {
+        // Fit the projected corners, including the depth of the plot at an oblique angle.
+        const right = new THREE.Vector3()
+          .crossVectors(camera.up, dir)
+          .normalize();
+        const up = new THREE.Vector3().crossVectors(dir, right);
+        const padding = isSizeStep ? 1.12 : size.width < 768 ? 1.26 : 1.43;
+        target.copy(center);
+        distance = 0;
+        for (const x of [box.min.x, box.max.x])
+          for (const y of [box.min.y, box.max.y])
+            for (const z of [box.min.z, box.max.z]) {
+              const point = new THREE.Vector3(x, y, z).sub(target);
+              distance = Math.max(
+                distance,
+                point.dot(dir) +
+                  padding *
+                    Math.max(
+                      Math.abs(point.dot(right)) / Math.tan(hFov / 2),
+                      Math.abs(point.dot(up)) / Math.tan(vFov / 2),
+                    ),
+              );
+            }
+        // Leave the near kerb above the price control in the tighter size view.
+        if (isSizeStep) target.y -= sizeVec.y * 0.16;
       }
       const camPos = target.clone().addScaledVector(dir, distance);
       const camDist = camPos.distanceTo(target);
@@ -397,10 +432,18 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
       const startTime = performance.now();
       const animationTarget = new THREE.Vector3();
 
-      if (window.innerWidth < 768 && isMobileNavOpen && controls?.target) {
+      // The previous close-up's maxDistance can clamp the entire zoom-out.
+      // Allow both poses during the transition, then tighten limits below.
+      if (controls?.target) {
         const fittedDistance = pose.position.distanceTo(pose.target);
-        controls.minDistance = fittedDistance * 0.6;
-        controls.maxDistance = fittedDistance * 1.5;
+        controls.minDistance = Math.min(
+          controls.minDistance,
+          fittedDistance * 0.6,
+        );
+        controls.maxDistance = Math.max(
+          controls.maxDistance,
+          fittedDistance * 1.5,
+        );
       }
 
       // The canvas normally renders on demand. Keep it live just while the
@@ -556,7 +599,8 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
       retryRafId = null;
     };
 
-    fitCamera();
+    if (construction) scheduleRetry();
+    else fitCamera();
 
     return () => {
       if (retryRafId !== null) {
@@ -583,6 +627,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
     uprightThickness,
     productId,
     assembly,
+    construction,
     shapeUrl,
     showBase,
     showLedger,
@@ -605,7 +650,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
     isBottomSheetCollapsed,
     isSizeAdjustmentCompact,
     isMobileMaterialStep,
-    isMobileSizeStep,
+    isSizeStep,
     isMobileInscriptionStep,
     isSizeAdjustmentActive,
     camera,

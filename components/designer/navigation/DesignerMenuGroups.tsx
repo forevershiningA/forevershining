@@ -72,6 +72,7 @@ export default function DesignerMenuGroups({
   const { activeGroupIndex, openGroup, toggleGroup, expandedSections } =
     useMenuAccordionState(designerStepSlug, pathname);
   const { getItemCount } = useDesignerNavigationItemStatus();
+  const hasConstruction = useHeadstoneStore((s) => !!s.construction);
   const hasCustomizations = useHasDesignerCustomizations();
   return (
     <div className="flex flex-col gap-3">
@@ -122,6 +123,7 @@ export default function DesignerMenuGroups({
                   if (
                     !isMenuItemVisible(item, {
                       productId,
+                      hasConstruction,
                       productLaser: catalog?.product?.laser,
                       isPlaque,
                       hasBorder,

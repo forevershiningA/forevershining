@@ -1,6 +1,6 @@
 # Current product backlog
 
-This is the active backlog. Historical status notes remain in `STARTER.md`,
+This is the active backlog. Historical status notes remain in [STARTER_2026.md](../../STARTER_2026.md),
 but unfinished items there are not automatically current requirements.
 
 Last reviewed: 2026-10-17

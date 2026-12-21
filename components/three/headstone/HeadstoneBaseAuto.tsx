@@ -603,7 +603,9 @@ const HeadstoneBaseAuto = forwardRef<THREE.Mesh, HeadstoneBaseAutoProps>(
     const targetPos = useRef(new THREE.Vector3());
     const targetScale = useRef(new THREE.Vector3(1, height, 1));
     const statuePresent = hasStatue();
-    const needsWideBase = statuePresent || baseOption === 'flower-pots';
+    const construction = useHeadstoneStore((s) => s.construction);
+    const needsWideBase =
+      !construction && (statuePresent || baseOption === 'flower-pots');
     const baseDimensions = {
       width: (baseWidthMm / 1000) * (needsWideBase ? 1.3 : 1),
       height: baseHeightMeters,

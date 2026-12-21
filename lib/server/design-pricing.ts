@@ -1,6 +1,13 @@
+import {
+  isConstructionDesign,
+  resolveConstruction,
+} from '../monument-construction';
 import 'server-only';
 
-import { calculateCheckPriceQuote } from '#/lib/check-price-calculations';
+import {
+  constructionTotals,
+  calculateCheckPriceQuote,
+} from '#/lib/check-price-calculations';
 import { fetchAndParseInscriptionDetails } from '#/lib/xml-parser';
 import { catalog as catalogDb } from '#/lib/catalog-db';
 import { fetchAndParseMotifPricing } from '#/lib/server/motif-pricing';
@@ -41,11 +48,20 @@ function number(value: number, field: string) {
 export async function calculateAuthoritativeQuote(
   snapshot: DesignerSnapshot,
 ): Promise<AuthoritativeQuote> {
+  if (isConstructionDesign(snapshot)) {
+    if (!snapshot.construction) throw new Error('Missing construction data');
+    snapshot = {
+      ...snapshot,
+      ...resolveConstruction(snapshot.productId, snapshot.construction).patch,
+    };
+  }
   if (!snapshot.productId)
     throw new Error('A product is required before checkout');
 
   const catalog = await loadCatalog(snapshot.productId);
   const product = catalog.product;
+  if (snapshot.construction && product.id !== snapshot.productId)
+    throw new Error('Mismatched construction catalogue');
   const width = number(snapshot.widthMm, 'width');
   const height = number(snapshot.heightMm, 'height');
   const depth = number(snapshot.uprightThickness, 'thickness');
@@ -94,6 +110,7 @@ export async function calculateAuthoritativeQuote(
       : [];
   const checkPriceQuote = calculateCheckPriceQuote({
     productId: product.id,
+    construction: snapshot.construction,
     catalog,
     shapeUrl: snapshot.shapeUrl,
     widthMm: width,
@@ -124,8 +141,11 @@ export async function calculateAuthoritativeQuote(
     imagePricing,
     imagePriceOverride: imagePrice,
   });
-  const subtotal = money(checkPriceQuote.subtotal);
-  const tax = money(subtotal * 0.1);
+  const amounts = snapshot.construction
+    ? constructionTotals(checkPriceQuote.subtotal)
+    : null;
+  const subtotal = amounts?.subtotal ?? money(checkPriceQuote.subtotal);
+  const tax = amounts?.tax ?? money(subtotal * 0.1);
   const total = money(subtotal + tax);
   const currency = currencyCode(product.priceModel.currency);
 

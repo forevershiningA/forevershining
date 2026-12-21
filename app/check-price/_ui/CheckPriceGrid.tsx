@@ -1,5 +1,6 @@
 'use client';
 
+import { architecturalItems, pediment } from '#/lib/monument-construction';
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useHeadstoneStore } from '#/lib/headstone-store';
@@ -21,6 +22,7 @@ import { buildPdfQuoteFromProject } from '#/lib/design-quote';
 import { captureDesignSnapshot } from '#/lib/project-serializer';
 import { getFixingTypeLabel } from '#/lib/fixing-type';
 import {
+  constructionTotals,
   calculateCheckPriceInscriptionPrice,
   calculateCheckPriceMotifPrice,
   calculateCheckPriceQuote,
@@ -94,6 +96,7 @@ export default function CheckPriceGrid({
   const isMountedRef = useRef(true);
   const productId = useHeadstoneStore((s) => s.productId);
   const fixingType = useHeadstoneStore((s) => s.fixingType);
+  const construction = useHeadstoneStore((s) => s.construction);
   const shapeUrl = useHeadstoneStore((s) => s.shapeUrl);
   const headstoneMaterialUrl = useHeadstoneStore((s) => s.headstoneMaterialUrl);
   const baseMaterialUrl = useHeadstoneStore((s) => s.baseMaterialUrl);
@@ -176,7 +179,7 @@ export default function CheckPriceGrid({
   const baseProductName = baseAddition?.name || 'Base';
 
   // Get shape name from URL
-  const shapeName = shapeUrl
+  const catalogShapeName = shapeUrl
     ? shapeUrl
         .split('/')
         .pop()
@@ -204,6 +207,7 @@ export default function CheckPriceGrid({
       calculateCheckPriceQuote({
         productId,
         catalog,
+        construction,
         shapeUrl,
         widthMm,
         heightMm,
@@ -230,6 +234,7 @@ export default function CheckPriceGrid({
     [
       productId,
       catalog,
+      construction,
       shapeUrl,
       widthMm,
       heightMm,
@@ -365,9 +370,10 @@ export default function CheckPriceGrid({
     });
   }, [selectedEmblems, emblemOffsets]);
 
-  const subtotal = quote.subtotal;
-  const tax = subtotal * 0.1; // 10% tax
-  const total = subtotal + tax;
+  const amounts = construction ? constructionTotals(quote.subtotal) : null;
+  const subtotal = amounts?.subtotal ?? quote.subtotal;
+  const tax = amounts?.tax ?? subtotal * 0.1; // 10% tax
+  const total = amounts?.total ?? subtotal + tax;
 
   // Get detailed addition items
   const additionItems = useMemo(() => {
@@ -444,6 +450,7 @@ export default function CheckPriceGrid({
     headstoneMaterialUrl,
   ]);
 
+  const shapeName = construction ? pediment.name : catalogShapeName;
   const quoteRows = useMemo<QuoteRow[]>(() => {
     const rows: QuoteRow[] = [
       {
@@ -465,6 +472,19 @@ export default function CheckPriceGrid({
         total: headstonePrice,
       },
     ];
+    for (const [id, title] of architecturalItems) {
+      const amount = quote.breakdown[id];
+      if (amount)
+        rows.push({
+          id,
+          title,
+          category: 'product',
+          details: [],
+          qty: 1,
+          unitPrice: amount,
+          total: amount,
+        });
+    }
 
     if (ledgerPrice > 0) {
       rows.push({
@@ -621,6 +641,7 @@ export default function CheckPriceGrid({
     productId,
     productName,
     shapeName,
+    quote.breakdown,
     showBase,
     uprightThickness,
     widthMm,
@@ -705,6 +726,7 @@ export default function CheckPriceGrid({
   }, [quoteCategoryFilters, selectedQuoteCategory]);
 
   const pricingBreakdown = {
+    ...quote.breakdown,
     headstonePrice,
     basePrice,
     additionsPrice,

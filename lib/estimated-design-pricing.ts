@@ -1,5 +1,8 @@
 import type { HeadstoneState } from './headstone-store.types';
-import { calculateCheckPriceQuote } from './check-price-calculations';
+import {
+  constructionTotals,
+  calculateCheckPriceQuote,
+} from './check-price-calculations';
 import type { DesignQuote } from './pricing-contract';
 
 export type EstimatedDesignPricingInput = Pick<
@@ -28,7 +31,7 @@ export type EstimatedDesignPricingInput = Pick<
   | 'inscriptions'
   | 'selectedImages'
   | 'imageCost'
->;
+> & Partial<Pick<HeadstoneState, 'construction'>>;
 
 export type EstimatedDesignPricing = DesignQuote<'estimate'>;
 
@@ -39,6 +42,7 @@ export function calculateEstimatedDesignPricing(
     productId: state.productId,
     catalog: state.catalog,
     shapeUrl: state.shapeUrl,
+    construction: state.construction,
     widthMm: state.widthMm,
     heightMm: state.heightMm,
     uprightThickness: state.uprightThickness,
@@ -62,14 +66,17 @@ export function calculateEstimatedDesignPricing(
     imagePricing: null,
     imagePriceOverride: state.imageCost,
   });
-  const subtotal = checkPrice.subtotal;
-  const tax = subtotal * 0.1;
-  const total = subtotal + tax;
+  const amounts = state.construction
+    ? constructionTotals(checkPrice.subtotal)
+    : null;
+  const subtotal = amounts?.subtotal ?? checkPrice.subtotal;
+  const tax = amounts?.tax ?? subtotal * 0.1;
+  const total = amounts?.total ?? subtotal + tax;
 
   return {
     totalCents: Math.round(total * 100),
     currency: 'AUD',
     authority: 'estimate',
-    breakdown: { ...checkPrice.breakdown, tax, total },
+    breakdown: { ...checkPrice.breakdown, subtotal, tax, total },
   };
 }

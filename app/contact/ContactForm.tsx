@@ -1,5 +1,6 @@
 'use client';
 
+import { projectMessage } from '#/lib/custom-monument';
 import { cemeteries } from '#/lib/cemetery-check';
 import { useEffect, useState } from 'react';
 import {
@@ -56,6 +57,15 @@ export default function ContactForm() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const customMessage = projectMessage(params);
+    if (customMessage) {
+      setFormData((previous) => ({
+        ...previous,
+        memorialType: MEMORIAL_TYPES[6],
+        message: previous.message || customMessage,
+      }));
+      return;
+    }
     if (window.location.hash !== '#cemetery-review') return;
     const product = params.get('product');
     const cemetery = cemeteries.find((c) => c.id === params.get('cemetery'));

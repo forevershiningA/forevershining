@@ -1,3 +1,4 @@
+import { architecturalItems } from './monument-construction';
 import type { PricingBreakdown } from '#/lib/project-schemas';
 import type { DesignQuote, QuoteAuthority } from '#/lib/pricing-contract';
 import { data } from '#/app/_internal/_data';
@@ -114,6 +115,14 @@ export function buildPdfQuoteFromProject(
   const basePrice = numberOrUndefined(breakdown.basePrice) ?? 0;
   const ledgerPrice = numberOrUndefined(breakdown.ledgerPrice) ?? 0;
   const kerbsetPrice = numberOrUndefined(breakdown.kerbsetPrice) ?? 0;
+  const architecture = architecturalItems.flatMap(([key, label]) => {
+    const amount = numberOrUndefined(breakdown[key]) ?? 0;
+    return amount > 0 ? [{ label, quantity: 1, amount }] : [];
+  });
+  const architecturePrice = architecture.reduce(
+    (sum, item) => sum + item.amount,
+    0,
+  );
   const borderPrice = numberOrUndefined(breakdown.borderPrice) ?? 0;
 
   const explicitHeadstonePrice = numberOrUndefined(breakdown.headstonePrice);
@@ -134,6 +143,7 @@ export function buildPdfQuoteFromProject(
       basePrice +
       ledgerPrice +
       kerbsetPrice +
+      architecturePrice +
       borderPrice +
       additionsPrice +
       inscriptionPrice +
@@ -151,6 +161,7 @@ export function buildPdfQuoteFromProject(
       basePrice +
         ledgerPrice +
         kerbsetPrice +
+        architecturePrice +
         borderPrice +
         additionsPrice +
         motifsPrice +
@@ -167,6 +178,7 @@ export function buildPdfQuoteFromProject(
           (basePrice +
             ledgerPrice +
             kerbsetPrice +
+            architecturePrice +
             borderPrice +
             additionsPrice +
             motifsPrice +
@@ -181,6 +193,7 @@ export function buildPdfQuoteFromProject(
         basePrice +
         ledgerPrice +
         kerbsetPrice +
+        architecturePrice +
         borderPrice +
         additionsPrice +
         motifsPrice +
@@ -202,6 +215,7 @@ export function buildPdfQuoteFromProject(
 
   const items: PDFQuoteItem[] = [
     { label: 'Headstone', quantity: 1, amount: headstonePrice },
+    ...architecture,
     ...(project.designState?.showBase
       ? [{ label: 'Base', quantity: 1, amount: basePrice }]
       : []),

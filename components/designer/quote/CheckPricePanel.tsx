@@ -1,5 +1,10 @@
 'use client';
 
+import {
+  architecturalItems,
+  pediment,
+  resolveConstruction,
+} from '#/lib/monument-construction';
 import React, {
   useCallback,
   useEffect,
@@ -13,6 +18,7 @@ import { useHeadstoneStore } from '#/lib/headstone-store';
 import { data } from '#/app/_internal/_data';
 import { getAdditionPricing } from '#/lib/addition-pricing';
 import {
+  constructionTotals,
   calculateCheckPriceInscriptionPrice,
   calculateCheckPriceMotifPrice,
   calculateCheckPriceQuote,
@@ -54,6 +60,7 @@ export default function CheckPricePanel() {
   const catalog = useHeadstoneStore((s) => s.catalog);
   const widthMm = useHeadstoneStore((s) => s.widthMm);
   const heightMm = useHeadstoneStore((s) => s.heightMm);
+  const construction = useHeadstoneStore((s) => s.construction);
   const shapeUrl = useHeadstoneStore((s) => s.shapeUrl);
   const headstoneMaterialUrl = useHeadstoneStore((s) => s.headstoneMaterialUrl);
   const baseMaterialUrl = useHeadstoneStore((s) => s.baseMaterialUrl);
@@ -164,17 +171,35 @@ export default function CheckPricePanel() {
     setActivePanel(null);
   }, [setActivePanel]);
 
-  const shapeName = useMemo(() => getShapeNameFromUrl(shapeUrl), [shapeUrl]);
+  const catalogShapeName = useMemo(
+    () => getShapeNameFromUrl(shapeUrl),
+    [shapeUrl],
+  );
 
   // Find the currently selected shape in the catalog (matched by URL)
   const selectedShape = useMemo(() => {
+    if (construction) {
+      const { patch } = resolveConstruction(productId, construction);
+      return {
+        lid: {
+          initWidth: patch.ledgerWidthMm,
+          initHeight: patch.ledgerHeightMm,
+          initDepth: patch.ledgerDepthMm,
+        },
+        kerb: {
+          initWidth: patch.kerbWidthMm,
+          initHeight: patch.kerbHeightMm,
+          initDepth: patch.kerbDepthMm,
+        },
+      };
+    }
     if (!activeCatalog || !shapeUrl) return null;
     return (
       activeCatalog.product.shapes.find((s) => s.url === shapeUrl) ??
       activeCatalog.product.shapes[0] ??
       null
     );
-  }, [activeCatalog, shapeUrl]);
+  }, [activeCatalog, shapeUrl, construction, productId]);
 
   // Whether this is a full-monument product (has ledger + kerbset components)
   const isUrnProduct =
@@ -186,6 +211,7 @@ export default function CheckPricePanel() {
       calculateCheckPriceQuote({
         productId,
         catalog: activeCatalog,
+        construction,
         shapeUrl,
         widthMm,
         heightMm,
@@ -212,6 +238,7 @@ export default function CheckPricePanel() {
     [
       productId,
       activeCatalog,
+      construction,
       shapeUrl,
       widthMm,
       heightMm,
@@ -300,6 +327,7 @@ export default function CheckPricePanel() {
   }, [selectedImages, imagePricingData, unitSystem]);
 
   const totalPrice = quoteTotals.subtotal;
+  const amounts = construction ? constructionTotals(totalPrice) : null;
 
   // Get detailed motif items
   const motifItems = useMemo(() => {
@@ -398,6 +426,7 @@ export default function CheckPricePanel() {
     });
   }, [selectedEmblems, emblemOffsets]);
 
+  const shapeName = construction ? pediment.name : catalogShapeName;
   const quoteRows = useMemo<QuoteRow[]>(() => {
     if (!activeCatalog) return [];
 
@@ -423,6 +452,18 @@ export default function CheckPricePanel() {
         total: headstonePrice,
       },
     ];
+    for (const [id, title] of architecturalItems) {
+      const amount = quoteTotals.breakdown[id];
+      if (amount)
+        rows.push({
+          id,
+          title,
+          details: [],
+          qty: 1,
+          unitPrice: amount,
+          total: amount,
+        });
+    }
 
     if (borderPrice > 0) {
       rows.push({
@@ -608,6 +649,7 @@ export default function CheckPricePanel() {
     productId,
     selectedShape,
     shapeName,
+    quoteTotals.breakdown,
     showBase,
     borderPrice,
     isFullMonument,
@@ -800,9 +842,17 @@ export default function CheckPricePanel() {
               <span className="day:text-[#756a5e] text-white/70">Subtotal</span>
               <span>{formatMoney(totalPrice)}</span>
             </div>
+            {amounts && (
+              <div className="flex justify-between py-1">
+                <span>Tax (10%)</span>
+                <span>{formatMoney(amounts.tax)}</span>
+              </div>
+            )}
             <div className="day:border-[#ded5c7] mt-2 flex justify-between border-t border-white/10 pt-3 text-base font-semibold">
               <span>Estimated total</span>
-              <span className="text-[#D4A84F]">{formatMoney(totalPrice)}</span>
+              <span className="text-[#D4A84F]">
+                {formatMoney(amounts?.total ?? totalPrice)}
+              </span>
             </div>
           </div>
         </div>

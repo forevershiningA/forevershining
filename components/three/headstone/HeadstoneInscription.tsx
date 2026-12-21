@@ -1009,7 +1009,7 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
           ]
         : [pos.x + (xPos ?? 0), pos.y + (yPos ?? 0), pos.z + zBump + layerLift];
     const groupRotation: [number, number, number] = isLedgerSurface
-      ? [-Math.PI / 2, rotationRad, 0]
+      ? [-Math.PI / 2, 0, rotationRad]
       : [0, 0, rotationRad];
     const renderedTextColor = isBronzePlaque
       ? '#c7a06a'
@@ -1294,7 +1294,7 @@ const HeadstoneInscription = React.forwardRef<THREE.Object3D, Props>(
         {selected && textBounds.width > 0 && (
           <SelectionBox
             objectId={id}
-            position={new THREE.Vector3(0, 0, 0.01)}
+            position={new THREE.Vector3(0, 0, 0.01 * mmToLocalUnits)}
             initialPosition={{ x: xPos ?? 0, y: yPos ?? 0 }}
             bounds={{ width: textBounds.width, height: textBounds.height }}
             rotation={0} // Rotation is already applied to parent group

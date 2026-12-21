@@ -366,7 +366,7 @@ export default async function MemorialTypePage({ params }: PageProps) {
                       href={productDesignerUrl(flagshipProduct.id)}
                       className="day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#cfac6c] px-6 py-3 text-sm font-semibold text-[#181611] shadow-sm transition-all hover:bg-[#dfc185]"
                     >
-                      <span>Start in 3D Configurator</span>
+                      <span>Design now</span>
                       <ArrowRightIcon className="size-4" aria-hidden="true" />
                     </Link>
                   )}

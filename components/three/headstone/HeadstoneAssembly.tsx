@@ -1,6 +1,9 @@
 // components/three/headstone/HeadstoneAssembly.tsx
 'use client';
 
+import { resolveConstruction } from '#/lib/monument-construction';
+import { StructuralStones } from './StructuralStones';
+import FullMonumentFit from '../FullMonumentFit';
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
@@ -43,6 +46,13 @@ export default function HeadstoneAssembly() {
   const shapeUrl = useHeadstoneStore((s) => s.shapeUrl);
   const borderName = useHeadstoneStore((s) => s.borderName);
   const isPlaque = productType === 'plaque' || productType === 'bronze_plaque';
+  const construction = useHeadstoneStore((s) => s.construction);
+  const sizesWholeMonument = !!construction;
+  const productId = useHeadstoneStore((s) => s.productId);
+  const resolved = React.useMemo(
+    () => (construction ? resolveConstruction(productId, construction) : null),
+    [construction, productId],
+  );
   const isFullMonument = productType === 'full-monument';
   const isPolishMonument = assembly === 'polish-traditional-double';
   const isUrn = productType === 'urn';
@@ -121,17 +131,28 @@ export default function HeadstoneAssembly() {
       return;
     }
     setEditingObject('ledger');
-    setSelected('ledger');
-  }, [isFullMonument, isPolishMonument, setEditingObject, setSelected]);
+    setSelected(sizesWholeMonument ? null : 'ledger');
+  }, [
+    isFullMonument,
+    isPolishMonument,
+    sizesWholeMonument,
+    setEditingObject,
+    setSelected,
+  ]);
 
   if (isPolishMonument) {
     return <PolishMonumentAssembly />;
   }
 
   return (
-    <group ref={monumentGroupRef} position={[0, 0, zGroupOffset]}>
+    <group
+      ref={monumentGroupRef}
+      name={FULL_MONUMENT_GROUP_NAME}
+      position={[0, 0, zGroupOffset]}
+    >
       <group
         ref={assemblyRef}
+        name={UPRIGHT_ASSEMBLY_NAME}
         position={[
           0,
           showBase && !isNonRectangularPlaque
@@ -139,16 +160,27 @@ export default function HeadstoneAssembly() {
               ? 0.01
               : isUrn
                 ? 0
-                : baseHeightMeters
+                : baseHeightMeters + (resolved?.patch.kerbHeightMm ?? 0) / 1000
             : 0,
           0,
         ]}
       >
-        <ShapeSwapper
-          tabletRef={tabletRef}
-          headstoneMeshRef={headstoneMeshRef}
-          fitTargetRef={assemblyRef}
-        />
+        {resolved ? (
+          <>
+            <StructuralStones
+              parts={resolved.parts}
+              section="Upright"
+              tabletRef={headstoneMeshRef}
+            />
+            <FullMonumentFit />
+          </>
+        ) : (
+          <ShapeSwapper
+            tabletRef={tabletRef}
+            headstoneMeshRef={headstoneMeshRef}
+            fitTargetRef={assemblyRef}
+          />
+        )}
 
         {/* Elegant Selection Indicators - Viewfinder Corners */}
         <RotatingBoxOutline
@@ -243,16 +275,21 @@ export default function HeadstoneAssembly() {
             />
           )}
 
-          {showKerbset && (
-            <KerbsetBorder
-              ref={kerbsetRef}
-              onClick={(e) => {
-                e.stopPropagation();
-                setEditingObject('kerbset');
-                setSelected('kerbset');
-              }}
-            />
-          )}
+          {showKerbset &&
+            (resolved ? (
+              <group ref={kerbsetRef}>
+                <StructuralStones parts={resolved.parts} section="Kerbs" />
+              </group>
+            ) : (
+              <KerbsetBorder
+                ref={kerbsetRef}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setEditingObject('kerbset');
+                  setSelected('kerbset');
+                }}
+              />
+            ))}
 
           {showKerbset && (
             <RotatingBoxOutline

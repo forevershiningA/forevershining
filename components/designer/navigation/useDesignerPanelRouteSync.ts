@@ -44,6 +44,7 @@ export function useDesignerPanelRouteSync({
     (state) => state.selectedAdditionId,
   );
   const selected = useHeadstoneStore((state) => state.selected);
+  const sizesWholeMonument = useHeadstoneStore((state) => !!state.construction);
   const editingObject = useHeadstoneStore((state) => state.editingObject);
   const setEditingObject = useHeadstoneStore((state) => state.setEditingObject);
   const setSelected = useHeadstoneStore((state) => state.setSelected);
@@ -181,11 +182,16 @@ export function useDesignerPanelRouteSync({
     ) {
       return;
     }
-    if (designerStepSlug === 'select-size' && selected !== partValue) {
+    if (
+      designerStepSlug === 'select-size' &&
+      !sizesWholeMonument &&
+      selected !== partValue
+    ) {
       setSelected(partValue);
     }
   }, [
     designerStepSlug,
+    sizesWholeMonument,
     editingObject,
     selected,
     setSelected,

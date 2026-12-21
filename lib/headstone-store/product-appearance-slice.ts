@@ -1,3 +1,4 @@
+import { resolveConstruction } from '../monument-construction';
 import type { StateCreator } from 'zustand';
 import { DEFAULT_SHAPE_URL } from '#/lib/headstone-constants';
 import { normalizeThreeColorValue } from '#/lib/headstone-store/color-utils';
@@ -11,6 +12,8 @@ import {
 
 type ProductAppearanceSlice = Pick<
   HeadstoneState,
+  | 'construction'
+  | 'setConstruction'
   | 'shapeUrl'
   | 'setShapeUrl'
   | 'borderName'
@@ -53,9 +56,47 @@ export const createProductAppearanceSlice: StateCreator<
   [],
   ProductAppearanceSlice
 > = (set, get) => ({
+  construction: null,
+  setConstruction(value) {
+    const state = get();
+    if (
+      !state.productId ||
+      state.productId !== state.productConfigurationReadyId ||
+      state.catalog?.product.id !== state.productId
+    )
+      return;
+    const { patch } = resolveConstruction(state.productId, value);
+    set({
+      ...patch,
+      ...(!state.construction && {
+        editingObject: 'ledger' as const,
+        selected: null,
+      }),
+    });
+  },
   shapeUrl: DEFAULT_SHAPE_URL,
   setShapeUrl(shapeUrl) {
-    set({ shapeUrl });
+    const previous = get();
+    const first = previous.catalog?.product.shapes[0];
+    set({
+      shapeUrl,
+      construction: null,
+      ...(previous.construction &&
+        first && {
+          widthMm: first.table.initWidth,
+          heightMm: first.table.initHeight,
+          uprightThickness: first.table.initDepth,
+          baseWidthMm: first.stand?.initWidth ?? 1200,
+          baseHeightMm: first.stand?.initHeight ?? 350,
+          baseThickness: first.stand?.initDepth ?? 250,
+          ledgerWidthMm: first.lid?.initWidth ?? 950,
+          ledgerHeightMm: first.lid?.initHeight ?? 60,
+          ledgerDepthMm: first.lid?.initDepth ?? 2030,
+          kerbWidthMm: first.kerb?.initWidth ?? 1200,
+          kerbHeightMm: first.kerb?.initHeight ?? 300,
+          kerbDepthMm: first.kerb?.initDepth ?? 2150,
+        }),
+    });
 
     // When shape changes, update dimensions from catalog if available
     const state = get();

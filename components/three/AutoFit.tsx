@@ -52,6 +52,7 @@ export default function AutoFit({
   const headstoneStyle = useHeadstoneStore((s: any) => s.headstoneStyle);
   const showBase = useHeadstoneStore((s: any) => s.showBase);
   const editingObject = useHeadstoneStore((s: any) => s.editingObject);
+  const overviewRequest = useHeadstoneStore((s) => s.overviewRequest);
   const productType = useHeadstoneStore((s: any) => s.catalog?.product.type);
   const pathname = usePathname();
   const designerStepSlug = getDesignerStepSlug(pathname);
@@ -384,6 +385,7 @@ export default function AutoFit({
     };
   }, [
     fitCamera,
+    overviewRequest,
     trigger,
     heightMm,
     widthMm,

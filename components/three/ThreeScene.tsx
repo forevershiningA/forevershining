@@ -17,6 +17,7 @@ import { useHeadstoneStore } from '#/lib/headstone-store';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
 import type { CatalogData } from '#/lib/xml-parser';
 import {
+  constructionTotals,
   calculateCheckPriceBorderPrice,
   calculateCheckPriceProductPrices,
 } from '#/lib/check-price-calculations';
@@ -242,6 +243,7 @@ function ProductNameHeader() {
   const isSelectSizeStep = getDesignerStepSlug(pathname) === 'select-size';
   const catalog = useHeadstoneStore((s) => s.catalog);
   const productId = useHeadstoneStore((s) => s.productId);
+  const construction = useHeadstoneStore((s) => s.construction);
   const shapeUrl = useHeadstoneStore((s) => s.shapeUrl);
   const headstoneMaterialUrl = useHeadstoneStore((s) => s.headstoneMaterialUrl);
   const widthMm = useHeadstoneStore((s) => s.widthMm);
@@ -329,6 +331,7 @@ function ProductNameHeader() {
     const productPrices = calculateCheckPriceProductPrices({
       productId,
       catalog: activeCatalog,
+      construction,
       shapeUrl,
       widthMm,
       heightMm,
@@ -341,10 +344,7 @@ function ProductNameHeader() {
       baseThickness,
     });
     return (
-      productPrices.headstonePrice +
-      productPrices.basePrice +
-      productPrices.ledgerPrice +
-      productPrices.kerbsetPrice +
+      Object.values(productPrices).reduce((sum, amount) => sum + amount, 0) +
       calculateCheckPriceBorderPrice(productId, borderName) +
       imageCost +
       inscriptionCost +
@@ -356,6 +356,7 @@ function ProductNameHeader() {
     productId,
     borderName,
     activeCatalog,
+    construction,
     shapeUrl,
     widthMm,
     heightMm,
@@ -446,7 +447,11 @@ function ProductNameHeader() {
     return `${dimensionLabel} · ${formatDimensionPair(activeDimension.widthMm, activeDimension.heightMm, unitSystem).replace(/\s*×\s*/g, '×')}`;
   }, [activeDimension, displayShapeName, unitSystem]);
   const { currency, rates } = useCurrency();
-  const priceLabel = formatAudPrice(totalPrice, currency, rates);
+  const priceLabel = formatAudPrice(
+    construction ? constructionTotals(totalPrice).total : totalPrice,
+    currency,
+    rates,
+  );
 
   return (
     <>

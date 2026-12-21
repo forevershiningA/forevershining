@@ -41,6 +41,7 @@ export const createResetSlice: StateCreator<
         additionCost: 0,
         emblemCost: 0,
         selected: null,
+        overviewRequest: 0,
         selectedInscriptionId: null,
         selectedAdditionId: null,
         selectedMotifId: null,

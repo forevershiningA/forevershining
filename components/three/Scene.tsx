@@ -12,7 +12,11 @@ import {
   findUnsupportedStudioAttachments,
   hideUnsupportedStudioAttachments,
 } from '#/lib/studio-preview-attachments';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {
+  MemorialFoundation,
+  FoundationContactShadow,
+  lcg,
+} from './MemorialFoundation';
 import HeadstoneAssembly from './headstone/HeadstoneAssembly';
 import StudioLighting from './StudioLighting';
 import SunRays from './SunRays';
@@ -22,15 +26,6 @@ import { data } from '#/app/_internal/_data';
 
 import { useFrame, useThree, ThreeEvent } from '@react-three/fiber';
 import { useRef, Suspense, useEffect, useMemo } from 'react';
-
-// Deterministic LCG so bush positions are stable across renders
-function lcg(seed: number) {
-  let s = seed;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
 
 // --- SCENERY CONFIGS ---
 const SCENERY = {
@@ -534,142 +529,6 @@ function MeadowHorizon() {
   );
 }
 
-function MemorialFoundation({
-  width,
-  depth,
-  centerZ,
-}: {
-  width: number;
-  depth: number;
-  centerZ: number;
-}) {
-  const geometry = useMemo(
-    () => new RoundedBoxGeometry(width, 0.1, depth, 4, 0.008),
-    [width, depth],
-  );
-  const concreteTexture = useMemo(() => {
-    const size = 256;
-    const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
-    const context = canvas.getContext('2d');
-    if (!context) return null;
-
-    const pixels = context.createImageData(size, size);
-    const random = lcg(0x4c7a31);
-    for (let i = 0; i < pixels.data.length; i += 4) {
-      const grain = 108 + Math.floor(random() * 24);
-      const aggregate = random() > 0.972 ? (random() > 0.5 ? 38 : -32) : 0;
-      pixels.data[i] = grain + aggregate + 4;
-      pixels.data[i + 1] = grain + aggregate + 3;
-      pixels.data[i + 2] = grain + aggregate;
-      pixels.data[i + 3] = 255;
-    }
-    context.putImageData(pixels, 0, 0);
-    // Larger aggregate marks remain visible at the camera distance where
-    // single-pixel noise would collapse into a flat grey band.
-    for (let i = 0; i < 340; i += 1) {
-      const shade =
-        random() > 0.5 ? 'rgba(62, 63, 59, 0.42)' : 'rgba(174, 173, 166, 0.3)';
-      context.fillStyle = shade;
-      const sizePx = 1 + Math.floor(random() * 4);
-      context.fillRect(
-        Math.floor(random() * size),
-        Math.floor(random() * size),
-        sizePx,
-        sizePx,
-      );
-    }
-
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(Math.max(1, width / 0.5), Math.max(1, depth / 0.5));
-    texture.anisotropy = 4;
-    texture.needsUpdate = true;
-    return texture;
-  }, [width, depth]);
-
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  useEffect(() => () => concreteTexture?.dispose(), [concreteTexture]);
-
-  return (
-    <mesh
-      geometry={geometry}
-      // The 100 mm slab top sits 5 mm above grass: thick enough to read as a
-      // proper pad while avoiding z-fighting with the ground plane.
-      position={[0, -0.045, centerZ]}
-      castShadow
-      receiveShadow
-      name="concrete-foundation"
-    >
-      <meshStandardMaterial
-        map={concreteTexture ?? undefined}
-        roughnessMap={concreteTexture ?? undefined}
-        color="#96968e"
-        roughness={0.9}
-        metalness={0}
-        envMapIntensity={0.15}
-      />
-    </mesh>
-  );
-}
-
-function FoundationContactShadow({
-  width,
-  depth,
-  centerZ,
-  padding = 0.26,
-  opacity = 0.58,
-}: {
-  width: number;
-  depth: number;
-  centerZ: number;
-  padding?: number;
-  opacity?: number;
-}) {
-  const texture = useMemo(() => {
-    const size = 256;
-    const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
-    const context = canvas.getContext('2d');
-    if (!context) return null;
-
-    context.clearRect(0, 0, size, size);
-    context.filter = 'blur(18px)';
-    context.fillStyle = 'rgba(0, 0, 0, 0.78)';
-    context.fillRect(34, 34, size - 68, size - 68);
-    context.filter = 'none';
-
-    const next = new THREE.CanvasTexture(canvas);
-    next.colorSpace = THREE.NoColorSpace;
-    next.needsUpdate = true;
-    return next;
-  }, []);
-
-  useEffect(() => () => texture?.dispose(), [texture]);
-
-  return (
-    <mesh
-      position={[0, -0.0085, centerZ]}
-      rotation={[-Math.PI / 2, 0, 0]}
-      renderOrder={1}
-      name="foundation-contact-shadow"
-    >
-      <planeGeometry args={[width + padding, depth + padding]} />
-      <meshBasicMaterial
-        map={texture ?? undefined}
-        color="#071006"
-        transparent
-        opacity={opacity}
-        depthWrite={false}
-        toneMapped={false}
-      />
-    </mesh>
-  );
-}
-
 export default function Scene({
   targetRotation = 0,
   currentRotation,
@@ -745,7 +604,7 @@ export default function Scene({
   const shapeUrl = useHeadstoneStore((s) => s.shapeUrl);
   const loading = useHeadstoneStore((s) => s.loading);
   const setSelected = useHeadstoneStore((s) => s.setSelected);
-  const setEditingObject = useHeadstoneStore((s) => s.setEditingObject);
+  const requestOverview = useHeadstoneStore((s) => s.requestOverview);
   const setSelectedInscriptionId = useHeadstoneStore(
     (s) => s.setSelectedInscriptionId,
   );
@@ -777,11 +636,12 @@ export default function Scene({
   const assemblyZOffset = -(ledgerDepthMm / 1000);
   // Extend from behind the upright/base to just beyond the kerb's front edge;
   // a full monument's foundation must support both, not only the grave slab.
+  const construction = useHeadstoneStore((s) => s.construction);
   const foundationRearZ = assemblyZOffset - uprightThickness / 1000 / 2 - 0.08;
   const foundationFrontZ =
     assemblyZOffset -
     uprightThickness / 1000 / 2 +
-    baseThickness / 1000 +
+    (construction ? 0 : baseThickness / 1000) +
     kerbDepthMm / 1000 +
     0.08;
   const foundationCenterZ = (foundationRearZ + foundationFrontZ) / 2;
@@ -884,7 +744,9 @@ export default function Scene({
           // To keep world point [0,0,p] stationary while rotating by angle:
           //   position.x = -p * sin(angle)
           //   position.z =  p * (1 - cos(angle))
-          const pivotZ = -(ledgerDepthMm / 1000) * 0.55;
+          const pivotZ = construction
+            ? foundationCenterZ
+            : -(ledgerDepthMm / 1000) * 0.55;
           groupRef.current.position.x = -pivotZ * Math.sin(angle);
           groupRef.current.position.z = pivotZ * (1 - Math.cos(angle));
         }
@@ -898,16 +760,29 @@ export default function Scene({
   });
 
   const DRAG_DESELECT_THRESHOLD = 4;
+  const lastSceneryClick = useRef<MouseEvent | null>(null);
 
   const handleSceneryClick = (e: ThreeEvent<MouseEvent>) => {
     // Ignore drag gestures (OrbitControls rotation/pan)
-    if (e.delta > DRAG_DESELECT_THRESHOLD) {
+    if (e.button !== 0 || e.delta > DRAG_DESELECT_THRESHOLD) {
+      lastSceneryClick.current = null;
       return;
     }
 
     e.stopPropagation();
+    const previous = lastSceneryClick.current;
+    lastSceneryClick.current = e.nativeEvent;
+    // Both clicks must hit scenery, even if the first click moved the camera.
+    if (
+      previous &&
+      e.timeStamp - previous.timeStamp < 500 &&
+      Math.hypot(e.clientX - previous.clientX, e.clientY - previous.clientY) < 8
+    ) {
+      lastSceneryClick.current = null;
+      requestOverview();
+      return;
+    }
     setSelected(null);
-    setEditingObject('headstone');
     setSelectedInscriptionId(null);
     setSelectedAdditionId(null);
     setSelectedMotifId(null);
@@ -941,19 +816,10 @@ export default function Scene({
         />
       )}
 
-      <mesh
-        position={[0, 0, 0]}
-        rotation={[-Math.PI / 2, 0, 0]}
-        onClick={handleSceneryClick}
-      >
-        <planeGeometry args={[200, 200]} />
-        {/* This click target can sit between the mobile camera and the lettering. */}
-        <meshBasicMaterial
-          transparent
-          opacity={0}
-          depthWrite={false}
-          side={THREE.DoubleSide}
-        />
+      {/* Catch empty sky and studio clicks behind all selectable geometry. */}
+      <mesh onClick={handleSceneryClick} visible={false}>
+        <sphereGeometry args={[100, 16, 8]} />
+        <meshBasicMaterial side={THREE.BackSide} />
       </mesh>
 
       <group ref={groupRef}>

@@ -1,5 +1,6 @@
 'use client';
 
+import { pedimentUrl, resolveConstruction } from './monument-construction';
 import { createRef } from 'react';
 import type { Group } from 'three';
 import { useHeadstoneStore, type Line } from '#/lib/headstone-store';
@@ -30,6 +31,9 @@ export function captureDesignSnapshot(): DesignerSnapshot {
 
   return {
     version: SNAPSHOT_VERSION,
+    ...(state.construction && {
+      construction: structuredClone(state.construction),
+    }),
     cemeterySelection: state.cemeterySelection ?? null,
     sourceDesignId: state.sourceDesignId,
     productId: state.productId ?? null,
@@ -79,9 +83,19 @@ export function captureDesignSnapshot(): DesignerSnapshot {
 }
 
 export async function applyDesignSnapshot(snapshot: Partial<DesignerSnapshot>) {
+  if (!snapshot.construction && snapshot.shapeUrl === pedimentUrl)
+    throw new Error('Missing construction data');
+  const assembly = snapshot.construction
+    ? resolveConstruction(snapshot.productId, snapshot.construction).patch
+    : { construction: null };
   const store = useHeadstoneStore.getState();
 
-  if (snapshot.productId && store.productId !== snapshot.productId) {
+  if (
+    snapshot.productId &&
+    (store.productId !== snapshot.productId ||
+      (snapshot.construction &&
+        store.productConfigurationReadyId !== snapshot.productId))
+  ) {
     try {
       await store.setProductId(snapshot.productId);
     } catch (error) {
@@ -92,6 +106,13 @@ export async function applyDesignSnapshot(snapshot: Partial<DesignerSnapshot>) {
     }
   }
 
+  if (
+    snapshot.construction &&
+    (useHeadstoneStore.getState().productId !== snapshot.productId ||
+      useHeadstoneStore.getState().productConfigurationReadyId !==
+        snapshot.productId)
+  )
+    throw new Error('Monument catalogue is not ready');
   const hydratedInscriptions = hydrateInscriptions(snapshot.inscriptions ?? []);
 
   useHeadstoneStore.setState({
@@ -138,5 +159,6 @@ export async function applyDesignSnapshot(snapshot: Partial<DesignerSnapshot>) {
     inscriptions: hydratedInscriptions,
     currentProjectId: snapshot.metadata?.currentProjectId ?? null,
     currentProjectTitle: snapshot.metadata?.currentProjectTitle ?? null,
+    ...assembly,
   });
 }

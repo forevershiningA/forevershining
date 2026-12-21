@@ -1,5 +1,6 @@
 'use client';
 
+import { limits as constructionLimits } from '#/lib/monument-lp';
 import React from 'react';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
@@ -304,6 +305,54 @@ export default function SelectSizePanel({
       : []),
   ];
 
+  const construction = useHeadstoneStore((s) => s.construction);
+  const setConstruction = useHeadstoneStore((s) => s.setConstruction);
+  if (construction)
+    return (
+      <div
+        data-testid="designer-size-panel"
+        className={'fs-size-panel flex flex-col gap-2 p-2 ' + extraClassName}
+      >
+        <p className={dimensionLabelClass}>Overall monument dimensions</p>
+        {(['width', 'length', 'height'] as const).map((key) => (
+          <DimensionRangeCard
+            key={key}
+            label={key[0].toUpperCase() + key.slice(1)}
+            valueMm={construction.dimensionsMm[key]}
+            minMm={constructionLimits[key][0]}
+            maxMm={constructionLimits[key][1]}
+            setValueMm={(v) =>
+              setConstruction({
+                ...construction,
+                dimensionsMm: {
+                  ...construction.dimensionsMm,
+                  [key]: Math.max(
+                    constructionLimits[key][0],
+                    Math.min(constructionLimits[key][1], Math.round(v)),
+                  ),
+                },
+              })
+            }
+            displayLength={displayLength}
+            displayLengthToMm={displayLengthToMm}
+            step={unitSystem === 'imperial' ? 0.1 : 5}
+            lengthUnit={lengthUnit}
+            cardClass={dimensionCardClass}
+            headerClass={dimensionHeaderClass}
+            labelClass={dimensionLabelClass}
+            controlButtonClass={controlButtonClass}
+            numberInputBaseClass={numberInputBaseClass}
+            rangeInputClass={rangeInputClass}
+            rangeBlockClass={rangeBlockClass}
+            rangeBoundsClass={rangeBoundsClass}
+            compactSizeRangeProps={compactSizeRangeProps}
+          />
+        ))}
+        {!isSizeAdjustmentCompact && (
+          <CemeterySizeReference canApply={() => false} apply={() => {}} />
+        )}
+      </div>
+    );
   return (
     <div
       data-testid="designer-size-panel"

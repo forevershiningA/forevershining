@@ -1,5 +1,11 @@
 'use client';
 
+import {
+  createPediment,
+  pediment,
+  showConstructionPilot,
+  supportsConstruction,
+} from '#/lib/monument-construction';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -46,6 +52,11 @@ const shapeCategories: ShapeCategory[] = [
     name: 'First Responders',
     description:
       'Memorial shapes honoring firefighters, police officers, and emergency medical responders',
+  },
+  {
+    id: pediment.category,
+    name: 'Custom Projects',
+    description: 'Complete monuments with integrated stonework.',
   },
   { id: 'custom', name: 'Custom', description: 'Upload your own SVG shape' },
 ];
@@ -242,6 +253,20 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
   };
 
   const handleShapeSelect = (shape: Shape) => {
+    if (shape.id === pediment.id) {
+      const state = useHeadstoneStore.getState();
+      if (
+        !showConstructionPilot ||
+        !supportsConstruction(productId) ||
+        state.productConfigurationReadyId !== productId ||
+        state.productId !== productId
+      )
+        return;
+      state.setConstruction(state.construction ?? createPediment());
+      if (useHeadstoneStore.getState().construction)
+        continueWithSelectedShape();
+      return;
+    }
     setSelectedShapeId(shape.id);
     // Plaque shapes (ovals and circle) are in /shapes/masks/, others in /shapes/headstones/
     const plaqueShapes = [
@@ -515,10 +540,17 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     return acc;
   }, [] as Shape[]);
 
+  const pilot =
+    showConstructionPilot &&
+    supportsConstruction(productId) &&
+    (!presetProductId || presetProductId === productId);
+  if (pilot) uniqueShapes.push(pediment);
   const visibleShapeCategories = (
     isTraditionalShapesOnly ? petMiniHeadstoneShapeCategories : shapeCategories
   ).filter(
-    (category) => category.id !== 'custom' || canUseShapeCategoryFilters,
+    (category) =>
+      (category.id !== pediment.category || pilot) &&
+      (category.id !== 'custom' || canUseShapeCategoryFilters),
   );
   const normalizedShapeQuery = shapeQuery.trim().toLocaleLowerCase();
   const categoryShapeCounts = Object.fromEntries(
@@ -758,6 +790,9 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                   >
                     <button
                       type="button"
+                      disabled={
+                        shape.id === pediment.id && readyProductId !== productId
+                      }
                       onClick={() => handleShapeSelect(shape)}
                       aria-pressed={isSelected}
                       className="flex w-full flex-1 cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9a742f]"

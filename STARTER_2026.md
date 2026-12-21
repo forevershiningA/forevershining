@@ -1,6 +1,6 @@
 # Next-DYO (Design Your Own) Headstone Application
 
-**Last Updated:** 2026-12-18
+**Last Updated:** 2026-12-19
 
 **Status entry order:** Add new dated status entries immediately after the table of contents, before the existing status entries. Keep status entries in reverse chronological order (newest first); do not append them to the end of this file.
 **Tech Stack:** Next.js 16.5.2 (App Router, Webpack), React 19.2.9, Node.js 22.x, pnpm 9.6.0, Three.js, R3F (React Three Fiber), Zustand, TypeScript, Tailwind CSS, PostgreSQL (local PostgreSQL + remote home.pl PostgreSQL), Nodemailer + React Email (email system), Playwright (dev screenshots), **Vitest 4.1.8** (unit tests), **Playwright 1.59.1** (E2E tests)
@@ -187,6 +187,19 @@
 172. [December 17 Product Cards and Cemetery Photos](#current-status-2026-12-17--product-cards-and-cemetery-photos)
 173. [December 18 Memorial Categories, Contact and Cemetery Guides](#current-status-2026-12-18--memorial-categories-contact-and-cemetery-guides)
 174. [December 18 Business Health and Designer Delivery](#current-status-2026-12-18--business-health-and-designer-delivery)
+175. [December 19 GitHub Actions and Production Monitoring](#current-status-2026-12-19--github-actions-and-production-monitoring)
+
+---
+
+## Current Status (2026-12-19) — GitHub Actions and Production Monitoring
+
+Both `main` and `upgrade/nextjs-16` reached `b76bc653dc`. [CI](https://github.com/forevershiningA/forevershining/actions/runs/50532676139) and the [full Business Health run](https://github.com/forevershiningA/forevershining/actions/runs/50532676133) passed. GitHub also started a [scheduled run](https://github.com/forevershiningA/forevershining/actions/runs/50530990020).
+
+- **CI.** Build, type checking, lint, formatting, unit tests and mobile designer checks passed. Local verification covered 207 unit tests and five mobile smoke tests. Fixes included better day theme contrast, removal of hidden FAQ markup and updated structured data tests for current product routes.
+- **Monitoring.** GitHub schedules homepage checks every 15 minutes, broader checks hourly, and designer journeys at 03:07, 09:07, 15:07 and 21:07 UTC. The 03:07 run includes the full suite. Changes to `.github/workflows/business-health.yml` pushed to `main` also trigger the full suite. To repeat it manually, select **Actions → Business health → Run workflow → full** on `main`.
+- **Coverage.** All 31 public browser tests passed locally against production. The full workflow intercepts the live designer save and verifies it against disposable PostgreSQL with local SMTP capture. External inbox delivery still requires a separate manual check. See the [runbook](docs/operations/business-health.md).
+- **Maintenance.** Keep the Playwright container tag in both workflows aligned with `@playwright/test` (currently `v1.59.1-noble`). The delivery job uses Ubuntu 24.04 with Chromium Headless Shell and a loopback database.
+- **Follow-up.** Some 3D previews exceeded the performance warning threshold. Review the timings in the public checks before changing the threshold.
 
 ---
 

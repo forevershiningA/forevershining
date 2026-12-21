@@ -1,3 +1,7 @@
+import {
+  resolveConstruction,
+  type Construction,
+} from './monument-construction';
 import { data } from '#/app/_internal/_data';
 import { getAdditionPricing } from '#/lib/addition-pricing';
 import { calculateImagePrice, type ImagePricingMap } from '#/lib/image-pricing';
@@ -17,7 +21,18 @@ import {
   type PriceModel,
 } from '#/lib/xml-parser';
 
+export function constructionTotals(amount: number) {
+  const cents = Math.round(amount * 100);
+  const taxCents = Math.round(cents / 10);
+  return {
+    subtotal: cents / 100,
+    tax: taxCents / 100,
+    total: (cents + taxCents) / 100,
+  };
+}
+
 export type CheckPriceProductInput = {
+  construction?: Construction | null;
   productId: string | null;
   catalog: CatalogData | null;
   shapeUrl: string | null;
@@ -58,6 +73,9 @@ export type CheckPriceProductPrices = {
   basePrice: number;
   ledgerPrice: number;
   kerbsetPrice: number;
+  leftPillarPrice?: number;
+  rightPillarPrice?: number;
+  pedimentPrice?: number;
 };
 
 export function calculateCheckPriceProductPrices(
@@ -78,6 +96,38 @@ export function calculateCheckPriceProductPrices(
     baseThickness,
   } = input;
   const product = catalog?.product;
+  if (input.construction && product && product.id === productId) {
+    const { parts, patch } = resolveConstruction(productId, input.construction);
+    const price = (model: PriceModel | undefined, quantity: number) => {
+      const amount = model && calculatePrice(model, quantity);
+      if (!amount || !Number.isFinite(amount) || amount < 0)
+        throw new Error('Missing catalogue rate for monument component');
+      return Math.round(amount * 100) / 100;
+    };
+    const stone = (name: string, model: PriceModel | undefined) => {
+      const part = parts.find((p) => p.name === name);
+      if (!part || !model)
+        throw new Error('Missing monument component or model: ' + name);
+      return price(
+        model,
+        computeQuantity(model, {
+          width: part.w,
+          height: part.h,
+          depth: part.d,
+        }),
+      );
+    };
+    // Like standard full monuments, ledger and kerbset use width alone.
+    return {
+      headstonePrice: stone('Tablet', product.priceModel),
+      basePrice: stone('Plinth', product.basePriceModel),
+      leftPillarPrice: stone('Left pillar', product.priceModel),
+      rightPillarPrice: stone('Right pillar', product.priceModel),
+      pedimentPrice: stone('Pediment', product.basePriceModel),
+      ledgerPrice: price(product.ledgerPriceModel, patch.ledgerWidthMm),
+      kerbsetPrice: price(product.kerbsetPriceModel, patch.kerbWidthMm),
+    };
+  }
   const isUrn = product?.type === 'urn' || productId === '2350';
   const urnShapeCode = isUrn
     ? shapeUrl?.split('/').pop()?.replace('.svg', '')
@@ -247,8 +297,7 @@ export function calculateCheckPriceQuote(
   } = input;
 
   const product = catalog?.product;
-  const { headstonePrice, basePrice, ledgerPrice, kerbsetPrice } =
-    calculateCheckPriceProductPrices(input);
+  const productPrices = calculateCheckPriceProductPrices(input);
 
   const additionsPrice = selectedAdditions.reduce(
     (total, id) =>
@@ -292,10 +341,7 @@ export function calculateCheckPriceQuote(
   const borderPrice = calculateCheckPriceBorderPrice(productId, borderName);
 
   const subtotal =
-    headstonePrice +
-    basePrice +
-    ledgerPrice +
-    kerbsetPrice +
+    Object.values(productPrices).reduce((sum, amount) => sum + amount, 0) +
     additionsPrice +
     motifsPrice +
     emblemsPrice +
@@ -306,10 +352,7 @@ export function calculateCheckPriceQuote(
   return {
     subtotal,
     breakdown: {
-      headstonePrice,
-      basePrice,
-      ledgerPrice,
-      kerbsetPrice,
+      ...productPrices,
       additionsPrice,
       motifsPrice,
       emblemsPrice,

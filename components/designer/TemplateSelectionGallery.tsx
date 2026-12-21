@@ -122,16 +122,19 @@ export default function TemplateSelectionGallery() {
   const studioGallery =
     productId === '4' || productId === '124' || productId === '22';
   const catalogShape = productId ? studioShape(productId, shapeUrl) : undefined;
-  const shapeName = studioGallery
-    ? laserShapeName(shapeUrl, productId === '22')
-    : catalogShape === 'pet_bowl_outline'
-      ? 'Dog Bowl'
-      : catalogShape
-          ?.replace(/^pet_/, '')
-          .replace('_outline', '')
-          .split('_')
-          .map((word) => word[0].toUpperCase() + word.slice(1))
-          .join(' ');
+  const construction = useHeadstoneStore((s) => s.construction);
+  const shapeName = construction
+    ? 'Pediment & Twin Pillars'
+    : studioGallery
+      ? laserShapeName(shapeUrl, productId === '22')
+      : catalogShape === 'pet_bowl_outline'
+        ? 'Dog Bowl'
+        : catalogShape
+            ?.replace(/^pet_/, '')
+            .replace('_outline', '')
+            .split('_')
+            .map((word) => word[0].toUpperCase() + word.slice(1))
+            .join(' ');
   const isPlaque = catalog?.product.type === 'plaque';
   const supportsPhotos = Boolean(
     catalog?.product.additions?.some(({ type }) => type === 'image'),
@@ -208,7 +211,11 @@ export default function TemplateSelectionGallery() {
       new CustomEvent('designer:open-menu-group', { detail: 1 }),
     );
     useMobileNavStore.getState().setOpen(false);
-    startTransition(() => router.push(designHref));
+    const nextHref =
+      construction && template
+        ? getDesignerProductStepHref('select-size', productId)
+        : designHref;
+    startTransition(() => router.push(nextHref));
   }
 
   return (

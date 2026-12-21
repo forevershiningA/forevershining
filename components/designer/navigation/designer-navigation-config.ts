@@ -125,6 +125,7 @@ export const fullscreenPanelSlugs = new Set([
 export const stainlessSteelHeadstoneProductIds = new Set(['1', '23']);
 
 interface MenuItemVisibilityOptions {
+  hasConstruction?: boolean;
   productId: string | null;
   productLaser: string | undefined;
   isPlaque: boolean;
@@ -145,6 +146,7 @@ export function isMenuItemVisible(
   {
     productId,
     productLaser,
+    hasConstruction,
     isPlaque,
     hasBorder,
     isStainlessSteelHeadstone,
@@ -155,7 +157,8 @@ export function isMenuItemVisible(
   if (item.slug === 'select-border' && (!isPlaque || !hasBorder)) return false;
   if (
     item.slug === 'select-additions' &&
-    (productLaser === '1' || isStainlessSteelHeadstone)
+    ((productLaser === '1' && !(productId === '100' && hasConstruction)) ||
+      isStainlessSteelHeadstone)
   )
     return false;
   if (item.requiresBronzePlaque && productId !== '5') return false;

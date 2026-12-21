@@ -1,3 +1,4 @@
+import { DEFAULT_SHAPE_URL } from '#/lib/headstone-constants';
 import type { StateCreator } from 'zustand';
 import { data } from '#/app/_internal/_data';
 import { LASER_ETCHED_BLACK_GRANITE_TEXTURE } from '#/lib/headstone-constants';
@@ -54,6 +55,10 @@ export const createProductSelectionSlice: StateCreator<
     // CRITICAL: Clear the old catalog to prevent showing stale data
     set({
       productId: id,
+      ...(prevSnapshot.construction && {
+        construction: null,
+        shapeUrl: DEFAULT_SHAPE_URL,
+      }),
       sourceDesignId:
         prevSnapshot.productId === id ? prevSnapshot.sourceDesignId : null,
       productConfigurationReadyId: null,

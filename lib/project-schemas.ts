@@ -86,6 +86,7 @@ export type DesignerSnapshot = {
   sourceDesignId?: string | null;
   cemeterySelection?: import('./cemetery-check').Selection | null;
   productId: string | null;
+  construction?: import('./monument-construction').Construction;
   shapeUrl: string | null;
   borderName: string | null;
   fixingType?: 'flat-back' | 'lugs-with-studs' | 'screws';
@@ -136,6 +137,9 @@ export type PricingBreakdown = {
   basePrice?: number;
   ledgerPrice?: number;
   kerbsetPrice?: number;
+  leftPillarPrice?: number;
+  rightPillarPrice?: number;
+  pedimentPrice?: number;
   additionsPrice?: number;
   motifsPrice?: number;
   emblemsPrice?: number;

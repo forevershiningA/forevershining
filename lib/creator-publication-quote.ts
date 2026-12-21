@@ -1,7 +1,9 @@
+import { architecturalItems } from './monument-construction';
 import type { PricingBreakdown } from './project-schemas';
 
 const quoteItems = [
   ['headstonePrice', 'Main memorial'],
+  ...architecturalItems,
   ['basePrice', 'Base'],
   ['ledgerPrice', 'Ledger slab'],
   ['kerbsetPrice', 'Kerbset border'],
@@ -11,7 +13,7 @@ const quoteItems = [
   ['emblemsPrice', 'Emblems'],
   ['inscriptionPrice', 'Engraving'],
   ['imagePrice', 'Images'],
-] as const satisfies readonly [keyof PricingBreakdown, string][];
+] as const satisfies ReadonlyArray<readonly [keyof PricingBreakdown, string]>;
 
 export type CreatorPublicationQuote = {
   currency: string;

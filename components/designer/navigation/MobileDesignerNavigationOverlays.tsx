@@ -8,6 +8,7 @@ import { GuidedQuickNavItems } from '#/components/designer/navigation/GuidedQuic
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import {
+  constructionTotals,
   calculateCheckPriceBorderPrice,
   calculateCheckPriceProductPrices,
 } from '#/lib/check-price-calculations';
@@ -67,6 +68,7 @@ export default function MobileDesignerNavigationOverlays({
     useShallow((state) => ({
       catalog: state.catalog,
       productId: state.productId,
+      construction: state.construction,
       shapeUrl: state.shapeUrl,
       shapes: state.shapes,
       editingObject: state.editingObject,
@@ -168,6 +170,7 @@ export default function MobileDesignerNavigationOverlays({
     const productPrices = calculateCheckPriceProductPrices({
       productId: chipState.productId,
       catalog: chipState.catalog,
+      construction: chipState.construction,
       shapeUrl: chipState.shapeUrl,
       widthMm: chipState.widthMm,
       heightMm: chipState.heightMm,
@@ -180,10 +183,7 @@ export default function MobileDesignerNavigationOverlays({
       baseThickness: chipState.baseThickness,
     });
     return (
-      productPrices.headstonePrice +
-      productPrices.basePrice +
-      productPrices.ledgerPrice +
-      productPrices.kerbsetPrice +
+      Object.values(productPrices).reduce((sum, amount) => sum + amount, 0) +
       calculateCheckPriceBorderPrice(
         chipState.productId,
         chipState.borderName,
@@ -195,7 +195,11 @@ export default function MobileDesignerNavigationOverlays({
       chipState.emblemCost
     );
   }, [chipState]);
-  const priceLabel = formatAudPrice(totalPrice, currency, rates);
+  const priceLabel = formatAudPrice(
+    chipState.construction ? constructionTotals(totalPrice).total : totalPrice,
+    currency,
+    rates,
+  );
 
   if (!isMounted || !isMobileNavOpen) return null;
 

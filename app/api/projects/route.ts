@@ -1,3 +1,7 @@
+import {
+  isConstructionDesign,
+  resolveConstruction,
+} from '#/lib/monument-construction';
 import { NextRequest, NextResponse, after } from 'next/server';
 import { and, eq } from 'drizzle-orm';
 import { db } from '#/lib/db/index';
@@ -108,6 +112,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (isConstructionDesign(body.designState)) {
+      try {
+        if (!body.designState.construction) throw new Error();
+        const { patch } = resolveConstruction(
+          body.designState.productId,
+          body.designState.construction,
+        );
+        Object.assign(body.designState, patch);
+      } catch {
+        return NextResponse.json(
+          { message: 'Invalid monument construction' },
+          { status: 400 },
+        );
+      }
+    }
     const totalPriceCents =
       typeof body.totalPriceCents === 'number'
         ? Math.round(body.totalPriceCents)
@@ -206,6 +225,7 @@ export async function POST(request: NextRequest) {
       }
     });
 
+    // The automatic saved-design email includes a numeric quote and PDF.
     after(async () => {
       const result = await sendEmail({
         type: 'saved-design',

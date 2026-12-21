@@ -347,6 +347,10 @@ export type HeadstoneState = {
   showInscriptionColor: boolean;
   inscriptionPriceModel: PriceModel | null;
 
+  construction: import('./monument-construction').Construction | null;
+  setConstruction: (
+    value: import('./monument-construction').Construction,
+  ) => void;
   shapeUrl: string | null;
   setShapeUrl: (url: string) => void;
 
@@ -419,6 +423,8 @@ export type HeadstoneState = {
   setSlantThickness: (thickness: number) => void;
 
   selected: Part;
+  overviewRequest: number;
+  requestOverview: () => void;
   setSelected: (p: Part) => void;
 
   inscriptions: Line[];

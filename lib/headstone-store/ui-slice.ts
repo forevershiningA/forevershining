@@ -6,6 +6,8 @@ export type UISlice = Pick<
   | 'navTo'
   | 'setNavTo'
   | 'selected'
+  | 'overviewRequest'
+  | 'requestOverview'
   | 'setSelected'
   | 'activePanel'
   | 'setActivePanel'
@@ -40,10 +42,23 @@ export const createUISlice: StateCreator<HeadstoneState, [], [], UISlice> = (
   setNavTo: (fn) => set({ navTo: fn }),
 
   selected: null,
+  overviewRequest: 0,
+  requestOverview: () =>
+    set((state) => ({
+      overviewRequest: state.overviewRequest + 1,
+      selected: null,
+      selectedInscriptionId: null,
+      activeInscriptionText: '',
+      selectedAdditionId: null,
+      selectedMotifId: null,
+      selectedImageId: null,
+      selectedEmblemId: null,
+    })),
   setSelected: (selected) => {
     if (selected) {
       set({
         selected,
+        overviewRequest: 0,
         selectedAdditionId: null,
         selectedInscriptionId: null,
         selectedMotifId: null,
@@ -57,7 +72,10 @@ export const createUISlice: StateCreator<HeadstoneState, [], [], UISlice> = (
   templatePhotoSlot: null,
   setTemplatePhotoSlot: (templatePhotoSlot) => set({ templatePhotoSlot }),
   activePanel: null,
-  setActivePanel: (activePanel) => set({ activePanel }),
+  setActivePanel: (activePanel) =>
+    set((state) =>
+      state.activePanel === activePanel ? state : { activePanel, overviewRequest: 0 },
+    ),
 
   loading: true,
   setLoading: (loading) => set({ loading }),

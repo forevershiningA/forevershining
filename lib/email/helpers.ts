@@ -1,3 +1,4 @@
+import { architecturalItems } from '../monument-construction';
 /**
  * Shared helpers for email integration triggers.
  */
@@ -44,6 +45,7 @@ export function breakdownToQuoteItems(
 
   const mapping: { key: keyof PricingBreakdown; label: string }[] = [
     { key: 'headstonePrice', label: 'Headstone' },
+    ...architecturalItems.map(([key, label]) => ({ key, label })),
     { key: 'basePrice', label: 'Base' },
     { key: 'ledgerPrice', label: 'Ledger Slab' },
     { key: 'kerbsetPrice', label: 'Kerbset Border' },
