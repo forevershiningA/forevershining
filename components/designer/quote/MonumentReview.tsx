@@ -3,12 +3,13 @@ import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 import Link from 'next/link';
 
 export default function MonumentReview({ close }: { close?: () => void }) {
+  const twin = useHeadstoneStore((s) => s.construction?.id === 'twin-gable');
   const size = useHeadstoneStore((s) => s.construction?.dimensionsMm);
   const id = useHeadstoneStore((s) => s.productId);
   if (!size || !id) return null;
   const { width, length, height } = size;
   const params = new URLSearchParams({
-    project: 'pediment',
+    project: twin ? 'twin-gable' : 'pediment',
     style: id,
     width: String(width),
     length: String(length),
@@ -20,7 +21,7 @@ export default function MonumentReview({ close }: { close?: () => void }) {
         Individual quote
       </h2>
       <p className="mt-4">
-        Pediment &amp; Twin Pillars ·{' '}
+        {twin ? 'Twin Gable' : 'Pediment & Twin Pillars'} ·{' '}
         {id === '100' ? 'Laser-Etched' : 'Traditional'}
       </p>
       <p>

@@ -47,6 +47,8 @@ async function main() {
       if (process.argv.length > 2 && !process.argv.slice(2).includes(id))
         continue;
       for (const shape of product.shapes) {
+        if (process.env.STUDIO_SHAPE && process.env.STUDIO_SHAPE !== shape)
+          continue;
         const plaque = ['5', '9', '30', '32', '34', '52', '135'].includes(id);
         const templates = getDesignTemplates(
           plaque,
@@ -156,31 +158,37 @@ async function render({
       }),
   );
   const canvas = document.createElement('canvas');
-  canvas.width = 640;
-  canvas.height = 480;
+  const twin = shape === 'twin-gable';
+  canvas.width = twin ? 800 : 640;
+  canvas.height = twin ? 600 : 480;
   const ctx = canvas.getContext('2d')!;
-  const ratio = monument
-    ? id === '103'
-      ? 2
-      : 9 / 7
-    : id === '8'
-      ? 2 / 3
-      : upright
-        ? 1
-        : urn
-          ? shape === 'triangle'
-            ? 1.15
-            : shape === 'heart'
-              ? 1
-              : 0.74
-          : shape === 'pet_bone'
-            ? 2.2
-            : bowl || shape === 'circle' || shape.startsWith('pet_')
-              ? 1
-              : shape === 'portrait' || shape === 'oval_vertical'
-                ? 2 / 3
-                : 1.5;
-  const h = Math.min(monument ? 265 : upright ? 350 : 366, 535 / ratio),
+  if (twin) ctx.scale(1.25, 1.25);
+  const ratio = twin
+    ? 174 / 172
+    : monument
+      ? id === '103'
+        ? 2
+        : 9 / 7
+      : id === '8'
+        ? 2 / 3
+        : upright
+          ? 1
+          : urn
+            ? shape === 'triangle'
+              ? 1.15
+              : shape === 'heart'
+                ? 1
+                : 0.74
+            : shape === 'pet_bone'
+              ? 2.2
+              : bowl || shape === 'circle' || shape.startsWith('pet_')
+                ? 1
+                : shape === 'portrait' || shape === 'oval_vertical'
+                  ? 2 / 3
+                  : 1.5;
+  const h = twin
+      ? 412
+      : Math.min(monument ? 265 : upright ? 350 : 366, 535 / ratio),
     w = h * ratio,
     m = Math.min(w, h);
   const x = 320 - w / 2,
@@ -208,7 +216,7 @@ async function render({
   );
   ctx.fill();
   ctx.restore();
-  if (upright) {
+  if (upright && !twin) {
     const baseW = Math.min(570, w * (id === '8' ? 1.4 : 1.25)),
       left = (w - baseW) / 2;
     ctx.fillStyle = steel ? '#74797b' : blue ? '#2a303f' : '#161619';
@@ -372,7 +380,13 @@ async function render({
     ctx.drawImage(assets[overlay], 0, 0, w, h);
     ctx.restore();
   }
-  const base = ctx.getImageData(0, 0, 640, 480);
+  if (twin) {
+    ctx.scale(w / 174, h / 172);
+    ctx.translate(55, 77);
+    ctx.scale(44 / w, 58 / h);
+    ctx.translate(-w / 2, -h / 2);
+  }
+  const base = ctx.getImageData(0, 0, canvas.width, canvas.height);
   return templates.map((t) => {
     ctx.putImageData(base, 0, 0);
     ctx.save();
@@ -416,7 +430,7 @@ async function render({
                 ? 0.85
                 : 1);
       ctx.save();
-      ctx.translate(w * px, -h * py);
+      ctx.translate(w * (twin && i === 1 ? 64 / 44 : px), -h * py);
       ctx.beginPath();
       ctx.ellipse(0, 0, r * 0.84, r, 0, 0, Math.PI * 2);
       ctx.strokeStyle = t.lettering?.color ?? '#fff';
@@ -449,7 +463,9 @@ async function render({
       ctx.fillStyle = t.lettering?.color ?? '#eee';
       ctx.fillText(
         t.sampleText?.[field] ?? '',
-        px * w,
+        twin && (field === 'secondName' || field === 'secondDates')
+          ? (w * 64) / 44
+          : px * w,
         -py * h,
         w * (Math.abs(px) > 0.15 ? 0.43 : 0.88),
       );

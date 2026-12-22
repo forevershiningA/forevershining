@@ -1,4 +1,5 @@
 'use client';
+import { useSideFilter, type TwinSide } from '#/lib/headstone-store';
 
 import * as React from 'react';
 import * as THREE from 'three';
@@ -16,7 +17,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 import { getDesignerStepSlug } from '#/lib/designer-route-state';
 
-type Props = { ledgerRef: React.RefObject<THREE.Mesh> };
+type Props = { side?: TwinSide; ledgerRef: React.RefObject<THREE.Mesh> };
 
 const FONT_MAP: Record<string, string> = data.fonts.reduce(
   (map, font) => {
@@ -26,10 +27,11 @@ const FONT_MAP: Record<string, string> = data.fonts.reduce(
   {} as Record<string, string>,
 );
 
-export default function LedgerSurfaceContent({ ledgerRef }: Props) {
+export default function LedgerSurfaceContent({ ledgerRef, side }: Props) {
   const ledgerWidthMm = useHeadstoneStore((s) => s.ledgerWidthMm);
   const ledgerDepthMm = useHeadstoneStore((s) => s.ledgerDepthMm);
   const ledgerHeightMm = useHeadstoneStore((s) => s.ledgerHeightMm);
+  const belongs = useSideFilter(side);
   const inscriptions = useHeadstoneStore((s) => s.inscriptions);
   const selectedMotifs = useHeadstoneStore((s) => s.selectedMotifs);
   const motifOffsets = useHeadstoneStore((s) => s.motifOffsets);
@@ -78,33 +80,41 @@ export default function LedgerSurfaceContent({ ledgerRef }: Props) {
   }, [ledgerDepthMm, ledgerHeightMm, ledgerRef, ledgerWidthMm]);
 
   const ledgerInscriptions = React.useMemo(
-    () => inscriptions.filter((line) => line.target === 'ledger'),
-    [inscriptions],
+    () =>
+      inscriptions.filter(
+        (line) => belongs('text:' + line.id) && line.target === 'ledger',
+      ),
+    [belongs, inscriptions],
   );
 
   const ledgerMotifs = React.useMemo(
     () =>
       selectedMotifs.filter(
-        (motif) => motifOffsets[motif.id]?.target === 'ledger',
+        (motif) =>
+          belongs('motif:' + motif.id) &&
+          motifOffsets[motif.id]?.target === 'ledger',
       ),
-    [motifOffsets, selectedMotifs],
+    [belongs, motifOffsets, selectedMotifs],
   );
 
   const ledgerImages = React.useMemo(
     () =>
       selectedImages.filter(
-        (image) => (image.target ?? 'headstone') === 'ledger',
+        (image) =>
+          belongs('image:' + image.id) &&
+          (image.target ?? 'headstone') === 'ledger',
       ),
-    [selectedImages],
+    [belongs, selectedImages],
   );
 
   const ledgerAdditionIds = React.useMemo(
     () =>
       selectedAdditions.filter(
         (id) =>
+          belongs('addition:' + id) &&
           (additionOffsets[id]?.targetSurface ?? 'headstone') === 'ledger',
       ),
-    [additionOffsets, selectedAdditions],
+    [belongs, additionOffsets, selectedAdditions],
   );
 
   const canRenderLedgerContent = !!ledgerRef.current || meshReady;

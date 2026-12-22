@@ -137,6 +137,10 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
   // selected line yet, but it still needs a close, readable upright view.
   // Otherwise frame the active size-panel tab.
   const construction = useHeadstoneStore((s) => s.construction);
+  // Double-clicking the scenery should restore the opening view even after
+  // navigating away from Select Size.
+  const openingView =
+    isSizeStep || (construction?.id === 'twin-gable' && overviewRequest > 0);
   const focusedSurface =
     assembly === 'polish-traditional-double'
       ? 'ledger'
@@ -156,7 +160,8 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
   const lastAppliedBoxRef = React.useRef<THREE.Box3 | null>(null);
   const lastZoomModeRef = React.useRef<boolean | null>(null);
   const fitKey = [
-    construction && isSizeStep ? 'assembly-size' : '',
+    construction?.activeSide ?? '',
+    construction && openingView ? 'assembly-size' : '',
     overviewRequest,
     ledgerWidthMm,
     ledgerHeightMm,
@@ -312,7 +317,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
       );
       if (mobileSheetVisible && window.innerWidth < 768) {
         const sphere = box.getBoundingSphere(new THREE.Sphere());
-        if (construction && isSizeStep && !zoomToHeadstone)
+        if (construction && openingView && !zoomToHeadstone)
           sphere.radius /= 1.3;
         const mobile = fitMobilePreview(
           sphere,
@@ -322,7 +327,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
           size.height,
           isBottomSheetCollapsed,
           isSizeAdjustmentCompact,
-          isSizeStep
+          openingView
             ? 0.44
             : isMobileMaterialStep
               ? 0.48
@@ -339,7 +344,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
           .crossVectors(camera.up, dir)
           .normalize();
         const up = new THREE.Vector3().crossVectors(dir, right);
-        const padding = isSizeStep ? 1.12 : size.width < 768 ? 1.26 : 1.43;
+        const padding = openingView ? 1.12 : size.width < 768 ? 1.26 : 1.43;
         target.copy(center);
         distance = 0;
         for (const x of [box.min.x, box.max.x])
@@ -357,7 +362,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
               );
             }
         // Leave the near kerb above the price control in the tighter size view.
-        if (isSizeStep) target.y -= sizeVec.y * 0.16;
+        if (openingView) target.y -= sizeVec.y * 0.16;
       }
       const camPos = target.clone().addScaledVector(dir, distance);
       const camDist = camPos.distanceTo(target);
@@ -650,7 +655,7 @@ export default function FullMonumentFit({ trigger }: FullMonumentFitProps) {
     isBottomSheetCollapsed,
     isSizeAdjustmentCompact,
     isMobileMaterialStep,
-    isSizeStep,
+    openingView,
     isMobileInscriptionStep,
     isSizeAdjustmentActive,
     camera,

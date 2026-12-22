@@ -31,7 +31,7 @@ export default function ClientShell() {
 
   // The homepage has its own preview video and does not use the designer.
   // Skip client-only dynamic components here, including their SSR bailouts.
-  if (pathname === '/') return null;
+  if (pathname === '/' || pathname === '/dev/twin-monument') return null;
 
   // Account and legal portal routes do not use the 3D designer canvas.
   const isAccountRoute =

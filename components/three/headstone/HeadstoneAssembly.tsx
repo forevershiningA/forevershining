@@ -13,7 +13,7 @@ import UrnOvalBase from './UrnOvalBase';
 import LedgerSlab from './LedgerSlab';
 import KerbsetBorder from './KerbsetBorder';
 import RotatingBoxOutline from '../RotatingBoxOutline';
-import { useHeadstoneStore } from '#/lib/headstone-store';
+import { selectTwinSide, useHeadstoneStore } from '#/lib/headstone-store';
 import { FULL_MONUMENT_GROUP_NAME, UPRIGHT_ASSEMBLY_NAME } from '../constants';
 import { data } from '#/app/_internal/_data';
 import LedgerSurfaceContent from './LedgerSurfaceContent';
@@ -112,6 +112,7 @@ export default function HeadstoneAssembly() {
   const baseRef = useRef<THREE.Mesh>(null!);
   const headstoneMeshRef = useRef<THREE.Mesh>(null!);
   const ledgerRef = useRef<THREE.Mesh>(null!);
+  const otherLedgerRef = useRef<THREE.Mesh>(null!);
   const kerbsetRef = useRef<THREE.Group>(null!);
 
   useEffect(() => {
@@ -248,33 +249,57 @@ export default function HeadstoneAssembly() {
       {/* Ledger and kerbset sit at ground level; their Z is offset forward past the base (FULL MONUMENTS ONLY) */}
       {isFullMonument && (
         <group>
-          {showLedger && (
-            <LedgerSlab
-              ref={ledgerRef}
-              onClick={(e) => {
-                e.stopPropagation();
-                setEditingObject('ledger');
-                setSelected('ledger');
-              }}
-            />
-          )}
+          {(resolved
+            ? resolved.parts
+                .filter((p) => p.section === 'Ledger')
+                .map((p) => p.side)
+            : [undefined]
+          ).map((side) => {
+            const active = construction?.activeSide === side;
+            const slabRef = active ? ledgerRef : otherLedgerRef;
+            const shift =
+              side && construction
+                ? (construction.dimensionsMm.width / 4 + 65) / 1000
+                : 0;
+            return (
+              <group
+                key={side ?? 'single'}
+                position-x={side === 'right' ? shift : -shift}
+              >
+                {showLedger && (
+                  <LedgerSlab
+                    ref={slabRef}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (side) selectTwinSide(side);
+                      setEditingObject('ledger');
+                      setSelected('ledger');
+                    }}
+                  />
+                )}
 
-          {showLedger && <LedgerSurfaceContent ledgerRef={ledgerRef} />}
+                {showLedger && (
+                  <LedgerSurfaceContent ledgerRef={slabRef} side={side} />
+                )}
 
-          {showLedger && (
-            <RotatingBoxOutline
-              targetRef={ledgerRef}
-              visible={selected === 'ledger' && !hasElementSelection}
-              color="#ffffff"
-              pad={ledgerOutlinePad}
-              depthPad={ledgerOutlineDepthPad}
-              through={false}
-              lineLength={ledgerOutlineLineLength}
-              animateOnShow
-              animationDuration={520}
-            />
-          )}
-
+                {showLedger && (
+                  <RotatingBoxOutline
+                    targetRef={slabRef}
+                    visible={
+                      active && selected === 'ledger' && !hasElementSelection
+                    }
+                    color="#ffffff"
+                    pad={ledgerOutlinePad}
+                    depthPad={ledgerOutlineDepthPad}
+                    through={false}
+                    lineLength={ledgerOutlineLineLength}
+                    animateOnShow
+                    animationDuration={520}
+                  />
+                )}
+              </group>
+            );
+          })}
           {showKerbset &&
             (resolved ? (
               <group ref={kerbsetRef}>

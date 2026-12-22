@@ -2,7 +2,7 @@
 
 import {
   architecturalItems,
-  pediment,
+  constructionName,
   resolveConstruction,
 } from '#/lib/monument-construction';
 import React, {
@@ -426,7 +426,9 @@ export default function CheckPricePanel() {
     });
   }, [selectedEmblems, emblemOffsets]);
 
-  const shapeName = construction ? pediment.name : catalogShapeName;
+  const shapeName = construction
+    ? constructionName(construction)
+    : catalogShapeName;
   const quoteRows = useMemo<QuoteRow[]>(() => {
     if (!activeCatalog) return [];
 

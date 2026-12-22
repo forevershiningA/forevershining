@@ -18,11 +18,11 @@ export const studioProducts: Record<
   '23': { prefix: 'light-reflective', shapes: traditional },
   '100': {
     prefix: 'laser-monument',
-    shapes: [...traditional, 'pediment-single'],
+    shapes: [...traditional, 'pediment-single', 'twin-gable'],
   },
   '101': {
     prefix: 'traditional-monument',
-    shapes: [...traditional, 'pediment-single'],
+    shapes: [...traditional, 'pediment-single', 'twin-gable'],
   },
   '103': { prefix: 'polish-monument', shapes: ['serpentine'] },
   '5': { prefix: 'bronze', shapes: plaques },

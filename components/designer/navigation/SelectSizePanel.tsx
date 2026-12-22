@@ -1,6 +1,7 @@
 'use client';
 
-import { limits as constructionLimits } from '#/lib/monument-lp';
+import { twinLimits } from '#/lib/monument-twin';
+import { limits as singleLimits } from '#/lib/monument-lp';
 import React from 'react';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
@@ -307,6 +308,8 @@ export default function SelectSizePanel({
 
   const construction = useHeadstoneStore((s) => s.construction);
   const setConstruction = useHeadstoneStore((s) => s.setConstruction);
+  const constructionLimits =
+    construction?.id === 'twin-gable' ? twinLimits : singleLimits;
   if (construction)
     return (
       <div

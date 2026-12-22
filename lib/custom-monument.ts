@@ -1,6 +1,10 @@
-import { limits, original } from './monument-lp';
+import { twinSize, twinLimits } from './monument-twin';
+import { limits as singleLimits, original as singleSize } from './monument-lp';
 export function projectMessage(params: URLSearchParams) {
-  if (params.get('project') !== 'pediment') return;
+  const paired = params.get('project') === 'twin-gable';
+  if (!paired && params.get('project') !== 'pediment') return;
+  const limits = paired ? twinLimits : singleLimits,
+    original = paired ? twinSize : singleSize;
   const dimensions = (Object.keys(limits) as Array<keyof typeof limits>).map(
     (k) => {
       const n = Number(params.get(k));
@@ -14,7 +18,9 @@ export function projectMessage(params: URLSearchParams) {
     return [
       'Please quote a ' +
         (style === '100' ? 'laser-etched' : 'traditional') +
-        ' full monument with a pediment and twin pillars.',
+        (paired
+          ? ' Twin Gable full monument with two tablets and two ledgers.'
+          : ' full monument with a pediment and twin pillars.'),
       dimensions.join(' × ') + ' mm (width × length × height)',
       '',
       'Materials, additions and family traditions to consider: ',

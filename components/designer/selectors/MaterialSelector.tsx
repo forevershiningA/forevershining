@@ -330,8 +330,12 @@ export default function MaterialSelector({
     return materials;
   }, [isBronzePlaque, usesBackgrounds, materials, bgTab]);
 
-  // Ensure canvas selection matches the active material target when component mounts
+  const twinOverview = useHeadstoneStore(
+    (s) => s.construction?.id === 'twin-gable' && s.overviewRequest > 0,
+  );
+  // Keep the material tab open without reselecting a stone after a double-click.
   useEffect(() => {
+    if (twinOverview) return;
     if (forceTarget) {
       if (editingObject !== forceTarget) {
         setEditingObject(forceTarget);
@@ -344,7 +348,14 @@ export default function MaterialSelector({
     if (selected !== editingObject) {
       setSelected(editingObject);
     }
-  }, [editingObject, forceTarget, selected, setEditingObject, setSelected]);
+  }, [
+    editingObject,
+    forceTarget,
+    selected,
+    setEditingObject,
+    setSelected,
+    twinOverview,
+  ]);
 
   useEffect(() => {
     if (isPlaque && editingObject !== 'headstone') {

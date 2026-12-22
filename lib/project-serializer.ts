@@ -1,6 +1,9 @@
 'use client';
 
-import { pedimentUrl, resolveConstruction } from './monument-construction';
+import {
+  isConstructionDesign,
+  resolveConstruction,
+} from './monument-construction';
 import { createRef } from 'react';
 import type { Group } from 'three';
 import { useHeadstoneStore, type Line } from '#/lib/headstone-store';
@@ -83,7 +86,7 @@ export function captureDesignSnapshot(): DesignerSnapshot {
 }
 
 export async function applyDesignSnapshot(snapshot: Partial<DesignerSnapshot>) {
-  if (!snapshot.construction && snapshot.shapeUrl === pedimentUrl)
+  if (!snapshot.construction && isConstructionDesign(snapshot))
     throw new Error('Missing construction data');
   const assembly = snapshot.construction
     ? resolveConstruction(snapshot.productId, snapshot.construction).patch

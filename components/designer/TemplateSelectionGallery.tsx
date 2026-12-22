@@ -1,4 +1,5 @@
 'use client';
+import { constructionName } from '#/lib/monument-construction';
 
 import { useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -13,7 +14,7 @@ import {
 } from '#/lib/studio-products';
 import { laserShapeName } from '#/lib/laser-template-layouts';
 import type { DesignTemplate } from '#/lib/designer-templates';
-import { useHeadstoneStore } from '#/lib/headstone-store';
+import { selectTwinSide, useHeadstoneStore } from '#/lib/headstone-store';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 import { clearLocalDesignDraft } from '#/lib/use-local-design-draft';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
@@ -124,7 +125,7 @@ export default function TemplateSelectionGallery() {
   const catalogShape = productId ? studioShape(productId, shapeUrl) : undefined;
   const construction = useHeadstoneStore((s) => s.construction);
   const shapeName = construction
-    ? 'Pediment & Twin Pillars'
+    ? constructionName(construction)
     : studioGallery
       ? laserShapeName(shapeUrl, productId === '22')
       : catalogShape === 'pet_bowl_outline'
@@ -205,6 +206,7 @@ export default function TemplateSelectionGallery() {
         .getState()
         .resetDesign({ preserveSetupAndProject: true });
     }
+    if (template && construction?.id === 'twin-gable') selectTwinSide('left');
     if (template) applyDesignerTemplate(template);
     sessionStorage.removeItem('designer:return-from-menu');
     window.dispatchEvent(

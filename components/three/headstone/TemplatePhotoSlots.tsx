@@ -16,12 +16,14 @@ export default function TemplatePhotoSlots({
   const width = useHeadstoneStore((state) => state.widthMm);
   const height = useHeadstoneStore((state) => state.heightMm);
   const catalog = useHeadstoneStore((state) => state.catalog);
+  const side = useHeadstoneStore((s) => s.construction?.activeSide);
   const shapeUrl = useHeadstoneStore((state) => state.shapeUrl);
   const slots = getAvailableTemplatePhotoSlots(
     inscriptions,
     catalog,
     images,
     shapeUrl,
+    side,
   );
   if (!slots.length) return null;
 

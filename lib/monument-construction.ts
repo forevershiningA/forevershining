@@ -1,3 +1,5 @@
+import { buildTwin, twinSize, twinLimits, tablets } from './monument-twin';
+import type { Part } from './monument-lp';
 import { buildLP, limits, original } from './monument-lp';
 
 export const pediment = {
@@ -6,12 +8,32 @@ export const pediment = {
   category: 'custom-projects',
   image: 'pediment-single.svg',
 } as const;
+export const twin = {
+  id: 'twin-gable',
+  name: 'Twin Gable',
+  category: pediment.category,
+  image: 'twin-gable.svg',
+} as const;
+export const twinUrl = '/shapes/headstones/' + twin.image;
+export const constructionName = (value: Construction) =>
+  value.id === twin.id ? twin.name : pediment.name;
+export function createTwin(): Construction {
+  return {
+    id: twin.id,
+    revision: 1,
+    dimensionsMm: { ...twinSize },
+    activeSide: 'left',
+    rightItems: [],
+  };
+}
 export const pedimentUrl = '/shapes/headstones/' + pediment.image;
 export const supportsConstruction = (id?: string | null) =>
   id === '100' || id === '101';
 
 export type Construction = {
-  id: typeof pediment.id;
+  id: typeof pediment.id | typeof twin.id;
+  activeSide?: 'left' | 'right';
+  rightItems?: string[];
   revision: 1;
   dimensionsMm: typeof original;
 };
@@ -22,13 +44,21 @@ export const architecturalItems = [
   ['leftPillarPrice', 'Left pillar'],
   ['rightPillarPrice', 'Right pillar'],
   ['pedimentPrice', 'Pediment'],
+  ['secondTabletPrice', 'Right tablet'],
+  ['secondLedgerPrice', 'Right ledger'],
+  ['supportsPrice', 'Posts and columns'],
+  ['roofPrice', 'Cornice, gables, roof and cross'],
 ] as const;
 
 export function isConstructionDesign(snapshot: {
   construction?: unknown;
   shapeUrl?: string | null;
 }) {
-  return snapshot.construction != null || snapshot.shapeUrl === pedimentUrl;
+  return (
+    snapshot.construction != null ||
+    snapshot.shapeUrl === pedimentUrl ||
+    snapshot.shapeUrl === twinUrl
+  );
 }
 
 // Resolve in millimetres. Keep the existing per-surface dimensions as derived
@@ -39,38 +69,82 @@ export function resolveConstruction(
 ) {
   if (
     !supportsConstruction(productId) ||
-    value?.id !== pediment.id ||
+    (value?.id !== pediment.id && value?.id !== twin.id) ||
     value.revision !== 1
   )
     throw new Error('Unsupported monument construction or revision');
+  const paired = value.id === twin.id;
+  const ranges = paired ? twinLimits : limits;
+  if (
+    paired &&
+    ((value.activeSide !== 'left' && value.activeSide !== 'right') ||
+      !Array.isArray(value.rightItems) ||
+      value.rightItems.some((key) => typeof key !== 'string'))
+  )
+    throw new Error('Invalid twin monument surfaces');
   const size = value.dimensionsMm;
   for (const key of ['width', 'length', 'height'] as const) {
     const n = size?.[key];
-    if (!Number.isInteger(n) || n < limits[key][0] || n > limits[key][1])
+    if (!Number.isInteger(n) || n < ranges[key][0] || n > ranges[key][1])
       throw new Error('Invalid monument ' + key);
   }
-  const parts = buildLP(size).filter((p) => p.section !== 'Accessories');
+  const parts: Part[] = paired
+    ? buildTwin(size).map((p) => {
+        const side = p.name.startsWith(tablets[1]) ? 'right' : 'left';
+        const ledger = p.name.endsWith(' Ledger');
+        return {
+          ...p,
+          shape: 'box',
+          name: p.face ? (side === 'left' ? 'Tablet' : 'Right tablet') : p.name,
+          side: p.face || ledger ? side : undefined,
+          section: ledger ? 'Ledger' : p.z < 500 ? 'Kerbs' : 'Upright',
+        };
+      })
+    : buildLP(size).filter((p) => p.section !== 'Accessories');
   const tablet = parts.find((p) => p.name === 'Tablet')!;
   const ledger = parts.find((p) => p.section === 'Ledger')!;
   const base = parts.find((p) => p.name === 'Plinth')!;
   const faces = [
     {
-      id: 'tablet.main.front',
+      id: paired ? tablets[0] : 'tablet.main.front',
       target: 'headstone',
       width: tablet.w,
       height: tablet.h,
     },
     { id: 'base.main.front', target: 'base', width: base.w, height: base.h },
     {
-      id: 'ledger.main.top',
+      id: paired ? 'ledger.left.top' : 'ledger.main.top',
       target: 'ledger',
       width: ledger.w,
       height: ledger.d,
     },
+    ...(paired
+      ? ([
+          {
+            id: tablets[1],
+            target: 'headstone',
+            width: tablet.w,
+            height: tablet.h,
+          },
+          {
+            id: 'ledger.right.top',
+            target: 'ledger',
+            width: ledger.w,
+            height: ledger.d,
+          },
+        ] as const)
+      : []),
   ] as const;
   const patch = {
-    construction: createPediment(size),
-    shapeUrl: pedimentUrl,
+    construction: paired
+      ? {
+          ...createTwin(),
+          dimensionsMm: { ...size },
+          activeSide: value.activeSide,
+          rightItems: [...value.rightItems!],
+        }
+      : createPediment(size),
+    shapeUrl: paired ? twinUrl : pedimentUrl,
     widthMm: tablet.w,
     heightMm: tablet.h,
     uprightThickness: tablet.d,

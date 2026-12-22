@@ -68,7 +68,7 @@ export const createProductAppearanceSlice: StateCreator<
     const { patch } = resolveConstruction(state.productId, value);
     set({
       ...patch,
-      ...(!state.construction && {
+      ...(state.construction?.id !== value.id && {
         editingObject: 'ledger' as const,
         selected: null,
       }),

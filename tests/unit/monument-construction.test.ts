@@ -186,3 +186,123 @@ test.each(['100', '101'])(
   },
   30000,
 );
+test.each(['100', '101'])(
+  'Twin Gable pricing and side assignments survive restore for %s',
+  async (productId) => {
+    const { createTwin, twinUrl } = await import('#/lib/monument-construction');
+    const { selectTwinSide } = await import('#/lib/headstone-store');
+    const { parseCatalogXML } = await import('#/lib/xml-parser');
+    const { getCatalogData } = await import('#/lib/server/xml-data');
+    const { calculateAuthoritativeQuote } = await import(
+      '#/lib/server/design-pricing'
+    );
+
+    const catalog = await parseCatalogXML(
+      (await getCatalogData(productId))!,
+      productId,
+    );
+    useHeadstoneStore.setState({
+      productId,
+      productConfigurationReadyId: productId,
+      catalog,
+    });
+    const store = useHeadstoneStore.getState();
+    store.setConstruction(createTwin());
+    const snapshot = captureDesignSnapshot();
+    expect(snapshot.shapeUrl).toBe(twinUrl);
+    const { calculateEstimatedDesignPricing } = await import(
+      '#/lib/estimated-design-pricing'
+    );
+    const { buildPdfQuoteFromProject } = await import('#/lib/design-quote');
+    for (const dimensionsMm of [
+      { width: 2500, length: 2200, height: 2400 },
+      createTwin().dimensionsMm,
+      { width: 3000, length: 2800, height: 2900 },
+    ]) {
+      const construction = { ...createTwin(), dimensionsMm };
+      const { patch, faces } = resolveConstruction(productId, construction);
+      expect(new Set(faces.map((f) => f.id)).size).toBe(5);
+      const confirmed = await calculateAuthoritativeQuote({
+        ...snapshot,
+        construction,
+      });
+      const estimate = calculateEstimatedDesignPricing({
+        ...useHeadstoneStore.getState(),
+        ...patch,
+      });
+      expect(estimate.totalCents).toBe(confirmed.totalCents);
+      const pdf = buildPdfQuoteFromProject({ designState: patch }, estimate);
+      expect(pdf.total).toBe(confirmed.totalCents / 100);
+      expect(pdf.items.reduce((s, item) => s + item.amount, 0)).toBeCloseTo(
+        pdf.subtotal,
+        2,
+      );
+      const b = confirmed.breakdown;
+      if (dimensionsMm.width === 2700) {
+        expect(b.subtotal).toBe(37614.95);
+        expect(confirmed.totalCents).toBe(4137645);
+      }
+      expect(b.secondTabletPrice).toBe(b.headstonePrice);
+      expect(b.secondLedgerPrice).toBe(b.ledgerPrice);
+      const base = (width: number) =>
+        Math.round((294 + 0.34 * (width - 300)) * 1.283 * 100) / 100;
+      expect(b.basePrice).toBe(base(dimensionsMm.width - 60 + 460));
+      expect(b.kerbsetPrice).toBe(base(dimensionsMm.width));
+      expect(b.roofPrice).toBeCloseTo(
+        [
+          dimensionsMm.width - 60 + 640,
+          dimensionsMm.width - 260 + 75,
+          dimensionsMm.width - 260 + 75,
+          180 + 180,
+          50 + 50,
+          70 + 50,
+          70 + 50,
+          dimensionsMm.width / 2 - 130 + 540,
+          dimensionsMm.width / 2 - 130 + 540,
+        ].reduce((s, w) => s + base(w), 0),
+        2,
+      );
+    }
+    const { getDesignTemplates, applyDesignerTemplate } = await import(
+      '#/lib/designer-templates'
+    );
+    const template = getDesignTemplates(false, true, productId, twinUrl).find(
+      (t) => t.lines.some(([key]) => key === 'secondName'),
+    )!;
+    applyDesignerTemplate(template);
+    const lines = useHeadstoneStore.getState().inscriptions;
+    const second = lines.find((line) => line.id.includes(':secondName:'))!;
+    expect(useHeadstoneStore.getState().construction?.rightItems).toContain(
+      'text:' + second.id,
+    );
+    selectTwinSide('right');
+    useHeadstoneStore.setState({ selectedAdditions: ['A'] });
+    selectTwinSide('left');
+    useHeadstoneStore.setState({ selectedAdditions: ['A', 'B'] });
+    const current = useHeadstoneStore.getState().construction!;
+    store.setConstruction({
+      ...current,
+      dimensionsMm: { ...current.dimensionsMm, width: 2800 },
+    });
+    const saved = captureDesignSnapshot();
+    expect(saved.construction?.rightItems).toContain('addition:A');
+    expect(saved.construction?.rightItems).not.toContain('addition:B');
+    store.setConstruction(createPediment());
+    await applyDesignSnapshot(saved);
+    expect(captureDesignSnapshot()).toEqual(saved);
+    expect(saved.widthMm).toBe(890);
+    const first = lines.find((line) => line.id.includes(':name:'))!;
+    store.setSelectedInscriptionId(second.id);
+    expect(useHeadstoneStore.getState().construction?.activeSide).toBe('right');
+    store.deleteInscription(second.id);
+    const remaining = useHeadstoneStore.getState();
+    expect(
+      remaining.inscriptions.find((line) => line.id === first.id)?.text,
+    ).toBe(first.text);
+    expect(remaining.construction?.rightItems).not.toContain(
+      'text:' + second.id,
+    );
+    store.setShapeUrl('/shapes/headstones/square.svg');
+    expect(useHeadstoneStore.getState().construction).toBeNull();
+  },
+);

@@ -1,8 +1,8 @@
 # Forever Shining | 2027 engineering handoff
 
-Updated 21 December 2026. Last recorded production checks were on 19 December. Verify the deployed revision before checking Custom Projects on the live site.
+Updated 22 December 2026. Last recorded production checks were on 19 December. Verify the deployed revision before checking Custom Projects on the live site.
 
-**Next session.** Review the [production build checklist](#production-build-checklist) before importing another DWG.
+**Next session.** Rebuild locally and rerun the [production build checklist](#production-build-checklist). The last build on port 3100 predates the Twin Gable camera fix and removal of the side buttons. Port 3000 served the latest changes in development. Verify authenticated save and reopen before importing another DWG.
 
 [2026 archive](STARTER_2026.md) · [Active backlog](docs/backlog/current.md) · [Business health](docs/operations/business-health.md) · [CI](.github/workflows/ci.yml)
 
@@ -46,18 +46,23 @@ Open [Select Product](http://localhost:3000/select-product). For browser checks,
 
 ## Full Monuments · Custom Projects
 
-Open **Select Shape → Custom Projects → Pediment & Twin Pillars** under Laser-Etched Black Granite (`100`) or Traditional Engraved (`101`). Both development and production builds include the category by default. Choosing a template opens **Select Size** with overall width, length and height. The separate Custom tab accepts SVG uploads. The hidden Polish demonstrator (`103`) is independent of the DWGs.
+Open **Select Shape → Custom Projects** and choose **Pediment & Twin Pillars** or **Twin Gable** under Laser-Etched Black Granite (`100`) or Traditional Engraved (`101`). Both development and production builds include the category by default. Choosing a template opens **Select Size** with overall width, length and height. The separate Custom tab accepts SVG uploads. The hidden Polish demonstrator (`103`) is independent of the DWGs.
 
-- `lib/monument-construction.ts` resolves `pediment-single` revision 1. The optional `construction` snapshot stores overall width × length × height in millimetres, initially 895 × 2435 × 1600. Derive surface dimensions from these values. Preserve legacy SVG saves and clear construction when switching to a standard shape.
-- `components/three/headstone/StructuralStones.tsx` renders the structure. Keep the existing tablet editor, `FullMonumentFit` camera transitions and 3D Additions. Preserve accessory instance IDs, mounting surfaces, offsets and purchasable sizes.
-- The editor and server use the catalogue models in `lib/check-price-calculations.ts`. Charge the tablet and each pillar as Headstone, the plinth and pediment as Base, and the ledger and kerbset by actual width. Keep drawings and identifying details in ignored `private/dwg/`.
+**Geometry and persistence.** `lib/monument-construction.ts` resolves both revision 1 assemblies from `construction.dimensionsMm`. Derive the editable surfaces from the overall dimensions. Preserve legacy SVG saves and clear `construction` when switching to a standard shape. Keep drawings and identifying details in ignored `private/dwg/`.
 
-Changing length alone does not affect the width-based rates. The pilot uses the standard purchase flow. Live payment, mounting, drilling and fabrication tolerances remain unverified. After the build and commit, choose a DWG with two independently editable tablets. Verify per-tablet content, selection, resizing and save/reopen before adapting further drawings. See the [assembly plan](docs/implementation/full-monument-assemblies.md).
+| Shape                   | ID                | Default width × length × height (mm) | Editable surfaces                     |
+| ----------------------- | ----------------- | ------------------------------------ | ------------------------------------- |
+| Pediment & Twin Pillars | `pediment-single` | 895 × 2435 × 1600                    | Tablet, base, ledger                  |
+| Twin Gable              | `twin-gable`      | 2700 × 2465 × 2633                   | Two tablets, shared base, two ledgers |
+
+**Twin Gable controls.** Select a tablet or ledger directly in the scene. The designer has no Left side or Right side buttons. `StructuralStones.tsx` and `HeadstoneAssembly.tsx` call `selectTwinSide` in `lib/headstone-store.ts`. Preserve `construction.activeSide`, `construction.rightItems`, accessory instance IDs, mounting surfaces, offsets and purchasable sizes through resize and reload. Double-click empty scenery to clear selection and restore the opening Select Size framing, including from Select Material.
+
+**Pricing.** The editor and server share `lib/check-price-calculations.ts`. Charge each tablet and support as Headstone, the plinth and upper stonework as Base, each ledger by its own width and the kerbset once by overall width. Length alone does not affect width-based rates. Only Twin Gable extends the outer linear catalogue tiers beyond their limits. Its six supports form one quote line and the cornice, gables, roof and cross form another. Both models use the standard purchase flow. Live payment, mounting, drilling and fabrication tolerances remain unverified. See the [assembly plan](docs/implementation/full-monument-assemblies.md).
 
 ### Production build checklist
 
 1. Review `git status --short`. Run the release checks below. Keep the separate TypeScript check because `next.config.ts` sets `ignoreBuildErrors: true`.
-2. Build and start the app locally in PowerShell. No feature flag is required.
+2. Stop any previous local preview on port 3100 before rebuilding. Build and start the app locally in PowerShell. No feature flag is required.
 
 ```powershell
 pnpm build
@@ -72,7 +77,8 @@ pnpm exec playwright test tests/e2e/monument-construction.unauth.spec.ts --proje
 Remove-Item Env:PLAYWRIGHT_BASE_URL
 ```
 
-4. Repeat cold loads and check the browser console for the intermittent `Invalid or unexpected token` error seen in development. If it recurs, record the failing script URL and response. Check ledger inscription alignment at an oblique angle, double-click on empty scenery, resize, save/reopen, quote and PDF totals, then switch to a standard shape.
+4. Test cold loads, then select each tablet and ledger directly. Compare the opening view with the view after double-clicking empty scenery from a close-up in Select Material. Check ledger lettering at an oblique angle. Resize a two-person template, save it while signed in, reopen it and confirm that names, photos and additions remain on their assigned sides. Compare quote and PDF totals, then switch to a standard shape.
+
 5. Once checks pass, review the diff and commit the verified changes locally. Include the new source files, tests, SVG and both preview directories. Keep private drawings, temporary captures in `tmp/` and unrelated changes out of the commit.
 
 ## Release checks and outstanding work
@@ -96,6 +102,26 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 
 Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
 
+### 22 December 2026 · Twin Gable selection and camera
+
+- Removed the side buttons from `components/designer/navigation/DesignerNav.tsx`. In desktop Chromium, clicking the right tablet and then the left selected the correct sides. Updated `tests/e2e/monument-construction.unauth.spec.ts` to check that the buttons are absent.
+- `components/three/FullMonumentFit.tsx` reuses the Select Size framing on overview requests. `components/designer/selectors/MaterialSelector.tsx` keeps the material tab open without reselecting a stone. Development browser checks at 1440 and 390 px confirmed that the camera position and orientation matched the opening view after double-clicking the background.
+- Local development only. Rerun the release checks and all four browser scenarios on a fresh build. The earlier passing build predates these changes. No deployment.
+
+### 22 December 2026 · Twin Gable in Custom Projects
+
+Products 100 and 101 use the shared designer. The earlier `/dev/twin-monument` prototype uses separate browser storage. Test customer workflows through Select Shape. To regenerate only the 24 Twin Gable previews, run the following in PowerShell.
+
+```powershell
+$env:STUDIO_SHAPE = 'twin-gable'
+try { pnpm exec tsx scripts/render-studio-catalog.ts 100 101 }
+finally { Remove-Item Env:STUDIO_SHAPE }
+```
+
+The default structure costs AUD 37,614.95 before tax and AUD 41,376.45 including tax. Both catalogues agreed with the server and PDF at the minimum, default and maximum sizes. TypeScript, 220 unit tests, targeted ESLint (warnings only), a production build and four Playwright cases on port 3100 passed locally before the later UI changes. The two-person layout retained separate names and dates after resizing to 2705 mm. No deployment.
+
+**Development diagnostics.** Cold loads intermittently failed with `Invalid or unexpected token` in `/_next/static/chunks/app/layout.js`. Repeat HTTP 200 responses varied in length. Capture the failing response and compare it with a fresh load. The old `Twin Gable requires an individual quote` error came from an intermediate version. If it recurs, check the served bundle and reload the tab. A fresh product 100 session displayed the itemised quote.
+
 ### 21 December 2026 · Custom Projects in production builds
 
 Removed the development-only gate in `lib/monument-construction.ts` and `app/select-shape/_ui/ShapeSelectionGrid.tsx` and the matching CI skip. The category and shape are available by default for products 100 and 101. TypeScript, a standard local production build and both Playwright scenarios on port 3100 passed. No deployment. Check the deployed revision after release.
@@ -114,4 +140,4 @@ Pediment & Twin Pillars uses seven catalogue lines in both styles. The default c
 
 Integrated the first construction into Select Shape and the existing designer for products `100` and `101`. Local only, no deployment. TypeScript, targeted ESLint, 215 unit tests and both browser scenarios passed. Checked desktop and mobile framing and confirmed that changing width to 995 mm updated both quote dialogs. A local page load intermittently reported `Invalid or unexpected token` during retesting. Recheck on a clean preview build.
 
-Run `pnpm exec playwright test tests/e2e/monument-construction.unauth.spec.ts --project=api-unauth --workers=1` against the pilot to repeat the two browser scenarios.
+Run `pnpm exec playwright test tests/e2e/monument-construction.unauth.spec.ts --project=api-unauth --workers=1` to repeat the four browser scenarios.

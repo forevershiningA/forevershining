@@ -2,6 +2,8 @@
 
 import {
   createPediment,
+  createTwin,
+  twin,
   pediment,
   supportsConstruction,
 } from '#/lib/monument-construction';
@@ -252,7 +254,7 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
   };
 
   const handleShapeSelect = (shape: Shape) => {
-    if (shape.id === pediment.id) {
+    if (shape.id === pediment.id || shape.id === twin.id) {
       const state = useHeadstoneStore.getState();
       if (
         !supportsConstruction(productId) ||
@@ -260,7 +262,13 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
         state.productId !== productId
       )
         return;
-      state.setConstruction(state.construction ?? createPediment());
+      state.setConstruction(
+        state.construction?.id === shape.id
+          ? state.construction
+          : shape.id === twin.id
+            ? createTwin()
+            : createPediment(),
+      );
       if (useHeadstoneStore.getState().construction)
         continueWithSelectedShape();
       return;
@@ -541,7 +549,7 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
   const showCustomProjects =
     supportsConstruction(productId) &&
     (!presetProductId || presetProductId === productId);
-  if (showCustomProjects) uniqueShapes.push(pediment);
+  if (showCustomProjects) uniqueShapes.push(pediment, twin);
   const visibleShapeCategories = (
     isTraditionalShapesOnly ? petMiniHeadstoneShapeCategories : shapeCategories
   ).filter(
@@ -788,7 +796,8 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                     <button
                       type="button"
                       disabled={
-                        shape.id === pediment.id && readyProductId !== productId
+                        (shape.id === pediment.id || shape.id === twin.id) &&
+                        readyProductId !== productId
                       }
                       onClick={() => handleShapeSelect(shape)}
                       aria-pressed={isSelected}

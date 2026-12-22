@@ -76,6 +76,10 @@ export type CheckPriceProductPrices = {
   leftPillarPrice?: number;
   rightPillarPrice?: number;
   pedimentPrice?: number;
+  secondTabletPrice?: number;
+  secondLedgerPrice?: number;
+  supportsPrice?: number;
+  roofPrice?: number;
 };
 
 export function calculateCheckPriceProductPrices(
@@ -99,7 +103,23 @@ export function calculateCheckPriceProductPrices(
   if (input.construction && product && product.id === productId) {
     const { parts, patch } = resolveConstruction(productId, input.construction);
     const price = (model: PriceModel | undefined, quantity: number) => {
-      const amount = model && calculatePrice(model, quantity);
+      let amount = model && calculatePrice(model, quantity);
+      // Extend the outer linear tiers only for this two-bay assembly. Sample
+      // inside the tier so the parser's lower offset clamp cannot flatten the cross rate.
+      if (model && input.construction?.id === 'twin-gable' && !amount) {
+        const low = Math.min(...model.prices.map((p) => p.startQuantity));
+        const high = Math.max(
+          ...model.prices.map((p) => p.endQuantity || Infinity),
+        );
+        if (quantity < low || quantity > high) {
+          const edge = quantity < low ? low : high;
+          const step = quantity < low ? 1 : -1;
+          const atEdge = calculatePrice(model, edge);
+          const inside = calculatePrice(model, edge + step);
+          if (atEdge && inside)
+            amount = atEdge + ((quantity - edge) * (inside - atEdge)) / step;
+        }
+      }
       if (!amount || !Number.isFinite(amount) || amount < 0)
         throw new Error('Missing catalogue rate for monument component');
       return Math.round(amount * 100) / 100;
@@ -117,6 +137,30 @@ export function calculateCheckPriceProductPrices(
         }),
       );
     };
+    if (input.construction.id === 'twin-gable') {
+      const supports = parts.filter((p) => p.round || p.name.endsWith(' post'));
+      const roof = parts.filter(
+        (p) =>
+          p.section === 'Upright' &&
+          p.z >= patch.kerbHeightMm + patch.baseHeightMm + patch.heightMm,
+      );
+      const sum = (group: typeof parts, model: PriceModel | undefined) =>
+        group.reduce(
+          (cents, p) => cents + Math.round(stone(p.name, model) * 100),
+          0,
+        ) / 100;
+      const ledger = price(product.ledgerPriceModel, patch.ledgerWidthMm);
+      return {
+        headstonePrice: stone('Tablet', product.priceModel),
+        secondTabletPrice: stone('Right tablet', product.priceModel),
+        ledgerPrice: ledger,
+        secondLedgerPrice: ledger,
+        basePrice: stone('Plinth', product.basePriceModel),
+        supportsPrice: sum(supports, product.priceModel),
+        roofPrice: sum(roof, product.basePriceModel),
+        kerbsetPrice: price(product.kerbsetPriceModel, patch.kerbWidthMm),
+      };
+    }
     // Like standard full monuments, ledger and kerbset use width alone.
     return {
       headstonePrice: stone('Tablet', product.priceModel),

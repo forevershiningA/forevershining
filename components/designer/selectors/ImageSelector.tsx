@@ -113,12 +113,14 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
   const selectedImages = useHeadstoneStore((s) => s.selectedImages);
   const inscriptions = useHeadstoneStore((s) => s.inscriptions);
   const templateCatalog = useHeadstoneStore((s) => s.catalog);
+  const side = useHeadstoneStore((s) => s.construction?.activeSide);
   const shapeUrl = useHeadstoneStore((s) => s.shapeUrl);
   const availableSlots = getAvailableTemplatePhotoSlots(
     inscriptions,
     templateCatalog,
     selectedImages,
     shapeUrl,
+    side,
   );
   const preferredSlot = useHeadstoneStore((s) => s.templatePhotoSlot);
   const setPreferredSlot = useHeadstoneStore((s) => s.setTemplatePhotoSlot);

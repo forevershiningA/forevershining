@@ -1,4 +1,5 @@
 'use client';
+import { useSideFilter, type TwinSide } from '#/lib/headstone-store';
 
 import * as React from 'react';
 import * as THREE from 'three';
@@ -1189,11 +1190,14 @@ export default function ShapeSwapper({
 
 export function TabletDesign({
   api,
+  side,
   suppressInscriptionSelectionOutline = false,
 }: {
   api: HeadstoneAPI;
+  side?: TwinSide;
   suppressInscriptionSelectionOutline?: boolean;
 }) {
+  const activeSide = useHeadstoneStore((s) => s.construction?.activeSide);
   const pathname = usePathname();
   const router = useRouter();
   const productId = useHeadstoneStore((s) => s.productId);
@@ -1209,6 +1213,7 @@ export function TabletDesign({
     (s) => s.setSelectedInscriptionId,
   );
   const motifOffsets = useHeadstoneStore((s) => s.motifOffsets);
+  const belongs = useSideFilter(side);
   const inscriptions = useHeadstoneStore((s) => s.inscriptions);
   const selectedAdditions = useHeadstoneStore((s) => s.selectedAdditions);
   const additionOffsets = useHeadstoneStore((s) => s.additionOffsets);
@@ -1219,61 +1224,71 @@ export function TabletDesign({
   const headstoneInscriptions = React.useMemo(
     () =>
       inscriptions.filter(
-        (line) => (line.target ?? 'headstone') === 'headstone',
+        (line) =>
+          belongs('text:' + line.id) &&
+          (line.target ?? 'headstone') === 'headstone',
       ),
-    [inscriptions],
+    [belongs, inscriptions],
   );
 
   const headstoneAdditionIds = React.useMemo(
     () =>
       selectedAdditions.filter(
         (additionId) =>
+          belongs('addition:' + additionId) &&
           (additionOffsets[additionId]?.targetSurface ?? 'headstone') ===
-          'headstone',
+            'headstone',
       ),
-    [selectedAdditions, additionOffsets],
+    [belongs, selectedAdditions, additionOffsets],
   );
 
   const headstoneMotifs = React.useMemo(
     () =>
       selectedMotifs.filter(
         (motif) =>
+          belongs('motif:' + motif.id) &&
           (motifOffsets[motif.id]?.target ?? 'headstone') === 'headstone',
       ),
-    [selectedMotifs, motifOffsets],
+    [belongs, selectedMotifs, motifOffsets],
   );
 
   const headstoneImages = React.useMemo(
     () =>
       selectedImages.filter(
-        (image) => (image.target ?? 'headstone') === 'headstone',
+        (image) =>
+          belongs('image:' + image.id) &&
+          (image.target ?? 'headstone') === 'headstone',
       ),
-    [selectedImages],
+    [belongs, selectedImages],
   );
 
   const headstoneEmblems = React.useMemo(
     () =>
       selectedEmblems.filter(
         (emblem) =>
+          belongs('emblem:' + emblem.id) &&
           (emblemOffsets[emblem.id]?.target ?? 'headstone') === 'headstone',
       ),
-    [selectedEmblems, emblemOffsets],
+    [belongs, selectedEmblems, emblemOffsets],
   );
 
   return (
     <>
-      {getDesignerStepSlug(pathname) === 'design-menu' && (
-        <TemplatePhotoSlots
-          headstone={api}
-          onSelect={(index) => {
-            const state = useHeadstoneStore.getState();
-            state.setTemplatePhotoSlot(index);
-            state.setSelectedImageId(null);
-            state.setActivePanel(null);
-            router.push(getDesignerProductStepHref('select-images', productId));
-          }}
-        />
-      )}
+      {(!side || activeSide === side) &&
+        getDesignerStepSlug(pathname) === 'design-menu' && (
+          <TemplatePhotoSlots
+            headstone={api}
+            onSelect={(index) => {
+              const state = useHeadstoneStore.getState();
+              state.setTemplatePhotoSlot(index);
+              state.setSelectedImageId(null);
+              state.setActivePanel(null);
+              router.push(
+                getDesignerProductStepHref('select-images', productId),
+              );
+            }}
+          />
+        )}
       {headstoneInscriptions.map((line: Line, i: number) => {
         const zBump = (headstoneInscriptions.length - 1 - i) * 0.00005;
         return (

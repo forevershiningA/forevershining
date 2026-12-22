@@ -140,6 +140,10 @@ export type PricingBreakdown = {
   leftPillarPrice?: number;
   rightPillarPrice?: number;
   pedimentPrice?: number;
+  secondTabletPrice?: number;
+  secondLedgerPrice?: number;
+  supportsPrice?: number;
+  roofPrice?: number;
   additionsPrice?: number;
   motifsPrice?: number;
   emblemsPrice?: number;

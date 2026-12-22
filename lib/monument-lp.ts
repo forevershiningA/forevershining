@@ -9,6 +9,9 @@ export type Section = (typeof sections)[number];
 export type Part = {
   name: string;
   section: Section;
+  profile?: number[];
+  round?: boolean;
+  side?: 'left' | 'right';
   shape: 'box' | 'gable' | 'vase' | 'holder';
   x: number;
   y: number;

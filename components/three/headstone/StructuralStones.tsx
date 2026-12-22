@@ -13,6 +13,7 @@ import {
   GRANITE_TILE_SIZE_M,
 } from '#/lib/granite-material';
 import type { Part } from '#/lib/monument-lp';
+import { selectTwinSide } from '#/lib/headstone-store';
 import { TabletDesign } from './ShapeSwapper';
 
 function useStone(url: string | null) {
@@ -40,8 +41,23 @@ function useStone(url: string | null) {
   return material;
 }
 
-function stoneGeometry(w: number, h: number, d: number, gable: boolean) {
-  if (gable) {
+function stoneGeometry(w: number, h: number, d: number, part: Part) {
+  if (part.round) return new THREE.CylinderGeometry(w / 2, w / 2, h, 48);
+  if (part.profile?.length) {
+    const path = new THREE.Shape();
+    for (let i = 0; i < part.profile.length; i += 2) {
+      const x = part.profile[i] / 1000 - w / 2,
+        y = part.profile[i + 1] / 1000 - h / 2;
+      if (i === 0) path.moveTo(x, y);
+      else path.lineTo(x, y);
+    }
+    path.closePath();
+    return new THREE.ExtrudeGeometry(path, {
+      depth: d,
+      bevelEnabled: false,
+    }).translate(0, 0, -d / 2);
+  }
+  if (part.shape === 'gable') {
     const profile = new THREE.Shape();
     profile.moveTo(-w / 2, -h / 2);
     profile.lineTo(w / 2, -h / 2);
@@ -80,10 +96,7 @@ function Stone({
   const w = part.w / 1000,
     h = part.h / 1000,
     d = part.d / 1000;
-  const geo = useMemo(
-    () => stoneGeometry(w, h, d, part.shape === 'gable'),
-    [w, h, d, part.shape],
-  );
+  const geo = useMemo(() => stoneGeometry(w, h, d, part), [w, h, d, part]);
   useEffect(() => () => geo.dispose(), [geo]);
   const group = useRef<THREE.Group>(null!);
   const api = useMemo(
@@ -99,11 +112,13 @@ function Stone({
       },
     [tabletRef, w, h, d],
   );
+  const activeSide = useHeadstoneStore((s) => s.construction?.activeSide);
   const target = part.section === 'Kerbs' ? 'kerbset' : 'headstone';
   const select = (e: ThreeEvent<MouseEvent>) => {
     if (e.delta > 4) return;
     e.stopPropagation();
     const state = useHeadstoneStore.getState();
+    if (part.side) selectTwinSide(part.side);
     state.setEditingObject(target);
     state.setSelected(target);
   };
@@ -119,14 +134,14 @@ function Stone({
     >
       <mesh
         ref={tabletRef}
-        name={tabletRef ? 'headstone' : part.name}
+        name={tabletRef && activeSide === part.side ? 'headstone' : part.name}
         geometry={geo}
         material={material}
         castShadow
         receiveShadow
         onClick={select}
       />
-      {api && <TabletDesign api={api} />}
+      {api && <TabletDesign api={api} side={part.side} />}
     </group>
   );
 }
@@ -149,7 +164,15 @@ export function StructuralStones({
   useEffect(() => {
     if (section === 'Upright') setLoading(false);
   }, [section, setLoading]);
-  const origin = parts.find((p) => p.name === 'Tablet')!;
+  const first = parts.find((p) => p.name === 'Tablet')!;
+  const secondRef = useRef<THREE.Mesh>(null!);
+  const activeSide = useHeadstoneStore((s) => s.construction?.activeSide);
+  const origin = first.side
+    ? {
+        ...first,
+        x: parts.find((p) => p.name === 'Plinth')!.w / 2 + 30 - first.w / 2,
+      }
+    : first;
   return (
     <>
       {parts
@@ -160,7 +183,13 @@ export function StructuralStones({
             part={p}
             origin={origin}
             material={material}
-            tabletRef={p === origin ? tabletRef : undefined}
+            tabletRef={
+              p === first || p.name === 'Right tablet'
+                ? p.side === activeSide
+                  ? tabletRef
+                  : secondRef
+                : undefined
+            }
           />
         ))}
     </>

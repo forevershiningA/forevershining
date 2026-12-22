@@ -637,12 +637,15 @@ export default function Scene({
   // Extend from behind the upright/base to just beyond the kerb's front edge;
   // a full monument's foundation must support both, not only the grave slab.
   const construction = useHeadstoneStore((s) => s.construction);
-  const foundationRearZ = assemblyZOffset - uprightThickness / 1000 / 2 - 0.08;
+  const rearOverhang = construction?.id === 'twin-gable' ? 0.14 : 0;
+  const foundationRearZ =
+    assemblyZOffset - uprightThickness / 1000 / 2 - 0.08 - rearOverhang;
   const foundationFrontZ =
     assemblyZOffset -
     uprightThickness / 1000 / 2 +
     (construction ? 0 : baseThickness / 1000) +
-    kerbDepthMm / 1000 +
+    kerbDepthMm / 1000 -
+    rearOverhang +
     0.08;
   const foundationCenterZ = (foundationRearZ + foundationFrontZ) / 2;
   const foundationDepth = foundationFrontZ - foundationRearZ;

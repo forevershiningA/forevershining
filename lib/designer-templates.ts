@@ -1299,6 +1299,26 @@ export function getDesignTemplates(
   const templates = productTemplates(isPlaque, productId, shapeUrl);
   const shape = productId ? studioShape(productId, shapeUrl) : undefined;
   const fitted = shape ? templates.map((t) => fitStudio(t, shape)) : templates;
+  if (shape === 'twin-gable')
+    for (const [index, template] of fitted.entries()) {
+      fitted[index] = {
+        ...template,
+        photos:
+          template.photos.length === 2
+            ? template.photos.map(([, y]): Point => [0, y])
+            : template.photos,
+        lines: template.lines.map(
+          ([field, x, y, size]): Placement => [
+            field,
+            ['name', 'dates', 'secondName', 'secondDates'].includes(field)
+              ? 0
+              : x,
+            y,
+            size,
+          ],
+        ),
+      };
+    }
   if (supportsPhotos) return fitted;
 
   return fitted
@@ -1341,6 +1361,7 @@ export function getAvailableTemplatePhotoSlots(
   catalog: HeadstoneState['catalog'],
   images: HeadstoneState['selectedImages'],
   shapeUrl?: string | null,
+  side?: 'left' | 'right',
 ) {
   if (!catalog?.product.additions?.some(({ type }) => type === 'image'))
     return [];
@@ -1356,6 +1377,9 @@ export function getAvailableTemplatePhotoSlots(
   ).find((item) => item.id === id);
   return (template?.photos ?? [])
     .map((point, index) => ({ point, index }))
+    .filter(
+      ({ index }) => !side || (side === 'right' ? index === 1 : index === 0),
+    )
     .filter(
       ({ index }) =>
         !images.some(
@@ -1379,10 +1403,19 @@ export function applyDesignerTemplate(template: DesignTemplate) {
   const color = normalizeThreeColorValue(
     state.catalog?.product.defaultColor ?? '#c99d44',
   );
+  const twin = state.construction?.id === 'twin-gable';
   const matched = new Map<Field, Line>();
   const extras: Line[] = [];
 
   for (const line of state.inscriptions) {
+    if (
+      twin &&
+      state.construction?.rightItems?.includes('text:' + line.id) &&
+      !line.id.includes(':second')
+    ) {
+      extras.push(line);
+      continue;
+    }
     const field = templateLine(line.id)?.field;
     if (
       field &&

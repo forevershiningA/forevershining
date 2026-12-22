@@ -1,6 +1,9 @@
 'use client';
 
-import { architecturalItems, pediment } from '#/lib/monument-construction';
+import {
+  architecturalItems,
+  constructionName,
+} from '#/lib/monument-construction';
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useHeadstoneStore } from '#/lib/headstone-store';
@@ -450,7 +453,9 @@ export default function CheckPriceGrid({
     headstoneMaterialUrl,
   ]);
 
-  const shapeName = construction ? pediment.name : catalogShapeName;
+  const shapeName = construction
+    ? constructionName(construction)
+    : catalogShapeName;
   const quoteRows = useMemo<QuoteRow[]>(() => {
     const rows: QuoteRow[] = [
       {
