@@ -29,10 +29,7 @@ export default async function HomeSplash() {
   };
 
   const slides = featuredHeadstoneShapes.map(
-    (
-      { id, label, studioRender, studioProductId = '4', studioDescription },
-      index,
-    ) => (
+    ({ id, label, studioRender, studioProductId = '4', studioDescription }) => (
       <MemorialFlagshipCard
         key={id}
         href={featuredHeadstoneShapeHref(studioProductId, id)}
@@ -43,7 +40,6 @@ export default async function HomeSplash() {
         actionVariant="outline"
         priceDetails={priceDetails(studioProductId)}
         imageFillsFrame
-        priority={index === 0}
       />
     ),
   );
@@ -118,6 +114,19 @@ export default async function HomeSplash() {
       priceDetails={priceDetails('2350')}
       actionVariant="outline"
       imageFillsFrame
+    />,
+  );
+  slides.unshift(
+    <MemorialFlagshipCard
+      key="twin-gable"
+      href={featuredHeadstoneShapeHref('100', 'twin-gable')}
+      name="Twin Gable Full Monument"
+      description="Two gables crown a shared black granite base, with a separate tablet and ledger for each person."
+      src="/visuals/home-carousel/twin-gable.webp"
+      title="Personalize Twin Gable"
+      actionVariant="outline"
+      imageFillsFrame
+      priority
     />,
   );
   return (

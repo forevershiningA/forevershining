@@ -100,6 +100,10 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 
 ## 2027 status log
 
+### 22 December 2026 · Twin Gable homepage carousel
+
+`app/_ui/HomeSplash.tsx` opens with the two-person laser monument preview. `app/select-shape/_ui/ShapeSelectionGrid.tsx` handles the Twin Gable link. TypeScript and local Chromium passed. Slide 1 of 11 opened product 100 with Twin Gable previews. No deployment.
+
 Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
 
 ### 22 December 2026 · Twin Gable selection and camera

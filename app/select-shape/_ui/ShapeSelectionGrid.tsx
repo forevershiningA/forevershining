@@ -106,6 +106,21 @@ const plaqueShapeImages = [
   'circle.svg',
 ];
 
+function selectConstruction(productId: string, shapeId: string) {
+  const state = useHeadstoneStore.getState();
+  if (
+    !supportsConstruction(productId) ||
+    state.productConfigurationReadyId !== productId ||
+    state.productId !== productId
+  )
+    return false;
+  if (state.construction?.id !== shapeId)
+    state.setConstruction(
+      shapeId === twin.id ? createTwin() : createPediment(),
+    );
+  return useHeadstoneStore.getState().construction?.id === shapeId;
+}
+
 export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [shapeQuery, setShapeQuery] = useState('');
@@ -142,7 +157,9 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
             shape.id === requestedShapeId &&
             !plaqueShapeImages.includes(shape.image),
         )
-      : undefined;
+      : supportsConstruction(presetProductId) && requestedShapeId === twin.id
+        ? twin
+        : undefined;
   const fallbackProduct =
     data.products.find((p) => p.id === productId) ?? routeProduct;
   const productName =
@@ -187,6 +204,11 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     if (!presetShape || !presetProductId || readyProductId !== presetProductId)
       return;
 
+    if (presetShape === twin) {
+      if (selectConstruction(presetProductId, twin.id))
+        router.replace(getDesignerTemplateHref(presetProductId));
+      return;
+    }
     setShapeUrl(`/shapes/headstones/${presetShape.image}`);
     const textureUrl =
       presetProductId === '124'
@@ -255,21 +277,7 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
 
   const handleShapeSelect = (shape: Shape) => {
     if (shape.id === pediment.id || shape.id === twin.id) {
-      const state = useHeadstoneStore.getState();
-      if (
-        !supportsConstruction(productId) ||
-        state.productConfigurationReadyId !== productId ||
-        state.productId !== productId
-      )
-        return;
-      state.setConstruction(
-        state.construction?.id === shape.id
-          ? state.construction
-          : shape.id === twin.id
-            ? createTwin()
-            : createPediment(),
-      );
-      if (useHeadstoneStore.getState().construction)
+      if (productId && selectConstruction(productId, shape.id))
         continueWithSelectedShape();
       return;
     }
