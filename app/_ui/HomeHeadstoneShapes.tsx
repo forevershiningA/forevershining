@@ -68,7 +68,7 @@ export default function HomeHeadstoneShapes() {
                     {label}
                   </h3>
                   <span className="day:text-[#78541c] mt-1 flex items-center gap-1.5 text-sm text-[#e6cb8b] group-hover:underline">
-                    Customize in 3D
+                    View Designs
                     <ArrowRightIcon
                       aria-hidden="true"
                       className="size-3.5 shrink-0"

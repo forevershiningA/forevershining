@@ -27,7 +27,7 @@ export default function HomeTutorial() {
         {/* Section Heading */}
         <div className="text-center">
           <span className="day:text-[#8a651f] text-xs font-semibold tracking-widest text-[#cfac6c] uppercase">
-            Simple 3-Step Process & Interactive Studio
+            Memorial Design in Three Steps
           </span>
           <h2
             id="tutorial-heading"
@@ -36,8 +36,8 @@ export default function HomeTutorial() {
             How to Design Your Memorial Online
           </h2>
           <p className="day:text-[#625a51] mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/70">
-            Design at your own pace. See every photo, granite color, and letter
-            engraving update in realistic 3D lighting with instant pricing.
+            Follow these steps to choose a memorial, personalize the
+            inscription, and review your design with family.
           </p>
         </div>
 
@@ -48,11 +48,12 @@ export default function HomeTutorial() {
               01
             </span>
             <h3 className="day:text-[#1d1a17] mt-3 font-serif text-xl font-normal text-white">
-              Choose Style & Dimensions
+              Choose a Memorial and Size
             </h3>
             <p className="day:text-[#625a51] mt-2 text-sm leading-relaxed text-white/70">
-              Browse upright monuments, cemetery wall plaques, or urns. Pick
-              your foundation profile and enter cemetery plot dimensions.
+              Choose a headstone, grave marker, plaque, or urn. For a cemetery
+              memorial, check the permitted materials and dimensions before
+              selecting a size.
             </p>
           </div>
 
@@ -61,12 +62,11 @@ export default function HomeTutorial() {
               02
             </span>
             <h3 className="day:text-[#1d1a17] mt-3 font-serif text-xl font-normal text-white">
-              Personalize in Real-time 3D
+              Add an Inscription
             </h3>
             <p className="day:text-[#625a51] mt-2 text-sm leading-relaxed text-white/70">
-              Upload photos, position engraved names and verses, add emblems,
-              and rotate your tribute in realistic lighting with instant
-              pricing.
+              Enter names and dates, then add an epitaph or a verse. Preview the
+              lettering in 3D and adjust the spacing.
             </p>
           </div>
 
@@ -75,12 +75,11 @@ export default function HomeTutorial() {
               03
             </span>
             <h3 className="day:text-[#1d1a17] mt-3 font-serif text-xl font-normal text-white">
-              Cemetery Check & Delivery
+              Review Your Memorial
             </h3>
             <p className="day:text-[#625a51] mt-2 text-sm leading-relaxed text-white/70">
-              Our specialists verify cemetery regulations, provide an
-              architectural proof for your sign-off, and craft your memorial
-              with a 30-year warranty.
+              Check the spelling, dates, and price. Save your design or share it
+              with family before placing an order.
             </p>
           </div>
         </div>
@@ -96,7 +95,7 @@ export default function HomeTutorial() {
                 Guided Video Walkthrough
               </p>
               <h3 className="day:text-[#1d1a17] mt-2 font-serif text-2xl font-normal text-white sm:text-3xl">
-                See the 3D Configurator in Action
+                Watch How to Personalize a Headstone
               </h3>
             </div>
             <p className="day:text-[#625a51] text-sm leading-relaxed text-white/70">
@@ -181,7 +180,7 @@ export default function HomeTutorial() {
                   prefetch={false}
                   className="day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm bg-[#cfac6c] px-4 py-2.5 text-xs font-semibold tracking-wider text-[#181611] uppercase transition-colors hover:bg-[#e0c48c]"
                 >
-                  <span>Try It in 3D Studio</span>
+                  <span>Design Your Memorial</span>
                   <ArrowRightIcon className="size-3.5" />
                 </Link>
               </div>

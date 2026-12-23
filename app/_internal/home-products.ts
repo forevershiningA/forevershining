@@ -24,7 +24,7 @@ export const HOME_PRODUCT_OPTIONS = [
     name: 'Bronze Memorial Plaque',
     category: 'Memorial plaques',
     description:
-      'Design a cast bronze plaque with a custom border, background, raised inscription, emblems, motifs, and fixing system.',
+      'Choose a border, background color, and emblems for a cast bronze grave marker with raised lettering.',
     image: '/webp/products/APP_ID_5-big.webp',
     href: '/bronze-plaque/select-shape',
     learnMoreHref: '/memorials/plaques',
@@ -44,7 +44,7 @@ export const HOME_PRODUCT_OPTIONS = [
     name: 'Black Granite Full Monument',
     category: 'Full monuments',
     description:
-      'Plan a complete granite monument with a headstone, bases, kerbs, cover, inscriptions, portraits, and coordinated additions.',
+      'Choose a single or companion monument with an upright headstone and a granite ledger that covers the grave.',
     image: '/webp/products/APP_ID_100-big.webp',
     href: '/laser-etched-black-granite-full-monument/select-shape',
     learnMoreHref: '/memorials/full-monuments',
@@ -54,7 +54,7 @@ export const HOME_PRODUCT_OPTIONS = [
     name: 'Stainless Steel Memorial Urn',
     category: 'Memorial urns',
     description:
-      'Personalize a stainless steel vitreous enamel inlaid urn with imagery, color, wording, and a carefully selected finish.',
+      'Add a portrait and dedication to the enamel inlay of a stainless steel cremation urn.',
     image: '/webp/products/APP_ID_2350-big.webp',
     href: '/stainless-steel-vitreous-enamel-inlaid-urn/select-shape',
     learnMoreHref: '/memorials/urns',

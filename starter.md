@@ -102,7 +102,9 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 
 ### 22 December 2026 · Twin Gable homepage carousel
 
-`app/_ui/HomeSplash.tsx` opens with the two-person laser monument preview. `app/select-shape/_ui/ShapeSelectionGrid.tsx` handles the Twin Gable link. TypeScript and local Chromium passed. Slide 1 of 11 opened product 100 with Twin Gable previews. No deployment.
+`app/_ui/HomeSplash.tsx` shows Twin Gable first (1 of 11). The dedicated 1200 × 900 WebP at `public/visuals/home-carousel/twin-gable.webp` was rendered from `buildTwin(twinSize)` in `lib/monument-twin.ts`. The camera looks slightly down from the front right to match the other cards. The designer still uses its original front views.
+
+`app/select-shape/_ui/ShapeSelectionGrid.tsx` handles `?shapeId=twin-gable`. TypeScript passed and local Chromium confirmed that the first slide opened the Twin Gable templates for product 100. These checks preceded the final image swap. The new render was visually inspected and its dimensions verified. Check the final crop on desktop and mobile before release. No deployment.
 
 Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
 

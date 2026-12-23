@@ -41,18 +41,17 @@ export default async function HomeProductSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <span className="day:text-[#8a651f] text-xs font-semibold tracking-widest text-[#cfac6c] uppercase">
-              Handcrafted Catalog & Online 3D Designer
+              Cemetery Memorials &amp; Cremation Urns
             </span>
             <h2
               id="home-products-heading"
               className="day:text-[#1d1a17] mt-2 font-serif text-3xl font-normal text-white sm:text-4xl lg:text-5xl"
             >
-              Popular Memorial Styles
+              Headstones, Plaques &amp; Monuments
             </h2>
             <p className="day:text-[#625a51] mt-4 text-base leading-relaxed text-white/70">
-              Select any base style below to personalize dimensions, stone
-              colors, photo laser etchings, and heartfelt inscriptions with
-              immediate pricing.
+              Compare engraved granite headstones, cast bronze plaques, and full
+              grave monuments. Choose a style to see available shapes and sizes.
             </p>
           </div>
 
@@ -61,7 +60,7 @@ export default async function HomeProductSection() {
             prefetch={false}
             className="day:border-[#beb4a5] day:text-[#1d1a17] day:hover:bg-[#e4ddcf] inline-flex items-center gap-2 rounded-sm border border-white/20 px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-white/10"
           >
-            <span>View Full Catalog</span>
+            <span>Browse All Memorials</span>
             <ArrowRightIcon className="size-3.5" />
           </Link>
         </div>
@@ -147,7 +146,11 @@ export default async function HomeProductSection() {
                         href={product.href}
                         className="day:border-[#1d1a17] day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] day:hover:text-white day:group-hover:bg-[#342e26] day:group-hover:text-white inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-sm border border-[#cfac6c]/60 bg-transparent px-4 py-2.5 text-sm font-semibold text-[#f0d89f] transition-all group-hover:bg-[#cfac6c] group-hover:text-[#14120f]"
                       >
-                        <span>Customize in 3D</span>
+                        <span>
+                          {product.id === '2350'
+                            ? 'Choose an Urn Style'
+                            : 'Choose a Shape'}
+                        </span>
                         <ArrowRightIcon className="size-4" aria-hidden="true" />
                       </Link>
 
@@ -171,12 +174,12 @@ export default async function HomeProductSection() {
             prefetch={false}
             className="day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#cfac6c] px-8 py-3 text-sm font-semibold text-[#181611] transition-colors hover:bg-[#e0c48c]"
           >
-            <span>Explore All 16 Memorial Products</span>
+            <span>View All Memorial Options</span>
             <ArrowRightIcon className="size-4" />
           </Link>
           <p className="day:text-[#756c62] mt-3 text-xs text-white/50">
             Compare granite headstones, bronze plaques, full monuments, and
-            keepsake urns.
+            cremation urns.
           </p>
         </div>
       </div>

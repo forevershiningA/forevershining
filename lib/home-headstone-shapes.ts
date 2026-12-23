@@ -1,7 +1,7 @@
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 
 const laserEtchedHeadstoneDescription =
-  'Laser-Etched Black Granite Headstone - precise laser engraving of intricate images, motifs, logos and photographs on granite surfaces.';
+  'Personalize this black granite headstone with a laser-etched portrait, an epitaph, or a favorite symbol.';
 
 export const featuredHeadstoneShapes = [
   {
@@ -18,7 +18,7 @@ export const featuredHeadstoneShapes = [
     studioRender: 'serpentine-bronze.webp',
     studioProductId: '124',
     studioDescription:
-      'Traditional Engraved Headstone - available in a range of durable natural stones and colours, with a finish made to last.',
+      'This upright headstone has a gently curved top. Choose a stone color and add an engraved inscription.',
   },
   {
     id: '55',

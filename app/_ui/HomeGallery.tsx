@@ -159,7 +159,7 @@ export default function HomeGallery({
             >
               {standalone
                 ? 'Completed Memorial Installations & Cemetery Gallery'
-                : 'Completed Memorial Installations'}
+                : 'Headstone and Memorial Photo Gallery'}
             </Heading>
             <p
               className={
@@ -170,7 +170,7 @@ export default function HomeGallery({
             >
               {standalone
                 ? 'Real photography of handcrafted granite headstones, bronze plaques, monuments, and pet tributes installed across Australia, North America, and worldwide. Select any photo to inspect craftsmanship, fonts, and permanent finishes.'
-                : 'Find inspiration in the shapes, portraits, inscriptions, and details chosen to remember a loved one.'}
+                : 'Browse photos of finished granite headstones, bronze plaques, and cemetery monuments. Compare lettering, portraits, and engraved designs.'}
             </p>
           </div>
 

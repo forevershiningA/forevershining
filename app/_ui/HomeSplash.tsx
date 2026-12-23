@@ -36,7 +36,7 @@ export default async function HomeSplash() {
         name={label}
         src={`/visuals/home-carousel/${studioRender}`}
         description={studioDescription}
-        title={`Personalize ${label.replace('-Shaped', '-shaped')}`}
+        actionLabel="View Headstone Designs"
         actionVariant="outline"
         priceDetails={priceDetails(studioProductId)}
         imageFillsFrame
@@ -50,9 +50,10 @@ export default async function HomeSplash() {
       key="bronze-plaque"
       href={getDesignerProductStepHref('select-shape', '5')}
       name="Bronze Plaque"
-      description="Cast bronze plaques with polished natural bronze details, custom-coloured backgrounds and a protective lacquer finish."
+      description="Choose a border and background color to frame raised bronze lettering and emblems."
       src="/visuals/home-carousel/bronze-plaque-doves.webp"
-      title="Design a Bronze Plaque"
+      title="Cast Bronze Memorial Plaque"
+      actionLabel="Choose a Plaque Shape"
       priceDetails={priceDetails('5')}
       actionVariant="outline"
       imageFillsFrame
@@ -65,9 +66,10 @@ export default async function HomeSplash() {
       key="traditional-engraved-plaque"
       href={getDesignerProductStepHref('select-shape', '34')}
       name="Traditional Engraved Plaque"
-      description="Traditionally engraved plaques in a range of durable natural stones and colours, with a finish made to last."
+      description="Choose a natural stone color and personalize the inscription with a name, dates, and a short verse."
       src="/visuals/home-carousel/engraved-plaque-bronze.webp"
-      title="Design a Traditionally Engraved Plaque"
+      title="Engraved Stone Memorial Plaque"
+      actionLabel="Choose a Plaque Shape"
       priceDetails={priceDetails('34')}
       actionVariant="outline"
       imageFillsFrame
@@ -80,9 +82,10 @@ export default async function HomeSplash() {
       key="laser-etched-black-granite-plaque"
       href={getDesignerProductStepHref('select-shape', '30')}
       name="Laser-Etched Black Granite Plaque"
-      description="Precise laser engraving of intricate images, motifs, logos and photographs on granite surfaces."
+      description="Add a laser-etched portrait and inscription to polished black granite."
       src="/visuals/home-carousel/laser-plaque.webp"
-      title="Personalize a Laser-etched Granite Plaque"
+      title="Laser-Etched Granite Plaque"
+      actionLabel="Choose a Plaque Shape"
       priceDetails={priceDetails('30')}
       actionVariant="outline"
       imageFillsFrame
@@ -95,9 +98,10 @@ export default async function HomeSplash() {
       key="full-color-plaque"
       href={getDesignerProductStepHref('select-shape', '32')}
       name="Full-color Plaque"
-      description="Full-colour porcelain plaques with kiln-fired designs, combining vibrant colours, durability and long-lasting quality."
+      description="Pair a favorite photograph with a personal message on a kiln-fired porcelain memorial plaque."
       src="/visuals/home-carousel/colour-plaque.webp"
-      title="Create a Full-colour Plaque"
+      title="Full-Color Porcelain Plaque"
+      actionLabel="Choose a Plaque Shape"
       priceDetails={priceDetails('32')}
       actionVariant="outline"
       imageFillsFrame
@@ -108,9 +112,10 @@ export default async function HomeSplash() {
       key="stainless-steel-urn"
       href={getDesignerProductStepHref('select-shape', '2350')}
       name="Stainless Steel Inlaid Urn"
-      description="Personalized stainless steel urns with full-colour porcelain inlays featuring intricate images, motifs and photographs."
+      description="Personalize the enamel inlay with a photograph, a name, and a short dedication."
       src="/visuals/home-carousel/heart-urn.webp"
-      title="Personalize a Stainless Steel Urn"
+      title="Stainless Steel Cremation Urn"
+      actionLabel="Choose an Urn Style"
       priceDetails={priceDetails('2350')}
       actionVariant="outline"
       imageFillsFrame
@@ -120,10 +125,11 @@ export default async function HomeSplash() {
     <MemorialFlagshipCard
       key="twin-gable"
       href={featuredHeadstoneShapeHref('100', 'twin-gable')}
-      name="Twin Gable Full Monument"
-      description="Two gables crown a shared black granite base, with a separate tablet and ledger for each person."
+      name="Twin Chapel"
+      description="A chapel-style companion monument in black granite. Each person has a separate upright tablet and a granite slab covering the grave."
       src="/visuals/home-carousel/twin-gable.webp"
-      title="Personalize Twin Gable"
+      title="Twin Chapel"
+      actionLabel="View Twin Chapel Designs"
       actionVariant="outline"
       imageFillsFrame
       priority
@@ -139,7 +145,7 @@ export default async function HomeSplash() {
           <div className="flex max-w-xl flex-col items-start text-left">
             {/* Category / Craftsmanship pill */}
             <span className="day:border-[#d0c2ad] day:bg-[#e8e0d1] day:text-[#74551d] mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#cfac6c]/40 bg-[#cfac6c]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#e6cb8b] uppercase">
-              Handcrafted Precision · 3D Online Studio
+              Granite Headstones &amp; Bronze Grave Markers
             </span>
 
             <h1
@@ -152,8 +158,8 @@ export default async function HomeSplash() {
 
             <div className="day:text-[#5c544a] mt-5 max-w-lg space-y-3 text-base leading-7 text-pretty text-[#bdb3a5] sm:text-lg sm:leading-8">
               <p>
-                Choose your stone and shape, then add an inscription, motifs,
-                and your own photo. Adjust the dimensions to meet your{' '}
+                Choose an upright headstone, a companion monument for two, or a
+                memorial plaque. Check the size against your{' '}
                 <Link
                   href="/memorials/cemetery-requirements"
                   className="day:text-[#74551d] font-medium text-[#e6cb8b] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -163,9 +169,9 @@ export default async function HomeSplash() {
                 .
               </p>
               <p>
-                Preview your design in 3D with live pricing. Save or share it,
-                or order your custom headstone or memorial plaque when you’re
-                ready.
+                Add a portrait, names, dates, and an epitaph. Preview your
+                memorial in 3D, see the price as you make changes, and share the
+                design with family.
               </p>
             </div>
 
@@ -175,16 +181,15 @@ export default async function HomeSplash() {
                 href="/select-product"
                 prefetch={false}
                 className="day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#cfac6c] px-6 py-3 text-center text-sm font-semibold tracking-[0.015em] text-[#1d1a17] shadow-sm transition-all hover:bg-[#e0c48c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6f511c]"
-                aria-label="Design your memorial in 3D"
               >
-                <span>Start designing in 3D</span>
+                <span>Design a Memorial</span>
                 <ArrowRightIcon className="size-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/designs"
                 className="day:border-[#b8ad9e] day:bg-white day:text-[#1d1a17] day:hover:bg-[#f1ede3] day:focus-visible:outline-[#6f511c] inline-flex min-h-12 items-center justify-center rounded-sm border border-white/35 bg-white/5 px-5 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cfac6c]"
               >
-                Browse ready designs
+                Browse Memorial Designs
               </Link>
             </div>
           </div>
