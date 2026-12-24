@@ -1,6 +1,7 @@
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 
-const BASE_URL = 'https://forevershining.org';
+const BASE_URL = SITE_URL;
 
 type GuideSeoInput = { slug: string; title: string; description: string };
 

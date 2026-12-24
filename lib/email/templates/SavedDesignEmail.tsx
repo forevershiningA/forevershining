@@ -26,11 +26,13 @@ export function SavedDesignEmail({
 }: SavedDesignEmailProps) {
   const t = (key: string) => translations[key] ?? key;
 
-  const title = appendDesignName(
-    t('your_design_have_been_saved'),
-    data.designName,
-  );
-  const previewText = `Your memorial design "${data.designName}" has been saved. View your quote inside.`;
+  const shared = Boolean(data.reviewUrl);
+  const title = shared
+    ? 'A memorial design has been shared with you'
+    : appendDesignName(t('your_design_have_been_saved'), data.designName);
+  const previewText = shared
+    ? title
+    : `Your memorial design "${data.designName}" has been saved. View your quote inside.`;
 
   const firstName = (() => {
     const n = data.recipientName ?? data.recipientEmail;
@@ -51,14 +53,30 @@ export function SavedDesignEmail({
   return (
     <EmailLayout config={config} title={title} previewText={previewText}>
       <Section style={hero}>
-        <Text style={heroEyebrow}>Memorial Design Saved</Text>
+        <Text style={heroEyebrow}>
+          {shared ? 'Family Review' : 'Memorial Design Saved'}
+        </Text>
         <Text style={heroHeading}>
-          Your design is ready, <span style={heroName}>{firstName}</span>.
+          {shared ? (
+            title
+          ) : (
+            <>
+              Your design is ready, <span style={heroName}>{firstName}</span>.
+            </>
+          )}
         </Text>
         <Text style={heroCopy}>
-          We&apos;ve saved <strong>&ldquo;{data.designName}&rdquo;</strong> to
-          your account. Your personalised estimate is below. You can return to
-          it whenever you are ready.
+          {shared ? (
+            <>
+              Open <strong>{data.designName}</strong> to review the design and
+              estimate.
+            </>
+          ) : (
+            <>
+              We&apos;ve saved <strong>&ldquo;{data.designName}&rdquo;</strong>{' '}
+              to your account. Your estimate is below.
+            </>
+          )}
         </Text>
       </Section>
 
@@ -68,7 +86,7 @@ export function SavedDesignEmail({
         screenshotUrl={data.screenshotUrl}
         designName={data.designName}
         viewUrl={viewDesignUrl}
-        editUrl={editUrl}
+        editUrl={shared ? undefined : editUrl}
       />
 
       {data.accessCode && (
@@ -122,17 +140,21 @@ export function SavedDesignEmail({
             </Button>
           </Column>
           <Column style={stepDivider} />
-          <Column style={stepCol}>
-            <Text style={stepIcon}>Edit</Text>
-            <Text style={stepTitle}>Edit Design</Text>
-            <Text style={stepText}>
-              Refine inscriptions, materials or dimensions
-            </Text>
-            <Button href={editUrl} style={stepBtn}>
-              Open Designer
-            </Button>
-          </Column>
-          <Column style={stepDivider} />
+          {!shared && (
+            <>
+              <Column style={stepCol}>
+                <Text style={stepIcon}>Edit</Text>
+                <Text style={stepTitle}>Edit Design</Text>
+                <Text style={stepText}>
+                  Refine inscriptions, materials or dimensions
+                </Text>
+                <Button href={editUrl} style={stepBtn}>
+                  Open Designer
+                </Button>
+              </Column>
+              <Column style={stepDivider} />
+            </>
+          )}
           <Column style={stepCol}>
             <Text style={stepIcon}>Help</Text>
             <Text style={stepTitle}>Get in Touch</Text>
@@ -152,17 +174,17 @@ export function SavedDesignEmail({
             <Text style={warrantyIcon}>OK</Text>
           </Column>
           <Column>
-            <Text style={warrantyTitle}>10-Year Quality Guarantee</Text>
+            <Text style={warrantyTitle}>Before you order</Text>
             <Text style={warrantyText}>
-              {t('your_product_is_warranted') ||
-                'Every memorial we craft is backed by our quality guarantee, with precision craftsmanship, premium materials, and lasting care.'}
+              Check the names, dates, and dimensions. Ask for written warranty
+              terms and delivery estimates for your memorial.
             </Text>
           </Column>
         </Row>
       </Section>
 
       <Text style={closing}>
-        {t('if_you_have_any_questions') ||
+        {translations.if_you_have_any_questions ||
           `If you have any questions or would like to discuss your design, please don't hesitate to reach out. We're here to help.`}
       </Text>
 

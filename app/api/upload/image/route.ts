@@ -147,8 +147,8 @@ export async function POST(request: NextRequest) {
       path: relativePath,
       result: 1,
     });
-  } catch (error) {
-    console.error('Upload error:', error);
+  } catch {
+    console.error('Upload error');
     return NextResponse.json(
       { result: 0, error: 'Upload failed' },
       { status: 500 },

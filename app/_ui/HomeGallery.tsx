@@ -141,7 +141,7 @@ export default function HomeGallery({
             </nav>
           )}
 
-          <div className={standalone ? 'max-w-4xl' : 'max-w-3xl'}>
+          <div className={standalone ? 'max-w-4xl' : undefined}>
             {standalone && (
               <span className="day:border-[#d0c2ad] day:bg-[#e8e0d1] day:text-[#74551d] mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#cfac6c]/40 bg-[#cfac6c]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#e6cb8b] uppercase">
                 <SparklesIcon className="size-3.5" />
@@ -154,7 +154,7 @@ export default function HomeGallery({
               className={
                 standalone
                   ? 'day:text-[#1d1a17] m-0 max-w-3xl p-0 font-serif text-3xl leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl'
-                  : 'day:text-stone-900 font-serif text-3xl text-white sm:text-4xl lg:text-5xl'
+                  : 'day:text-stone-900 font-serif text-[clamp(1rem,4.8vw,3rem)] leading-tight tracking-tight text-white'
               }
             >
               {standalone

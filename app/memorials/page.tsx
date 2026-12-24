@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +10,7 @@ import {
   type MemorialTypeSlug,
 } from '#/lib/memorial-product-pages';
 
-const BASE_URL = 'https://forevershining.org';
+const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   title: 'Memorials & Headstones Catalog',

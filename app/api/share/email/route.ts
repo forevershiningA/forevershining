@@ -1,3 +1,5 @@
+import { emailMarket } from '#/lib/email/market';
+import { getAppOrigin } from '#/lib/site-url';
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '#/lib/db/index';
 import { projects, sharedDesigns } from '#/lib/db/schema';
@@ -42,8 +44,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Project not found' }, { status: 404 });
     }
 
-    const countryCode = 'au';
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || request.nextUrl.origin;
+    const countryCode = emailMarket();
+    const baseUrl = getAppOrigin();
 
     // If recipients array provided, send the saved-design email to each recipient
     if (Array.isArray(recipients) && recipients.length > 0) {

@@ -1,3 +1,5 @@
+import MemorialPrice from '#/components/MemorialPrice';
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -17,7 +19,6 @@ import MemorialFlagshipCard from '#/components/MemorialFlagshipCard';
 import { getProductCardImage } from '#/lib/product-card-image';
 import HomeFooter from '#/app/_ui/HomeFooter';
 import {
-  formatSamplePrice,
   getMemorialTypePageData,
   productDesignerUrl,
   isMemorialTypeSlug,
@@ -37,7 +38,7 @@ import homeGalleryData from '#/app/_internal/home-gallery.json';
 
 type PageProps = { params: Promise<{ type: string }> };
 
-const BASE_URL = 'https://forevershining.org';
+const BASE_URL = SITE_URL;
 
 const productCategoryLabels: Record<string, string> = {
   headstones: 'Memorial headstone',
@@ -97,12 +98,6 @@ const memorialBuyingGuidance: Record<
     ],
   },
 };
-
-function formatSampleDimensions(width: number, height: number) {
-  const widthIn = Math.round(width / 25.4);
-  const heightIn = Math.round(height / 25.4);
-  return `${widthIn}″ × ${heightIn}″ (${width} × ${height} mm)`;
-}
 
 export function generateStaticParams() {
   return Object.keys(memorialTypePages).map((type) => ({ type }));
@@ -387,7 +382,7 @@ export default async function MemorialTypePage({ params }: PageProps) {
                       aria-hidden="true"
                     />
                     <span className="day:text-[#38332d] text-xs font-medium text-white/90">
-                      30-Year Guarantee
+                      Warranty Information
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -396,7 +391,7 @@ export default async function MemorialTypePage({ params }: PageProps) {
                       aria-hidden="true"
                     />
                     <span className="day:text-[#38332d] text-xs font-medium text-white/90">
-                      Cemetery Approval
+                      Cemetery Guidance
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -434,7 +429,9 @@ export default async function MemorialTypePage({ params }: PageProps) {
                     PRODUCT_BADGES[flagshipProduct.id]?.highlight ||
                     flagshipProduct.description
                   }
-                  price={formatSamplePrice(flagshipPrice)}
+                  priceDetails={
+                    flagshipPrice && <MemorialPrice sample={flagshipPrice} />
+                  }
                   priority
                 />
               )}
@@ -514,22 +511,7 @@ export default async function MemorialTypePage({ params }: PageProps) {
                     <div className="day:border-[#ebe4da] mt-6 border-t border-white/10 pt-4">
                       <div className="mb-3 flex items-baseline justify-between">
                         {priceSample ? (
-                          <div>
-                            <span className="day:text-[#756c62] block text-[11px] tracking-wider text-white/50 uppercase">
-                              Starting from
-                            </span>
-                            <span className="day:text-[#1d1a17] text-xl font-semibold text-white">
-                              {formatSamplePrice(priceSample)}
-                            </span>
-                            <span className="day:text-[#756c62] ml-1.5 text-xs text-white/50">
-                              (
-                              {formatSampleDimensions(
-                                priceSample.width,
-                                priceSample.height,
-                              )}
-                              )
-                            </span>
-                          </div>
+                          <MemorialPrice sample={priceSample} card />
                         ) : (
                           <span className="day:text-[#756c62] text-xs text-white/50">
                             Custom sizing available
@@ -683,9 +665,8 @@ export default async function MemorialTypePage({ params }: PageProps) {
                 Cemetery Check & Delivery
               </h3>
               <p className="day:text-[#625a51] mt-2 text-sm leading-relaxed text-white/70">
-                Our specialists verify cemetery regulations, provide an
-                architectural proof for your sign-off, and craft your memorial
-                with a 30-year warranty.
+                Confirm the rules with your cemetery. Check your quote for
+                permit assistance, shipping, and installation.
               </p>
             </div>
           </div>
@@ -828,8 +809,8 @@ export default async function MemorialTypePage({ params }: PageProps) {
               Design a Lasting Tribute with Complete Confidence
             </h2>
             <p className="day:text-[#625a51] mx-auto mt-3 max-w-2xl text-base text-white/70">
-              Enjoy complete peace of mind with 30-year material warranties,
-              guaranteed cemetery approval, and compassionate personal service.
+              Ask about warranty terms, permit requirements, and delivery
+              options for your cemetery before ordering.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
               {flagshipProduct && (

@@ -38,17 +38,14 @@ export default function PricingGuide() {
             What's Included
           </h2>
           <ul className="list-disc space-y-2 pl-6 font-light text-slate-700">
-            <li>Professional design consultation and unlimited revisions</li>
             <li>
-              High-quality materials (granite, bronze, or stainless steel)
+              Confirm the material, size, base, and inscription in your quote.
             </li>
-            <li>Inscriptions in your choice of fonts at no additional cost</li>
-            <li>First motif free (laser-etched products)</li>
             <li>
-              Delivery options across the continental United States, confirmed
-              with your quote
+              Check for separate charges for artwork, taxes, shipping, permits,
+              and installation. Only listed services are included.
             </li>
-            <li>10-year manufacturer warranty</li>
+            <li>Request written warranty terms for your product.</li>
           </ul>
 
           <h2 className="mt-12 mb-4 font-serif text-2xl font-light text-slate-900">
@@ -87,11 +84,11 @@ export default function PricingGuide() {
 
           <div className="mt-12 rounded-lg border border-green-200 bg-green-50 p-6">
             <h3 className="mb-3 font-serif text-xl font-light text-slate-900">
-              Price Match Guarantee
+              Request a Written Quote
             </h3>
             <p className="font-light text-slate-700">
-              We offer competitive pricing and a price match guarantee. Contact
-              us if you find a comparable memorial for less.
+              Send your preferred design, dimensions, and delivery location for
+              an itemized estimate.
             </p>
           </div>
         </div>

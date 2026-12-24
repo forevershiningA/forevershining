@@ -1,3 +1,5 @@
+import { emailMarket } from '#/lib/email/market';
+import { getAppOrigin } from '#/lib/site-url';
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { db } from '#/lib/db/index';
@@ -45,18 +47,14 @@ export async function POST(request: NextRequest) {
       .values({ accountId: account.id, tokenHash, expiresAt });
 
     // Build reset URL
-    const baseUrl =
-      process.env.NEXT_PUBLIC_SITE_URL ??
-      (process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : 'http://localhost:3000');
-    const resetUrl = `${baseUrl.replace(/\/+$/, '')}/reset-password/${token}`;
+    const baseUrl = getAppOrigin();
+    const resetUrl = `${baseUrl}/reset-password/${token}`;
 
     // Fire-and-forget: send password reset email
     sendEmail({
       type: 'password-reset',
       recipientEmail: account.email,
-      countryCode: 'au',
+      countryCode: emailMarket(),
       resetUrl,
     }).catch((err) =>
       console.error('[auth/forgot-password] Email send failed:', err),

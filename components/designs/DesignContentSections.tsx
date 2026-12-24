@@ -358,7 +358,7 @@ export default function DesignContentSections({
         {showCatalogTagline && (
           <div className="py-8 text-center">
             <p className="text-sm font-light text-slate-600">
-              Free proofing • Carefully arranged delivery • 30-year warranty
+              Request a proof and confirm delivery and warranty terms
             </p>
           </div>
         )}

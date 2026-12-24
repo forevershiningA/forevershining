@@ -1,4 +1,5 @@
 'use client';
+import { SITE_URL } from '#/lib/site-url';
 
 import DesignCreatorCredit from '#/components/designs/DesignCreatorCredit';
 import DesignDetailHeader, {
@@ -334,9 +335,9 @@ function DesignSpecificContent({
       sizes:
         'Common sizes vary by product and cemetery rules|Finishes: traditional engraving, laser etching, bronze casting or color detail where available|Materials: granite, bronze and stainless steel options depend on product type',
       approval:
-        'We prepare proofs for your cemetery and can help with permits. Installation is available through our certified installer network.',
+        'Confirm local requirements with your cemetery. Permit assistance and installation are included only when listed in your quote.',
       timeline:
-        'Lead time typically 2–3 weeks after proof approval (express available)',
+        'Request estimated dates for proof review, production, shipping, and any installation included in your quote.',
     });
   }, [shapeName, productSlug, categoryTitle]);
 
@@ -3734,9 +3735,10 @@ export default function DesignPageClient({
               <a
                 href={
                   typeof window !== 'undefined'
-                    ? window.location.href
-                        .replace('localhost:3000', 'forevershining.org')
-                        .replace('localhost:3001', 'forevershining.org')
+                    ? new URL(
+                        window.location.pathname + window.location.search,
+                        SITE_URL,
+                      ).href
                     : '#'
                 }
                 target="_blank"

@@ -68,6 +68,7 @@ it('registers a temporary customer, logs in, saves and reopens a design, and rec
       vi.stubEnv(prefix + '_PASS', '');
       vi.stubEnv(prefix + '_FROM', 'sender@example.invalid');
     }
+    vi.stubEnv('STOREFRONT_EMAIL_MARKET', 'au');
     vi.stubEnv('SESSION_SECRET', randomBytes(32).toString('hex'));
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://health.invalid');
     vi.stubEnv('DATABASE_URL', 'postgres://127.0.0.1/health');
@@ -152,6 +153,7 @@ it('registers a temporary customer, logs in, saves and reopens a design, and rec
       await sharp(Buffer.from(await thumb.arrayBuffer())).metadata(),
     ).toMatchObject({ width: 300, height: 200 });
     expect(inbox.messages).toHaveLength(2);
+    expect(inbox.messages[0].recipients).toEqual([email]);
     for (const mail of inbox.messages) {
       expect(mail.recipients).toContain(email);
       expect(mail.source).toMatch(/^Subject: .+/m);
@@ -216,14 +218,17 @@ it('registers a temporary customer, logs in, saves and reopens a design, and rec
     expect((await forgot(post({ email }))).ok).toBe(true);
     await expect.poll(() => inbox.messages.length, { timeout: 5000 }).toBe(4);
     const mail = inbox.messages[3];
-    expect(mail.recipients).toContain(email);
+    expect(mail.recipients).toEqual([email]);
     const token = mail.source
       .replace(/=\r\n/g, '')
       .match(/https:\/\/health\.invalid\/reset-password\/([a-f0-9]{64})/)?.[1];
     expect(Boolean(token)).toBe(true);
     const nextPassword = randomBytes(24).toString('hex');
     const change = () => reset(post({ token, password: nextPassword }));
-    expect((await change()).ok).toBe(true);
+    const attempts = await Promise.all([change(), change()]);
+    expect(attempts.map((response) => response.status).sort()).toEqual([
+      200, 400,
+    ]);
     expect((await change()).status).toBe(400);
     expect((await login(post({ email, password: nextPassword }))).ok).toBe(
       true,

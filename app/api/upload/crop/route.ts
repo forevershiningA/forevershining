@@ -121,8 +121,8 @@ export async function POST(request: NextRequest) {
     const relativeCroppedPath = `/${pathParts.slice(0, -1).join('/')}/${baseName}_cropped.png`;
 
     return NextResponse.json({ path: relativeCroppedPath, result: 1 });
-  } catch (error) {
-    console.error('Crop error:', error);
+  } catch {
+    console.error('Crop error');
     return NextResponse.json(
       { result: 0, error: 'Crop failed' },
       { status: 500 },

@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import { getDesignThumbnail } from '#/lib/design-studio-images';
@@ -60,7 +61,7 @@ export async function generateMetadata({
   const description = `Explore ${designCount.toLocaleString('en-US')} ${productInfo.shortName.toLowerCase()} designs across ${categoryCount} memorial themes. Personalize inscriptions, motifs and photos in 3D.`;
 
   // Build canonical URL
-  const baseUrl = 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalUrl = `${baseUrl}/designs/${productSlug}`;
   const previewImage = designs[0]
     ? `/screenshots/v2026-3d/${designs[0].id}.png`
@@ -109,7 +110,7 @@ export default async function ProductTypePage({ params }: ProductPageProps) {
 
   const categoryGroups = getListedCategoryGroups(productDesigns);
 
-  const baseUrl = 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalUrl = `${baseUrl}/designs/${productSlug}`;
   const structuredData = {
     '@context': 'https://schema.org',

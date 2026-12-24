@@ -32,13 +32,16 @@ export function RegistrationEmail({
 
       <Text style={paragraph}>
         {t('at_any_time')}{' '}
-        <Link href={`${config.link}login`} style={link}>
+        <Link href={`${config.link}/login`} style={link}>
           {t('my_account') || 'My Account'}
         </Link>
         .
       </Text>
 
-      <Text style={paragraph}>{t('if_you_have_any_questions')}</Text>
+      <Text style={paragraph}>
+        {translations.if_you_have_any_questions ||
+          'Reply to this email if you have any questions.'}
+      </Text>
 
       <Text style={regards}>
         {t('regards')},

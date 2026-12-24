@@ -1,4 +1,5 @@
 'use client';
+import { SITE_URL } from '#/lib/site-url';
 
 import React, { useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree, useLoader } from '@react-three/fiber';
@@ -774,7 +775,7 @@ const SceneContent = ({
             <GoldText
               position={[0, 0.18, 0]}
               fontSize={0.11}
-              text="forevershining.org"
+              text={new URL(SITE_URL).hostname}
               font="/fonts/Garamond.ttf"
             />
             <GoldText

@@ -1,3 +1,4 @@
+import { emailMarket } from '#/lib/email/market';
 import { NextRequest, NextResponse, after } from 'next/server';
 import { db } from '#/lib/db/index';
 import { enquiries, projects } from '#/lib/db/schema';
@@ -110,7 +111,7 @@ export async function POST(request: NextRequest) {
       .returning({ id: enquiries.id });
 
     const notifyTeam = async () => {
-      const countryCode = 'au';
+      const countryCode = emailMarket();
       const config = getCountryConfig(countryCode);
       const result = await sendEmail({
         type: 'enquiry',

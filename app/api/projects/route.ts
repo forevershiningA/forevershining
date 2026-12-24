@@ -1,3 +1,4 @@
+import { emailMarket } from '#/lib/email/market';
 import {
   isConstructionDesign,
   resolveConstruction,
@@ -220,8 +221,8 @@ export async function POST(request: NextRequest) {
             },
           );
         }
-      } catch (uploadErr) {
-        console.error('[api/projects] Background upload failed:', uploadErr);
+      } catch {
+        console.error('[api/projects] Background upload failed');
       }
     });
 
@@ -232,7 +233,7 @@ export async function POST(request: NextRequest) {
         ...savedQuoteTotals(body.pricingBreakdown, summary.totalPriceCents),
         recipientEmail: session.email,
         recipientName: session.email, // name not in session; template extracts local-part before @
-        countryCode: 'au',
+        countryCode: emailMarket(),
         designId: summary.id,
         designName: summary.title,
         screenshotUrl: screenshotDataUrl, // base64 data URI; sendEmail converts it to CID inline attachment

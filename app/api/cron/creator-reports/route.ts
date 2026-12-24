@@ -1,3 +1,4 @@
+import { getAppOrigin } from '#/lib/site-url';
 import { timingSafeEqual } from 'node:crypto';
 import { sendDueCreatorReports } from '#/lib/creator-activity-reports';
 
@@ -16,9 +17,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const baseUrl = new URL(
-      process.env.NEXT_PUBLIC_BASE_URL || 'https://forevershining.org',
-    );
+    const baseUrl = new URL(getAppOrigin());
     const totals = await sendDueCreatorReports(new Date(), baseUrl);
     return Response.json(totals, { status: totals.failed ? 503 : 200 });
   } catch (error) {

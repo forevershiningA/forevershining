@@ -1,3 +1,4 @@
+import { getAppOrigin } from '#/lib/site-url';
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '#/lib/db/index';
 import { sharedDesigns, projects } from '#/lib/db/schema';
@@ -59,7 +60,7 @@ export async function POST(request: NextRequest) {
       .values({ projectId, shareToken, accessCodeHash, expiresAt });
 
     // Generate shareable URL
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || request.nextUrl.origin;
+    const baseUrl = getAppOrigin();
     const shareUrl = `${baseUrl}/shared/${shareToken}`;
 
     return NextResponse.json({

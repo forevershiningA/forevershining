@@ -162,7 +162,7 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
       {
         question: 'What warranty is provided with Forever Shining headstones?',
         answer:
-          'All headstones come with a 30-year manufacturer’s guarantee covering stone integrity, construction craftsmanship, and etching permanency against cracking or fading.',
+          'Request written terms for your chosen headstone before ordering. Check the duration, exclusions, and who covers removal, shipping, and reinstallation.',
       },
     ],
   },
@@ -286,7 +286,7 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
       {
         question: 'Do I need structural foundation engineering?',
         answer:
-          'Yes. Full monuments weigh between 1,000 kg and 3,500 kg and require reinforced concrete footing piers. We provide certified structural installation specifications to ensure proper cemetery foundation approval.',
+          'Yes. Foundation requirements vary with the monument and site. Confirm them with the cemetery and a qualified installer. Check whether installation is included in your quote.',
       },
       {
         question: 'Can a full monument accommodate future family inscriptions?',

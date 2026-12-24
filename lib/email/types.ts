@@ -50,7 +50,7 @@ export interface CountryEmailConfig {
   pdfHeader: string;
   pdfHeader2: string;
   // BCC routing
-  bcc: { savedDesigns: string; orders: string; admin: string; always: string };
+  bcc: { savedDesigns: string; orders: string; admin: string };
 }
 
 // ---------------------------------------------------------------------------

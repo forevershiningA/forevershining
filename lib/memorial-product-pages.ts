@@ -1,6 +1,5 @@
 import fs from 'fs';
 import { getDesignerProductSlug } from '#/lib/designer-product-routes';
-import type { ProductPriceSample } from '#/lib/types/pricing';
 import path from 'path';
 import { DOMParser } from '@xmldom/xmldom';
 import { data, type Product } from '#/app/_internal/_data';
@@ -392,18 +391,4 @@ export function productDesignerUrl(productId: string) {
   return slug
     ? `/${slug}/select-shape`
     : `/select-shape?productId=${productId}`;
-}
-
-export function formatSamplePrice(sample?: ProductPriceSample) {
-  if (!sample || !sample.price) return null;
-  const currency = sample.currency || 'USD';
-  const prefix =
-    currency === 'EUR'
-      ? '€'
-      : currency === 'GBP'
-        ? '£'
-        : currency === 'USD'
-          ? 'US$'
-          : '$';
-  return `${prefix}${Math.round(sample.price).toLocaleString('en-US')}`;
 }

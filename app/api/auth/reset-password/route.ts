@@ -50,18 +50,31 @@ export async function POST(request: NextRequest) {
 
     const passwordHash = await bcrypt.hash(String(password), 10);
 
-    // Update password and mark token as consumed in a transaction
-    await db.transaction(async (tx) => {
+    // Only the transaction that claims the token may change the password.
+    const changed = await db.transaction(async (tx) => {
+      const [claimed] = await tx
+        .update(passwordResets)
+        .set({ consumedAt: new Date() })
+        .where(
+          and(
+            eq(passwordResets.id, resetRecord.id),
+            isNull(passwordResets.consumedAt),
+            gt(passwordResets.expiresAt, new Date()),
+          ),
+        )
+        .returning({ accountId: passwordResets.accountId });
+      if (!claimed) return false;
       await tx
         .update(accounts)
         .set({ passwordHash, updatedAt: new Date() })
-        .where(eq(accounts.id, resetRecord.accountId));
-
-      await tx
-        .update(passwordResets)
-        .set({ consumedAt: new Date() })
-        .where(eq(passwordResets.id, resetRecord.id));
+        .where(eq(accounts.id, claimed.accountId));
+      return true;
     });
+    if (!changed)
+      return NextResponse.json(
+        { error: 'Invalid or expired reset link' },
+        { status: 400 },
+      );
 
     return NextResponse.json({
       success: true,

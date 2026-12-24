@@ -55,8 +55,8 @@ export default function BuyingGuide() {
           </h2>
           <p className="mb-4 font-light text-slate-700">
             After you place your order, we create detailed digital proofs for
-            your approval. You can request unlimited revisions until you're
-            completely satisfied with the design.
+            your approval. Check names, dates, and dimensions before approving
+            the proof.
           </p>
 
           <h2 className="mt-12 mb-4 font-serif text-2xl font-light text-slate-900">
@@ -64,13 +64,10 @@ export default function BuyingGuide() {
           </h2>
           <p className="mb-4 font-light text-slate-700">
             Once you approve the final design, we begin manufacturing your
-            memorial. Production times:
+            memorial. Ask for an estimated production schedule based on your
+            material and design. Allow separate time for proof revisions,
+            shipping, and any agreed installation.
           </p>
-          <ul className="list-disc space-y-2 pl-6 font-light text-slate-700">
-            <li>Laser-etched granite: 2-3 weeks (express 1-week available)</li>
-            <li>Bronze plaques: 6-8 weeks</li>
-            <li>Traditional engraved: 8-15 weeks</li>
-          </ul>
 
           <h2 className="mt-12 mb-4 font-serif text-2xl font-light text-slate-900">
             Step 4: Delivery and Installation
@@ -85,11 +82,11 @@ export default function BuyingGuide() {
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="rounded-lg border border-blue-200 bg-blue-50 p-6">
               <h3 className="mb-3 font-serif text-xl font-light text-slate-900">
-                10-Year Warranty
+                Warranty Terms
               </h3>
               <p className="text-sm font-light text-slate-700">
-                All memorials include a comprehensive 10-year manufacturer
-                warranty covering defects in materials and workmanship.
+                Ask for written coverage, exclusions, and any transport costs
+                for a claim before you order.
               </p>
             </div>
 
@@ -98,8 +95,7 @@ export default function BuyingGuide() {
                 Secure Payment
               </h3>
               <p className="text-sm font-light text-slate-700">
-                We accept all major credit cards and offer secure payment
-                processing. Payment plans available for larger orders.
+                Check the payment methods available at checkout.
               </p>
             </div>
           </div>

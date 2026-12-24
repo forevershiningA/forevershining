@@ -1,3 +1,4 @@
+import { getAppOrigin } from '#/lib/site-url';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { getServerSession } from '#/lib/auth/session';
@@ -60,10 +61,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid amount' }, { status: 400 });
     }
 
-    const origin =
-      request.headers.get('origin') ??
-      process.env.NEXT_PUBLIC_SITE_URL ??
-      'https://forevershining.org';
+    const origin = getAppOrigin();
 
     // Only pass image URLs that are absolute (Stripe requires full URLs)
     const images =

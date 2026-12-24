@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import '#/styles/globals.css';
 
 import type { Metadata, Viewport } from 'next';
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     default: 'Design Your Own Headstone Online | Forever Shining',
     template: '%s | Forever Shining',
   },
-  metadataBase: new URL('https://forevershining.org'),
+  metadataBase: new URL(SITE_URL),
   description:
     'Design custom headstones, grave markers and memorial plaques online in the USA with live 3D preview, personalized inscriptions, photos and clear pricing.',
   openGraph: {

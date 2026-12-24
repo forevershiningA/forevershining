@@ -103,20 +103,21 @@ describe('protected share flow', () => {
       role: 'user',
     };
     mocks.project = { id: 'project-1', accountId: 'owner-1' };
-
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://shop.example');
     const response = await createShare(
-      jsonRequest('http://localhost/api/share/create', {
+      jsonRequest('https://untrusted.example/api/share/create', {
         projectId: 'project-1',
         expiresInDays: 120,
       }),
     );
 
     expect(response.status).toBe(200);
+    vi.unstubAllEnvs();
     const body = await response.json();
     expect(body).toMatchObject({
       success: true,
       shareToken: expect.any(String),
-      shareUrl: expect.stringMatching(/^http:\/\/localhost\/shared\//),
+      shareUrl: 'https://shop.example/shared/' + body.shareToken,
       accessCode: expect.stringMatching(/^\d{6}$/),
       expiresAt: expect.any(String),
     });

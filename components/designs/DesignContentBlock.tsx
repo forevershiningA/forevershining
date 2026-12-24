@@ -176,8 +176,8 @@ export default function DesignContentBlock({
     }
 
     // Other specs
-    specs['Warranty'] = '30-year manufacturer warranty';
-    specs['Lead Time'] = '2-3 weeks (standard), 1 week (express available)';
+    specs['Warranty'] = 'Request written terms for this product';
+    specs['Lead Time'] = 'Request a schedule with your quote';
     specs['Installation'] = 'Professional installation recommended';
     specs['Customization'] = 'Inscriptions, motifs, photos, and border options';
 
@@ -234,7 +234,6 @@ export default function DesignContentBlock({
     const isLaser = material.includes('laser');
     const isBronze = material.includes('bronze');
     const shape = shapeName || 'standard';
-    const leadTimeText = `Standard production time is ${isBronze ? '3-4 weeks' : '2-3 weeks'}, with express service available where available.`;
 
     const faqs = [
       {
@@ -257,7 +256,8 @@ export default function DesignContentBlock({
       },
       {
         question: "What's the typical lead time and delivery process?",
-        answer: `${leadTimeText} After you finalize your design online, we provide detailed proofs for your approval before manufacturing begins. Delivery and installation options are confirmed with your quote based on the memorial type and destination. We'll keep you updated throughout the entire process.`,
+        answer:
+          'Ask for separate estimates for proof review, production after approval, shipping, and installation if included. Timing depends on the material, destination, and cemetery requirements.',
       },
     ];
 

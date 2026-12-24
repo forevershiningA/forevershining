@@ -69,7 +69,7 @@ export default function MemorialPublicHeader({
                 className="h-6 w-6 shrink-0"
                 aria-hidden="true"
               />
-              30-Year Guarantee
+              Warranty Information
             </span>
             <span className="flex items-center gap-2 text-sm font-semibold">
               <ClipboardDocumentCheckIcon

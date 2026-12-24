@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import {
   cemeteryRegions,
   cemeteryRequirementsPath,
@@ -11,7 +12,7 @@ import {
   isIndexableCategoryDesignSet,
 } from '#/lib/design-seo';
 
-const BASE_URL = 'https://forevershining.org';
+const BASE_URL = SITE_URL;
 
 // ISR: cache for 24 hours — data is static, regenerating on every crawl wastes budget
 export const revalidate = 86400;

@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Metadata } from 'next';
 import Image from 'next/image';
@@ -235,7 +236,7 @@ export async function generateMetadata({
     : `Preview this ${subject}${artwork}. Personalize the inscription online and request a proof.`;
 
   // Build canonical URL with clean slug
-  const baseUrl = 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalSlug = design.slug; // Use the clean, SEO-friendly slug from metadata
   const currentPath = `/designs/${design.productSlug}/${design.category}/${canonicalSlug}`;
   const canonicalUrl = `${baseUrl}${currentPath}`;
@@ -370,7 +371,7 @@ export default async function SavedDesignPage({
   const sku = `FS-${design.productType.toUpperCase()}-${shapeName ? shapeName.toUpperCase().replace(/\s+/g, '-') : 'STANDARD'}-${simplifiedProduct.toUpperCase().replace(/\s+/g, '-')}-${category.toUpperCase()}`;
 
   // Build canonical URL with clean slug
-  const baseUrl = 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalUrl = `${baseUrl}${canonicalPath}`;
   const studioImages = getDesignStudioImages(designId);
   const previewScreenshotSrc =
@@ -861,7 +862,7 @@ export default async function SavedDesignPage({
 
           <ul className="mb-8 space-y-1.5 text-sm text-slate-600">
             <li>✓ Live 3D preview — see every change in real time</li>
-            <li>✓ Unlimited revisions before you approve</li>
+            <li>✓ Review your proof before approval</li>
             <li>✓ Free digital proof before manufacturing</li>
             <li>✓ Delivery options confirmed with your quote</li>
             <li>✓ Clear itemized pricing before manufacture</li>

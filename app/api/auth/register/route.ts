@@ -1,3 +1,4 @@
+import { emailMarket } from '#/lib/email/market';
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { db } from '#/lib/db/index';
@@ -78,7 +79,7 @@ export async function POST(request: NextRequest) {
     sendEmail({
       type: 'registration',
       recipientEmail: createdAccount.email,
-      countryCode: 'au',
+      countryCode: emailMarket(),
     }).catch((err) => console.error('[auth/register] Email send failed:', err));
 
     return response;

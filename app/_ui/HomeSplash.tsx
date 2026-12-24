@@ -8,7 +8,7 @@ import {
   featuredHeadstoneShapes,
 } from '#/lib/home-headstone-shapes';
 import HomeMemorialCarousel from './HomeMemorialCarousel';
-import HomeMemorialPrice from './HomeMemorialPrice';
+import MemorialPrice from '#/components/MemorialPrice';
 
 export default async function HomeSplash() {
   const prices = await getProductPriceSamples([
@@ -25,7 +25,7 @@ export default async function HomeSplash() {
   ]);
   const priceDetails = (productId: string) => {
     const sample = prices[productId];
-    return sample ? <HomeMemorialPrice sample={sample} /> : null;
+    return sample ? <MemorialPrice sample={sample} /> : null;
   };
 
   const slides = featuredHeadstoneShapes.map(

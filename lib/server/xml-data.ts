@@ -1,9 +1,8 @@
+import { getAppOrigin } from '#/lib/site-url';
 import 'server-only';
 import { cache } from 'react';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
-
-const DEFAULT_PUBLIC_APP_URL = 'https://forevershining.org';
 
 /**
  * Server-side cached XML/JSON data fetchers
@@ -24,7 +23,7 @@ export const getLanguagesData = cache(async () => {
     const xmlContent = await readFile(xmlPath, 'utf-8');
     return xmlContent;
   } catch (error) {
-    const appUrl = getAppUrl();
+    const appUrl = getAppOrigin();
     if (!appUrl) {
       console.error('Failed to load languages XML:', error);
       return null;
@@ -62,7 +61,7 @@ export const getCatalogData = cache(async (productId: string) => {
   } catch {
     // Serverless deployments may exclude public/xml from the function bundle,
     // even though the same files remain available as static assets.
-    const appUrl = getAppUrl();
+    const appUrl = getAppOrigin();
     if (!appUrl) {
       console.error(
         `Failed to load catalog XML for product ${productId}: ${filePath}`,
@@ -86,16 +85,6 @@ export const getCatalogData = cache(async (productId: string) => {
     }
   }
 });
-
-function getAppUrl() {
-  const configuredUrl = (
-    process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL
-  )?.trim();
-  if (configuredUrl) return configuredUrl.replace(/\/$/, '');
-
-  const deploymentUrl = process.env.VERCEL_URL?.trim();
-  return deploymentUrl ? `https://${deploymentUrl}` : DEFAULT_PUBLIC_APP_URL;
-}
 
 // Cache product info XML
 export const getProductInfoXml = cache(async (xmlPath: string) => {

@@ -1,3 +1,4 @@
+import { emailMarket } from '#/lib/email/market';
 import { after, NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from '#/lib/auth/session';
 import { db } from '#/lib/db/index';
@@ -184,7 +185,7 @@ export async function POST(request: NextRequest) {
           type: 'order',
           recipientEmail: shippingDetails.email,
           recipientName: shippingDetails.fullName,
-          countryCode: countryToCode(shippingDetails.country),
+          countryCode: emailMarket(countryToCode(shippingDetails.country)),
           orderId: order.id,
           invoiceNumber: order.invoiceNumber ?? order.id,
           designName: project.title,

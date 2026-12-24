@@ -135,6 +135,7 @@ function getSubject(
     case 'creator-report':
       return 'Your design activity report';
     case 'saved-design':
+      if (data.reviewUrl) return 'A memorial design has been shared with you';
       return `${appendDesignName(t('your_design_have_been_saved'), data.designName)} - ${data.recipientEmail}`;
     case 'order':
       return `${t('invoice')} - ${data.invoiceNumber} - ${data.recipientEmail}`;
@@ -152,8 +153,12 @@ function getSubject(
 // ---------------------------------------------------------------------------
 
 function getBcc(data: EmailData, config: CountryEmailConfig): string[] {
-  if (data.type === 'creator-report') return [];
-  const bcc: string[] = [config.bcc.always];
+  if (
+    data.type === 'creator-report' ||
+    (data.type === 'saved-design' && (data.accessCode || data.reviewUrl))
+  )
+    return [];
+  const bcc: string[] = [];
 
   switch (data.type) {
     case 'saved-design':
@@ -168,7 +173,10 @@ function getBcc(data: EmailData, config: CountryEmailConfig): string[] {
     // registration & password-reset: no extra BCC
   }
 
-  return Array.from(new Set(bcc)); // deduplicate
+  return bcc.filter(
+    (address) =>
+      address && address.toLowerCase() !== data.recipientEmail.toLowerCase(),
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -243,14 +251,22 @@ export async function sendEmail(data: EmailData): Promise<SendEmailResult> {
       Boolean(process.env[countryPrefix]) || Boolean(process.env.SMTP_HOST);
     if (!hasHost) {
       console.warn(
-        `[Email] Skipping send (type=${data.type}, to=${data.recipientEmail}): ` +
+        `[Email] Skipping send (type=${data.type}): ` +
           `no SMTP host configured. Set SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS ` +
           `(or ${countryPrefix} etc.) in environment variables.`,
       );
       return { success: false, error: 'SMTP not configured' };
     }
 
-    const config = getCountryConfig(data.countryCode);
+    const market = getCountryConfig(data.countryCode);
+    const config =
+      data.type === 'saved-design' || data.type === 'order'
+        ? {
+            ...market,
+            currencySymbol: data.currency.toUpperCase() + ' ',
+            currencySide: 0,
+          }
+        : market;
     const locale = data.locale ?? config.language;
     const translations = await getTranslationMap(locale);
 
@@ -309,7 +325,7 @@ export async function sendEmail(data: EmailData): Promise<SendEmailResult> {
       subject,
       html,
       text,
-      bcc,
+      ...(bcc.length ? { bcc } : {}),
     };
 
     if (attachment) {
@@ -345,11 +361,8 @@ export async function sendEmail(data: EmailData): Promise<SendEmailResult> {
     const info = await transporter.sendMail(mailOptions);
 
     return { success: true, messageId: info.messageId };
-  } catch (error) {
-    console.error('[Email] Send failed:', error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : String(error),
-    };
+  } catch {
+    console.error('[Email] Send failed:', data.type);
+    return { success: false, error: 'Email delivery failed' };
   }
 }

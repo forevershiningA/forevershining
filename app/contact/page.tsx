@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
   title: 'Contact Memorial Specialists',
   description:
     'Contact Forever Shining for compassionate guidance choosing a memorial, personalizing a design, cemetery permits, or pricing. Speak with our teams in North America and Australia.',
-  alternates: { canonical: 'https://forevershining.org/contact' },
+  alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
     title: 'Contact Memorial Specialists | Forever Shining',
     description:
       'Personal, no-pressure guidance with your memorial, from 3D design to cemetery delivery.',
-    url: 'https://forevershining.org/contact',
+    url: `${SITE_URL}/contact`,
     type: 'website',
   },
 };
@@ -70,12 +71,12 @@ const questions = [
   ],
   [
     'How long will my memorial take to make?',
-    'After you approve the design, bronze plaques typically take 4–6 weeks and granite headstones 6–10 weeks. We can confirm delivery and installation timing for your cemetery.',
+    'Ask for separate estimates for proof review, manufacturing after approval, shipping, and installation if included. Timing depends on your design and destination.',
   ],
 ];
 
 export default function ContactPage() {
-  const baseUrl = 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalUrl = `${baseUrl}/contact`;
 
   const structuredData = {

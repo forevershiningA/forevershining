@@ -1,3 +1,4 @@
+import { getAppOrigin } from '#/lib/site-url';
 /**
  * Country email configuration.
  *
@@ -19,37 +20,31 @@ const BCC_MAP: Record<string, CountryEmailConfig['bcc']> = {
     savedDesigns: 'saveddesigns@forevershining.com.au',
     orders: 'orders@forevershining.com.au',
     admin: 'admin@forevershining.com.au',
-    always: 'polcreation@gmail.com',
   },
   us: {
     savedDesigns: 'saveddesignsus@bronze-plaque.com',
     orders: 'admin@bronze-plaque.com',
     admin: 'admin@bronze-plaque.com',
-    always: 'polcreation@gmail.com',
   },
   ca: {
     savedDesigns: 'saveddesignsus@bronze-plaque.com',
     orders: 'admin@bronze-plaque.com',
     admin: 'admin@bronze-plaque.com',
-    always: 'polcreation@gmail.com',
   },
   pl: {
     savedDesigns: 'biuro@wiecznapamiec.pl',
     orders: 'biuro@wiecznapamiec.pl',
     admin: 'biuro@wiecznapamiec.pl',
-    always: 'polcreation@gmail.com',
   },
   uk: {
     savedDesigns: 'biuro@wiecznapamiec.pl',
     orders: 'biuro@wiecznapamiec.pl',
     admin: 'biuro@wiecznapamiec.pl',
-    always: 'polcreation@gmail.com',
   },
   eu: {
     savedDesigns: 'biuro@wiecznapamiec.pl',
     orders: 'biuro@wiecznapamiec.pl',
     admin: 'biuro@wiecznapamiec.pl',
-    always: 'polcreation@gmail.com',
   },
 };
 
@@ -57,7 +52,6 @@ const DEFAULT_BCC: CountryEmailConfig['bcc'] = {
   savedDesigns: 'saveddesigns@forevershining.com.au',
   orders: 'orders@forevershining.com.au',
   admin: 'admin@forevershining.com.au',
-  always: 'polcreation@gmail.com',
 };
 
 let cachedCountries: Map<string, CountryEmailConfig> | null = null;
@@ -72,6 +66,19 @@ export function getCountryConfigs(): Map<string, CountryEmailConfig> {
   for (const entry of countriesData as Omit<CountryEmailConfig, 'bcc'>[]) {
     const config: CountryEmailConfig = {
       ...entry,
+      link: getAppOrigin(),
+      logo: getAppOrigin() + '/ico/forever-transparent-logo.png',
+      ...(entry.code === 'us'
+        ? {
+            pdfCopyAddress: 'Forever Shining',
+            pdfPayment: '',
+            accountInfo: '',
+            businessRegisterNumber: '',
+          }
+        : {}),
+      email:
+        process.env['SMTP_' + entry.code.toUpperCase() + '_REPLY_TO']?.trim() ||
+        entry.email,
       bcc: BCC_MAP[entry.code] ?? DEFAULT_BCC,
     };
     map.set(entry.code, config);

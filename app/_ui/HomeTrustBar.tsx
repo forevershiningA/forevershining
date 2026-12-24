@@ -11,16 +11,16 @@ import {
 
 const benefits = [
   {
-    label: '30-Year Guarantee',
+    label: 'Warranty Information',
     icon: ShieldCheckIcon,
     description:
-      'Every memorial and plaque is crafted from enduring, first-grade natural granite and cast bronze designed to withstand all climates without fading or deterioration. We stand behind our craftsmanship with a comprehensive 30-year warranty.',
+      'Ask for written warranty coverage, exclusions, and repair or transport costs for your chosen memorial.',
   },
   {
     label: 'Cemetery approval guidance',
     icon: ClipboardDocumentCheckIcon,
     description:
-      'Each cemetery has its own rules for dimensions, materials, and permits. We provide technical specifications and guide you through cemetery approval before production begins, ensuring full compliance.',
+      'Each cemetery has its own rules for dimensions, materials, and permits. We provide technical specifications and guide you through cemetery approval before production begins. The cemetery makes the final decision.',
   },
   {
     label: 'Carefully arranged delivery',

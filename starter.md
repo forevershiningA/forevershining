@@ -1,8 +1,8 @@
 # Forever Shining | 2027 engineering handoff
 
-Updated 22 December 2026. Last recorded production checks were on 19 December. Verify the deployed revision before checking Custom Projects on the live site.
+Updated 24 December 2026. Last recorded live production checks were on 19 December. Verify the deployed revision before checking Custom Projects on the live site.
 
-**Next session.** Rebuild locally and rerun the [production build checklist](#production-build-checklist). The last build on port 3100 predates the Twin Gable camera fix and removal of the side buttons. Port 3000 served the latest changes in development. Verify authenticated save and reopen before importing another DWG.
+**Next session.** Review [domain readiness](docs/operations/domain-readiness.md), especially historical reset email copies and build memory. The last local production build on port 3100 targeted .com for rehearsal and predates the homepage heading fixes. Rebuild for the intended origin, check both headings and run the [production build checklist](#production-build-checklist). The rehearsal covered storefront pricing. Twin Gable camera and selection checks remain pending on a fresh build. Verify authenticated save and reopen before importing another DWG.
 
 [2026 archive](STARTER_2026.md) · [Active backlog](docs/backlog/current.md) · [Business health](docs/operations/business-health.md) · [CI](.github/workflows/ci.yml)
 
@@ -99,6 +99,18 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 **Carry forward.** Review slow 3D preview timings before changing warning thresholds. Reconcile older backlog items with December evidence. Track outstanding gallery approvals, Terms review and mailbox consolidation in the backlog. Historical checkboxes are context.
 
 ## 2027 status log
+
+### 24 December 2026 · Homepage headings and US terminology
+
+The homepage carousel calls the companion monument **Twin Chapel**. Keep the designer name **Twin Gable** and route ID `twin-gable`. The homepage now uses US memorial terminology and distinguishes choosing a product, browsing editable designs and viewing installation photos.
+
+In `app/_ui/HomeProductSection.tsx` and `app/_ui/HomeGallery.tsx`, responsive font sizes and wider heading containers keep “Headstones, Plaques & Monuments” and “Headstone and Memorial Photo Gallery” on one line. The standalone gallery heading is unchanged. Local Chromium checks at 320, 375, 390, 640, 768, 1024, 1100, 1200 and 1440 px confirmed one line for both headings with no horizontal page overflow. No deployment.
+
+### 23 December 2026 · Storefront migration rehearsal
+
+See [domain readiness](docs/operations/domain-readiness.md) for P0 findings, email routing and release checks. Updated account and email handling, public estimates and service descriptions. The shared origin in `lib/site-url.ts` defaults to .org. No DNS, deployment or mailbox changes. The local .next production output targets .com for verification only. Rebuild before using it with a different origin.
+
+TypeScript, 228 unit tests, local PostgreSQL and SMTP capture, and both storefront price scenarios passed. The local Vercel profile exhausted 5120 MB. With an 8192 MB Node heap it built all 107 static pages. Confirm builder capacity and investigate previous reset mail copies before release.
 
 ### 22 December 2026 · Twin Gable homepage carousel
 

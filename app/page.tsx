@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import MemorialPublicHeader from '#/components/MemorialPublicHeader';
 import HomeSplash from './_ui/HomeSplash';
@@ -43,16 +44,13 @@ export const metadata: Metadata = {
   description:
     'Design a custom granite headstone, bronze grave marker, or companion monument online. Add a portrait and epitaph, preview in 3D, and see pricing as you design.',
   alternates: {
-    canonical: 'https://forevershining.org',
-    languages: {
-      'en-US': 'https://forevershining.org',
-      'x-default': 'https://forevershining.org',
-    },
+    canonical: SITE_URL,
+    languages: { 'en-US': SITE_URL, 'x-default': SITE_URL },
   },
   openGraph: {
     title: socialTitle,
     description: socialDescription,
-    url: 'https://forevershining.org',
+    url: SITE_URL,
     siteName: 'Forever Shining',
     locale: 'en_US',
     type: 'website',
@@ -113,12 +111,12 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': 'https://forevershining.org#organization',
+      '@id': `${SITE_URL}#organization`,
       name: 'Forever Shining',
-      url: 'https://forevershining.org',
+      url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://forevershining.org/ico/forever-transparent-logo-bw.png',
+        url: `${SITE_URL}/ico/forever-transparent-logo-bw.png`,
       },
       sameAs: socialProfiles,
       contactPoint: businessContactsByPriority.map((contact) => ({
@@ -140,13 +138,13 @@ const structuredData = {
     },
     {
       '@type': 'OnlineStore',
-      '@id': 'https://forevershining.org#store',
+      '@id': `${SITE_URL}#store`,
       name: 'Forever Shining',
-      url: 'https://forevershining.org',
+      url: SITE_URL,
       telephone: primaryContact.telephone,
       email: primaryContact.email,
       priceRange: '$-$$',
-      parentOrganization: { '@id': 'https://forevershining.org#organization' },
+      parentOrganization: { '@id': `${SITE_URL}#organization` },
       address: {
         '@type': 'PostalAddress',
         streetAddress: primaryContact.streetAddress,
@@ -164,7 +162,7 @@ const structuredData = {
       makesOffer: [
         {
           '@type': 'Offer',
-          url: 'https://forevershining.org/memorials/headstones',
+          url: `${SITE_URL}/memorials/headstones`,
           itemOffered: {
             '@type': 'Product',
             name: 'Custom Granite Headstones',
@@ -173,7 +171,7 @@ const structuredData = {
         },
         {
           '@type': 'Offer',
-          url: 'https://forevershining.org/memorials/plaques',
+          url: `${SITE_URL}/memorials/plaques`,
           itemOffered: {
             '@type': 'Product',
             name: 'Bronze & Granite Memorial Plaques',
@@ -182,7 +180,7 @@ const structuredData = {
         },
         {
           '@type': 'Offer',
-          url: 'https://forevershining.org/memorials/full-monuments',
+          url: `${SITE_URL}/memorials/full-monuments`,
           itemOffered: {
             '@type': 'Product',
             name: 'Full Granite Monuments',
@@ -193,29 +191,29 @@ const structuredData = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://forevershining.org#website',
-      url: 'https://forevershining.org',
+      '@id': `${SITE_URL}#website`,
+      url: SITE_URL,
       name: 'Forever Shining',
-      publisher: { '@id': 'https://forevershining.org#organization' },
+      publisher: { '@id': `${SITE_URL}#organization` },
       potentialAction: {
         '@type': 'SearchAction',
-        target: 'https://forevershining.org/designs?q={search_term_string}',
+        target: `${SITE_URL}/designs?q={search_term_string}`,
         'query-input': 'required name=search_term_string',
       },
     },
     {
       '@type': 'WebPage',
-      '@id': 'https://forevershining.org#webpage',
-      url: 'https://forevershining.org',
+      '@id': `${SITE_URL}#webpage`,
+      url: SITE_URL,
       name: 'Custom Headstones & Grave Markers | Forever Shining USA',
       description:
         'Design a custom granite headstone, bronze grave marker, or companion monument online. Add a portrait and epitaph, preview in 3D, and see pricing as you design.',
-      isPartOf: { '@id': 'https://forevershining.org#website' },
-      about: { '@id': 'https://forevershining.org#store' },
+      isPartOf: { '@id': `${SITE_URL}#website` },
+      about: { '@id': `${SITE_URL}#store` },
     },
     {
       '@type': 'FAQPage',
-      '@id': 'https://forevershining.org#faq',
+      '@id': `${SITE_URL}#faq`,
       mainEntity: homeFaqItems.map((item) => ({
         '@type': 'Question',
         name: item.question,

@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description:
     'Terms and conditions for ordering custom memorial products from Forever Shining.',
-  alternates: { canonical: 'https://forevershining.org/terms' },
+  alternates: { canonical: `${SITE_URL}/terms` },
 };
 
 const sections = [

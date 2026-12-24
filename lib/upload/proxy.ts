@@ -157,11 +157,11 @@ export async function proxyUpload(
     const url = await uploadToStorage(file, subdir);
     return NextResponse.json({ url });
   } catch (err) {
-    console.error(`[upload/${subdir}] Upload failed:`, err);
+    console.error(`[upload/${subdir}] Upload failed`);
     const isConfig =
       err instanceof Error && err.message.includes('not configured');
     return NextResponse.json(
-      { error: String(err) },
+      { error: 'Upload failed' },
       { status: isConfig ? 500 : 502 },
     );
   }

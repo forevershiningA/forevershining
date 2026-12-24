@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
     'Learn how Forever Shining collects, uses, stores, and protects personal information.',
-  alternates: { canonical: 'https://forevershining.org/privacy' },
+  alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
 const sections = [
@@ -14,11 +15,11 @@ const sections = [
     title: 'About this policy',
     content: (
       <p>
-        Stainless Steel Monument Company Pty Ltd operates ForeverShining.org. We
-        take privacy seriously and handle personal information for the purposes
-        described here and as required by applicable law. This policy covers
-        information collected through our website, account features, design
-        tools, and services.
+        Stainless Steel Monument Company Pty Ltd operates{' '}
+        {new URL(SITE_URL).hostname}. We take privacy seriously and handle
+        personal information for the purposes described here and as required by
+        applicable law. This policy covers information collected through our
+        website, account features, design tools, and services.
       </p>
     ),
   },

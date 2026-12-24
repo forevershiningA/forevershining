@@ -1,3 +1,4 @@
+import { emailMarket } from '#/lib/email/market';
 import { NextResponse } from 'next/server';
 import { sendEmail } from '#/lib/email';
 import { getServerSession } from '#/lib/auth/session';
@@ -45,7 +46,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const result = await sendEmail(body);
+    const result = await sendEmail({
+      ...body,
+      countryCode: emailMarket(body.countryCode),
+    });
 
     if (result.success) {
       return NextResponse.json({ success: true, messageId: result.messageId });

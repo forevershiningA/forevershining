@@ -1,3 +1,4 @@
+import { emailMarket } from '#/lib/email/market';
 import {
   and,
   asc,
@@ -158,7 +159,7 @@ async function deliverReport(
         const delivery = await sendEmail({
           ...report,
           type: 'creator-report',
-          countryCode: 'au',
+          countryCode: emailMarket(),
           recipientName: studio
             ? foreverShiningCreator.displayName
             : recipient.name,

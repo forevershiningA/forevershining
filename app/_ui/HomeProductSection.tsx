@@ -1,3 +1,4 @@
+import MemorialPrice from '#/components/MemorialPrice';
 import Image from 'next/image';
 import { getProductCardImage } from '#/lib/product-card-image';
 import Link from 'next/link';
@@ -5,27 +6,6 @@ import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { HOME_PRODUCT_OPTIONS } from '#/app/_internal/home-products';
 import { PRODUCT_BADGES } from '#/lib/memorial-category-details';
 import { getProductPriceSamples } from '#/lib/server/product-pricing';
-import type { ProductPriceSample } from '#/lib/types/pricing';
-
-function formatSamplePrice(sample?: ProductPriceSample) {
-  if (!sample || !sample.price) return null;
-  const currency = sample.currency || 'USD';
-  const prefix =
-    currency === 'EUR'
-      ? '€'
-      : currency === 'GBP'
-        ? '£'
-        : currency === 'USD'
-          ? 'US$'
-          : '$';
-  return `${prefix}${Math.round(sample.price).toLocaleString('en-US')}`;
-}
-
-function formatSampleDimensions(width: number, height: number) {
-  const widthIn = Math.round(width / 25.4);
-  const heightIn = Math.round(height / 25.4);
-  return `${widthIn}″ × ${heightIn}″ (${width} × ${height} mm)`;
-}
 
 export default async function HomeProductSection() {
   const featured = HOME_PRODUCT_OPTIONS.slice(0, 6);
@@ -38,20 +18,22 @@ export default async function HomeProductSection() {
       className="day:border-[#e2dad0] day:bg-[#f8f6f0] relative scroll-mt-24 border-y border-white/10 bg-[#0d0c0b] py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
             <span className="day:text-[#8a651f] text-xs font-semibold tracking-widest text-[#cfac6c] uppercase">
               Cemetery Memorials &amp; Cremation Urns
             </span>
             <h2
               id="home-products-heading"
-              className="day:text-[#1d1a17] mt-2 font-serif text-3xl font-normal text-white sm:text-4xl lg:text-5xl"
+              className="day:text-[#1d1a17] mt-2 font-serif text-[clamp(1rem,5.4vw,3rem)] leading-tight font-normal text-white lg:text-[min(4vw,3rem)]"
             >
               Headstones, Plaques &amp; Monuments
             </h2>
-            <p className="day:text-[#625a51] mt-4 text-base leading-relaxed text-white/70">
+            <p className="day:text-[#625a51] mt-4 max-w-2xl text-base leading-relaxed text-white/70">
               Compare engraved granite headstones, cast bronze plaques, and full
-              grave monuments. Choose a style to see available shapes and sizes.
+              grave monuments. Sample prices are estimates. Check your quote for
+              the base, taxes, shipping, permits, and installation. Only listed
+              items are included.
             </p>
           </div>
 
@@ -118,22 +100,7 @@ export default async function HomeProductSection() {
                   <div className="day:border-[#ebe4da] mt-6 border-t border-white/10 pt-4">
                     <div className="mb-3 flex items-baseline justify-between">
                       {priceSample ? (
-                        <div>
-                          <span className="day:text-[#756c62] block text-[11px] tracking-wider text-white/50 uppercase">
-                            Starting from
-                          </span>
-                          <span className="day:text-[#1d1a17] text-xl font-semibold text-white">
-                            {formatSamplePrice(priceSample)}
-                          </span>
-                          <span className="day:text-[#756c62] ml-1.5 text-xs text-white/50">
-                            (
-                            {formatSampleDimensions(
-                              priceSample.width,
-                              priceSample.height,
-                            )}
-                            )
-                          </span>
-                        </div>
+                        <MemorialPrice sample={priceSample} card />
                       ) : (
                         <span className="day:text-[#756c62] text-xs text-white/50">
                           Custom sizing available

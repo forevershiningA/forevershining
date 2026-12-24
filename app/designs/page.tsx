@@ -1,3 +1,5 @@
+import MemorialPrice from '#/components/MemorialPrice';
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import DesignCreatorCredit from '#/components/designs/DesignCreatorCredit';
 import CreatorPublicationArtwork from '#/components/designs/CreatorPublicationArtwork';
@@ -31,7 +33,6 @@ import {
 import { PRODUCT_BADGES } from '#/lib/memorial-category-details';
 import { getCreatorPublicationHref } from '#/lib/creator-publication-routes';
 import { getProductPriceSamples } from '#/lib/server/product-pricing';
-import type { ProductPriceSample } from '#/lib/types/pricing';
 
 export const revalidate = 86400;
 
@@ -48,26 +49,6 @@ const PRODUCT_SLUG_TO_ID: Record<string, string> = {
   'mini-headstone': '22',
   pets: '8',
 };
-
-function formatSamplePrice(sample?: ProductPriceSample) {
-  if (!sample || !sample.price) return null;
-  const currency = sample.currency || 'USD';
-  const prefix =
-    currency === 'EUR'
-      ? '€'
-      : currency === 'GBP'
-        ? '£'
-        : currency === 'USD'
-          ? 'US$'
-          : '$';
-  return `${prefix}${Math.round(sample.price).toLocaleString('en-US')}`;
-}
-
-function formatSampleDimensions(width: number, height: number) {
-  const widthIn = Math.round(width / 25.4);
-  const heightIn = Math.round(height / 25.4);
-  return `${widthIn}″ × ${heightIn}″ (${width} × ${height} mm)`;
-}
 
 function matchesDesignSearch(
   design: ReturnType<typeof getSeoReadyDesigns>[number],
@@ -100,8 +81,7 @@ export async function generateMetadata({
   const title = 'Headstone & Grave Marker Designs | Forever Shining USA';
   const description = `Browse ${totalDesigns.toLocaleString()} custom headstone, grave marker and memorial plaque designs for US families. Personalize inscriptions, motifs and photos online with live 3D preview.`;
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL || 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalUrl = `${baseUrl}/designs`;
   const previewImage = '/webp/products/APP_ID_4-big.webp';
 
@@ -388,8 +368,7 @@ export default async function DesignsPage({
   const designs = getSeoReadyDesigns();
   const productGroups = groupDesignsByProduct(designs);
   const topCategories = groupDesignsByCategory(designs).slice(0, 12);
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL || 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const quickSearches = [
     'flowers',
     'religious',
@@ -558,7 +537,7 @@ export default async function DesignsPage({
                   aria-hidden="true"
                 />
                 <span className="day:text-[#38332d] text-xs font-medium text-white/90">
-                  30-Year Guarantee
+                  Warranty Information
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -567,7 +546,7 @@ export default async function DesignsPage({
                   aria-hidden="true"
                 />
                 <span className="day:text-[#38332d] text-xs font-medium text-white/90">
-                  Cemetery Approval
+                  Cemetery Guidance
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -708,22 +687,7 @@ export default async function DesignsPage({
                       <div className="day:border-[#ebe4da] mt-6 border-t border-white/10 pt-4">
                         <div className="mb-3 flex items-baseline justify-between gap-2">
                           {priceSample ? (
-                            <div>
-                              <span className="day:text-[#756c62] block text-[11px] tracking-wider text-white/50 uppercase">
-                                Starting from
-                              </span>
-                              <span className="day:text-[#1d1a17] text-xl font-semibold text-white">
-                                {formatSamplePrice(priceSample)}
-                              </span>
-                              <span className="day:text-[#756c62] ml-1.5 text-xs text-white/50">
-                                (
-                                {formatSampleDimensions(
-                                  priceSample.width,
-                                  priceSample.height,
-                                )}
-                                )
-                              </span>
-                            </div>
+                            <MemorialPrice sample={priceSample} card />
                           ) : (
                             <span className="day:text-[#756c62] text-xs text-white/50">
                               Custom sizing available
@@ -894,8 +858,8 @@ export default async function DesignsPage({
                   Need Help or Cemetery Bylaw Advice?
                 </h3>
                 <p className="day:text-[#625a51] mt-2 text-xs leading-relaxed text-white/70">
-                  Our memorial consultants are here to help verify guidelines
-                  and ensure 100% cemetery approval.
+                  We can help you check local requirements. Your cemetery
+                  decides whether to approve the design.
                 </p>
                 <div className="mt-4 space-y-2 text-xs">
                   <a

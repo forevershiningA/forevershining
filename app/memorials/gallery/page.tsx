@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import HomeGallery from '#/app/_ui/HomeGallery';
 import HomeFooter from '#/app/_ui/HomeFooter';
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   title: 'Memorial Gallery',
   description:
     'Explore completed headstones, plaques, full monuments, urns, and pet memorials created by Forever Shining. Browse real installations by category.',
-  alternates: { canonical: 'https://forevershining.org/memorials/gallery' },
+  alternates: { canonical: `${SITE_URL}/memorials/gallery` },
   openGraph: {
     title: 'Memorial Gallery | Forever Shining',
     description:
       'Browse memorial photos and find inspiration for a personal tribute.',
-    url: 'https://forevershining.org/memorials/gallery',
+    url: `${SITE_URL}/memorials/gallery`,
     type: 'website',
     images: [
       { url: '/gallery/headstones-001.webp', alt: 'Tufaanatu Niuia headstone' },
@@ -42,7 +43,7 @@ export default async function MemorialGalleryPage({
   const initialCategory =
     galleryCategories.find((group) => group.id === category)?.id ?? 'all';
 
-  const baseUrl = 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalUrl = `${baseUrl}/memorials/gallery`;
 
   const structuredData = {

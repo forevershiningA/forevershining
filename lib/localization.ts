@@ -24,7 +24,7 @@ export interface LocalizedContent {
  * Get region from mlDir
  */
 export function getRegionFromMlDir(mlDir: string): Region {
-  // forevershining.org is the global storefront with the United States as its
+  // The site is the global storefront with the United States as its
   // primary market. Source-library names describe where legacy assets came
   // from, not the visitor-facing locale.
   if (mlDir === 'forevershining') return 'US';
@@ -132,19 +132,10 @@ export function formatPrice(amount: number, region: Region): string {
  * Get shipping information by region
  */
 export function getShippingInfo(
-  region: Region,
-  productType: 'headstone' | 'plaque' | 'monument',
+  _region: Region,
+  _productType: 'headstone' | 'plaque' | 'monument',
 ): string {
-  if (region === 'AU') {
-    if (productType === 'headstone' || productType === 'monument') {
-      return 'Delivery included to mainland Australia. Products over 25kg delivered to shipping depot for collection.';
-    }
-    return 'Delivery included to mainland Australia.';
-  } else if (region === 'US') {
-    return 'Delivery included within the continental United States.';
-  } else {
-    return 'Delivery included to mainland UK addresses.';
-  }
+  return 'Check your quote for shipping charges and delivery arrangements for your destination.';
 }
 
 /**
@@ -160,11 +151,9 @@ export function getCemeteryComplianceTitle(region: Region): string {
  * Get lead time text by region and material
  */
 export function getLeadTime(
-  region: Region,
-  isLaser: boolean,
-  isBronze: boolean,
+  _region: Region,
+  _isLaser: boolean,
+  _isBronze: boolean,
 ): string {
-  const weeks = isBronze ? '6-8 weeks' : isLaser ? '2-3 weeks' : '8-15 weeks';
-  const express = isLaser ? ', with express 1-week service available' : '';
-  return `Standard production time is ${weeks}${express}.`;
+  return 'Ask for separate estimates for proof review, production, shipping, and installation if included.';
 }

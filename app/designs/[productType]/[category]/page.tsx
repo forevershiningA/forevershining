@@ -1,3 +1,4 @@
+import { SITE_URL } from '#/lib/site-url';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -167,7 +168,7 @@ export async function generateMetadata({
       : `Browse ${designCount} ${categoryTitle.toLowerCase()} ${productInfo.kind} ${designNoun} in ${productInfo.finish}. Personalize inscriptions, motifs and photos in 3D.`;
 
   // Build canonical URL
-  const baseUrl = 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalUrl = `${baseUrl}/designs/${productSlug}/${category}`;
   const previewImage = designs[0]
     ? `/screenshots/v2026-3d/${designs[0].id}.png`
@@ -220,7 +221,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  const baseUrl = 'https://forevershining.org';
+  const baseUrl = SITE_URL;
   const canonicalUrl = `${baseUrl}/designs/${productSlug}/${category}`;
   const structuredData = {
     '@context': 'https://schema.org',
