@@ -8,7 +8,7 @@ import {
 } from '#/lib/saved-designs-data';
 import Image from 'next/image';
 import Link from 'next/link';
-import { isHiddenDesign } from '#/lib/design-hidden';
+import { isDesignIndexable } from '#/lib/design-publication';
 
 interface DesignSidebarProps {
   currentDesignId: string;
@@ -36,7 +36,7 @@ export default function DesignSidebar({
         (d) =>
           d.productSlug === productSlug &&
           d.id !== currentDesignId &&
-          !isHiddenDesign(d.id),
+          isDesignIndexable(d),
       )
       .slice(0, maxItems);
 

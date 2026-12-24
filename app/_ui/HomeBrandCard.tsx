@@ -1,5 +1,6 @@
 'use client';
 
+import { northAmericaContact } from '#/lib/public-office-contacts';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -72,16 +73,16 @@ export default function HomeBrandCard() {
             </p>
             <div className="mt-5 space-y-2 border-t border-[#cfac6c]/25 pt-4 text-sm">
               <a
-                href="tel:+16473880931"
+                href={northAmericaContact.phoneHref}
                 className="block w-fit rounded-sm text-[#f3d48f] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                (+1) 647 388 0931
+                {northAmericaContact.phone}
               </a>
               <a
-                href="mailto:admin@bronze-plaque.com"
+                href={'mailto:' + northAmericaContact.email}
                 className="block w-fit rounded-sm text-white/80 hover:text-[#f3d48f] focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                admin@bronze-plaque.com
+                {northAmericaContact.email}
               </a>
               <p className="text-xs leading-5 text-white/55">
                 1101 Eagle Ridge Drive

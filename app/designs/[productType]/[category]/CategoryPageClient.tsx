@@ -8,7 +8,7 @@ import type {
   DesignCategory,
   SavedDesignMetadata,
 } from '#/lib/saved-designs-data';
-import { isHiddenDesign } from '#/lib/design-hidden';
+import { isDesignIndexable } from '#/lib/design-publication';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import MobileNavToggle from '#/components/shared/MobileNavToggle';
 import DesignsTreeNav from '#/components/designs/DesignsTreeNav';
@@ -160,7 +160,7 @@ export default function CategoryPageClient({
       const categoryDesigns = getDesignsByCategory(category as DesignCategory);
       // Filter by product slug and sort alphabetically by formatted title
       const filtered = categoryDesigns
-        .filter((d) => d.productSlug === productSlug && !isHiddenDesign(d.id))
+        .filter((d) => d.productSlug === productSlug && isDesignIndexable(d))
         .sort((a, b) =>
           formatDesignTitle(a).localeCompare(formatDesignTitle(b)),
         );

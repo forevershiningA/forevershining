@@ -12,7 +12,7 @@ export const homeFaqItems = [
   {
     question: 'Do cemetery requirements affect the memorial design?',
     answer:
-      'Yes. Cemeteries can set rules for size, material, foundation, and installation. We recommend checking with the cemetery office before final approval and can help review the requirements for your design.',
+      'Yes. Cemeteries can set rules for size, material, foundation, and installation. Confirm the rules with your cemetery before ordering. We can help review them if your written quote includes that service.',
   },
   {
     question: 'What details can be personalized?',

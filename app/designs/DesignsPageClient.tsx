@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import type { SavedDesignMetadata } from '#/lib/saved-designs-data';
-import { isHiddenDesign } from '#/lib/design-hidden';
+import { isDesignIndexable } from '#/lib/design-publication';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -90,7 +90,7 @@ export default function DesignsPageClient({
 
       const v2026Set = new Set(v2026Ids);
       let designs = Object.values(SAVED_DESIGNS).filter(
-        (d) => v2026Set.has(d.id) && !isHiddenDesign(d.id),
+        (d) => v2026Set.has(d.id) && isDesignIndexable(d),
       );
 
       const isLocal =

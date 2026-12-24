@@ -1,0 +1,35 @@
+Sprawdziłem forevershining.org teraz, na żywo: stronę główną, nagrobki, pełne monumenty, przykładową stronę projektu i regulamin.
+
+BEZPIECZEŃSTWO
+
+Nie znalazłem w Twojej skrzynce alertu Wordfence dla forevershining.org. Publiczny front strony wygląda na Next.js, nie WordPressa, więc podatność wtyczki All-in-One WP Migration z bronze-plaque.co.uk najpewniej go nie dotyczy. Nie mogę natomiast potwierdzić stanu backendu designera ani tego, czy poprawiono maile z hasłami i logami PHP — tego z zewnątrz nie widać.
+
+CO ZOSTAŁO POPRAWIONE OD WCZORAJ
+
+Dużo i to w najważniejszych miejscach:
+
+- Ceny na stronie głównej są teraz oznaczone jako Estimate USD i spójne: brązowa tablica 12″×8″ kosztuje w obu sekcjach USD 636. Tak samo zgadzają się tablica pełnokolorowa i urna.
+- Dodano jasne zastrzeżenie, że ceny są szacunkowe, a podstawę, podatki, wysyłkę, pozwolenia i instalację trzeba sprawdzić w wycenie.
+- Zniknęły hasła „30-Year Guarantee” i „Cemetery Approval”. Zastąpiły je neutralne „Warranty Information” i „Cemetery Guidance”.
+- Proces mówi teraz wprost: potwierdź zasady ze swoim cmentarzem i sprawdź w wycenie pomoc przy pozwoleniu, wysyłkę oraz instalację.
+- Na sprawdzonej stronie projektu nie ma już terminu 2–3 tygodni ani 30-letniej gwarancji. Dostawa jest „confirmed with quote”, a składniki ceny są rozpisane.
+
+To jest realna poprawa wiarygodności, nie kosmetyka.
+
+CO JESZCZE ZOSTAŁO
+
+1. FAQ nadal obiecuje za dużo. Na pytanie, czy cmentarz zatwierdzi nagrobek, odpowiedź zaczyna się od „Yes”, a dalej mówi, że konsultanci sprawdzą projekt i mogą złożyć rysunki w imieniu klienta. Regulamin mówi odwrotnie: klient odpowiada za wymagania cmentarza, o ile usługa nie jest wyraźnie włączona do wyceny. Zmień odpowiedź na „To zależy od cmentarza; możemy pomóc sprawdzić zasady, jeśli usługa jest w wycenie”.
+
+2. FAQ występuje dwa razy na stronie nagrobków i pełnych monumentów. Zostaw jedną sekcję.
+
+3. Opis Traditional Engraved Full Monument nadal jest kopią opisu laserowego.
+
+4. Stopka nadal miesza rynki: Oshawa, Bibra Lake, admin@bronze-plaque.com i australijski numer opisany jako „Australia & UK”.
+
+5. Warunki gwarancji nadal nie podają okresu. FAQ uczciwie każe poprosić o pisemne warunki przed zamówieniem, ale lepiej opublikować je na stronie.
+
+6. Na stronie projektu widać duplikację „Legacy Full Monument Monument” oraz komunikat, że szablon jest sprawdzany i trzeba wybrać inny projekt. Jeśli takich szablonów jest dużo, to ślepa uliczka dla klienta.
+
+WERDYKT
+
+Publiczna część P0 dotycząca cen, terminów i gwarancji jest w większości naprawiona. Zostały FAQ o cmentarzu, duplikacje treści i stopka. Osobno trzeba potwierdzić backend: hasła jawnym tekstem, logi PHP i szablony maili.

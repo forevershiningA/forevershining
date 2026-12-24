@@ -1,3 +1,7 @@
+import {
+  australiaContact,
+  northAmericaContact,
+} from '#/lib/public-office-contacts';
 import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import MemorialPublicHeader from '#/components/MemorialPublicHeader';
@@ -75,8 +79,8 @@ export const metadata: Metadata = {
 const businessContacts = [
   {
     name: 'Australia',
-    telephone: '+61-8-6191-0396',
-    email: 'admin@forevershining.com.au',
+    telephone: australiaContact.phoneHref.slice(4),
+    email: australiaContact.email,
     streetAddress: '1/44 Port Kembla Dve',
     addressLocality: 'Bibra Lake',
     addressRegion: 'WA',
@@ -85,8 +89,8 @@ const businessContacts = [
   },
   {
     name: 'North America',
-    telephone: '+1-647-388-0931',
-    email: 'admin@bronze-plaque.com',
+    telephone: northAmericaContact.phoneHref.slice(4),
+    email: northAmericaContact.email,
     streetAddress: '1101 Eagle Ridge Drive',
     addressLocality: 'Oshawa',
     addressRegion: 'Ontario',

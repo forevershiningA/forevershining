@@ -50,7 +50,7 @@ export const PRODUCT_BADGES: Record<
   },
   '30': { label: 'Laser Granite', highlight: 'Micro-dot portrait engraving' },
   '32': {
-    label: 'Full Colour',
+    label: 'Full Color',
     highlight: 'Vivid photographic porcelain & chrome',
   },
   '34': {
@@ -63,7 +63,7 @@ export const PRODUCT_BADGES: Record<
   },
   '100': {
     label: 'Complete Monument',
-    highlight: 'Full ledger, headstone & kerbing',
+    highlight: 'Full ledger, headstone & curbing',
   },
   '101': {
     label: 'Classic Monument',
@@ -126,7 +126,7 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         title: 'Light-Transmitting Steel',
         badge: 'Modern Architectural',
         description:
-          'Combines 316 marine-grade stainless steel with coloured art glass backing, creating a radiant memorial that glows in changing sunlight.',
+          'Combines 316 marine-grade stainless steel with colored art glass backing, creating a radiant memorial that glows in changing sunlight.',
         bestFor: 'Families seeking a contemporary, luminous work of art.',
         durability: 'Impervious to salt spray, frost, and coastal conditions.',
         features: [
@@ -141,13 +141,13 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         question:
           'Will my cemetery approve a headstone designed on Forever Shining?',
         answer:
-          'Yes. Every cemetery has specific bylaws regarding maximum height, base depth, and material finish. Before production begins, our memorial consultants review your design against your cemetery’s exact regulations and can submit technical architectural drawings directly to the cemetery authority on your behalf.',
+          'Your cemetery decides whether to approve the design. Before ordering, confirm its rules for dimensions, materials, and foundations. We can help review the rules or submit drawings if your written quote includes that service.',
       },
       {
         question:
           'How durable is laser etching compared to traditional engraving?',
         answer:
-          'Laser etching is permanent. The high-energy laser beam micro-fractures the quartz crystals in black granite, permanently exposing the lighter natural crystalline structure beneath the polished surface. Because no paints or dyes are required, the portrait and lettering will never fade, peel, or degrade in sun or rain.',
+          'Laser etching is permanent. The high-energy laser beam micro-fractures the quartz crystals in black granite, permanently exposing the lighter natural crystalline structure beneath the polished surface. Ask for written warranty terms covering the finish and lettering before ordering.',
       },
       {
         question: 'Can I see a physical proof before my headstone is carved?',
@@ -203,12 +203,12 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         ],
       },
       {
-        title: 'Full Colour Ceramic & Stainless',
+        title: 'Full Color Ceramic & Stainless',
         badge: 'Vivid Photography',
         description:
           'High-temperature kiln-fired vitreous ceramic print housed within a beveled stainless steel protective frame.',
         bestFor:
-          'Colour portraits, vibrant landscapes, modern remembrance walls.',
+          'Color portraits, vibrant landscapes, modern remembrance walls.',
         durability: 'UV-stable pigments fired into glass enamel.',
         features: [
           'True-to-life color',
@@ -229,9 +229,9 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
           'Plaques can be supplied with rear-threaded brass pins (lugs) for masonry cement mounting, pre-drilled countersunk screw holes with rosettes, or a completely flat back for architectural adhesives.',
       },
       {
-        question: 'Will full-colour outdoor plaques fade in the sun?',
+        question: 'Will full-color outdoor plaques fade in the sun?',
         answer:
-          'Our full-colour plaques use vitreous enamel inks fused at over 800°C into glass and ceramic. Unlike ordinary photo printing, this creates a ceramic glaze impervious to UV light and fading.',
+          'Sun exposure and the materials used can affect how a plaque ages. Ask about outdoor suitability and written warranty coverage for the finish you choose.',
       },
       {
         question: 'Can I add multiple photos and religious motifs to a plaque?',
@@ -260,19 +260,19 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
         features: [
           'Polished slab ledger',
           'Headstone with custom vase pillars',
-          'Solid kerbing with chamfers',
+          'Solid curbing with chamfers',
         ],
       },
       {
         title: 'Traditional Engraved Monument',
         badge: 'Heritage Stonemasonry',
         description:
-          'Classic multi-tier natural stone monument featuring traditional V-carved lettering and architectural mouldings.',
+          'Classic multi-tier natural stone monument featuring traditional V-carved lettering and architectural moldings.',
         bestFor: 'Historic cemetery plots, traditional religious memorials.',
         durability: 'Massive granite sections built to heritage standards.',
         features: [
           'Deep chiseled lettering',
-          'Choice of polished or rock-pitch kerbs',
+          'Choice of polished or rock-pitch curbs',
           'Matching vase inserts',
         ],
       },
@@ -281,7 +281,7 @@ export const CATEGORY_DETAILS: Record<string, CategoryDetails> = {
       {
         question: 'What is included in a Full Monument package?',
         answer:
-          'A full monument includes the upright headstone (tablet), the sub-base, the full-length covering ledger slab, and the surrounding kerb walls (kerbing), plus optional flower vases and inscription work.',
+          'A full monument typically includes an upright headstone, a base, a ledger slab, and surrounding curbs. Check your quote for the exact components, inscriptions, and accessories.',
       },
       {
         question: 'Do I need structural foundation engineering?',

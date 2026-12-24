@@ -6,7 +6,7 @@ import {
   getRelatedDesigns,
   getDesignsByCategory,
 } from '#/lib/saved-designs-data';
-import { isHiddenDesign } from '#/lib/design-hidden';
+import { isDesignIndexable } from '#/lib/design-publication';
 import {
   getRegionFromMlDir,
   LOCALIZED_CONTENT,
@@ -267,11 +267,11 @@ export default function DesignContentBlock({
   const faq = generateFAQ();
 
   // Get related designs for internal linking
-  const relatedDesigns = getRelatedDesigns(design, 6).filter(
-    (d) => !isHiddenDesign(d.id),
+  const relatedDesigns = getRelatedDesigns(design, 6).filter((d) =>
+    isDesignIndexable(d),
   );
   const sameCategoryDesigns = getDesignsByCategory(design.category)
-    .filter((d) => d.id !== design.id && !isHiddenDesign(d.id))
+    .filter((d) => d.id !== design.id && isDesignIndexable(d))
     .slice(0, 4);
 
   return (

@@ -79730,12 +79730,12 @@
   "1762000000001": {
     "path": "/designs/v2026-p3d/1762000000001.json",
     "productId": "4",
-    "shape": "Military Pentagon",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/pentagon.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 600, "height": 600, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79745,8 +79745,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79754,12 +79754,12 @@
   "1762000000002": {
     "path": "/designs/v2026-p3d/1762000000002.json",
     "productId": "4",
-    "shape": "Military Naval Ship",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/ferry.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 700, "height": 500, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79769,8 +79769,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79778,12 +79778,12 @@
   "1762000000003": {
     "path": "/designs/v2026-p3d/1762000000003.json",
     "productId": "4",
-    "shape": "Military Tank",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/war-tank.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 700, "height": 500, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79793,8 +79793,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79802,12 +79802,12 @@
   "1762000000004": {
     "path": "/designs/v2026-p3d/1762000000004.json",
     "productId": "4",
-    "shape": "Military Boot",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/military-boot.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 650, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79817,8 +79817,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79826,12 +79826,12 @@
   "1762000000005": {
     "path": "/designs/v2026-p3d/1762000000005.json",
     "productId": "4",
-    "shape": "Military Guard",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/palace-guards-with-machine-gun-variant.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79841,8 +79841,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79850,12 +79850,12 @@
   "1762000000006": {
     "path": "/designs/v2026-p3d/1762000000006.json",
     "productId": "4",
-    "shape": "Military Communications Soldier",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/communications-soldier.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79865,8 +79865,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79874,12 +79874,12 @@
   "1762000000007": {
     "path": "/designs/v2026-p3d/1762000000007.json",
     "productId": "4",
-    "shape": "Military Paratrooper",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/paratrooper.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79889,8 +79889,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79898,12 +79898,12 @@
   "1762000000008": {
     "path": "/designs/v2026-p3d/1762000000008.json",
     "productId": "4",
-    "shape": "Military Pledge Soldier",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/pledge-soldier.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79913,8 +79913,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79922,12 +79922,12 @@
   "1762000000009": {
     "path": "/designs/v2026-p3d/1762000000009.json",
     "productId": "4",
-    "shape": "Military Soldier",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/soldier.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79937,8 +79937,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79946,12 +79946,12 @@
   "1762000000010": {
     "path": "/designs/v2026-p3d/1762000000010.json",
     "productId": "4",
-    "shape": "Military Saluting Soldier",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/military/soldier (1).svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79961,8 +79961,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79970,12 +79970,12 @@
   "1762000000011": {
     "path": "/designs/v2026-p3d/1762000000011.json",
     "productId": "4",
-    "shape": "First Responder Fire Engine",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/first-responders/firefighters.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 700, "height": 500, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -79985,8 +79985,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -79994,12 +79994,12 @@
   "1762000000012": {
     "path": "/designs/v2026-p3d/1762000000012.json",
     "productId": "4",
-    "shape": "First Responder Firefighter",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/first-responders/firemen.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -80009,8 +80009,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -80018,12 +80018,12 @@
   "1762000000013": {
     "path": "/designs/v2026-p3d/1762000000013.json",
     "productId": "4",
-    "shape": "First Responder Flame",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/first-responders/fire.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -80033,8 +80033,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -80042,12 +80042,12 @@
   "1762000000014": {
     "path": "/designs/v2026-p3d/1762000000014.json",
     "productId": "4",
-    "shape": "First Responder First Aid Kit",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/first-responders/first-aid-kit.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 600, "height": 550, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -80057,8 +80057,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -80066,12 +80066,12 @@
   "1762000000015": {
     "path": "/designs/v2026-p3d/1762000000015.json",
     "productId": "4",
-    "shape": "First Responder Helmet",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/first-responders/helmet.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 600, "height": 600, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 7,
@@ -80081,8 +80081,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }
@@ -80090,12 +80090,12 @@
   "1762000000016": {
     "path": "/designs/v2026-p3d/1762000000016.json",
     "productId": "4",
-    "shape": "First Responder Doctor",
-    "materialTexture": "/textures/forever/l/Glory-Black-2.webp",
-    "materialName": "Glory Black",
+    "shape": "/shapes/headstones/first-responders/medical-doctor-profession-specialist-medic.svg",
+    "materialTexture": null,
+    "materialName": null,
     "status": "source-ready",
     "reasons": [],
-    "version": "2026.01",
+    "version": "1.0",
     "dimensionsMm": { "width": 500, "height": 700, "thickness": 100 },
     "elementCounts": {
       "inscriptions": 5,
@@ -80105,8 +80105,8 @@
       "additions": 0
     },
     "evidence": {
-      "legacyProductId": "4",
-      "legacyAgreesWithSource": true,
+      "legacyProductId": null,
+      "legacyAgreesWithSource": null,
       "sourceProductExists": true,
       "decision": "consistent"
     }

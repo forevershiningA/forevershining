@@ -20,7 +20,7 @@ const benefits = [
     label: 'Cemetery approval guidance',
     icon: ClipboardDocumentCheckIcon,
     description:
-      'Each cemetery has its own rules for dimensions, materials, and permits. We provide technical specifications and guide you through cemetery approval before production begins. The cemetery makes the final decision.',
+      'Each cemetery has its own rules for dimensions, materials, and permits. Check your written quote for any help with drawings or permits. The cemetery makes the final decision.',
   },
   {
     label: 'Carefully arranged delivery',

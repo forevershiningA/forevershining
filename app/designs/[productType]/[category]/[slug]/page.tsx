@@ -78,7 +78,7 @@ function getSimplifiedProductType(productName: string): string {
   if (name.includes('full colour') || name.includes('full color'))
     return 'Full Color';
 
-  return productName;
+  return productName.replace(/\s+(monument|headstone|plaque)$/i, '');
 }
 
 function getEditorialTitle(design: {
@@ -173,7 +173,7 @@ export async function generateMetadata({
   }
 
   const product = getProductFromId(design.productId);
-  const productName = product?.name || 'Design';
+  const productName = product?.name || design.productName;
   const simplifiedProduct = getSimplifiedProductType(productName);
 
   // Get category display name

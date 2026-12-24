@@ -1,3 +1,7 @@
+import {
+  australiaContact,
+  northAmericaContact,
+} from '#/lib/public-office-contacts';
 import MemorialPrice from '#/components/MemorialPrice';
 import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
@@ -624,8 +628,8 @@ export default async function MemorialTypePage({ params }: PageProps) {
               How Your Memorial is Created
             </h2>
             <p className="day:text-[#625a51] mx-auto mt-3 max-w-2xl text-base text-white/70">
-              From your online 3D design to cemetery verification and precision
-              stonemasonry.
+              From your online 3D design to checking cemetery rules and
+              precision stonemasonry.
             </p>
           </div>
 
@@ -748,50 +752,50 @@ export default async function MemorialTypePage({ params }: PageProps) {
                   Unsure About Your Cemetery’s Regulations?
                 </h3>
                 <p className="day:text-[#625a51] mt-2 text-xs leading-relaxed text-white/70">
-                  Provide us your cemetery name and plot number. Our memorial
-                  architects will review plot guidelines, height restrictions,
-                  and foundation requirements on your behalf.
+                  Ask your cemetery about plot dimensions, height limits, and
+                  foundation requirements. If you need help reviewing the rules,
+                  ask us to include that service in your quote.
                 </p>
 
                 <div className="mt-5 space-y-2 text-xs">
                   <a
-                    href="tel:+16473880931"
+                    href={northAmericaContact.phoneHref}
                     className="day:text-[#1d1a17] inline-flex min-h-9 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
                   >
                     <PhoneIcon
                       className="day:text-[#8a651f] size-4 text-[#cfac6c]"
                       aria-hidden="true"
                     />
-                    <span>North America: (+1) 647 388 0931</span>
+                    <span>North America: {northAmericaContact.phone}</span>
                   </a>
                   <br />
                   <a
-                    href="tel:+61861910396"
+                    href={australiaContact.phoneHref}
                     className="day:text-[#1d1a17] inline-flex min-h-9 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
                   >
                     <PhoneIcon
                       className="day:text-[#8a651f] size-4 text-[#cfac6c]"
                       aria-hidden="true"
                     />
-                    <span>Australia &amp; International: +61 8 6191 0396</span>
+                    <span>Australia: {australiaContact.phone}</span>
                   </a>
                   <br />
                   <a
-                    href="mailto:admin@bronze-plaque.com"
+                    href={'mailto:' + northAmericaContact.email}
                     className="day:text-[#1d1a17] inline-flex min-h-9 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
                   >
                     <EnvelopeIcon
                       className="day:text-[#8a651f] size-4 text-[#cfac6c]"
                       aria-hidden="true"
                     />
-                    <span>admin@bronze-plaque.com</span>
+                    <span>{northAmericaContact.email}</span>
                   </a>
                 </div>
               </div>
             </div>
 
             {/* Right: Accordion FAQ */}
-            <div>
+            <div id="faq">
               <h2 className="day:text-[#1d1a17] mb-6 font-serif text-2xl font-normal text-white sm:text-3xl">
                 Frequently Asked Questions
               </h2>

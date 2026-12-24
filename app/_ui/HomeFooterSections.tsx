@@ -1,3 +1,7 @@
+import {
+  australiaContact,
+  northAmericaContact,
+} from '#/lib/public-office-contacts';
 import Link from 'next/link';
 import {
   ArrowRightIcon,
@@ -73,14 +77,14 @@ export default function HomeFooterSections() {
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-6">
             <a
-              href="tel:+16473880931"
+              href={northAmericaContact.phoneHref}
               className="day:text-[#1d1a17] inline-flex min-h-10 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
             >
               <PhoneIcon
                 className="day:text-[#8a651f] size-4 text-[#cfac6c]"
                 aria-hidden="true"
               />
-              <span>North America: (+1) 647 388 0931</span>
+              <span>North America: {northAmericaContact.phone}</span>
             </a>
             <span
               className="day:text-[#b8ad9e] hidden text-white/30 sm:inline"
@@ -89,14 +93,14 @@ export default function HomeFooterSections() {
               ·
             </span>
             <a
-              href="tel:+61861910396"
+              href={australiaContact.phoneHref}
               className="day:text-[#1d1a17] inline-flex min-h-10 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
             >
               <PhoneIcon
                 className="day:text-[#8a651f] size-4 text-[#cfac6c]"
                 aria-hidden="true"
               />
-              <span>Australia &amp; UK: +61 8 6191 0396</span>
+              <span>Australia: {australiaContact.phone}</span>
             </a>
             <span
               className="day:text-[#b8ad9e] hidden text-white/30 sm:inline"
@@ -105,14 +109,14 @@ export default function HomeFooterSections() {
               ·
             </span>
             <a
-              href="mailto:admin@bronze-plaque.com"
+              href={'mailto:' + northAmericaContact.email}
               className="day:text-[#1d1a17] inline-flex min-h-10 items-center gap-2 font-medium text-white transition-colors hover:text-[#cfac6c]"
             >
               <EnvelopeIcon
                 className="day:text-[#8a651f] size-4 text-[#cfac6c]"
                 aria-hidden="true"
               />
-              <span>admin@bronze-plaque.com</span>
+              <span>{northAmericaContact.email}</span>
             </a>
           </div>
 

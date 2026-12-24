@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { SavedDesignMetadata } from '#/lib/saved-designs-data';
-import { isHiddenDesign } from '#/lib/design-hidden';
+import { isDesignIndexable } from '#/lib/design-publication';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import MobileNavToggle from '#/components/shared/MobileNavToggle';
 import DesignsTreeNav from '#/components/designs/DesignsTreeNav';
@@ -23,7 +23,7 @@ export default function ProductPageClient({
     import('#/lib/saved-designs-data').then(({ getAllSavedDesigns }) => {
       const allDesigns = getAllSavedDesigns();
       const filtered = allDesigns.filter(
-        (d) => d.productSlug === productSlug && !isHiddenDesign(d.id),
+        (d) => d.productSlug === productSlug && isDesignIndexable(d),
       );
       setDesigns(filtered);
       setLoading(false);

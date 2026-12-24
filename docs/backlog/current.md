@@ -3,7 +3,15 @@
 This is the active backlog. Historical status notes remain in [STARTER_2026.md](../../STARTER_2026.md),
 but unfinished items there are not automatically current requirements.
 
-Last reviewed: 2026-10-17
+Storefront review dated 24 December 2026. Other sections retain their October baseline.
+
+## Storefront follow-up
+
+- [ ] Before release, check the deployed account email version and historical reset BCC access. Trace any plaintext mail and PHP diagnostics at the legacy host. See [domain readiness](../operations/domain-readiness.md).
+- [ ] Test cross-account access to project files and save/reopen with two disposable accounts. The local project record queries include the account ID.
+- [ ] Confirm the US support address, regional coverage and written warranty with the seller. Current contacts still use the Canadian and Australian offices.
+- [ ] Reconcile the 62 formerly listed designs with conflicting product IDs. Compare the source, preview and original catalog before correcting metadata. One also has an unknown metadata product. Regenerate manifests and test each corrected template in the designer.
+- [ ] Verify older direct links and category FAQs on the deployed revision. Repeat release checks on the target build.
 
 ## Now — Vercel build recovery
 

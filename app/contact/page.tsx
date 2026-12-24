@@ -1,3 +1,7 @@
+import {
+  australiaContact,
+  northAmericaContact,
+} from '#/lib/public-office-contacts';
 import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -33,17 +37,13 @@ export const metadata: Metadata = {
 const offices = [
   {
     region: 'United States & Canada',
-    phone: '(+1) 647 388 0931',
-    phoneHref: 'tel:+16473880931',
-    email: 'admin@bronze-plaque.com',
+    ...northAmericaContact,
     address: ['1101 Eagle Ridge Drive', 'Oshawa, Ontario L1K 0L8', 'Canada'],
     hours: 'Mon – Fri: 9:00 AM – 5:00 PM EST',
   },
   {
-    region: 'Australia & International',
-    phone: '+61 8 6191 0396',
-    phoneHref: 'tel:+61861910396',
-    email: 'admin@forevershining.com.au',
+    region: 'Australia',
+    ...australiaContact,
     address: ['1/44 Port Kembla Dve', 'Bibra Lake WA 6163', 'Australia'],
     hours: 'Mon – Fri: 8:00 AM – 4:30 PM AWST',
   },
@@ -108,19 +108,19 @@ export default function ContactPage() {
         '@id': `${baseUrl}#organization`,
         name: 'Forever Shining',
         url: baseUrl,
-        telephone: '+61 8 6191 0396',
-        email: 'admin@forevershining.com.au',
+        telephone: '{australiaContact.phone}',
+        email: australiaContact.email,
         contactPoint: [
           {
             '@type': 'ContactPoint',
-            telephone: '+1-647-388-0931',
+            telephone: northAmericaContact.phoneHref.slice(4),
             contactType: 'customer service',
             areaServed: ['US', 'CA'],
             availableLanguage: ['English'],
           },
           {
             '@type': 'ContactPoint',
-            telephone: '+61-8-6191-0396',
+            telephone: australiaContact.phoneHref.slice(4),
             contactType: 'customer service',
             areaServed: ['AU', 'Global'],
             availableLanguage: ['English'],

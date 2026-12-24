@@ -57,7 +57,7 @@ const PRODUCT_DESCRIPTION_TAGS: Record<string, string> = {
   '34': 'traditional_engraved_plaque_description',
   '52': 'yag_lasered_stainless_steel_plaque_description',
   '100': 'laser_etched_black_granite_full_monument_description',
-  '101': 'traditional_engraved_full_monument_description',
+
   '124': 'traditional_engraved_headstone_description',
   '135': 'laser_etched_black_granite_pet_rock_description',
   '2350': 'stainless_steel_vitreous_urn_description',
@@ -357,16 +357,19 @@ export function getMemorialTypePageData(
   const products = productsForConfig(config).map((product) => {
     const descriptionTag = PRODUCT_DESCRIPTION_TAGS[product.id];
     const sizeTag = PRODUCT_SIZE_TAGS[product.id];
-    const xmlDescription = descriptionTag
-      ? getText(languageDoc, descriptionTag)
-      : '';
+    const productDescription =
+      product.id === '101'
+        ? 'Choose a granite finish and personalize the upright headstone with engraved lettering and motifs. Coordinate the base, ledger slab, and curbs to complete the monument.'
+        : descriptionTag
+          ? getText(languageDoc, descriptionTag)
+          : '';
     const xmlSize = sizeTag ? getText(languageDoc, sizeTag) : '';
 
     return {
       ...product,
       displayName: publicProductName(product.name),
       description: shortText(
-        xmlDescription ||
+        productDescription ||
           `${product.name} can be configured in the Designer with shapes, materials, inscriptions, motifs and images.`,
       ),
       sizeText: shortText(xmlSize, 180),

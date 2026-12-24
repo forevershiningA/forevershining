@@ -100,6 +100,14 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 
 ## 2027 status log
 
+### 24 December 2026 · Storefront copy and editable designs
+
+Updated cemetery guidance, US terminology, product 101 copy and regional contact references in the homepage, contact and memorial pages. Local Chromium showed one visible FAQ on each of the headstone and full monument pages. Kept the FAQ structured data.
+
+`lib/design-publication.ts` now excludes personalization holds from listings and sitemap. Direct detail URLs retain their previous access rules. Of 2,974 previously listed designs, 62 had product ID conflicts. All 2,912 remaining entries passed source readiness and route resolution checks in `tests/unit/storefront-catalog.test.ts`. Refreshing the source manifest updated 16 records without changing readiness. The design detail page also avoids repeating the product noun in legacy titles.
+
+TypeScript, 230 unit tests and manifest checks passed locally. No deployment. See [storefront follow-up](docs/backlog/current.md#storefront-follow-up) for legacy mail, contact decisions, access checks and template review.
+
 ### 24 December 2026 · Homepage headings and US terminology
 
 The homepage carousel calls the companion monument **Twin Chapel**. Keep the designer name **Twin Gable** and route ID `twin-gable`. The homepage now uses US memorial terminology and distinguishes choosing a product, browsing editable designs and viewing installation photos.
