@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { GuideStructuredData, guideMetadata } from '../_seo';
+import { GuideStructuredData, guideMetadata } from '#/lib/guide-seo';
 
 const seo = {
-  slug: 'design-your-own',
+  path: '/designs/guide/design-your-own',
   title: 'Design Your Own Memorial Guide | Forever Shining',
   description:
     'Learn how to use our online design tool to create a personalized memorial. Step-by-step guide to customizing headstones and plaques.',

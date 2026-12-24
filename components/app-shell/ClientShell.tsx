@@ -10,6 +10,8 @@ import { recordReadyDesignArrival } from '#/lib/ready-design-open';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 
+const RouteNavigation = dynamic(() => import('./RouteNavigation'));
+
 const RouterBinder = dynamic(() => import('#/components/system/RouterBinder'), {
   ssr: false,
 });
@@ -31,7 +33,8 @@ export default function ClientShell() {
 
   // The homepage has its own preview video and does not use the designer.
   // Skip client-only dynamic components here, including their SSR bailouts.
-  if (pathname === '/' || pathname === '/dev/twin-monument') return null;
+  if (pathname === '/') return null;
+  if (pathname === '/dev/twin-monument') return <RouteNavigation />;
 
   // Account and legal portal routes do not use the 3D designer canvas.
   const isAccountRoute =
@@ -53,6 +56,7 @@ export default function ClientShell() {
       <RouterBinder />
       <DefaultDesignLoader />
       {!isAccountRoute && <ConditionalCanvas />}
+      <RouteNavigation />
     </>
   );
 }

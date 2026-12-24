@@ -32,8 +32,8 @@ export default function HomeFooter() {
                 href="https://www.instagram.com/forevershiningaus/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Forever Shining on Instagram"
-                className="day:border-gray-300 day:text-gray-500 day:hover:border-amber-500 day:hover:text-amber-600 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
+                aria-label="IG — Forever Shining on Instagram"
+                className="day:border-gray-300 day:text-gray-700 day:hover:border-amber-500 day:hover:text-amber-800 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
               >
                 <span aria-hidden="true">IG</span>
               </a>
@@ -41,8 +41,8 @@ export default function HomeFooter() {
                 href="https://www.facebook.com/ForeverShiningAustralia/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Forever Shining on Facebook"
-                className="day:border-gray-300 day:text-gray-500 day:hover:border-amber-500 day:hover:text-amber-600 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
+                aria-label="FB — Forever Shining on Facebook"
+                className="day:border-gray-300 day:text-gray-700 day:hover:border-amber-500 day:hover:text-amber-800 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
               >
                 <span aria-hidden="true">FB</span>
               </a>
@@ -50,8 +50,8 @@ export default function HomeFooter() {
                 href="https://www.pinterest.com/forevershining1/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Forever Shining on Pinterest"
-                className="day:border-gray-300 day:text-gray-500 day:hover:border-amber-500 day:hover:text-amber-600 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
+                aria-label="PI — Forever Shining on Pinterest"
+                className="day:border-gray-300 day:text-gray-700 day:hover:border-amber-500 day:hover:text-amber-800 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
               >
                 <span aria-hidden="true">PI</span>
               </a>
@@ -60,7 +60,7 @@ export default function HomeFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Forever Shining on X"
-                className="day:border-gray-300 day:text-gray-500 day:hover:border-amber-500 day:hover:text-amber-600 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
+                className="day:border-gray-300 day:text-gray-700 day:hover:border-amber-500 day:hover:text-amber-800 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
               >
                 <span aria-hidden="true">X</span>
               </a>
@@ -68,8 +68,8 @@ export default function HomeFooter() {
                 href="https://www.youtube.com/@forevershining/featured"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Forever Shining on YouTube"
-                className="day:border-gray-300 day:text-gray-500 day:hover:border-amber-500 day:hover:text-amber-600 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
+                aria-label="YT — Forever Shining on YouTube"
+                className="day:border-gray-300 day:text-gray-700 day:hover:border-amber-500 day:hover:text-amber-800 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
               >
                 <span aria-hidden="true">YT</span>
               </a>
@@ -155,7 +155,7 @@ export default function HomeFooter() {
               </li>
               <li>
                 <Link
-                  href="/designs/guide/pricing"
+                  href="/memorials/pricing"
                   className="day:hover:text-gray-900 inline-block cursor-pointer py-1 transition-colors hover:text-white"
                 >
                   Pricing Guide
@@ -163,7 +163,7 @@ export default function HomeFooter() {
               </li>
               <li>
                 <Link
-                  href="/designs/guide/buying-guide"
+                  href="/memorials/buying-guide"
                   className="day:hover:text-gray-900 inline-block cursor-pointer py-1 transition-colors hover:text-white"
                 >
                   Buying Guide
@@ -189,14 +189,14 @@ export default function HomeFooter() {
                 <div className="min-w-0">
                   <a
                     href={northAmericaContact.phoneHref}
-                    className="day:text-gray-900 day:hover:text-amber-600 cursor-pointer text-lg font-semibold text-white transition-colors hover:text-[#f3d48f]"
+                    className="day:text-gray-900 day:hover:text-amber-800 cursor-pointer text-lg font-semibold text-white transition-colors hover:text-[#f3d48f]"
                   >
                     {northAmericaContact.phone}
                   </a>
                   <p className="day:text-gray-600 mt-2 break-words text-white/70">
                     <a
                       href={`mailto:${northAmericaContact.email}`}
-                      className="day:hover:text-amber-600 cursor-pointer break-all transition-colors hover:text-[#f3d48f]"
+                      className="day:hover:text-amber-800 cursor-pointer break-all transition-colors hover:text-[#f3d48f]"
                     >
                       {northAmericaContact.email}
                     </a>
@@ -210,14 +210,14 @@ export default function HomeFooter() {
                 <div className="day:border-gray-200 min-w-0 border-t border-white/10 pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
                   <a
                     href={australiaContact.phoneHref}
-                    className="day:text-gray-900 day:hover:text-amber-600 cursor-pointer text-lg font-semibold text-white transition-colors hover:text-[#f3d48f]"
+                    className="day:text-gray-900 day:hover:text-amber-800 cursor-pointer text-lg font-semibold text-white transition-colors hover:text-[#f3d48f]"
                   >
                     {australiaContact.phone}
                   </a>
                   <p className="day:text-gray-600 mt-2 break-words text-white/70">
                     <a
                       href={`mailto:${australiaContact.email}`}
-                      className="day:hover:text-amber-600 cursor-pointer break-all transition-colors hover:text-[#f3d48f]"
+                      className="day:hover:text-amber-800 cursor-pointer break-all transition-colors hover:text-[#f3d48f]"
                     >
                       {australiaContact.email}
                     </a>
@@ -229,7 +229,7 @@ export default function HomeFooter() {
                   </p>
                 </div>
               </div>
-              <p className="day:text-gray-500 mt-4 leading-relaxed text-white/60">
+              <p className="day:text-gray-700 mt-4 leading-relaxed text-white/60">
                 Serving families across the United States and Canada, with
                 international support available for Australia and Europe.
               </p>
@@ -237,7 +237,7 @@ export default function HomeFooter() {
           </div>
         </div>
 
-        <div className="day:border-gray-200 day:text-gray-500 mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 md:flex-row">
+        <div className="day:border-gray-200 day:text-gray-700 mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 md:flex-row">
           <p>© 2026 Forever Shining. All rights reserved.</p>
           <div className="day:text-gray-600 flex items-center gap-4 text-sm text-white/70">
             <Link
@@ -263,9 +263,9 @@ export default function HomeFooter() {
           </div>
         </div>
 
-        <div className="day:text-gray-400 mt-4 flex flex-col items-center justify-between gap-3 text-[11px] text-white/45 md:flex-row">
+        <div className="day:text-gray-700 mt-4 flex flex-col items-center justify-between gap-3 text-[11px] text-white/65 md:flex-row">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="day:text-gray-500 text-white/55">Partners:</span>
+            <span className="day:text-gray-700 text-white/65">Partners:</span>
             <a
               href="https://www.bronze-plaque.com/"
               target="_blank"
@@ -293,7 +293,7 @@ export default function HomeFooter() {
               Forever Shining Australia
             </a>
           </div>
-          <div className="day:text-gray-500 flex items-center gap-3 text-white/55">
+          <div className="day:text-gray-700 flex items-center gap-3 text-white/65">
             <span className="tracking-widest">VISA</span>
             <span className="tracking-widest">MC</span>
             <span className="tracking-widest">PayPal</span>

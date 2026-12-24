@@ -5,20 +5,23 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Playfair_Display } from 'next/font/google';
 import ErrorBoundary from '#/components/shared/ErrorBoundary';
 import ClientShell from '#/components/app-shell/ClientShell';
-import MobileHeader from '#/components/designer/navigation/MobileHeader';
 import MainContent from '#/components/app-shell/MainContent';
-import ConditionalNav from '#/components/app-shell/ConditionalNav';
-import DesignerCatalogLoader from '#/components/designer/catalog/DesignerCatalogLoader';
 import { ThemeProvider } from '#/components/theme/ThemeProvider';
 import { ThemeToggle } from '#/components/theme/ThemeToggle';
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
+const geistSans = Geist({
+  display: 'optional',
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+});
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
+  preload: false,
   subsets: ['latin'],
 });
 const playfairDisplay = Playfair_Display({
   variable: '--font-playfair-display',
+  display: 'optional',
   subsets: ['latin'],
   weight: ['400', '600'],
 });
@@ -76,9 +79,6 @@ export default function RootLayout({
         <ThemeProvider>
           <ErrorBoundary>
             <ClientShell />
-            <DesignerCatalogLoader />
-            <MobileHeader />
-            <ConditionalNav />
             <MainContent>{children}</MainContent>
             <ThemeToggle />
           </ErrorBoundary>

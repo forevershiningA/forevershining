@@ -647,7 +647,7 @@ export default async function SavedDesignPage({
                 </Link>
                 , or read the{' '}
                 <Link
-                  href="/designs/guide/buying-guide"
+                  href="/memorials/buying-guide"
                   className="font-medium text-slate-900 underline underline-offset-4"
                 >
                   memorial buying guide

@@ -3,14 +3,14 @@ import type { Metadata } from 'next';
 
 const BASE_URL = SITE_URL;
 
-type GuideSeoInput = { slug: string; title: string; description: string };
+type GuideSeoInput = { path: string; title: string; description: string };
 
 export function guideMetadata({
-  slug,
+  path,
   title,
   description,
 }: GuideSeoInput): Metadata {
-  const url = `${BASE_URL}/designs/guide/${slug}`;
+  const url = `${BASE_URL}${path}`;
 
   return {
     title,
@@ -42,11 +42,11 @@ export function guideMetadata({
 }
 
 export function GuideStructuredData({
-  slug,
+  path,
   title,
   description,
 }: GuideSeoInput) {
-  const url = `${BASE_URL}/designs/guide/${slug}`;
+  const url = `${BASE_URL}${path}`;
   const structuredData: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -66,8 +66,12 @@ export function GuideStructuredData({
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Memorial Designs',
-            item: `${BASE_URL}/designs`,
+            name: path.startsWith('/memorials/')
+              ? 'Memorials'
+              : 'Memorial Designs',
+            item:
+              BASE_URL +
+              (path.startsWith('/memorials/') ? '/memorials' : '/designs'),
           },
           {
             '@type': 'ListItem',

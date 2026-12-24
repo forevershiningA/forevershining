@@ -151,6 +151,11 @@ const nextConfig = () =>
           permanent: true,
         },
         { source: '/seo', destination: '/designs', permanent: true },
+        ...['pricing', 'buying-guide'].map((slug) => ({
+          source: `/designs/guide/${slug}`,
+          destination: `/memorials/${slug}`,
+          permanent: true as const,
+        })),
         {
           source: '/designs/guide/cemetery-regulations',
           destination: '/memorials/cemetery-requirements',

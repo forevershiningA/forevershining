@@ -165,7 +165,7 @@ export default function HomeTutorial() {
                         <span className="text-sm font-medium">
                           {chapter.title}
                         </span>
-                        <span className="day:text-[#8c8275] text-xs text-white/40">
+                        <span className="day:text-[#655c51] text-xs text-white/70">
                           {chapter.duration}
                         </span>
                       </button>

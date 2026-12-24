@@ -809,8 +809,8 @@ export default async function DesignsPage({
             </h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
               {[
-                ['Buying Guide', '/designs/guide/buying-guide'],
-                ['Pricing Guide', '/designs/guide/pricing'],
+                ['Buying Guide', '/memorials/buying-guide'],
+                ['Pricing Guide', '/memorials/pricing'],
                 ['Cemetery Regulations', '/memorials/cemetery-requirements'],
                 ['Design Your Own', '/designs/guide/design-your-own'],
               ].map(([label, href]) => (

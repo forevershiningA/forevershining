@@ -19,6 +19,9 @@
 /.next-design-previews/
 /tmp/catalog-studio-candidates/
 /tmp/catalog-studio-queue.json
+/tmp/lh24/
+/tmp/*-guide24.jpg
+/private/forevershining.org-*.json
 /out/
 
 # production

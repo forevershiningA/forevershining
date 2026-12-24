@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import MemorialFlagshipCard from '#/components/MemorialFlagshipCard';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 import { getProductPriceSamples } from '#/lib/server/product-pricing';
 import {
   featuredHeadstoneShapeHref,
   featuredHeadstoneShapes,
 } from '#/lib/home-headstone-shapes';
-import HomeMemorialCarousel from './HomeMemorialCarousel';
-import MemorialPrice from '#/components/MemorialPrice';
+import HomeMemorialCarousel, {
+  type MemorialSlide,
+} from './HomeMemorialCarousel';
 
 export default async function HomeSplash() {
   const prices = await getProductPriceSamples([
@@ -23,118 +23,81 @@ export default async function HomeSplash() {
     '32',
     '2350',
   ]);
-  const priceDetails = (productId: string) => {
-    const sample = prices[productId];
-    return sample ? <MemorialPrice sample={sample} /> : null;
-  };
-
-  const slides = featuredHeadstoneShapes.map(
-    ({ id, label, studioRender, studioProductId = '4', studioDescription }) => (
-      <MemorialFlagshipCard
-        key={id}
-        href={featuredHeadstoneShapeHref(studioProductId, id)}
-        name={label}
-        src={`/visuals/home-carousel/${studioRender}`}
-        description={studioDescription}
-        actionLabel="View Headstone Designs"
-        actionVariant="outline"
-        priceDetails={priceDetails(studioProductId)}
-        imageFillsFrame
-      />
-    ),
+  const slides: MemorialSlide[] = featuredHeadstoneShapes.map(
+    ({
+      id,
+      label,
+      studioRender,
+      studioProductId = '4',
+      studioDescription,
+    }) => ({
+      href: featuredHeadstoneShapeHref(studioProductId, id),
+      name: label,
+      src: `/visuals/home-carousel/${studioRender}`,
+      description: studioDescription,
+      actionLabel: 'View Headstone Designs',
+      sample: prices[studioProductId],
+    }),
   );
-  slides.splice(
-    1,
-    0,
-    <MemorialFlagshipCard
-      key="bronze-plaque"
-      href={getDesignerProductStepHref('select-shape', '5')}
-      name="Bronze Plaque"
-      description="Choose a border and background color to frame raised bronze lettering and emblems."
-      src="/visuals/home-carousel/bronze-plaque-doves.webp"
-      title="Cast Bronze Memorial Plaque"
-      actionLabel="Choose a Plaque Shape"
-      priceDetails={priceDetails('5')}
-      actionVariant="outline"
-      imageFillsFrame
-    />,
-  );
-  slides.splice(
-    3,
-    0,
-    <MemorialFlagshipCard
-      key="traditional-engraved-plaque"
-      href={getDesignerProductStepHref('select-shape', '34')}
-      name="Traditional Engraved Plaque"
-      description="Choose a natural stone color and personalize the inscription with a name, dates, and a short verse."
-      src="/visuals/home-carousel/engraved-plaque-bronze.webp"
-      title="Engraved Stone Memorial Plaque"
-      actionLabel="Choose a Plaque Shape"
-      priceDetails={priceDetails('34')}
-      actionVariant="outline"
-      imageFillsFrame
-    />,
-  );
-  slides.splice(
-    5,
-    0,
-    <MemorialFlagshipCard
-      key="laser-etched-black-granite-plaque"
-      href={getDesignerProductStepHref('select-shape', '30')}
-      name="Laser-Etched Black Granite Plaque"
-      description="Add a laser-etched portrait and inscription to polished black granite."
-      src="/visuals/home-carousel/laser-plaque.webp"
-      title="Laser-Etched Granite Plaque"
-      actionLabel="Choose a Plaque Shape"
-      priceDetails={priceDetails('30')}
-      actionVariant="outline"
-      imageFillsFrame
-    />,
-  );
-  slides.splice(
-    7,
-    0,
-    <MemorialFlagshipCard
-      key="full-color-plaque"
-      href={getDesignerProductStepHref('select-shape', '32')}
-      name="Full-color Plaque"
-      description="Pair a favorite photograph with a personal message on a kiln-fired porcelain memorial plaque."
-      src="/visuals/home-carousel/colour-plaque.webp"
-      title="Full-Color Porcelain Plaque"
-      actionLabel="Choose a Plaque Shape"
-      priceDetails={priceDetails('32')}
-      actionVariant="outline"
-      imageFillsFrame
-    />,
-  );
-  slides.push(
-    <MemorialFlagshipCard
-      key="stainless-steel-urn"
-      href={getDesignerProductStepHref('select-shape', '2350')}
-      name="Stainless Steel Inlaid Urn"
-      description="Personalize the enamel inlay with a photograph, a name, and a short dedication."
-      src="/visuals/home-carousel/heart-urn.webp"
-      title="Stainless Steel Cremation Urn"
-      actionLabel="Choose an Urn Style"
-      priceDetails={priceDetails('2350')}
-      actionVariant="outline"
-      imageFillsFrame
-    />,
-  );
-  slides.unshift(
-    <MemorialFlagshipCard
-      key="twin-gable"
-      href={featuredHeadstoneShapeHref('100', 'twin-gable')}
-      name="Twin Chapel"
-      description="A chapel-style companion monument in black granite. Each person has a separate upright tablet and a granite slab covering the grave."
-      src="/visuals/home-carousel/twin-gable.webp"
-      title="Twin Chapel"
-      actionLabel="View Twin Chapel Designs"
-      actionVariant="outline"
-      imageFillsFrame
-      priority
-    />,
-  );
+  slides.splice(1, 0, {
+    href: getDesignerProductStepHref('select-shape', '5'),
+    name: 'Bronze Plaque',
+    description:
+      'Choose a border and background color to frame raised bronze lettering and emblems.',
+    src: '/visuals/home-carousel/bronze-plaque-doves.webp',
+    title: 'Cast Bronze Memorial Plaque',
+    actionLabel: 'Choose a Plaque Shape',
+    sample: prices['5'],
+  });
+  slides.splice(3, 0, {
+    href: getDesignerProductStepHref('select-shape', '34'),
+    name: 'Traditional Engraved Plaque',
+    description:
+      'Choose a natural stone color and personalize the inscription with a name, dates, and a short verse.',
+    src: '/visuals/home-carousel/engraved-plaque-bronze.webp',
+    title: 'Engraved Stone Memorial Plaque',
+    actionLabel: 'Choose a Plaque Shape',
+    sample: prices['34'],
+  });
+  slides.splice(5, 0, {
+    href: getDesignerProductStepHref('select-shape', '30'),
+    name: 'Laser-Etched Black Granite Plaque',
+    description:
+      'Add a laser-etched portrait and inscription to polished black granite.',
+    src: '/visuals/home-carousel/laser-plaque.webp',
+    title: 'Laser-Etched Granite Plaque',
+    actionLabel: 'Choose a Plaque Shape',
+    sample: prices['30'],
+  });
+  slides.splice(7, 0, {
+    href: getDesignerProductStepHref('select-shape', '32'),
+    name: 'Full-color Plaque',
+    description:
+      'Pair a favorite photograph with a personal message on a kiln-fired porcelain memorial plaque.',
+    src: '/visuals/home-carousel/colour-plaque.webp',
+    title: 'Full-Color Porcelain Plaque',
+    actionLabel: 'Choose a Plaque Shape',
+    sample: prices['32'],
+  });
+  slides.push({
+    href: getDesignerProductStepHref('select-shape', '2350'),
+    name: 'Stainless Steel Inlaid Urn',
+    description:
+      'Personalize the enamel inlay with a photograph, a name, and a short dedication.',
+    src: '/visuals/home-carousel/heart-urn.webp',
+    title: 'Stainless Steel Cremation Urn',
+    actionLabel: 'Choose an Urn Style',
+    sample: prices['2350'],
+  });
+  slides.unshift({
+    href: featuredHeadstoneShapeHref('100', 'twin-gable'),
+    name: 'Twin Chapel',
+    description:
+      'A chapel-style companion monument in black granite. Each person has a separate upright tablet and a granite slab covering the grave.',
+    src: '/visuals/home-carousel/twin-gable.webp',
+    title: 'Twin Chapel',
+    actionLabel: 'View Twin Chapel Designs',
+  });
   return (
     <section
       aria-labelledby="home-heading"
@@ -162,6 +125,7 @@ export default async function HomeSplash() {
                 memorial plaque. Check the size against your{' '}
                 <Link
                   href="/memorials/cemetery-requirements"
+                  prefetch={false}
                   className="day:text-[#74551d] font-medium text-[#e6cb8b] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   local cemetery’s requirements
@@ -187,6 +151,7 @@ export default async function HomeSplash() {
               </Link>
               <Link
                 href="/designs"
+                prefetch={false}
                 className="day:border-[#b8ad9e] day:bg-white day:text-[#1d1a17] day:hover:bg-[#f1ede3] day:focus-visible:outline-[#6f511c] inline-flex min-h-12 items-center justify-center rounded-sm border border-white/35 bg-white/5 px-5 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cfac6c]"
               >
                 Browse Memorial Designs

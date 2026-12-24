@@ -67,7 +67,7 @@ export default async function HomeProductSection() {
                     src={getProductCardImage(product.id) ?? product.image}
                     alt={product.name}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(min-width: 1280px) 387px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 640px) calc(50vw - 36px), calc(100vw - 32px)"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </Link>

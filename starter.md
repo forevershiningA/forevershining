@@ -1,8 +1,10 @@
 # Forever Shining | 2027 engineering handoff
 
-Updated 24 December 2026. Last recorded live production checks were on 19 December. Verify the deployed revision before checking Custom Projects on the live site.
+Updated 24 December 2026. The latest local production build targets `https://forevershining.org` and was verified at [127.0.0.1:3100](http://127.0.0.1:3100/). It supersedes the 23 December .com rehearsal. The 24 December live check covered homepage Lighthouse only. No deployment or DNS change was made.
 
-**Next session.** Review [domain readiness](docs/operations/domain-readiness.md), especially historical reset email copies and build memory. The last local production build on port 3100 targeted .com for rehearsal and predates the homepage heading fixes. Rebuild for the intended origin, check both headings and run the [production build checklist](#production-build-checklist). The rehearsal covered storefront pricing. Twin Gable camera and selection checks remain pending on a fresh build. Verify authenticated save and reopen before importing another DWG.
+**Next session.** Review the working tree, including untracked guide pages, shared navigation and homepage tests. Keep private reports and temporary captures out of commits. Check [domain readiness](docs/operations/domain-readiness.md) for historical reset email copies and builder memory. Verify the deployed revision before live checks.
+
+Run the [production build checklist](#production-build-checklist) for Twin Gable selection, camera reset and authenticated save/reopen before importing another DWG. Recheck both homepage headings and the Twin Chapel crop on desktop and mobile. After deployment, repeat the mobile Lighthouse measurements on the public origin.
 
 [2026 archive](STARTER_2026.md) · [Active backlog](docs/backlog/current.md) · [Business health](docs/operations/business-health.md) · [CI](.github/workflows/ci.yml)
 
@@ -62,17 +64,20 @@ Open **Select Shape → Custom Projects** and choose **Pediment & Twin Pillars**
 ### Production build checklist
 
 1. Review `git status --short`. Run the release checks below. Keep the separate TypeScript check because `next.config.ts` sets `ignoreBuildErrors: true`.
-2. Stop any previous local preview on port 3100 before rebuilding. Build and start the app locally in PowerShell. No feature flag is required.
+2. Stop any previous local preview on port 3100 before rebuilding. The following PowerShell commands reproduce the 24 December .org build with an 8192 MB Node heap. The standard `pnpm build` script sets its own 5120 MB limit. Choose the intended origin before building.
 
 ```powershell
-pnpm build
-if ($LASTEXITCODE -eq 0) { pnpm start -p 3100 }
+$env:NEXT_PUBLIC_SITE_URL = 'https://forevershining.org'
+$env:NODE_OPTIONS = '--max-old-space-size=8192'
+pnpm exec next build --webpack
+if ($LASTEXITCODE -eq 0) { pnpm start -H 127.0.0.1 -p 3100 }
 ```
 
 3. Wait for the production server on port 3100. In a second local PowerShell window, target that server explicitly so Playwright does not reuse the development server on port 3000.
 
 ```powershell
-$env:PLAYWRIGHT_BASE_URL = 'http://localhost:3100'
+$env:PLAYWRIGHT_BASE_URL = 'http://127.0.0.1:3100'
+pnpm exec playwright test tests/e2e/home-accessibility.visual.spec.ts tests/e2e/home-interactions.visual.spec.ts --project=visual-mobile --workers=1
 pnpm exec playwright test tests/e2e/monument-construction.unauth.spec.ts --project=api-unauth --workers=1
 Remove-Item Env:PLAYWRIGHT_BASE_URL
 ```
@@ -100,6 +105,30 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 
 ## 2027 status log
 
+Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
+
+### 24 December 2026 · Homepage carousel and font loading
+
+`HomeSplash` passes slide data to `HomeMemorialCarousel`, which renders the active card and keeps alternate links in a noscript list. Reduced route prefetching and deferred the duplicate review track until near the viewport. In `app/layout.tsx`, Geist and Playfair Display use optional display across the site. Slow connections may keep fallback fonts for the current page view. Geist Mono loads on demand.
+
+Local .org production build on port 3100, no deployment. Three clean mobile Chrome Lighthouse runs scored 95/89/93 with TBT 240/450/300 ms, CLS 0 and 626 KiB transferred. The third run warned about CPU speed. Compared with the preceding local build, requests fell from 75 to 39. The first run finished loading fonts after 8.9 seconds without shifting content. Check the deployed results and remaining framework startup work.
+
+TypeScript, targeted ESLint, 107 static pages, four mobile accessibility and interaction checks passed. All 230 unit tests passed with two workers after a concurrent run hit a child process timeout. Verified 11 slides, links without JavaScript and delayed fonts at 320, 412 and 1440 px.
+
+### 24 December 2026 · Homepage JavaScript and accessibility
+
+`app/layout.tsx` now delegates navigation to `components/app-shell/ClientShell.tsx`. Its dynamic `RouteNavigation.tsx` skips the homepage so the editor store and design tree stay out of the initial scripts. Adjusted tutorial and footer contrast, social link names and product image sizes in `app/_ui`. No CSP changes or deployment.
+
+Mobile Lighthouse 13.6 in clean Chrome measured 76 performance and 1,190 ms TBT on .org. Local .org production build on port 3100 measured 72/92/86 and 830/340/550 ms. Font requests took over eight seconds in the first run (CLS 0.155), then under 450 ms (CLS 0). All three local runs scored 100 for accessibility, best practices and SEO. Script transfer was 296,515 bytes locally and 1,167,639 on .org. Recheck after deployment under comparable conditions, especially cold fonts and framework startup.
+
+The 8 GB heap Webpack build generated 107 pages. TypeScript, targeted ESLint, 230 unit tests and both mobile axe themes passed. Checked product selection, back navigation and the size panel with a canvas at 390 and 1440 px. Repeat authenticated designer checks before release.
+
+### 24 December 2026 · Memorial catalog and guides
+
+`app/memorials/page.tsx` now matches the category pages in both themes and features Twin Chapel. Chromium checks at 320, 390, 1024 and 1440 px found no horizontal overflow.
+
+`/memorials/pricing` and `/memorials/buying-guide` share `app/memorials/_guide.tsx` and `lib/guide-seo.tsx`. Updated the sitemap, footer and design links. The old URLs under `/designs/guide/` redirect permanently via `next.config.ts`. Keep `/designs/guide/design-your-own` at its existing address. Local production checks confirmed both 308 redirects preserve query parameters and both destination pages return 200 with .org canonicals. No deployment.
+
 ### 24 December 2026 · Storefront copy and editable designs
 
 Updated cemetery guidance, US terminology, product 101 copy and regional contact references in the homepage, contact and memorial pages. Local Chromium showed one visible FAQ on each of the headstone and full monument pages. Kept the FAQ structured data.
@@ -125,8 +154,6 @@ TypeScript, 228 unit tests, local PostgreSQL and SMTP capture, and both storefro
 `app/_ui/HomeSplash.tsx` shows Twin Gable first (1 of 11). The dedicated 1200 × 900 WebP at `public/visuals/home-carousel/twin-gable.webp` was rendered from `buildTwin(twinSize)` in `lib/monument-twin.ts`. The camera looks slightly down from the front right to match the other cards. The designer still uses its original front views.
 
 `app/select-shape/_ui/ShapeSelectionGrid.tsx` handles `?shapeId=twin-gable`. TypeScript passed and local Chromium confirmed that the first slide opened the Twin Gable templates for product 100. These checks preceded the final image swap. The new render was visually inspected and its dimensions verified. Check the final crop on desktop and mobile before release. No deployment.
-
-Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
 
 ### 22 December 2026 · Twin Gable selection and camera
 

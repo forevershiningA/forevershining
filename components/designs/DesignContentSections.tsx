@@ -309,7 +309,7 @@ export default function DesignContentSections({
             </Link>
 
             <Link
-              href="/designs/guide/pricing"
+              href="/memorials/pricing"
               className="group flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-4 transition-all hover:border-slate-300 hover:shadow-md"
             >
               <ResourceIcon icon={CurrencyDollarIcon} />
@@ -339,7 +339,7 @@ export default function DesignContentSections({
             </Link>
 
             <Link
-              href="/designs/guide/buying-guide"
+              href="/memorials/buying-guide"
               className="group flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-4 transition-all hover:border-slate-300 hover:shadow-md"
             >
               <ResourceIcon icon={ClipboardDocumentCheckIcon} />

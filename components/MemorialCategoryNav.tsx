@@ -32,6 +32,7 @@ export default function MemorialCategoryNav({
           <Link
             key={link.href}
             href={link.href}
+            prefetch={pathname === '/' ? false : undefined}
             aria-current={
               pathname === link.href ||
               (link.href === '/memorials/cemetery-requirements' &&

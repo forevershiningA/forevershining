@@ -70,11 +70,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const guidePages: MetadataRoute.Sitemap = [
-    'buying-guide',
-    'design-your-own',
-    'pricing',
-  ].map((slug) => ({
-    url: `${BASE_URL}/designs/guide/${slug}`,
+    '/memorials/buying-guide',
+    '/designs/guide/design-your-own',
+    '/memorials/pricing',
+  ].map((path) => ({
+    url: `${BASE_URL}${path}`,
     lastModified: SITE_LAUNCH_DATE,
     changeFrequency: 'monthly' as const,
     priority: 0.65,

@@ -47,6 +47,7 @@ export default function MemorialPublicHeader({
       <div className="mx-auto flex min-h-20 max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:min-h-24 sm:px-6 lg:min-h-28 lg:flex-nowrap lg:px-8 lg:py-1">
         <Link
           href="/"
+          prefetch={false}
           className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cfac6c]"
           aria-label="Forever Shining home"
         >
@@ -122,6 +123,7 @@ export default function MemorialPublicHeader({
           <ThemeToggle inline />
           <Link
             href="/designs"
+            prefetch={false}
             className="day:border-[#bdb4a6] day:text-[#1d1a17] day:hover:border-[#7b5a20] day:hover:bg-white/45 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white/80 transition-colors hover:border-[#cfac6c] hover:bg-white/5"
             aria-label="Search memorial designs"
           >

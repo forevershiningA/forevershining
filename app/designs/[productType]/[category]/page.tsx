@@ -438,13 +438,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </ul>
             <div className="day:border-[#ebe5da] mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs">
               <Link
-                href="/designs/guide/buying-guide"
+                href="/memorials/buying-guide"
                 className="day:text-[#74551d] day:hover:text-[#1d1a17] font-medium text-[#e6cb8b] underline underline-offset-4 transition-colors hover:text-white"
               >
                 Memorial Buying Guide
               </Link>
               <Link
-                href="/designs/guide/pricing"
+                href="/memorials/pricing"
                 className="day:text-[#74551d] day:hover:text-[#1d1a17] font-medium text-[#e6cb8b] underline underline-offset-4 transition-colors hover:text-white"
               >
                 Pricing Guide

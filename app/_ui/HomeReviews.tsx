@@ -11,8 +11,22 @@ export default function HomeReviews() {
   const [reviewsPaused, setReviewsPaused] = useState(false);
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
   const reviewsTrackRef = useRef<HTMLDivElement>(null);
+  const [nearViewport, setNearViewport] = useState(false);
+  useEffect(() => {
+    const track = reviewsTrackRef.current;
+    if (!track) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setNearViewport(entry.isIntersecting);
+      },
+      { rootMargin: '500px 0px' },
+    );
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     if (
+      !nearViewport ||
       reviewsPaused ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
@@ -45,7 +59,7 @@ export default function HomeReviews() {
       window.clearInterval(interval);
       if (resetTimeout) clearTimeout(resetTimeout);
     };
-  }, [reviewsPaused]);
+  }, [nearViewport, reviewsPaused]);
   const scrollReviews = (direction: -1 | 1) => {
     const track = reviewsTrackRef.current;
     const firstReview = track?.firstElementChild as HTMLElement | null;
@@ -151,7 +165,7 @@ export default function HomeReviews() {
           onScroll={handleReviewsScroll}
           className="day:gap-4 day:border-transparent day:py-3 mt-6 flex touch-pan-x snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth border-t border-l border-white/20 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {[0, 1].map((cycle) =>
+          {(nearViewport ? [0, 1] : [0]).map((cycle) =>
             GOOGLE_REVIEW_HIGHLIGHTS.map((review) => (
               <figure
                 key={`${cycle}-${review.author}`}

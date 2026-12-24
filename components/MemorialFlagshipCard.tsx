@@ -15,6 +15,7 @@ type Props = {
   actionLabel?: string;
   actionVariant?: 'filled' | 'outline';
   priority?: boolean;
+  prefetch?: boolean;
   imageFillsFrame?: boolean;
 };
 
@@ -32,12 +33,14 @@ export default function MemorialFlagshipCard({
     ? 'Customize this style in 3D'
     : 'Customize this Style in 3D',
   priority,
+  prefetch,
   imageFillsFrame,
 }: Props) {
   return (
     <div className="day:border-[#e2dad0] day:bg-white day:shadow-xl relative flex h-full flex-col overflow-hidden rounded-sm border border-white/12 bg-[#161513] p-5 shadow-2xl">
       <Link
         href={href}
+        prefetch={prefetch}
         aria-label={`${actionLabel}: ${name}`}
         className="day:border-[#ece5d9] day:bg-[#f6f3ed] relative block aspect-[4/3] w-full shrink-0 overflow-hidden rounded-sm border border-white/10 bg-[#0e0d0c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cfac6c]"
       >
@@ -87,6 +90,7 @@ export default function MemorialFlagshipCard({
 
       <Link
         href={href}
+        prefetch={prefetch}
         className={`mt-auto flex min-h-10 w-full items-center justify-center gap-2 rounded-sm border px-4 py-2.5 font-semibold transition-colors ${
           actionVariant === 'outline'
             ? 'day:border-neutral-400 day:text-[#1d1a17] day:hover:bg-neutral-100 day:focus-visible:outline-[#6f511c] border-white/35 text-sm text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cfac6c]'
