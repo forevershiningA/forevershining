@@ -8,17 +8,17 @@ import {
 export default function HomeFooter() {
   return (
     <footer className="day:bg-gray-100 day:border-gray-200 relative border-t border-[#d4af37]/20 bg-[#050402]">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
-        <div className="day:text-gray-900 grid grid-cols-1 gap-10 text-white sm:grid-cols-2 lg:grid-cols-[1fr_0.75fr_0.85fr_2.1fr]">
-          <div>
+      <div className="mx-auto max-w-7xl px-6 py-10 lg:py-12">
+        <div className="day:text-gray-900 grid grid-cols-2 gap-6 text-white lg:grid-cols-[1fr_0.75fr_0.85fr_2.1fr]">
+          <div className="col-span-2 sm:col-span-1">
             <div className="flex items-center gap-3 font-serif text-2xl">
               <span className="tracking-wide">Forever Shining</span>
             </div>
             <Image
-              src="/webp/forever-logo.webp"
+              src="/ico/forever-transparent-logo-bw.png"
               alt="Forever Shining - Design Online"
               width={200}
-              height={120}
+              height={123}
               className="mt-4 h-[100px] w-auto select-none"
               sizes="167px"
               draggable={false}
@@ -139,10 +139,10 @@ export default function HomeFooter() {
             <ul className="day:text-gray-600 mt-4 space-y-1 text-sm text-white/70">
               <li>
                 <Link
-                  href="/#video-tutorials"
+                  href="/memorials/video-guides"
                   className="day:hover:text-gray-900 inline-block cursor-pointer py-1 transition-colors hover:text-white"
                 >
-                  Video Tutorials
+                  Video Guides
                 </Link>
               </li>
               <li>
@@ -180,7 +180,7 @@ export default function HomeFooter() {
             </ul>
           </div>
 
-          <div className="lg:min-w-0">
+          <div className="col-span-2 min-w-0 sm:col-span-1">
             <p className="day:text-amber-700 font-serif text-sm tracking-[0.4em] text-[#f3d48f] uppercase">
               Get in Touch
             </p>

@@ -4,7 +4,6 @@ import { getProductCardImage } from '#/lib/product-card-image';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { HOME_PRODUCT_OPTIONS } from '#/app/_internal/home-products';
-import { PRODUCT_BADGES } from '#/lib/memorial-category-details';
 import { getProductPriceSamples } from '#/lib/server/product-pricing';
 
 export default async function HomeProductSection() {
@@ -15,41 +14,21 @@ export default async function HomeProductSection() {
     <section
       id="featured-products"
       aria-labelledby="home-products-heading"
-      className="day:border-[#e2dad0] day:bg-[#f8f6f0] relative scroll-mt-24 border-y border-white/10 bg-[#0d0c0b] py-20"
+      className="day:border-[#e2dad0] day:bg-[#f8f6f0] relative scroll-mt-24 border-y border-white/10 bg-[#0d0c0b] py-10 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <span className="day:text-[#8a651f] text-xs font-semibold tracking-widest text-[#cfac6c] uppercase">
-              Cemetery Memorials &amp; Cremation Urns
-            </span>
-            <h2
-              id="home-products-heading"
-              className="day:text-[#1d1a17] mt-2 font-serif text-[clamp(1rem,5.4vw,3rem)] leading-tight font-normal text-white lg:text-[min(4vw,3rem)]"
-            >
-              Headstones, Plaques &amp; Monuments
-            </h2>
-            <p className="day:text-[#625a51] mt-4 max-w-2xl text-base leading-relaxed text-white/70">
-              Compare engraved granite headstones, cast bronze plaques, and full
-              grave monuments. Sample prices are estimates. Check your quote for
-              the base, taxes, shipping, permits, and installation. Only listed
-              items are included.
-            </p>
-          </div>
-
-          <Link
-            href="/select-product"
-            prefetch={false}
-            className="day:border-[#beb4a5] day:text-[#1d1a17] day:hover:bg-[#e4ddcf] inline-flex items-center gap-2 rounded-sm border border-white/20 px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-white/10"
-          >
-            <span>Browse All Memorials</span>
-            <ArrowRightIcon className="size-3.5" />
-          </Link>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <h2
+          id="home-products-heading"
+          className="day:text-[#1d1a17] mt-2 font-serif text-[clamp(1rem,5.4vw,3rem)] leading-tight font-normal text-white lg:text-[min(4vw,3rem)]"
+        >
+          Headstones, Plaques &amp; Monuments
+        </h2>
+        <p className="day:text-[#625a51] mt-4 max-w-2xl text-base leading-relaxed text-white/70">
+          Prices are estimates. Check your quote for the base, taxes, shipping,
+          permits, and installation. Only listed items are included.
+        </p>
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((product) => {
-            const badge = PRODUCT_BADGES[product.id];
             const priceSample = priceSamples[product.id];
 
             return (
@@ -61,43 +40,35 @@ export default async function HomeProductSection() {
                 <Link
                   href={product.href}
                   aria-label={`Design your custom ${product.name}`}
-                  className="day:border-[#e8e2d7] day:bg-[#f6f3ed] relative block aspect-[4/3] overflow-hidden border-b border-white/10 bg-[#0e0d0c] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#cfac6c]"
+                  className="day:border-[#e8e2d7] day:bg-[#f6f3ed] relative block aspect-[4/3] overflow-hidden border-b border-white/10 bg-[#0e0d0c] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#cfac6c] max-sm:max-h-56"
                 >
                   <Image
                     src={getProductCardImage(product.id) ?? product.image}
                     alt={product.name}
                     fill
-                    sizes="(min-width: 1280px) 387px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 640px) calc(50vw - 36px), calc(100vw - 32px)"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    sizes="(min-width: 1280px) 387px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 640px) calc(50vw - 32px), calc(100vw - 32px)"
+                    className="object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </Link>
 
                 {/* Content */}
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col p-4">
                   <div className="flex-1">
-                    <p className="day:text-[#8a651f] flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-[#cfac6c] uppercase">
-                      {product.category}
-                      {badge && (
-                        <span className="day:border-[#d5c9b7] day:text-[#6f511c] rounded-full border border-white/20 px-2 py-0.5 text-[10px] text-[#e6cb8b]">
-                          {badge.label}
-                        </span>
-                      )}
-                    </p>
                     <h3 className="day:text-[#1d1a17] mt-1 font-serif text-xl font-normal text-white">
-                      {product.name}
+                      <Link
+                        href={product.learnMoreHref}
+                        className="underline-offset-4 hover:underline"
+                      >
+                        {product.name}
+                      </Link>
                     </h3>
                     <p className="day:text-[#625a51] mt-2 text-sm leading-relaxed text-white/70">
                       {product.description}
                     </p>
-                    {badge?.highlight && (
-                      <p className="day:text-[#8a651f] mt-2 text-xs font-medium text-[#cfac6c]/90">
-                        ✦ {badge.highlight}
-                      </p>
-                    )}
                   </div>
 
                   {/* Pricing and Action */}
-                  <div className="day:border-[#ebe4da] mt-6 border-t border-white/10 pt-4">
+                  <div className="mt-3">
                     <div className="mb-3 flex items-baseline justify-between">
                       {priceSample ? (
                         <MemorialPrice sample={priceSample} card />
@@ -120,13 +91,6 @@ export default async function HomeProductSection() {
                         </span>
                         <ArrowRightIcon className="size-4" aria-hidden="true" />
                       </Link>
-
-                      <Link
-                        href={product.learnMoreHref}
-                        className="day:text-[#756c62] day:hover:text-[#1d1a17] inline-flex min-h-10 items-center justify-center py-2 text-center text-xs text-white/60 transition-colors hover:text-white"
-                      >
-                        Explore {product.name} →
-                      </Link>
                     </div>
                   </div>
                 </div>
@@ -135,7 +99,7 @@ export default async function HomeProductSection() {
           })}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-7 text-center">
           <Link
             href="/select-product"
             prefetch={false}
@@ -144,10 +108,6 @@ export default async function HomeProductSection() {
             <span>View All Memorial Options</span>
             <ArrowRightIcon className="size-4" />
           </Link>
-          <p className="day:text-[#756c62] mt-3 text-xs text-white/50">
-            Compare granite headstones, bronze plaques, full monuments, and
-            cremation urns.
-          </p>
         </div>
       </div>
     </section>

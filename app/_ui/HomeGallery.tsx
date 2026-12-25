@@ -89,7 +89,7 @@ export default function HomeGallery({
       className={
         standalone
           ? 'day:bg-[#f8f6f0] day:text-[#1d1a17] min-h-screen bg-[#0d0c0b] text-white transition-colors'
-          : 'day:border-stone-200 day:bg-[#f3f1ed] scroll-mt-8 border-y border-white/10 bg-[#151412] py-20'
+          : 'day:border-stone-200 day:bg-[#f3f1ed] scroll-mt-8 border-y border-white/10 bg-[#151412] py-10 lg:py-14'
       }
     >
       <div
@@ -170,41 +170,43 @@ export default function HomeGallery({
             >
               {standalone
                 ? 'Real photography of handcrafted granite headstones, bronze plaques, monuments, and pet tributes installed across Australia, North America, and worldwide. Select any photo to inspect craftsmanship, fonts, and permanent finishes.'
-                : 'Browse photos of finished granite headstones, bronze plaques, and cemetery monuments. Compare lettering, portraits, and engraved designs.'}
+                : 'Explore lettering, portraits and finishes on installed memorials. Select a photo to enlarge.'}
             </p>
           </div>
 
-          <div
-            role="group"
-            aria-label="Filter gallery by memorial type"
-            className="mt-8 flex flex-wrap gap-2"
-          >
-            {availableCategories.map((group) => (
-              <button
-                key={group.id}
-                type="button"
-                aria-pressed={category === group.id}
-                onClick={() => {
-                  setCategory(group.id);
-                  setVisibleCount(12);
-                }}
-                className={`min-h-11 rounded-sm border px-4 py-2 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cfac6c] ${
-                  category === group.id
-                    ? 'day:border-[#cfac6c] day:bg-[#cfac6c] day:text-[#17120a] border-[#cfac6c] bg-[#cfac6c] font-semibold text-[#17120a] shadow-sm'
-                    : standalone
-                      ? 'day:border-[#dcd5c9] day:bg-white/80 day:text-[#5c544a] day:hover:border-[#cfac6c] day:hover:text-[#1d1a17] border-white/15 bg-white/5 text-white/70 hover:border-[#cfac6c] hover:text-white'
-                      : 'day:border-stone-300 day:text-stone-700 border-white/20 text-white/80 hover:border-[#cfac6c]'
-                }`}
-              >
-                <span>{group.name}</span>
-                {standalone && (
-                  <span className="ml-1.5 text-xs opacity-60">
-                    ({group.count})
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
+          {standalone && (
+            <div
+              role="group"
+              aria-label="Filter gallery by memorial type"
+              className="mt-8 flex flex-wrap gap-2"
+            >
+              {availableCategories.map((group) => (
+                <button
+                  key={group.id}
+                  type="button"
+                  aria-pressed={category === group.id}
+                  onClick={() => {
+                    setCategory(group.id);
+                    setVisibleCount(12);
+                  }}
+                  className={`min-h-11 rounded-sm border px-4 py-2 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cfac6c] ${
+                    category === group.id
+                      ? 'day:border-[#cfac6c] day:bg-[#cfac6c] day:text-[#17120a] border-[#cfac6c] bg-[#cfac6c] font-semibold text-[#17120a] shadow-sm'
+                      : standalone
+                        ? 'day:border-[#dcd5c9] day:bg-white/80 day:text-[#5c544a] day:hover:border-[#cfac6c] day:hover:text-[#1d1a17] border-white/15 bg-white/5 text-white/70 hover:border-[#cfac6c] hover:text-white'
+                        : 'day:border-stone-300 day:text-stone-700 border-white/20 text-white/80 hover:border-[#cfac6c]'
+                  }`}
+                >
+                  <span>{group.name}</span>
+                  {standalone && (
+                    <span className="ml-1.5 text-xs opacity-60">
+                      ({group.count})
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
       <div
@@ -214,17 +216,17 @@ export default function HomeGallery({
             : 'mx-auto max-w-7xl px-6 lg:px-8'
         }
       >
-        <p
-          aria-live="polite"
-          className={
-            standalone
-              ? 'day:text-[#756c62] text-sm text-[#a89d8d]'
-              : 'day:text-stone-600 mt-5 text-sm text-white/60'
-          }
+        {standalone && (
+          <p
+            aria-live="polite"
+            className="day:text-[#756c62] text-sm text-[#a89d8d]"
+          >
+            {photos.length} photos · Select a photo to enlarge
+          </p>
+        )}
+        <div
+          className={`mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 ${standalone ? 'sm:grid-cols-3' : ''}`}
         >
-          {photos.length} photos · Select a photo to enlarge
-        </p>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {photos.slice(0, visibleCount).map((photo, index) => (
             <button
               key={photo.src}
@@ -256,15 +258,6 @@ export default function HomeGallery({
             >
               Show more photos ({photos.length - visibleCount} remaining)
             </button>
-            {!standalone && (
-              <Link
-                href="/memorials/gallery"
-                className="day:border-[#b8ad9e] day:text-[#1d1a17] day:hover:bg-[#e4ddcf] inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#cfac6c] hover:text-[#e3c887]"
-              >
-                <span>View Full Memorial Gallery</span>
-                <ArrowRightIcon className="size-4" aria-hidden="true" />
-              </Link>
-            )}
           </div>
         ) : (
           !standalone && (

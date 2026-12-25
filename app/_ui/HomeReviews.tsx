@@ -139,7 +139,7 @@ export default function HomeReviews() {
               id="google-reviews-heading"
               className="mt-2 font-serif text-3xl leading-tight"
             >
-              Words from families we have helped
+              What families say about our work
             </h2>
           </div>
           <a
@@ -163,7 +163,7 @@ export default function HomeReviews() {
           onPointerDown={() => setReviewsPaused(true)}
           onPointerUp={() => setReviewsPaused(false)}
           onScroll={handleReviewsScroll}
-          className="day:gap-4 day:border-transparent day:py-3 mt-6 flex touch-pan-x snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth border-t border-l border-white/20 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="day:gap-4 day:border-transparent day:py-3 mt-6 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth border-t border-l border-white/20 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {(nearViewport ? [0, 1] : [0]).map((cycle) =>
             GOOGLE_REVIEW_HIGHLIGHTS.map((review) => (
@@ -172,12 +172,6 @@ export default function HomeReviews() {
                 aria-hidden={cycle === 1}
                 className="day:rounded-sm day:border day:border-[#e4ddd2] day:bg-white day:shadow-[0_10px_30px_rgba(0,0,0,0.03)] day:lg:min-w-[calc((100%-2rem)/3)] day:xl:min-w-[calc((100%-3rem)/4)] flex min-h-40 min-w-[270px] snap-start flex-col justify-between border-r border-b border-white/20 p-5 sm:min-w-[310px] sm:p-6 lg:min-w-[33.333333%] xl:min-w-[25%]"
               >
-                <span
-                  aria-hidden="true"
-                  className="day:text-[#9a742f] mb-2 block h-8 font-serif text-5xl leading-none text-[#d8b66f]"
-                >
-                  “
-                </span>
                 <p className="day:text-[#1d1a17] font-sans text-base leading-7 text-pretty text-white">
                   {review.text}
                 </p>
@@ -186,7 +180,7 @@ export default function HomeReviews() {
                     {review.author}
                   </span>
                   {'category' in review && <span>{review.category}</span>}
-                  <span>Google review highlight</span>
+                  <span>Google review summary</span>
                 </figcaption>
               </figure>
             )),

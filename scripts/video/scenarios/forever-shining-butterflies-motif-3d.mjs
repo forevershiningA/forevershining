@@ -1,0 +1,87 @@
+const role = (name) => ({ by: 'role', role: 'button', name, first: true });
+
+export const foreverShiningButterfliesMotif3dScenario = Object.freeze({
+  id: 'forever-shining-butterflies-motif-3d',
+  title: 'Gold Butterfly Emblem on a 3D Headstone (Forever Shining)',
+  route: '/traditional-engraved-headstone/select-motifs?capture=social',
+  outputBaseName: 'social-forever-shining-butterflies-motif-3d',
+  defaultFormats: ['vertical'],
+  maxDurationSeconds: 30,
+  posterTimeSeconds: 1.5,
+  steps: [
+    {
+      action: 'request',
+      path: '/api/motifs/db?category=motif',
+      label: 'Motif warmup',
+    },
+    { action: 'pause', ms: 700 },
+    {
+      action: 'caption',
+      eyebrow: 'Forever Shining',
+      title: 'A delicate symbol of remembrance in 3D',
+      body: 'Add a gold-gilded butterfly emblem to a custom granite memorial.',
+      afterMs: 1600,
+    },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Step 1',
+      title: 'Explore butterfly emblems',
+      body: 'Choose from hand-crafted engraved motifs that tell their story.',
+      afterMs: 600,
+    },
+    { action: 'click', target: role(/Butterflies/i), afterMs: 900 },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Step 2',
+      title: 'Preview the gold finish in 3D',
+      body: 'See the engraved detail immediately on polished granite.',
+      afterMs: 500,
+    },
+    {
+      action: 'click',
+      target: {
+        by: 'css',
+        selector: 'div.grid.grid-cols-3 > button',
+        first: true,
+      },
+      afterMs: 1100,
+    },
+    {
+      action: 'click',
+      target: { by: 'text', text: 'Preview', exact: true, first: true },
+      fast: true,
+      afterMs: 900,
+    },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Live 3D Preview',
+      title: 'Inspect every angle in 3D',
+      body: 'Rotate the monument and refine every detail before ordering.',
+      afterMs: 500,
+    },
+    {
+      action: 'dragCanvas',
+      from: { x: 0.72, y: 0.48 },
+      delta: { x: -165, y: 0 },
+      steps: 24,
+      afterMs: 700,
+    },
+    {
+      action: 'dragCanvas',
+      from: { x: 0.28, y: 0.48 },
+      delta: { x: 185, y: 0 },
+      steps: 24,
+      afterMs: 800,
+    },
+    {
+      action: 'caption',
+      eyebrow: 'Forever Shining',
+      title: 'Design your own 3D memorial',
+      body: 'Free interactive 3D headstone preview online.',
+      afterMs: 2500,
+    },
+  ],
+});

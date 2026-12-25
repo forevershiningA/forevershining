@@ -3,8 +3,7 @@ export const HOME_PRODUCT_OPTIONS = [
     id: '4',
     name: 'Laser-Etched Black Granite Headstone',
     category: 'Custom headstones',
-    description:
-      'Create a polished black granite headstone with a photographic portrait, personal inscription, and detailed laser-etched artwork.',
+    description: 'Etch a portrait and inscription into polished black granite.',
     image: '/webp/products/APP_ID_4-big.webp',
     href: '/laser-etched-black-granite-headstone/select-shape',
     learnMoreHref: '/memorials/headstones',
@@ -13,8 +12,7 @@ export const HOME_PRODUCT_OPTIONS = [
     id: '124',
     name: 'Traditional Engraved Headstone',
     category: 'Granite memorials',
-    description:
-      'Choose a traditional granite headstone shape, stone color, engraved wording, motifs, and coordinated memorial accessories.',
+    description: 'Choose a granite color, lettering and engraved motifs.',
     image: '/webp/products/APP_ID_124-big.webp',
     href: '/traditional-engraved-headstone/select-shape',
     learnMoreHref: '/memorials/headstones',
@@ -23,8 +21,7 @@ export const HOME_PRODUCT_OPTIONS = [
     id: '5',
     name: 'Bronze Memorial Plaque',
     category: 'Memorial plaques',
-    description:
-      'Choose a border, background color, and emblems for a cast bronze grave marker with raised lettering.',
+    description: 'Pair raised lettering with a border and cast bronze emblems.',
     image: '/webp/products/APP_ID_5-big.webp',
     href: '/bronze-plaque/select-shape',
     learnMoreHref: '/memorials/plaques',
@@ -34,7 +31,7 @@ export const HOME_PRODUCT_OPTIONS = [
     name: 'Full Color Memorial Plaque',
     category: 'Personalized plaques',
     description:
-      'Combine photographs, color backgrounds, meaningful text, and decorative details in a durable personalized memorial plaque.',
+      'Combine family photos with a colorful background and dedication.',
     image: '/webp/products/APP_ID_32-big.webp',
     href: '/full-colour-plaque/select-shape',
     learnMoreHref: '/memorials/plaques',
@@ -44,7 +41,7 @@ export const HOME_PRODUCT_OPTIONS = [
     name: 'Black Granite Full Monument',
     category: 'Full monuments',
     description:
-      'Choose a single or companion monument with an upright headstone and a granite ledger that covers the grave.',
+      'Cover a single or shared grave with a granite ledger and headstone.',
     image: '/webp/products/APP_ID_100-big.webp',
     href: '/laser-etched-black-granite-full-monument/select-shape',
     learnMoreHref: '/memorials/full-monuments',
@@ -53,8 +50,7 @@ export const HOME_PRODUCT_OPTIONS = [
     id: '2350',
     name: 'Stainless Steel Memorial Urn',
     category: 'Memorial urns',
-    description:
-      'Add a portrait and dedication to the enamel inlay of a stainless steel cremation urn.',
+    description: 'Personalize the enamel inlay with a portrait and dedication.',
     image: '/webp/products/APP_ID_2350-big.webp',
     href: '/stainless-steel-vitreous-enamel-inlaid-urn/select-shape',
     learnMoreHref: '/memorials/urns',

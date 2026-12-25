@@ -34,6 +34,7 @@
     "test:e2e:report": "playwright show-report",
     "video:hero": "pnpm build && node scripts/record-hero-video.mjs",
     "video:content": "pnpm build && node scripts/render-configurator-video.mjs --formats all",
+    "video:guides": "node scripts/video/guides.mjs",
     "video:list": "node scripts/render-configurator-video.mjs --list",
     "validate": "pnpm type-check && pnpm lint && pnpm format:check",
     "cache:clear": "node scripts/clear-svg-cache.js",

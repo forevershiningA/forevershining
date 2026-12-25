@@ -103,44 +103,22 @@ export default async function HomeSplash() {
       aria-labelledby="home-heading"
       className="day:border-[#bdb4a6] day:bg-none day:bg-[#f1ede3] relative flex flex-col overflow-hidden border-b border-[#cfac6c]/20 bg-[#100d09]"
     >
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8 lg:pb-20">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
           <div className="flex max-w-xl flex-col items-start text-left">
-            {/* Category / Craftsmanship pill */}
-            <span className="day:border-[#d0c2ad] day:bg-[#e8e0d1] day:text-[#74551d] mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#cfac6c]/40 bg-[#cfac6c]/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#e6cb8b] uppercase">
-              Granite Headstones &amp; Bronze Grave Markers
-            </span>
-
             <h1
               id="home-heading"
               className="day:text-[#1d1a17] !mb-0 scroll-mt-24 !pb-0 font-serif text-[2.25rem] leading-[1.10] tracking-[-0.025em] text-[#f4eee4] sm:text-[2.85rem] lg:text-5xl lg:leading-[1.08]"
             >
-              Design a Custom Headstone
-              <br className="hidden lg:block" /> or Memorial Plaque
+              Design a Memorial That Tells Their Story
             </h1>
-
-            <div className="day:text-[#5c544a] mt-5 max-w-lg space-y-3 text-base leading-7 text-pretty text-[#bdb3a5] sm:text-lg sm:leading-8">
-              <p>
-                Choose an upright headstone, a companion monument for two, or a
-                memorial plaque. Check the size against your{' '}
-                <Link
-                  href="/memorials/cemetery-requirements"
-                  prefetch={false}
-                  className="day:text-[#74551d] font-medium text-[#e6cb8b] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  local cemetery’s requirements
-                </Link>
-                .
-              </p>
-              <p>
-                Add a portrait, names, dates, and an epitaph. Preview your
-                memorial in 3D, see the price as you make changes, and share the
-                design with family.
-              </p>
-            </div>
-
+            <p className="day:text-[#5c544a] mt-4 max-w-lg text-base leading-relaxed text-pretty text-[#d3cabb] sm:text-lg">
+              Personalize a headstone, plaque or monument in 3D. Add photos and
+              inscriptions, see the price change as you design, and share your
+              design with family.
+            </p>
             {/* Dual Action CTAs */}
-            <div className="relative z-20 mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
+            <div className="relative z-20 mt-5 flex w-full flex-col gap-2 sm:mt-6 sm:flex-row sm:items-center">
               <Link
                 href="/select-product"
                 prefetch={false}

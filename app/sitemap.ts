@@ -1,3 +1,4 @@
+import videoGuides from '#/app/_internal/video-guides.json';
 import { SITE_URL } from '#/lib/site-url';
 import {
   cemeteryRegions,
@@ -143,6 +144,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages,
     ...guidePages,
+    ...['', ...videoGuides.map(({ slug }) => '/' + slug)].map((suffix) => ({
+      url: BASE_URL + '/memorials/video-guides' + suffix,
+    })),
     ...memorialTypePagesSitemap,
     ...productPages,
     ...categoryPages,

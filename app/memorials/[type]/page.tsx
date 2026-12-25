@@ -1,3 +1,4 @@
+import HomeHeadstoneShapes from '#/app/_ui/HomeHeadstoneShapes';
 import {
   australiaContact,
   northAmericaContact,
@@ -619,6 +620,7 @@ export default async function MemorialTypePage({ params }: PageProps) {
         {/* ========================================================================= */}
         {/* 4. HOW IT WORKS                                                           */}
         {/* ========================================================================= */}
+        {type === 'headstones' && <HomeHeadstoneShapes />}
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <span className="day:text-[#8a651f] text-xs font-semibold tracking-widest text-[#cfac6c] uppercase">

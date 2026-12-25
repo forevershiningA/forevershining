@@ -27,9 +27,11 @@ const headerMemorialLinks: MemorialTypeSlug[] = [
 ];
 
 export default function MemorialPublicHeader({
+  compact = false,
   activeType,
   className = '',
 }: {
+  compact?: boolean;
   activeType?:
     | MemorialTypeSlug
     | 'gallery'
@@ -44,7 +46,9 @@ export default function MemorialPublicHeader({
     <header
       className={`day:border-neutral-200 day:bg-[var(--public-header-background,white)] day:text-[#1d1a17] relative z-50 border-b border-white/10 bg-[#141311] text-white transition-colors ${className}`}
     >
-      <div className="mx-auto flex min-h-20 max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:min-h-24 sm:px-6 lg:min-h-28 lg:flex-nowrap lg:px-8 lg:py-1">
+      <div
+        className={`mx-auto flex ${compact ? 'min-h-16' : 'min-h-20 sm:min-h-24 lg:min-h-28'} max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6 lg:flex-nowrap lg:px-8 lg:py-1`}
+      >
         <Link
           href="/"
           prefetch={false}
@@ -56,13 +60,17 @@ export default function MemorialPublicHeader({
             alt="Forever Shining — Design Online"
             width={400}
             height={246}
-            className="h-16 w-auto object-contain sm:h-20 lg:h-24"
+            className={
+              compact
+                ? 'h-12 w-auto sm:h-16 lg:h-20'
+                : 'h-16 w-auto object-contain sm:h-20 lg:h-24'
+            }
             priority
           />
         </Link>
 
         <div
-          className={`order-last basis-full lg:order-none lg:block lg:flex-1 lg:basis-auto ${showOfficeContacts ? '' : 'hidden'}`}
+          className={`order-last basis-full lg:order-none lg:block lg:flex-1 lg:basis-auto ${showOfficeContacts && !compact ? '' : 'hidden'}`}
         >
           <div className="day:text-[#74551d] hidden items-center justify-center gap-3 text-[#e6cb8b] lg:flex 2xl:gap-6">
             <span className="flex items-center gap-2 text-sm font-semibold">

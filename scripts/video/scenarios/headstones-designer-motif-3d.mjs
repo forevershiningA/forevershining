@@ -1,0 +1,87 @@
+const role = (name) => ({ by: 'role', role: 'button', name, first: true });
+
+export const headstonesDesignerMotif3dScenario = Object.freeze({
+  id: 'headstones-designer-motif-3d',
+  title: 'Add a Meaningful 3D Motif (Forever Shining)',
+  route: '/traditional-engraved-headstone/select-motifs?capture=social',
+  outputBaseName: 'social-headstones-designer-motif-3d',
+  defaultFormats: ['vertical'],
+  maxDurationSeconds: 32,
+  posterTimeSeconds: 1.5,
+  steps: [
+    {
+      action: 'request',
+      path: '/api/motifs/db?category=motif',
+      label: 'Motif warmup',
+    },
+    { action: 'pause', ms: 800 },
+    {
+      action: 'caption',
+      eyebrow: 'Forever Shining',
+      title: 'Add a meaningful symbol in 3D',
+      body: 'Personalize a headstone with delicate engraved artwork.',
+      afterMs: 1700,
+    },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Step 1',
+      title: 'Choose a motif category',
+      body: 'From birds and flowers to faith and nature emblems.',
+      afterMs: 600,
+    },
+    { action: 'click', target: role(/Birds/i), afterMs: 900 },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Step 2',
+      title: 'Place it on the granite',
+      body: 'Instant 3D preview with crisp engraving detail.',
+      afterMs: 500,
+    },
+    {
+      action: 'click',
+      target: {
+        by: 'css',
+        selector: 'div.grid.grid-cols-3 > button',
+        first: true,
+      },
+      afterMs: 1100,
+    },
+    {
+      action: 'click',
+      target: { by: 'text', text: 'Preview', exact: true, first: true },
+      fast: true,
+      afterMs: 900,
+    },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Live 3D Preview',
+      title: 'See every detail in 3D',
+      body: 'Rotate the monument to review balance and finish.',
+      afterMs: 500,
+    },
+    {
+      action: 'dragCanvas',
+      from: { x: 0.72, y: 0.48 },
+      delta: { x: -165, y: 0 },
+      steps: 24,
+      afterMs: 700,
+    },
+    {
+      action: 'dragCanvas',
+      from: { x: 0.28, y: 0.48 },
+      delta: { x: 185, y: 0 },
+      steps: 24,
+      afterMs: 800,
+    },
+    {
+      action: 'caption',
+      eyebrow: 'Forever Shining',
+      title: 'Design your own 3D memorial',
+      body: 'Preview shapes, granite, inscriptions and motifs in 3D.',
+      afterMs: 2600,
+    },
+  ],
+});

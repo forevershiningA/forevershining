@@ -77,6 +77,7 @@ async function installCaptureUi(page) {
     const style = document.createElement('style');
     style.textContent = `
       html[data-video-capture='true'], html[data-video-capture='true'] * { cursor: none !important; }
+      html[data-video-capture='true'] [aria-label='Loading material preview'] { display: none !important; }
       #video-capture-cursor {
         position: fixed; top: 0; left: 0; z-index: 2147483647;
         width: 24px; height: 24px; border: 2px solid rgba(255,255,255,.95);
@@ -436,16 +437,17 @@ async function exportFormat({
     '+faststart',
     mp4Output,
   ]);
+  // Negative offsets select a frame near the end of the finished clip.
+  const posterTime = scenario.posterTimeSeconds ?? 1.5;
   await runFfmpeg(rootDir, [
     '-y',
-    '-ss',
-    (contentStartSeconds + (scenario.posterTimeSeconds ?? 1.5)).toFixed(3),
+    posterTime < 0 ? '-sseof' : '-ss',
+    (posterTime < 0 ? posterTime : contentStartSeconds + posterTime).toFixed(3),
     '-i',
-    rawVideoPath,
+    posterTime < 0 ? mp4Output : rawVideoPath,
     '-frames:v',
     '1',
-    '-vf',
-    videoFilter,
+    ...(posterTime < 0 ? [] : ['-vf', videoFilter]),
     '-c:v',
     'libwebp',
     '-quality',
@@ -495,9 +497,10 @@ export async function renderVideoScenario({
       colorScheme: 'light',
       recordVideo: { dir: tempDir, size: captureProfile.viewport },
     });
-    await context.addInitScript(() =>
-      localStorage.setItem('fs_ui_theme', 'day'),
-    );
+    await context.addInitScript((social) => {
+      localStorage.setItem('fs_ui_theme', 'day');
+      if (social) sessionStorage.setItem('display_currency', 'USD');
+    }, scenario.route.includes('capture=social'));
     const recordingStartedAt = Date.now();
     const page = await context.newPage();
     const video = page.video();
@@ -506,6 +509,22 @@ export async function renderVideoScenario({
     });
     if (scenario.requiresDesigner !== false) await waitForDesigner(page);
     await installCaptureUi(page);
+    if (scenario.preloadImages?.length) {
+      await page.evaluate(
+        (urls) =>
+          Promise.all(
+            urls.map(
+              (url) =>
+                new Promise((resolve) => {
+                  const img = new Image();
+                  img.onload = img.onerror = () => resolve();
+                  img.src = url;
+                }),
+            ),
+          ),
+        scenario.preloadImages,
+      );
+    }
     const contentStartSeconds = Math.max(
       0,
       (Date.now() - recordingStartedAt) / 1000,

@@ -1,0 +1,87 @@
+const role = (name) => ({ by: 'role', role: 'button', name, first: true });
+
+export const foreverShiningNatureMotif3dScenario = Object.freeze({
+  id: 'forever-shining-nature-motif-3d',
+  title: 'Botanical Nature Emblem on a 3D Headstone (Forever Shining)',
+  route: '/traditional-engraved-headstone/select-motifs?capture=social',
+  outputBaseName: 'social-forever-shining-nature-motif-3d',
+  defaultFormats: ['vertical'],
+  maxDurationSeconds: 30,
+  posterTimeSeconds: 1.5,
+  steps: [
+    {
+      action: 'request',
+      path: '/api/motifs/db?category=motif',
+      label: 'Motif warmup',
+    },
+    { action: 'pause', ms: 700 },
+    {
+      action: 'caption',
+      eyebrow: 'Forever Shining',
+      title: 'Celebrate a love of nature in 3D',
+      body: 'Add delicate engraved botanical artwork to a granite memorial.',
+      afterMs: 1600,
+    },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Step 1',
+      title: 'Browse plants & tree motifs',
+      body: 'Peaceful natural symbols crafted for lasting engraving.',
+      afterMs: 600,
+    },
+    { action: 'click', target: role(/Plants/i), afterMs: 900 },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Step 2',
+      title: 'Place it directly on the granite',
+      body: 'Instant 3D preview with crisp gold-gilded detail.',
+      afterMs: 500,
+    },
+    {
+      action: 'click',
+      target: {
+        by: 'css',
+        selector: 'div.grid.grid-cols-3 > button',
+        first: true,
+      },
+      afterMs: 1100,
+    },
+    {
+      action: 'click',
+      target: { by: 'text', text: 'Preview', exact: true, first: true },
+      fast: true,
+      afterMs: 900,
+    },
+    { action: 'hideCaption', afterMs: 200 },
+    {
+      action: 'caption',
+      eyebrow: 'Live 3D Preview',
+      title: 'See every detail from all angles',
+      body: 'Customize granite, inscriptions and motifs online.',
+      afterMs: 500,
+    },
+    {
+      action: 'dragCanvas',
+      from: { x: 0.72, y: 0.48 },
+      delta: { x: -165, y: 0 },
+      steps: 24,
+      afterMs: 700,
+    },
+    {
+      action: 'dragCanvas',
+      from: { x: 0.28, y: 0.48 },
+      delta: { x: 185, y: 0 },
+      steps: 24,
+      afterMs: 800,
+    },
+    {
+      action: 'caption',
+      eyebrow: 'Forever Shining',
+      title: 'Design your own 3D memorial',
+      body: 'Free interactive 3D headstone preview online.',
+      afterMs: 2500,
+    },
+  ],
+});

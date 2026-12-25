@@ -6,7 +6,6 @@ import { SITE_URL } from '#/lib/site-url';
 import type { Metadata } from 'next';
 import MemorialPublicHeader from '#/components/MemorialPublicHeader';
 import HomeSplash from './_ui/HomeSplash';
-import HomeHeadstoneShapes from './_ui/HomeHeadstoneShapes';
 import HomeReviews from './_ui/HomeReviews';
 import HomeProductSection from './_ui/HomeProductSection';
 import HomeAiPromptSection from './_ui/HomeAiPromptSection';
@@ -26,15 +25,27 @@ const totalGalleryCount = visibleGalleryGroups.reduce(
   0,
 );
 
-const homeGalleryCategories: GalleryCategory[] = visibleGalleryGroups.map(
-  (group) => ({
+const installationCaptions: Record<string, string> = {
+  '/gallery/installed-003.webp':
+    'Granite headstone with engraved butterflies and flowers',
+  '/gallery/installed-001.webp': 'Flush granite marker with two portraits',
+  '/gallery/installed-005.webp':
+    'Full monument with a polished ledger and engraved portrait',
+  '/gallery/installed-007.webp': 'Curved headstone with a portrait and horses',
+};
+const homeGalleryCategories: GalleryCategory[] = visibleGalleryGroups
+  .filter((group) => group.id === 'installed')
+  .map((group) => ({
     id: group.id,
     name: group.name,
     images: group.images
-      .slice(0, 12)
-      .map(({ src, thumbnail, alt }) => ({ src, thumbnail, alt })),
-  }),
-);
+      .filter((photo) => installationCaptions[photo.src])
+      .map(({ src, thumbnail }) => ({
+        src,
+        thumbnail,
+        alt: installationCaptions[src],
+      })),
+  }));
 
 const socialTitle = 'Design a Custom Headstone or Memorial Plaque';
 const socialDescription =
@@ -240,21 +251,23 @@ export default function Page() {
       >
         Skip to main content
       </a>
-      <MemorialPublicHeader className="[--public-header-background:#fafafa]" />
+      <MemorialPublicHeader
+        compact
+        className="[--public-header-background:#fafafa]"
+      />
       <main
         id="main-content"
         className="day:bg-[#f8f6f0] day:text-[#1d1a17] min-h-screen bg-[#0c0b0a] text-white"
       >
         <HomeSplash />
         <HomeProductSection />
-        <HomeAiPromptSection />
         <HomeReviews />
-        <HomeHeadstoneShapes />
         <HomeTutorial />
         <HomeGallery
           categories={homeGalleryCategories}
           totalCount={totalGalleryCount}
         />
+        <HomeAiPromptSection />
         <HomeFooterSections />
       </main>
       <HomeFooter />
