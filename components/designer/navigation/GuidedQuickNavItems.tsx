@@ -1,3 +1,4 @@
+import { useHeadstoneStore } from '#/lib/headstone-store';
 import {
   guidedQuickNavLabels,
   menuItems,
@@ -20,6 +21,7 @@ export function GuidedQuickNavItems({
   onNavigate,
   onBeforeNavigate,
 }: GuidedQuickNavItemsProps) {
+  const hasConstruction = useHeadstoneStore((s) => !!s.construction);
   const isMobile = variant === 'mobile';
 
   return slugs.map((slug) => {
@@ -30,11 +32,13 @@ export function GuidedQuickNavItems({
     const iconColour = slug === 'select-shape' ? 'day:stroke-[#000000]' : '';
     const isCurrent = activeSlug === slug;
     const label =
-      slug === 'select-material' && productId === '5'
-        ? 'Background'
-        : isMobile
-          ? guidedQuickNavLabels[slug]
-          : (guidedQuickNavLabels[slug] ?? item.name);
+      hasConstruction && slug === 'select-shape'
+        ? 'Finish'
+        : slug === 'select-material' && productId === '5'
+          ? 'Background'
+          : isMobile
+            ? guidedQuickNavLabels[slug]
+            : (guidedQuickNavLabels[slug] ?? item.name);
     const handleClick = () => {
       onBeforeNavigate?.(slug);
       onNavigate(slug);
@@ -50,7 +54,7 @@ export function GuidedQuickNavItems({
           aria-current={isCurrent ? 'step' : undefined}
           className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 transition-all ${
             isCurrent
-              ? 'day:bg-[#9a742f] day:text-white bg-[#c49a45] text-[#121110] shadow-sm'
+              ? 'day:bg-[#eadfc7] day:text-[#674914] bg-[#c49a45]/20 text-[#f2d58b] ring-1 ring-[#b99049]/50 ring-inset'
               : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/70 hover:bg-white/10 hover:text-white'
           }`}
         >
@@ -73,13 +77,13 @@ export function GuidedQuickNavItems({
         data-quick-nav-slug={slug}
         aria-current={isCurrent ? 'step' : undefined}
         title={`Go to ${label}`}
-        className={`group flex h-12 snap-start flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[10px] font-semibold transition-all ${
+        className={`group flex h-12 snap-start flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[11px] font-semibold transition-all ${
           isCurrent
             ? 'day:bg-[#9a742f] day:text-white bg-[#c49a45] text-[#121110] shadow-sm'
             : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/60 hover:bg-white/10 hover:text-white'
         }`}
       >
-        <Icon className={`h-5 w-5 ${iconColour}`} aria-hidden="true" />
+        <Icon className={`size-[21px] ${iconColour}`} aria-hidden="true" />
         <span className="truncate">{label}</span>
       </button>
     );

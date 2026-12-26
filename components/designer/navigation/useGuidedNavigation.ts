@@ -2,8 +2,10 @@
 
 import { useCallback, useMemo } from 'react';
 import { useHeadstoneStore } from '#/lib/headstone-store';
+import { useDesignerSceneVisible } from '#/lib/designer-scene-visible';
 import {
   getGuidedStepSlugs,
+  guidedQuickNavLabels,
   menuItems,
 } from '#/components/designer/navigation/designer-navigation-config';
 
@@ -23,6 +25,7 @@ export function useGuidedNavigation({
   designerStepSlug,
 }: UseGuidedNavigationOptions) {
   const cropCanvasData = useHeadstoneStore((state) => state.cropCanvasData);
+  const sceneVisible = useDesignerSceneVisible();
   const navigablePanelSlugs = useMemo(
     () => getGuidedStepSlugs(shouldHideMaterialStep),
     [shouldHideMaterialStep],
@@ -40,10 +43,9 @@ export function useGuidedNavigation({
       'select-motifs',
       ...(supportsAdditionsShortcut ? ['select-additions'] : []),
       'select-images',
-      'check-price',
-      'save-design',
+      ...(sceneVisible ? ['check-price', 'save-design'] : []),
     ],
-    [navigablePanelSlugs, supportsAdditionsShortcut],
+    [navigablePanelSlugs, supportsAdditionsShortcut, sceneVisible],
   );
 
   const currentSlugFromPathname = designerStepSlug ?? '';
@@ -63,8 +65,11 @@ export function useGuidedNavigation({
     (slug: string | null) =>
       slug === 'select-material' &&
       (productId === '5' || productId === '32' || isUrn)
-        ? 'Select Background'
-        : menuItems.find((item) => item.slug === slug)?.name,
+        ? 'Background'
+        : (slug && guidedQuickNavLabels[slug]) ||
+          menuItems
+            .find((item) => item.slug === slug)
+            ?.name.replace(/^Select /, ''),
     [isUrn, productId],
   );
 

@@ -173,7 +173,7 @@ export default function CemeterySizeReference({
   return (
     <section
       aria-label="Cemetery requirements"
-      className="day:border-[#dfd6c6] day:bg-white day:text-neutral-900 shrink-0 rounded-xl border border-white/15 bg-white/5 px-3 py-2 font-sans text-xs text-white antialiased shadow-sm md:p-3"
+      className="day:border-[#dfd6c6] day:bg-white day:text-neutral-900 shrink-0 rounded-lg border border-white/15 bg-white/5 px-3 py-2 font-sans text-xs text-white antialiased md:p-3"
     >
       <div className="flex items-center gap-2">
         <svg

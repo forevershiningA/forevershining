@@ -118,37 +118,39 @@ export default function GuidedDesktopHeader({
           List
         </button>
       )}
-      <div className="day:border-[#dfd7ca] mt-2 flex items-center gap-1 border-t border-white/10 pt-2">
-        <button
-          type="button"
-          onClick={() => scrollQuickNav(-1)}
-          aria-label="Scroll configuration actions left"
-          className="day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714] day:shadow-sm flex h-9 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/65 transition-colors hover:bg-white/10 hover:text-white"
-        >
-          <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
-        </button>
-        <div
-          ref={quickNavRef}
-          className="grid min-w-0 flex-1 snap-x snap-mandatory auto-cols-[64px] grid-flow-col gap-1.5 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          aria-label="Configuration actions"
-        >
-          <GuidedQuickNavItems
-            slugs={guidedQuickNavSlugs}
-            activeSlug={activeFullscreenPanel}
-            productId={productId}
-            variant="desktop"
-            onNavigate={onNavigate}
-          />
+      {guidedQuickNavSlugs.length > 0 && (
+        <div className="day:border-[#dfd7ca] mt-2 flex items-center gap-1 border-t border-white/10 pt-2">
+          <button
+            type="button"
+            onClick={() => scrollQuickNav(-1)}
+            aria-label="Scroll configuration actions left"
+            className="day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714] day:shadow-sm flex h-9 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <div
+            ref={quickNavRef}
+            className="grid min-w-0 flex-1 snap-x snap-mandatory auto-cols-[calc((100%-1.125rem)/4)] grid-flow-col gap-1.5 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-label="Configuration actions"
+          >
+            <GuidedQuickNavItems
+              slugs={guidedQuickNavSlugs}
+              activeSlug={activeFullscreenPanel}
+              productId={productId}
+              variant="desktop"
+              onNavigate={onNavigate}
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => scrollQuickNav(1)}
+            aria-label="Scroll configuration actions right"
+            className="day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714] day:shadow-sm flex h-9 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => scrollQuickNav(1)}
-          aria-label="Scroll configuration actions right"
-          className="day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714] day:shadow-sm flex h-9 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/65 transition-colors hover:bg-white/10 hover:text-white"
-        >
-          <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
+      )}
     </div>
   );
 }

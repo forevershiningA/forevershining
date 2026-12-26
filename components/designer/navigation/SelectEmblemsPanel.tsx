@@ -13,11 +13,11 @@ export default function SelectEmblemsPanel() {
   return (
     <div className="flex h-full flex-col">
       {activePanel === 'emblem' && selectedEmblemId && (
-        <div className="day:border-gray-200 day:bg-white/95 mb-4 rounded-2xl border border-[#3A3A3A] bg-[#1F1F1F]/95 p-4 shadow-xl backdrop-blur-sm">
+        <div className="day:border-[#dfd7ca] mb-3 border-b border-white/10 px-1 pb-3">
           <EmblemOverlayPanel />
         </div>
       )}
-      <div className="day:border-gray-200 day:bg-white/95 flex-1 overflow-hidden rounded-2xl border border-[#3A3A3A] bg-[#1F1F1F]/95 shadow-xl shadow-black/15">
+      <div className="min-h-0 flex-1 overflow-hidden">
         <EmblemSelectionGrid emblems={emblems} />
       </div>
     </div>

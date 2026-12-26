@@ -40,7 +40,7 @@ export default function BaseConfigurationOptions({
         aria-label="Base style"
         className="flex items-center gap-2 px-1 py-1"
       >
-        <span className="day:text-[#1a1714] mr-auto font-serif text-sm font-normal text-white">
+        <span className="day:text-[#1a1714] mr-auto font-sans text-sm font-medium text-white">
           Style
         </span>
         <DesignerOptionButton
@@ -105,7 +105,7 @@ export default function BaseConfigurationOptions({
         <div className="order-last space-y-3 md:order-none">
           <div className="day:border-[#dfd7ca] -mx-3.5 border-t border-white/10" />
           <fieldset className="space-y-2 text-sm">
-            <legend className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
+            <legend className="day:text-[#1a1714] font-sans text-sm font-medium text-white">
               Base option
             </legend>
             <div className="flex gap-2" role="group" aria-label="Base option">
@@ -127,7 +127,7 @@ export default function BaseConfigurationOptions({
           </fieldset>
           {baseOption === 'flower-pots' && (
             <fieldset className="space-y-2 text-sm">
-              <legend className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
+              <legend className="day:text-[#1a1714] font-sans text-sm font-medium text-white">
                 Lid finish
               </legend>
               <div className="flex gap-2" role="group" aria-label="Lid finish">

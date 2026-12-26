@@ -20,12 +20,10 @@ export default function DesignerMenuGroupHeader({
     <button
       type="button"
       onClick={onToggle}
-      aria-current={isCurrent ? 'step' : undefined}
+      aria-current={isCurrent || isOpen ? 'step' : undefined}
       aria-expanded={isOpen}
       aria-controls={`designer-menu-group-${index}-items`}
-      className={`day:hover:bg-[#f0ebe1]/70 flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 transition-colors duration-200 hover:bg-white/5 ${
-        isOpen ? 'mb-2' : 'mb-0'
-      }`}
+      className="day:hover:bg-[#f0ebe1] flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-white/5"
     >
       <div className="flex min-w-0 items-center gap-2">
         <span
@@ -39,7 +37,7 @@ export default function DesignerMenuGroupHeader({
       </div>
       <div className="flex shrink-0 items-center gap-2.5">
         <ChevronDownIcon
-          className={`day:text-[#8a8074] h-4 w-4 shrink-0 text-white/40 transition-transform duration-200 ${
+          className={`day:text-[#8a8074] h-4 w-4 shrink-0 text-white/60 transition-transform duration-200 ${
             isOpen ? 'rotate-0' : '-rotate-90'
           }`}
           aria-hidden="true"

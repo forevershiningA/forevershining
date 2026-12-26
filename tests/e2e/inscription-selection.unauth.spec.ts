@@ -25,11 +25,24 @@ for (const width of [1440, 390]) {
       }
     });
     const field = panel.getByRole('textbox', { name: 'Inscription text' });
+    await expect(
+      panel.getByRole('group', { name: 'Select an inscription' }),
+    ).toBeHidden();
+    await page.getByText(/^View all inscriptions/).click();
     await panel
       .getByRole('button', { name: 'Edit inscription 1: KLEIN', exact: true })
       .click();
     await expect(field).toHaveValue('KLEIN');
+    const right = panel.getByRole('button', { name: 'Right', exact: true });
+    await expect(right).toBeHidden();
+    await field.fill('KLEIN\n   ');
+    await expect(right).toBeHidden();
+    await field.fill('KLEIN\nIn loving memory');
+    await right.click();
+    await expect(field).toHaveCSS('text-align', 'right');
     await field.fill('ALEX MORGAN');
+    await expect(right).toBeHidden();
+    await expect(field).toHaveCSS('text-align', 'center');
     await expect(
       panel.getByRole('button', {
         name: 'Edit inscription 1: ALEX MORGAN',

@@ -6,6 +6,7 @@
 // purely to host those dynamic() calls.
 
 import { useEffect } from 'react';
+import { isMonumentFinishPage } from '#/lib/architectural-monuments';
 import { recordReadyDesignArrival } from '#/lib/ready-design-open';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
@@ -33,7 +34,7 @@ export default function ClientShell() {
 
   // The homepage has its own preview video and does not use the designer.
   // Skip client-only dynamic components here, including their SSR bailouts.
-  if (pathname === '/') return null;
+  if (pathname === '/' || isMonumentFinishPage(pathname)) return null;
   if (pathname === '/dev/twin-monument') return <RouteNavigation />;
 
   // Account and legal portal routes do not use the 3D designer canvas.

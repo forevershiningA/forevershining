@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { isDesignerRoutePath } from '#/lib/designer-route-state';
+import { isMonumentFinishPage } from '#/lib/architectural-monuments';
 
 export default function MainContent({
   children,
@@ -46,6 +47,7 @@ export default function MainContent({
         !isMemorialsRoute &&
         !isProductsRoute &&
         !isHomepage &&
+        !isMonumentFinishPage(pathname) &&
         pathname !== '/contact' &&
         isSidebarOpen
           ? isDesignerRoutePath(pathname)

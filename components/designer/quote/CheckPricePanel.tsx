@@ -5,13 +5,7 @@ import {
   constructionName,
   resolveConstruction,
 } from '#/lib/monument-construction';
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import OverlayPortal from '#/components/shared/OverlayPortal';
 
 import { useHeadstoneStore } from '#/lib/headstone-store';
@@ -46,6 +40,25 @@ import { useUnitSystem } from '#/lib/use-unit-system';
 import { getFixingTypeLabel } from '#/lib/fixing-type';
 import { formatAudPrice } from '#/lib/currency';
 import { useCurrency } from '#/lib/use-currency';
+import { useDesignerSceneVisible } from '#/lib/designer-scene-visible';
+import {
+  ArrowLeftIcon,
+  CloudArrowUpIcon,
+  PhotoIcon,
+  Square3Stack3DIcon,
+  LanguageIcon,
+  SparklesIcon,
+  CubeIcon,
+  PlusCircleIcon,
+} from '@heroicons/react/24/outline';
+
+function quoteIcon(id: string) {
+  if (id.startsWith('image-')) return PhotoIcon;
+  if (id.startsWith('inscription-')) return LanguageIcon;
+  if (id.startsWith('motif-') || id.startsWith('emblem-')) return SparklesIcon;
+  if (id.startsWith('addition-')) return PlusCircleIcon;
+  return id === 'product' ? CubeIcon : Square3Stack3DIcon;
+}
 
 type QuoteRow = {
   id: string;
@@ -95,7 +108,9 @@ export default function CheckPricePanel() {
   const { currency, rates } = useCurrency();
   const formatMoney = useCallback(
     (value: number | null) =>
-      typeof value === 'number' ? formatAudPrice(value, currency, rates) : '-',
+      typeof value === 'number'
+        ? formatAudPrice(value, currency, rates)
+        : 'To be confirmed',
     [currency, rates],
   );
   const fallbackProductId = useMemo(
@@ -105,13 +120,11 @@ export default function CheckPricePanel() {
 
   const [imagePricingData, setImagePricingData] =
     useState<ImagePricingMap | null>(null);
-  const [imagePricingError, setImagePricingError] = useState<string | null>(
-    null,
-  );
+  const [imagePricingError, setImagePricingError] = useState(false);
   const [resolvedCatalog, setResolvedCatalog] = useState<CatalogData | null>(
     null,
   );
-  const isMountedRef = useRef(true);
+  const sceneVisible = useDesignerSceneVisible();
   const activeCatalog = catalog ?? resolvedCatalog;
   const isStainlessSteelHeadstone = isStainlessSteelHeadstoneProduct(
     productId,
@@ -143,29 +156,20 @@ export default function CheckPricePanel() {
   }, [catalog, fallbackProductId]);
 
   useEffect(() => {
-    return () => {
-      isMountedRef.current = false;
-    };
-  }, []);
-
-  const loadImagePricing = useCallback(() => {
-    setImagePricingError(null);
+    if (!isOpen || !selectedImages.length || imagePricingData) return;
+    let cancelled = false;
+    setImagePricingError(false);
     fetchImagePricing()
       .then((data) => {
-        if (!isMountedRef.current) return;
-        setImagePricingData(data);
-        setImagePricingError(null);
+        if (!cancelled) setImagePricingData(data);
       })
       .catch(() => {
-        if (isMountedRef.current) {
-          setImagePricingError('Unable to load image pricing');
-        }
+        if (!cancelled) setImagePricingError(true);
       });
-  }, []);
-
-  useEffect(() => {
-    loadImagePricing();
-  }, [loadImagePricing]);
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, selectedImages.length, imagePricingData]);
 
   const handleClose = useCallback(() => {
     setActivePanel(null);
@@ -302,23 +306,18 @@ export default function CheckPricePanel() {
       const sizeLabel = formatDimensionPair(widthMm, heightMm, unitSystem);
       const price = product
         ? calculateImagePrice(product, widthMm, heightMm, img.colorMode)
-        : 0;
+        : null;
 
       const colorDisplay =
         img.colorMode === 'bw'
           ? 'Black & White'
           : img.colorMode === 'sepia'
             ? 'Sepia'
-            : 'Full Color';
+            : 'Full Colour';
 
       return {
         id: img.id,
-        typeId: img.typeId,
-        productId: product?.id ?? String(img.typeId),
-        baseName: product?.name || img.typeName || 'Image',
-        typeName: img.typeName,
-        widthMm,
-        heightMm,
+        baseName: img.typeName || product?.name || 'Image',
         sizeLabel,
         colorDisplay,
         price,
@@ -428,23 +427,22 @@ export default function CheckPricePanel() {
 
   const shapeName = construction
     ? constructionName(construction)
-    : catalogShapeName;
+    : catalogShapeName.replace(/^./, (c) => c.toUpperCase());
   const quoteRows = useMemo<QuoteRow[]>(() => {
     if (!activeCatalog) return [];
 
     const rows: QuoteRow[] = [
       {
         id: 'product',
-        title: `Product ID: ${activeCatalog.product.id} - ${activeCatalog.product.name || 'Headstone'}`,
+        title: activeCatalog.product.name || 'Headstone',
         details: isUrnProduct
           ? [
               `Shape: ${shapeName}`,
               `Background: ${getCheckPriceMaterialName(headstoneMaterialUrl)}`,
             ]
           : [
-              `Shape: ${shapeName}`,
-              `Material: ${getCheckPriceMaterialName(headstoneMaterialUrl)}`,
-              `Size: ${formatDimensionTriplet(widthMm, heightMm, uprightThickness, unitSystem)}`,
+              `${shapeName} · ${getCheckPriceMaterialName(headstoneMaterialUrl)}`,
+              `${formatDimensionTriplet(widthMm, heightMm, uprightThickness, unitSystem)}`,
               ...(productId === '5'
                 ? [`Fixing: ${getFixingTypeLabel(fixingType)}`]
                 : []),
@@ -470,7 +468,7 @@ export default function CheckPricePanel() {
     if (borderPrice > 0) {
       rows.push({
         id: 'stainless-border',
-        title: 'Product ID: 37 - Stainless Steel Border',
+        title: 'Stainless Steel Border',
         details: [],
         qty: 1,
         unitPrice: borderPrice,
@@ -484,11 +482,10 @@ export default function CheckPricePanel() {
       );
       rows.push({
         id: 'base',
-        title: `Product ID: ${baseAddition?.id ?? '-'} - ${baseAddition?.name ?? 'Base'}`,
+        title: baseAddition?.name ?? 'Base',
         details: [
-          'Shape: Rectangle',
-          `Material: ${getCheckPriceMaterialName(baseMaterialUrl)}`,
-          `Size: ${formatDimensionTriplet(baseWidthMm, baseHeightMm, baseThickness, unitSystem)}`,
+          `Rectangle · ${getCheckPriceMaterialName(baseMaterialUrl)}`,
+          `${formatDimensionTriplet(baseWidthMm, baseHeightMm, baseThickness, unitSystem)}`,
           ...(baseOption === 'flower-pots'
             ? [
                 `Flower Pots: ${baseLidFinish === 'black' ? 'Black Lid' : baseLidFinish === 'silver' ? 'Silver Lid' : 'Gold Lid'}`,
@@ -507,11 +504,10 @@ export default function CheckPricePanel() {
       );
       rows.push({
         id: 'ledger',
-        title: `Product ID: ${ledgerAddition?.id ?? '-'} - ${ledgerAddition?.name ?? 'Ledger'}`,
+        title: ledgerAddition?.name ?? 'Ledger',
         details: [
-          'Shape: Rectangle',
-          `Material: ${getCheckPriceMaterialName(kerbsetMaterialUrl)}`,
-          `Size: ${formatDimensionTriplet(
+          `Rectangle · ${getCheckPriceMaterialName(kerbsetMaterialUrl)}`,
+          `${formatDimensionTriplet(
             selectedShape?.lid?.initWidth ?? 0,
             selectedShape?.lid?.initHeight ?? 0,
             selectedShape?.lid?.initDepth ?? 0,
@@ -530,11 +526,10 @@ export default function CheckPricePanel() {
       );
       rows.push({
         id: 'kerbset',
-        title: `Product ID: ${kerbsetAddition?.id ?? '-'} - ${kerbsetAddition?.name ?? 'Kerbset'}`,
+        title: kerbsetAddition?.name ?? 'Kerbset',
         details: [
-          'Shape: Rectangle',
-          `Material: ${getCheckPriceMaterialName(headstoneMaterialUrl)}`,
-          `Size: ${formatDimensionTriplet(
+          `Rectangle · ${getCheckPriceMaterialName(headstoneMaterialUrl)}`,
+          `${formatDimensionTriplet(
             selectedShape?.kerb?.initWidth ?? 0,
             selectedShape?.kerb?.initHeight ?? 0,
             selectedShape?.kerb?.initDepth ?? 0,
@@ -554,7 +549,7 @@ export default function CheckPricePanel() {
       const qty = Math.max(1, item.text.trim().length);
       rows.push({
         id: `inscription-${item.id}`,
-        title: `Product ID: ${inscriptionAddition?.id ?? activeCatalog.product.id} - ${inscriptionAddition?.name ?? 'Inscription'}`,
+        title: inscriptionAddition?.name ?? 'Inscription',
         details: [
           item.text,
           `${
@@ -575,7 +570,7 @@ export default function CheckPricePanel() {
     motifItems.forEach((item) => {
       rows.push({
         id: `motif-${item.id}`,
-        title: `Product ID: ${motifAddition?.id ?? activeCatalog.product.id} - ${motifAddition?.name ?? 'Motif'}`,
+        title: motifAddition?.name ?? 'Motif',
         details: [
           `File: ${item.name}`,
           `${item.heightMm} mm, ${item.isStainlessSteelMotif ? 'material' : 'colour'}: ${item.colorDisplay}`,
@@ -589,7 +584,7 @@ export default function CheckPricePanel() {
     emblemItems.forEach((item) => {
       rows.push({
         id: `emblem-${item.id}`,
-        title: 'Product ID: 200 - Bronze Emblem',
+        title: 'Bronze Emblem',
         details: [
           `Emblem: ${item.name}`,
           `Size: ${formatDimensionPair(item.widthMm, item.heightMm, unitSystem)}`,
@@ -603,22 +598,18 @@ export default function CheckPricePanel() {
     imageItems.forEach((item) => {
       rows.push({
         id: `image-${item.id}`,
-        title: `Product ID: ${item.productId} - ${item.baseName}`,
-        details: [
-          `Type: ${item.typeName || 'Image'}`,
-          `Size: ${item.sizeLabel}`,
-          `Color Mode: ${item.colorDisplay}`,
-        ],
+        title: item.baseName,
+        details: [item.colorDisplay + ' · ' + item.sizeLabel],
         qty: 1,
-        unitPrice: imagePricingData ? item.price : null,
-        total: imagePricingData ? item.price : null,
+        unitPrice: item.price,
+        total: item.price,
       });
     });
 
     additionItems.forEach((item) => {
       rows.push({
         id: `addition-${item.id}`,
-        title: `Product ID: ${item.baseId} - ${item.name}`,
+        title: item.name,
         details: [`Type: ${item.type}`, `Size Variant: ${item.sizeVariant}`],
         qty: 1,
         unitPrice: item.price,
@@ -630,6 +621,8 @@ export default function CheckPricePanel() {
   }, [
     activeCatalog,
     additionItems,
+    baseLidFinish,
+    baseOption,
     baseHeightMm,
     baseMaterialUrl,
     basePrice,
@@ -641,7 +634,6 @@ export default function CheckPricePanel() {
     headstonePrice,
     heightMm,
     imageItems,
-    imagePricingData,
     inscriptionItems,
     isUrnProduct,
     kerbsetMaterialUrl,
@@ -661,6 +653,17 @@ export default function CheckPricePanel() {
   ]);
 
   if (!isOpen) return null;
+  const showUnitPrice = quoteRows.some((row) => Number(row.qty) > 1);
+  const unpriced = quoteRows.some((row) => row.total === null);
+  const loadingImages = unpriced && !imagePricingData && !imagePricingError;
+  function handleSave() {
+    handleClose();
+    window.dispatchEvent(
+      new CustomEvent('navigateDesignerStep', {
+        detail: { slug: 'save-design' },
+      }),
+    );
+  }
 
   return (
     <OverlayPortal containerId="check-price-modal-root" zIndex={11000}>
@@ -697,166 +700,153 @@ export default function CheckPricePanel() {
             </svg>
           </button>
 
-          <div className="day:border-[#ded5c7] day:bg-[#f3eee6] border-b border-white/10 bg-white/[0.03] px-5 py-4 pr-14 md:px-6">
+          <header className="day:border-[#ded5c7] day:bg-[#f3eee6] border-b border-white/10 bg-white/[0.03] px-4 py-3 pr-14 sm:px-6 sm:py-5">
+            <p className="day:text-[#78541c] text-xs font-semibold tracking-widest text-[#ecd39b] uppercase">
+              Your design
+            </p>
             <h2
               id="check-price-dialog-title"
-              className="day:text-[#2a2118] font-serif text-2xl font-light text-white md:text-[1.75rem]"
+              className="mt-1 font-serif text-2xl sm:text-3xl"
             >
-              Check Price Quote
+              Price Summary
             </h2>
-            <p className="day:text-[#756a5e] mt-1 text-sm text-white/65">
-              Estimated itemisation. The final price is confirmed securely when
-              you place the order.
+            <p className="day:text-[#62584d] mt-1 text-sm text-white/75">
+              Review your design and estimated costs.
             </p>
-          </div>
-
-          <div className="check-price-panel__table flex-1 overflow-x-hidden overflow-y-auto">
-            <div className="day:divide-[#e2dbd0] divide-y divide-white/10 md:hidden print:hidden">
-              {!activeCatalog ? (
-                <div className="day:text-[#756a5e] px-5 py-10 text-center text-sm text-white/70">
-                  Loading pricing data...
-                </div>
-              ) : (
-                quoteRows.map((row) => (
-                  <article
-                    key={row.id}
-                    className="day:bg-transparent bg-white/[0.015]"
-                  >
-                    <div className="grid grid-cols-[4.75rem_minmax(0,1fr)] gap-3 px-4 py-4">
-                      <span className="day:text-[#8a7e70] text-xs font-semibold text-white/50">
-                        Product
-                      </span>
-                      <div className="min-w-0 text-xs">
-                        <p className="day:text-[#2a2118] leading-snug font-semibold text-white">
-                          {row.title}
-                        </p>
-                        {row.details.map((detail) => (
-                          <p
-                            key={detail}
-                            className="day:text-[#756a5e] mt-0.5 leading-snug break-words text-white/65"
-                          >
-                            {detail}
-                          </p>
-                        ))}
-                      </div>
-                    </div>
-                    {[
-                      { label: 'Qty', value: String(row.qty) },
-                      { label: 'Price', value: formatMoney(row.unitPrice) },
-                      { label: 'Item Total', value: formatMoney(row.total) },
-                    ].map((item) => (
-                      <div
-                        key={item.label}
-                        className="day:border-[#e2dbd0] grid grid-cols-[4.75rem_minmax(0,1fr)] gap-3 border-t border-white/10 px-4 py-2.5 text-xs"
-                      >
-                        <span className="day:text-[#8a7e70] font-semibold text-white/50">
-                          {item.label}
-                        </span>
-                        <span
-                          className={`whitespace-nowrap ${
-                            item.label === 'Item Total'
-                              ? 'font-semibold text-[#D4A84F]'
-                              : 'day:text-[#49392b] text-white/80'
-                          }`}
-                        >
-                          {item.value}
-                        </span>
-                      </div>
-                    ))}
-                  </article>
-                ))
-              )}
-            </div>
-
-            <table className="hidden w-full table-fixed border-collapse text-left text-xs sm:text-sm md:table print:table">
-              <thead className="sticky top-0 z-10">
-                <tr className="day:border-[#ded5c7] day:bg-[#f0e9df] day:text-[#756a5e] border-b border-white/10 bg-[#180c06] text-white/55">
-                  <th className="w-[55%] px-3 py-3 font-semibold sm:px-6 sm:py-4">
-                    Product
-                  </th>
-                  <th className="w-[15%] px-1 py-3 text-center font-semibold sm:px-6 sm:py-4">
-                    Qty
-                  </th>
-                  <th className="w-[15%] px-1 py-3 text-right font-semibold sm:px-6 sm:py-4">
-                    Price
-                  </th>
-                  <th className="w-[15%] px-1 py-3 text-right font-semibold sm:px-6 sm:py-4">
-                    Item Total
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {!activeCatalog ? (
+          </header>
+          <div className="check-price-panel__table min-h-0 overflow-y-auto">
+            {!activeCatalog ? (
+              <p role="status" className="p-6">
+                Loading pricing data…
+              </p>
+            ) : (
+              <table className="w-full text-left text-sm tabular-nums">
+                <thead className="day:bg-[#f0e9df] day:text-[#62584d] sticky top-0 bg-[#201b16] text-xs text-stone-300">
                   <tr>
-                    <td
-                      colSpan={4}
-                      className="day:text-[#756a5e] px-6 py-10 text-center text-sm text-white/70"
-                    >
-                      Loading pricing data...
-                    </td>
+                    <th scope="col" className="px-4 py-3 sm:px-6">
+                      Product
+                    </th>
+                    <th scope="col" className="px-1 text-center sm:px-4">
+                      Qty
+                    </th>
+                    {showUnitPrice && (
+                      <th
+                        scope="col"
+                        className="hidden px-4 text-right sm:table-cell"
+                      >
+                        Unit price
+                      </th>
+                    )}
+                    <th scope="col" className="px-4 text-right sm:px-6">
+                      Total
+                    </th>
                   </tr>
-                ) : (
-                  quoteRows.map((row) => (
-                    <tr
-                      key={row.id}
-                      className="day:border-[#e2dbd0] border-b border-white/10 align-middle last:border-b-0"
-                    >
-                      <td className="px-3 py-4 break-words sm:px-6 sm:py-5">
-                        <p className="day:text-[#2a2118] font-semibold text-white">
-                          {row.title}
-                        </p>
-                        {row.details.map((detail) => (
-                          <p
-                            key={detail}
-                            className="day:text-[#756a5e] leading-tight break-words text-white/75"
-                          >
-                            {detail}
-                          </p>
-                        ))}
-                      </td>
-                      <td className="day:text-[#49392b] px-1 py-4 text-center break-words text-white/85 sm:px-6 sm:py-5">
-                        {row.qty}
-                      </td>
-                      <td className="day:text-[#756a5e] px-1 py-4 text-right break-words text-white/60 sm:px-6 sm:py-5">
-                        {formatMoney(row.unitPrice)}
-                      </td>
-                      <td className="day:text-[#49392b] px-1 py-4 text-right break-words text-white/75 sm:px-6 sm:py-5">
-                        {formatMoney(row.total)}
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="day:divide-[#e2dbd0] divide-y divide-white/10">
+                  {quoteRows.map((row) => {
+                    const Icon = quoteIcon(row.id);
+                    return (
+                      <tr key={row.id}>
+                        <td className="px-4 py-3 sm:px-6 sm:py-4">
+                          <div className="flex items-start gap-3">
+                            <span className="day:bg-[#f1ece2] day:text-[#78541c] hidden size-10 shrink-0 items-center justify-center rounded-lg bg-white/5 text-[#ecd39b] sm:flex">
+                              <Icon className="size-5" aria-hidden="true" />
+                            </span>
+                            <div className="[overflow-wrap:anywhere]">
+                              <p className="font-semibold">{row.title}</p>
+                              {row.details.map((detail, i) => (
+                                <p
+                                  key={i}
+                                  className="day:text-[#62584d] mt-0.5 text-xs text-white/75 sm:text-sm"
+                                >
+                                  {detail}
+                                </p>
+                              ))}
+                              {showUnitPrice && Number(row.qty) > 1 && (
+                                <p className="mt-1 text-xs sm:hidden">
+                                  {formatMoney(row.unitPrice)} each
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-1 text-center sm:px-4">{row.qty}</td>
+                        {showUnitPrice && (
+                          <td className="hidden px-4 text-right sm:table-cell">
+                            {formatMoney(row.unitPrice)}
+                          </td>
+                        )}
+                        <td className="px-4 text-right text-xs font-semibold sm:px-6 sm:text-sm">
+                          {row.total === 0 && row.id.startsWith('image-')
+                            ? 'Included'
+                            : formatMoney(row.total)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
           </div>
-
-          {imagePricingError && (
-            <p
-              className="day:border-[#ded5c7] day:text-red-700 border-t border-white/10 px-6 py-3 text-sm text-red-300"
-              role="status"
-            >
-              {imagePricingError}
-            </p>
-          )}
-
-          <div className="day:border-[#ded5c7] day:bg-[#f3eee6] ml-auto w-full max-w-sm border-t border-white/10 px-6 py-4 text-sm">
-            <div className="flex justify-between py-1">
-              <span className="day:text-[#756a5e] text-white/70">Subtotal</span>
-              <span>{formatMoney(totalPrice)}</span>
-            </div>
-            {amounts && (
-              <div className="flex justify-between py-1">
-                <span>Tax (10%)</span>
-                <span>{formatMoney(amounts.tax)}</span>
+          <footer className="day:border-[#ded5c7] day:bg-[#f3eee6] shrink-0 border-t border-white/10 bg-white/[0.04] px-4 py-3 sm:px-6 sm:py-4">
+            {amounts && amounts.tax !== 0 && (
+              <div className="day:border-[#ded5c7] mb-3 space-y-1 border-b border-white/10 pb-3 text-sm tabular-nums">
+                <div className="flex justify-between">
+                  <span>Subtotal</span>
+                  <span>{formatMoney(totalPrice)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Tax (10%)</span>
+                  <span>{formatMoney(amounts.tax)}</span>
+                </div>
               </div>
             )}
-            <div className="day:border-[#ded5c7] mt-2 flex justify-between border-t border-white/10 pt-3 text-base font-semibold">
-              <span>Estimated total</span>
-              <span className="text-[#D4A84F]">
-                {formatMoney(amounts?.total ?? totalPrice)}
-              </span>
+            <div aria-live="polite">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 font-semibold">
+                <span>
+                  {unpriced && !loadingImages
+                    ? 'Partial estimate'
+                    : 'Estimated total'}
+                </span>
+                <span className="day:text-[#775219] text-xl text-[#f0d89f] tabular-nums sm:text-2xl">
+                  {loadingImages || !activeCatalog
+                    ? 'Calculating…'
+                    : formatMoney(amounts?.total ?? totalPrice) +
+                      ' ' +
+                      currency}
+                </span>
+              </div>
+              {unpriced && !loadingImages && (
+                <p className="day:text-[#874312] mt-1 text-sm font-medium text-amber-200">
+                  Items marked “To be confirmed” are excluded from this
+                  estimate.
+                </p>
+              )}
             </div>
-          </div>
+            <p className="day:text-[#62584d] mt-1 text-xs text-white/75 sm:text-sm">
+              Final pricing will be confirmed when you place your order.
+            </p>
+            <div className="check-price-panel__actions mt-4 flex flex-wrap justify-end gap-2 text-sm font-semibold">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="day:border-[#cbbb9d] day:bg-white day:text-[#624819] day:hover:bg-[#f7f4ee] inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-4 hover:bg-white/10 sm:w-auto"
+              >
+                <ArrowLeftIcon className="size-4" />
+                Continue Designing
+              </button>
+              {sceneVisible && (
+                <button
+                  type="button"
+                  onClick={handleSave}
+                  className="day:bg-[#856325] day:text-white day:hover:bg-[#70501b] inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#c49a45] px-5 text-[#121110] hover:bg-[#d5ad55] sm:w-auto"
+                >
+                  <CloudArrowUpIcon className="size-5" />
+                  Save Design
+                </button>
+              )}
+            </div>
+          </footer>
         </div>
       </div>
 

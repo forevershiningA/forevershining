@@ -587,6 +587,7 @@ test('local MCP reads, edits and detects conflicting inscription changes', async
       sizeMm: 50,
     });
     expect(changed.structuredContent.revision).not.toBe(before.revision);
+    await page.getByText(/^View all inscriptions/).click();
     await expect(
       page.getByRole('button', { name: 'Edit inscription 1: ALEX MORGAN' }),
     ).toBeVisible();

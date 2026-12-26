@@ -54,9 +54,7 @@ test('applies a template, opens its photo slot and starts a blank design', async
 }) => {
   await page.goto('/traditional-engraved-headstone/design-menu');
   await openSection(page, 'Setup');
-  await page
-    .getByRole('link', { name: 'Select Template', exact: true })
-    .click();
+  await page.getByRole('link', { name: 'Template', exact: true }).click();
 
   const templates = page.getByRole('main');
   await expect(page).toHaveURL(/\/select-template$/, { timeout: 15_000 });
@@ -64,9 +62,12 @@ test('applies a template, opens its photo slot and starts a blank design', async
     page.getByRole('heading', { name: 'Select Template' }),
   ).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(templates.getByRole('button').first()).toHaveAccessibleName(
-    /Start from scratch/,
-  );
+  await expect(
+    templates.getByRole('button', { name: /Start from scratch/ }),
+  ).toBeVisible();
+  await expect(
+    templates.getByRole('button', { name: 'With photo' }),
+  ).toContainText('4');
   const previews = templates.locator('img[src*="/studio/traditional/"]');
   await expect(previews).toHaveCount(12);
   for (const image of await previews.all()) {
@@ -89,9 +90,9 @@ test('applies a template, opens its photo slot and starts a blank design', async
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page).toHaveURL(/\/design-menu$/);
   await openSection(page, 'Design');
-  await page
-    .getByRole('button', { name: 'Add Your Inscriptions', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Inscriptions', exact: true }).click();
+  await page.getByText(/^View all inscriptions/).click();
+
   const inscriptions = page.getByTestId('designer-inscriptions-panel');
   await inscriptions
     .getByRole('button', {
@@ -106,17 +107,15 @@ test('applies a template, opens its photo slot and starts a blank design', async
   await expect(page).toHaveURL(/\/design-menu$/);
 
   await openSection(page, 'Setup');
-  await page
-    .getByRole('link', { name: 'Select Template', exact: true })
-    .click();
+  await page.getByRole('link', { name: 'Template', exact: true }).click();
   await templates
     .getByRole('button', { name: 'Use template: Family Memorial', exact: true })
     .click();
   await expect(page).toHaveURL(/\/design-menu$/);
   await openSection(page, 'Design');
-  await page
-    .getByRole('button', { name: 'Add Your Inscriptions', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Inscriptions', exact: true }).click();
+  await page.getByText(/^View all inscriptions/).click();
+
   await expect(
     inscriptions.getByRole('button', {
       name: /Edit inscription .*Taylor Morgan/,
@@ -180,8 +179,10 @@ for (const [product, previewName] of [
     await expect(page).toHaveURL(new RegExp(`/${product}/design-menu$`));
     await openSection(page, 'Design');
     await page
-      .getByRole('button', { name: 'Add Your Inscriptions', exact: true })
+      .getByRole('button', { name: 'Inscriptions', exact: true })
       .click();
+    await page.getByText(/^View all inscriptions/).click();
+
     await expect(
       page.getByRole('button', { name: /Edit inscription \d+: Alex Morgan/ }),
     ).toBeVisible();
@@ -201,9 +202,7 @@ for (const [product, previewPrefix] of [
     await page.goto(`/${product}/design-menu`);
     await page.getByRole('button', { name: 'Open navigation' }).click();
     await openSection(page, 'Setup');
-    await page
-      .getByRole('link', { name: 'Select Template', exact: true })
-      .click();
+    await page.getByRole('link', { name: 'Template', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/${product}/select-template$`), {
       timeout: 15_000,
     });
@@ -272,10 +271,20 @@ test('heart gallery applies on image click and lets the user cancel clearing', a
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page).toHaveURL(/\/design-menu$/);
   await page.goBack();
-  await expect(main.getByText('Current', { exact: true })).toBeVisible();
+  await expect(
+    main.getByRole('button', {
+      name: 'Use template: Two People',
+      pressed: true,
+    }),
+  ).toBeVisible();
   await main.getByRole('button', { name: /Start from scratch/ }).click();
   await main.getByRole('button', { name: 'Cancel' }).click();
-  await expect(main.getByText('Current', { exact: true })).toBeVisible();
+  await expect(
+    main.getByRole('button', {
+      name: 'Use template: Two People',
+      pressed: true,
+    }),
+  ).toBeVisible();
 });
 
 test('traditional heart applies Portrait & Doves directly with one photo slot', async ({

@@ -263,17 +263,17 @@ export default function SelectSizePanel({
     }
   };
 
-  const dimensionCardClass = 'p-2.5 transition-colors md:min-h-0 md:p-3';
+  const dimensionCardClass = 'px-1 py-3 transition-colors md:min-h-0';
   const dimensionHeaderClass =
     'flex min-h-8 items-center justify-between gap-2';
   const dimensionLabelClass =
     'font-sans text-sm font-medium antialiased text-white day:text-[#1a1714]';
   const controlButtonClass =
-    'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f] day:shadow-sm';
+    'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f]';
   const numberInputBaseClass =
-    'h-8 w-18 rounded-lg border bg-white/[0.04] px-2 text-right font-sans text-sm font-semibold tabular-nums text-white transition-colors focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:bg-white day:text-[#1a1714] day:border-[#dfd7ca] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20 day:shadow-sm';
+    'h-8 w-18 rounded-lg border bg-white/[0.04] px-2 text-right font-sans text-sm font-semibold tabular-nums text-white transition-colors focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:bg-white day:text-[#1a1714] day:border-[#dfd7ca] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20';
   const rangeInputClass =
-    'fs-range block h-1.5 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--designer-focus)] [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#161412] [&::-moz-range-thumb]:bg-[#c49a45] [&::-moz-range-thumb]:shadow-md [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#161412] [&::-webkit-slider-thumb]:bg-[#c49a45] [&::-webkit-slider-thumb]:shadow-md day:[&::-webkit-slider-thumb]:border-white day:[&::-webkit-slider-thumb]:bg-[#9a742f] day:[&::-moz-range-thumb]:border-white day:[&::-moz-range-thumb]:bg-[#9a742f]';
+    'block md:h-1 md:[&::-moz-range-thumb]:size-4 md:[&::-webkit-slider-thumb]:size-4';
   const rangeBlockClass = 'relative mt-3';
   const rangeBoundsClass =
     'mt-3 flex w-full justify-between pb-1 font-sans text-xs leading-4 font-medium tabular-nums antialiased text-white/70 day:text-[#655c50]';
@@ -359,7 +359,7 @@ export default function SelectSizePanel({
   return (
     <div
       data-testid="designer-size-panel"
-      className={`fs-size-panel flex flex-col rounded-xl p-2.5 md:gap-2.5 md:p-2.5 ${isSizeAdjustmentCompact ? 'gap-1.5' : 'gap-2'} ${extraClassName}`}
+      className={`fs-size-panel flex flex-col px-1 py-1 md:gap-3 ${isSizeAdjustmentCompact ? 'gap-1.5' : 'gap-2'} ${extraClassName}`}
     >
       <SizeTargetSelector
         isFullMonument={isFullMonument}
@@ -388,7 +388,7 @@ export default function SelectSizePanel({
       {catalog?.product?.id === '32' &&
       editingObject === 'headstone' &&
       fixedSizes.length > 0 ? (
-        <div className="day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)] rounded-xl border border-white/10 bg-[#161412] shadow-sm">
+        <div className="day:border-[#dfd7ca] border-y border-white/10">
           <FixedPlaqueSizeControl
             sizes={fixedSizes}
             widthMm={widthMm}
@@ -409,7 +409,7 @@ export default function SelectSizePanel({
           />
         </div>
       ) : (
-        <div className="day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)] rounded-xl border border-white/10 bg-[#161412] shadow-sm">
+        <div className="day:border-[#dfd7ca] border-y border-white/10">
           {/* Mobile: pick a single dimension to edit (keeps the sheet short so
                 the product stays visible). Desktop shows all cards at once. */}
           {!isSizeAdjustmentCompact && (

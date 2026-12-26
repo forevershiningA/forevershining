@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { getProductCardImage } from '#/lib/product-card-image';
+import { architecturalMonument } from '#/lib/architectural-monuments';
+import StudioProductImage from '#/components/StudioProductImage';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeftIcon,
@@ -31,21 +31,27 @@ type ProductCategory = {
 
 const productCategories: ProductCategory[] = [
   {
-    id: 'plaques',
-    name: 'Plaques',
-    description: 'Flat memorial markers and wall plaques',
-    icon: '',
-  },
-  {
     id: 'headstones',
     name: 'Headstones',
     description: 'Traditional upright memorial markers',
     icon: '',
   },
   {
+    id: 'plaques',
+    name: 'Plaques',
+    description: 'Flat memorial markers and wall plaques',
+    icon: '',
+  },
+  {
     id: 'monuments',
     name: 'Full Monuments',
     description: 'Complete memorial structures',
+    icon: '',
+  },
+  {
+    id: 'architectural',
+    name: 'Architectural Monuments',
+    description: 'Single and companion monuments with custom stonework',
     icon: '',
   },
   {
@@ -60,14 +66,6 @@ const productCategories: ProductCategory[] = [
     description: 'Pet headstones, plaques and rocks',
     icon: '',
   },
-];
-
-const productGroups: ProductCategory[] = [
-  ...productCategories.filter((category) => category.id === 'plaques'),
-  ...productCategories.filter((category) => category.id === 'headstones'),
-  ...productCategories.filter((category) => category.id === 'monuments'),
-  ...productCategories.filter((category) => category.id === 'urns'),
-  ...productCategories.filter((category) => category.id === 'pet-memorials'),
 ];
 
 const productSummaries: Record<string, { name?: string; description: string }> =
@@ -269,10 +267,17 @@ export default function ProductSelectionGrid({
   const unitSystem = useUnitSystem();
   const { currency, rates } = useCurrency();
   const setProductId = useHeadstoneStore((s) => s.setProductId);
-  const currentProductId = useHeadstoneStore((s) => s.productId);
+  const currentProductId = useHeadstoneStore(
+    (s) => s.construction?.id ?? s.productId,
+  );
 
   const handleProductSelect = async (product: Product) => {
     if (loadingProductId) return;
+    const model = architecturalMonument(product.id);
+    if (model) {
+      router.push(model.href);
+      return;
+    }
 
     setLoadingProductId(product.id);
     try {
@@ -296,7 +301,7 @@ export default function ProductSelectionGrid({
     return matchesCategory;
   });
 
-  const groupedProducts = productGroups
+  const groupedProducts = productCategories
     .map((group) => {
       const groupProducts = filteredProducts.filter(
         (product) => product.category === group.id,
@@ -311,8 +316,8 @@ export default function ProductSelectionGrid({
       {/* Studio Header Section — unified with Select Shape & Select Template */}
       <DesignerGalleryHeader
         title="Select Product"
-        productName={`${products.length} memorials`}
-        description="Select a memorial type to begin customizing shape, size, inscriptions, and finishes in 3D."
+        reserveMenuSpace
+        description="Choose a memorial to personalize in 3D."
       />
 
       {/* Category Filter Bar */}
@@ -324,7 +329,7 @@ export default function ProductSelectionGrid({
               aria-pressed={selectedCategory === 'all'}
               className={`min-h-9 shrink-0 snap-start rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 md:text-sm ${
                 selectedCategory === 'all'
-                  ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                  ? 'day:border-[#9a742f] day:bg-[#856325] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
                   : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714] border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white'
               }`}
             >
@@ -351,7 +356,7 @@ export default function ProductSelectionGrid({
                   aria-pressed={isSelected}
                   className={`min-h-9 shrink-0 snap-start rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 md:text-sm ${
                     isSelected
-                      ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
+                      ? 'day:border-[#9a742f] day:bg-[#856325] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm'
                       : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714] border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >
@@ -385,7 +390,7 @@ export default function ProductSelectionGrid({
           </div>
         ) : (
           <>
-            <div className="grid gap-10">
+            <div className="grid gap-6">
               {groupedProducts.map((group) => (
                 <section
                   key={group.id}
@@ -408,12 +413,6 @@ export default function ProductSelectionGrid({
                             className="day:text-[#1a1714] font-serif text-xl font-normal tracking-tight text-white md:text-2xl"
                           >
                             {group.name}
-                            <span className="day:text-[#9a742f] ml-2.5 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
-                              {group.products.length}{' '}
-                              {group.products.length === 1
-                                ? 'option'
-                                : 'options'}
-                            </span>
                           </h2>
                           <p className="day:text-[#6a6156] mt-0.5 text-xs text-white/65 md:text-sm">
                             {group.description}
@@ -424,13 +423,15 @@ export default function ProductSelectionGrid({
                   >
                     {group.products.map((product) => {
                       const priceRange = priceMap[product.id];
-                      const studioImage = getProductCardImage(product.id);
-                      const summary = productSummaries[product.id];
+
+                      const model = architecturalMonument(product.id);
+                      const summary = model ?? productSummaries[product.id];
                       const description =
                         summary?.description ??
                         descriptionMap[product.id] ??
                         'Fully customizable memorial with premium materials and finishes.';
-                      const materialTag = PRODUCT_MATERIAL_TAGS[product.id];
+                      const materialTag =
+                        model?.tag ?? PRODUCT_MATERIAL_TAGS[product.id];
                       const displayName = summary?.name ?? product.name;
                       const isSelected = currentProductId === product.id;
 
@@ -440,18 +441,19 @@ export default function ProductSelectionGrid({
                           onClick={() => handleProductSelect(product)}
                           disabled={loadingProductId !== null}
                           aria-label={`Select ${displayName}`}
+                          aria-describedby={`product-price-${product.id}`}
                           aria-pressed={isSelected}
-                          className={`group relative flex h-full min-w-0 cursor-pointer snap-start flex-col overflow-hidden rounded-xl border text-left transition-all duration-250 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9a742f] disabled:cursor-wait disabled:opacity-70 ${
+                          className={`group relative flex h-full min-w-0 cursor-pointer snap-start flex-col overflow-hidden rounded-lg border text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9a742f] disabled:cursor-wait disabled:opacity-70 ${
                             isSelected
-                              ? 'day:border-[#9a742f] day:bg-white day:shadow-[0_8px_20px_rgba(154,116,47,0.14)] day:ring-1 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] ring-1 ring-[#c49a45]'
-                              : 'day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] day:hover:shadow-[0_10px_24px_rgba(40,30,20,0.09)] border-white/10 bg-[#161412] hover:border-[#c49a45]/70 hover:shadow-lg'
+                              ? 'day:border-[#9a742f] day:bg-white day:ring-1 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] ring-1 ring-[#c49a45]'
+                              : 'day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] day:hover:shadow-sm border-white/10 bg-[#161412] hover:border-[#c49a45]/70 hover:shadow-sm'
                           }`}
                         >
                           {/* Product Image Stage */}
                           <div className="day:bg-gradient-to-b day:from-[#f7f4ec] day:to-[#eee7d8] relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-[#1c1a17] to-[#141210]">
                             {isSelected && (
                               <span
-                                className="day:bg-[#9a742f] day:text-white absolute top-2.5 right-2.5 z-10 flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm"
+                                className="day:bg-[#856325] day:text-white absolute top-2.5 right-2.5 z-10 flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm"
                                 aria-label="Selected product"
                               >
                                 <CheckIcon
@@ -460,39 +462,42 @@ export default function ProductSelectionGrid({
                                 />
                               </span>
                             )}
-                            <Image
-                              src={
-                                studioImage ?? `/webp/products/${product.image}`
+                            <StudioProductImage
+                              id={product.id}
+                              fallback={
+                                model?.image ??
+                                `/webp/products/${product.image}`
                               }
                               alt={displayName}
-                              fill
-                              className={`${studioImage ? 'object-cover' : 'object-contain p-4'} transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
                               sizes="(min-width: 1360px) 25vw, (min-width: 1024px) 45vw, (min-width: 608px) 50vw, 100vw"
                             />
                           </div>
 
                           {/* Product Details */}
-                          <div className="flex flex-1 flex-col gap-2 p-3.5 md:p-4">
+                          <div className="flex flex-1 flex-col gap-2 p-3">
                             <div>
                               {materialTag && (
                                 <span className="day:text-[#8f6a24] mb-1 block text-[10px] font-semibold tracking-[0.12em] text-[#c49a45] uppercase">
                                   {materialTag}
                                 </span>
                               )}
-                              <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] md:text-lg">
+                              <h3 className="day:text-[#1a1714] day:group-hover:text-[#78541c] font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] md:text-lg">
                                 {displayName}
                               </h3>
-                              <p className="day:text-[#5a5248] mt-1 line-clamp-2 text-xs leading-relaxed text-stone-300">
+                              <p className="day:text-[#5a5248] mt-1 line-clamp-2 text-xs leading-4 text-stone-300">
                                 {description}
                               </p>
                             </div>
 
                             {/* Pricing & Dimensions */}
-                            <div className="day:border-[#eee7da] mt-auto border-t border-white/8 pt-2.5">
+                            <div
+                              id={`product-price-${product.id}`}
+                              className="day:border-[#eee7da] mt-auto border-t border-white/8 pt-2"
+                            >
                               {priceRange ? (
-                                <div className="flex items-baseline justify-between gap-2">
-                                  <div>
-                                    <span className="day:text-[#786e61] text-[10px] tracking-wider text-white/50 uppercase">
+                                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                                  <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                                    <span className="day:text-[#655c50] text-xs text-white/70">
                                       From
                                     </span>
                                     <span className="day:text-[#1a1714] block text-lg font-semibold tracking-tight text-white md:text-xl">
@@ -504,9 +509,14 @@ export default function ProductSelectionGrid({
                                       )}
                                     </span>
                                   </div>
-                                  <span className="day:text-[#786e61] text-right text-[10px] leading-tight text-white/50">
-                                    Example size
-                                    <span className="day:text-[#5a5248] block font-medium text-white/70">
+                                  <span
+                                    title="Example size"
+                                    className="day:text-[#655c50] text-xs text-white/70"
+                                  >
+                                    <span className="sr-only">
+                                      Example size{' '}
+                                    </span>
+                                    <span>
                                       {formatDimensionPair(
                                         priceRange.width,
                                         priceRange.height,
@@ -524,8 +534,8 @@ export default function ProductSelectionGrid({
                             </div>
 
                             {/* CTA Button */}
-                            <div className="pt-1">
-                              <span className="day:border-[#9a742f]/40 day:bg-[#f7f4ee] day:text-[#78541c] day:group-hover:border-[#9a742f] day:group-hover:bg-[#9a742f] day:group-hover:text-white inline-flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border border-[#c49a45]/50 bg-transparent px-3 py-1.5 text-xs font-semibold text-[#f0d89f] transition-all duration-200 group-hover:border-[#c49a45] group-hover:bg-[#c49a45] group-hover:text-[#121110]">
+                            <div>
+                              <span className="day:border-[#9a742f]/40 day:bg-[#f7f4ee] day:text-[#78541c] day:group-hover:border-[#856325] day:group-hover:bg-[#856325] day:group-hover:text-white inline-flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border border-[#c49a45]/50 bg-transparent px-3 py-1.5 text-xs font-semibold text-[#f0d89f] transition-all duration-200 group-hover:border-[#c49a45] group-hover:bg-[#c49a45] group-hover:text-[#121110]">
                                 <span>
                                   {loadingProductId === product.id
                                     ? 'Loading 3D Studio…'
@@ -556,7 +566,7 @@ export default function ProductSelectionGrid({
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/contact"
-                  className="day:border-[#9a742f] day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] inline-flex items-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2 text-xs font-semibold text-[#121110] transition-colors hover:bg-[#d5ad55] md:text-sm"
+                  className="day:border-[#9a742f] day:bg-[#856325] day:text-white day:hover:bg-[#856325] inline-flex items-center gap-2 rounded-lg border border-[#c49a45] bg-[#c49a45] px-4 py-2 text-xs font-semibold text-[#121110] transition-colors hover:bg-[#d5ad55] md:text-sm"
                 >
                   Consult a Specialist
                 </Link>

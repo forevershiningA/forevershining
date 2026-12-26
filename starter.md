@@ -1,10 +1,12 @@
 # Forever Shining | 2027 engineering handoff
 
-Updated 24 December 2026. The latest local production build targets `https://forevershining.org` and was verified at [127.0.0.1:3100](http://127.0.0.1:3100/). It supersedes the 23 December .com rehearsal. The 24 December live check covered homepage Lighthouse only. No deployment or DNS change was made.
+Updated 26 December 2026. **Local changes are uncommitted.** The last verified production release was on 25 December. [forevershining.org](https://forevershining.org/) was serving [commit 2e1e04b1f5](https://github.com/forevershiningA/forevershining/commit/2e1e04b1f57eaa58ddebfa5b3ea6e28a264978d2) from `upgrade/nextjs-16`. Vercel reported **Ready**. The homepage features eight of the eleven [video guides](https://forevershining.org/memorials/video-guides). The .com migration remains pending.
 
-**Next session.** Review the working tree, including untracked guide pages, shared navigation and homepage tests. Keep private reports and temporary captures out of commits. Check [domain readiness](docs/operations/domain-readiness.md) for historical reset email copies and builder memory. Verify the deployed revision before live checks.
+**Next session.** Run the [release checks](#release-checks-and-outstanding-work) and [production build checklist](#production-build-checklist) locally before starting My Account. Fix any failures and review the diff before making a local checkpoint commit. Then redesign My Account and rebuild. Keep deployment separate. A push to `upgrade/nextjs-16` can trigger production.
 
-Run the [production build checklist](#production-build-checklist) for Twin Gable selection, camera reset and authenticated save/reopen before importing another DWG. Recheck both homepage headings and the Twin Chapel crop on desktop and mobile. After deployment, repeat the mobile Lighthouse measurements on the public origin.
+**Outstanding live checks for the 25 December release.** Verify the deployment with `vercel inspect https://forevershining.org`. Check the live video carousel, playback, filters, transcripts and designer links on mobile and desktop. Confirm that MP4 downloads begin only after play. Run three clean mobile Lighthouse audits on the public homepage and compare median performance and total blocking time with the 24 December baselines (public before release 76/100, 1,190 ms and local production build 93/100, 300 ms). Check layout shifts, font loading and the Twin Chapel crop.
+
+Run the [production build checklist](#production-build-checklist) for Twin Gable selection, camera reset and authenticated save/reopen before importing another DWG. Review [domain readiness](docs/operations/domain-readiness.md) for historical reset email copies and builder memory before the .com migration.
 
 [2026 archive](STARTER_2026.md) · [Active backlog](docs/backlog/current.md) · [Business health](docs/operations/business-health.md) · [CI](.github/workflows/ci.yml)
 
@@ -12,7 +14,7 @@ Run the [production build checklist](#production-build-checklist) for Twin Gable
 
 Forever Shining combines a public memorial catalogue, a browser-based 3D designer, saved projects, quotes and orders. Customers can start from a product or personalise a published design. Keep the same design state across editing, preview, pricing and save/load.
 
-- **Production** runs at [forevershining.org](https://forevershining.org) on Vercel project `forevershiningas-projects/forevershining`. A push to `main` in [forevershiningA/forevershining](https://github.com/forevershiningA/forevershining) can deploy to production.
+- **Production** runs at [forevershining.org](https://forevershining.org) on Vercel project `forevershiningas-projects/forevershining`. Pushes to `upgrade/nextjs-16` triggered production on 24 and 25 December. Verify the production branch before pushing or running branch-specific checks.
 - **Recorded baseline** was Next.js 16.5.2 on production on 17 December. By 19 December, `main` and the upgrade branch shared commit `b76bc653dc`. [CI](https://github.com/forevershiningA/forevershining/actions/runs/50532676139) and [Business health](https://github.com/forevershiningA/forevershining/actions/runs/50532676133) passed. Verify the deployed revision before diagnosing a live issue.
 - **Local setup** uses Node 22.x, pnpm 9.6.0, Next.js App Router with Webpack, React 19, TypeScript, Tailwind, Zustand, Three.js and React Three Fiber. Use `package.json` and `pnpm-lock.yaml` for exact versions. Check `git status --short` before editing. Use a local PostgreSQL database for development and confirm the target before migrations or imports.
 
@@ -46,9 +48,9 @@ Open [Select Product](http://localhost:3000/select-product). For browser checks,
 
 **Geometry and assets.** Keep the mesh stable during material changes. Clone shared texture maps before configuring sRGB and repeat wrapping. Dispose owned resources on cleanup. Preserve `scene.coordinateSystem` when importing legacy designs. Check text, images, motifs and additions on the intended surface after resizing and reloading. Use catalogue decorations in renders and keep customer inscriptions out of public metadata.
 
-## Full Monuments · Custom Projects
+## Architectural Monuments
 
-Open **Select Shape → Custom Projects** and choose **Pediment & Twin Pillars** or **Twin Gable** under Laser-Etched Black Granite (`100`) or Traditional Engraved (`101`). Both development and production builds include the category by default. Choosing a template opens **Select Size** with overall width, length and height. The separate Custom tab accepts SVG uploads. The hidden Polish demonstrator (`103`) is independent of the DWGs.
+In the local working tree, open **Select Product → Architectural Monuments**. Choose **Pediment & Twin Pillars** (`/pediment-twin-pillars`) or **Twin Chapel** (`/twin-chapel`), then **Finish → Template → Size**. Both use Laser-Etched Black Granite (`100`) or Traditional Engraved (`101`). The standard Full Monuments shape gallery retains custom SVG uploads. Legacy `?shapeId=` links for these assemblies redirect to the template gallery with `?construction=`. Keep the Twin Gable assembly ID `twin-gable` for existing designs. The hidden Polish demonstrator (`103`) remains independent.
 
 **Geometry and persistence.** `lib/monument-construction.ts` resolves both revision 1 assemblies from `construction.dimensionsMm`. Derive the editable surfaces from the overall dimensions. Preserve legacy SVG saves and clear `construction` when switching to a standard shape. Keep drawings and identifying details in ignored `private/dwg/`.
 
@@ -79,6 +81,7 @@ if ($LASTEXITCODE -eq 0) { pnpm start -H 127.0.0.1 -p 3100 }
 $env:PLAYWRIGHT_BASE_URL = 'http://127.0.0.1:3100'
 pnpm exec playwright test tests/e2e/home-accessibility.visual.spec.ts tests/e2e/home-interactions.visual.spec.ts --project=visual-mobile --workers=1
 pnpm exec playwright test tests/e2e/monument-construction.unauth.spec.ts --project=api-unauth --workers=1
+pnpm exec playwright test tests/e2e/price-summary.unauth.spec.ts tests/e2e/designer-navigation.unauth.spec.ts tests/e2e/designer-templates.unauth.spec.ts tests/e2e/designer-draft-start.unauth.spec.ts --project=api-unauth --workers=1
 Remove-Item Env:PLAYWRIGHT_BASE_URL
 ```
 
@@ -106,6 +109,31 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 ## 2027 status log
 
 Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
+
+### 26 December 2026 · Local designer and catalogue changes
+
+The working tree on `upgrade/nextjs-16` is based on `2e1e04b1f5`. No checkpoint commit, push or deployment was made. Review new untracked files alongside tracked changes. The development server used port 3001 during the latest checks.
+
+- **Catalogue.** Homepage and product cards use Warm Stone imagery. `lib/architectural-monuments.ts`, `app/_ui/MonumentFinish.tsx` and `lib/server/product-pricing.ts` provide the two model entries, finish selection and starting prices. `components/designer/TemplateSelectionGallery.tsx` adds counted filters, full-card selection and a current-template indicator.
+- **Designer.** The navigation and editing panels were restyled. Save Design and Check Price appear once the interactive Three.js scene is visible. Keep them hidden in pickers and during cropping. `ImageSelector.tsx`, `useImageCropState.ts` and `CropCanvas.tsx` now provide reset, pinned actions and a larger mobile preview.
+- **Price Summary.** `components/designer/quote/CheckPricePanel.tsx` fixes a stale mount flag that could discard image prices. Missing prices are explicitly excluded from a partial estimate. Continue Designing closes the dialog and Save Design uses the existing save workflow. `tests/e2e/price-summary.unauth.spec.ts` checks the AUD 816 increase for a 240 × 300 mm ceramic photo and an unavailable image catalogue.
+- **Verification.** TypeScript passed. Targeted ESLint checks found no errors, with warnings in scene and crop code. Targeted Playwright checks passed across the session for both models and finishes, template selection, navigation and pricing. Two desktop navigation checks passed on rerun. Desktop and mobile crop checks used a mocked upload endpoint. The full lint and test suites, production build, real upload and authenticated save/reopen still need verification on the combined changes.
+
+### 25 December 2026 · Homepage and video guides in production
+
+Vercel deployment `dpl_DZYYSdBYPARvc8L6aNsp8jzDnvkZ` reached **Ready** for `2e1e04b1f5` and received the `forevershining.org` alias. Production HTTP checks returned 200 for `/` (eight video cards), `/memorials/video-guides` (eleven cards) and `/memorials/video-guides/position-inscription` (video player). A byte-range request for the inscription MP4 returned 206. Live browser playback and post-release Lighthouse measurements remain unverified.
+
+The homepage keeps Twin Chapel first, shortens the mobile header and product cards, moves reviews above the tutorials and shows four installation photos. Popular shapes moved to `/memorials/headstones`. The AI prompt, FAQ and consultant contact follow the gallery.
+
+**Video workflow.** See [video guide operations](docs/operations/video-guides.md). Edit the ordered publication list in `scripts/video/guides.mjs`, run `pnpm video:guides` and verify with `pnpm video:guides --check`. Commit the generated `app/_internal/video-guides.json` with scenarios, MP4s and WebP posters. Unlisted files under `public/videos/social/` remain accessible by direct URL. Social captures use USD. The old desktop inscription recording and its letterboxed copy were removed.
+
+**Local checks.** TypeScript, mobile accessibility in both themes and interaction tests passed during development. The video tests passed on rerun after an initial playback timeout. The final eleven-guide catalog passed the generator check. Repeat `pnpm exec playwright test tests/e2e/video-guides.visual.spec.ts --project=visual-mobile --workers=1` against a fresh build when changing the library.
+
+### 24 December 2026 · Production release 0c35e11f29
+
+Vercel deployment `dpl_GUTys13uM8h6JuhKe2DV4o2J7XDi` reached **Ready** and received the `forevershining.org` alias. This release published the homepage performance and accessibility changes, shared navigation and memorial guides described below. The local and GitHub branch heads matched after the push. The private Lighthouse report, temporary screenshots and `tmp/lh24/` stayed on disk and were excluded from the commit.
+
+Public HTTP checks returned 200 for `/`, `/memorials/pricing` and `/memorials/buying-guide`. The two former URLs under `/designs/guide/` returned 308 to their corresponding new pages. Post-release Lighthouse results and authenticated designer checks remain pending.
 
 ### 24 December 2026 · Homepage carousel and font loading
 

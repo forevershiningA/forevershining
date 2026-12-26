@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import { DOMParser } from '@xmldom/xmldom';
 import ProductSelectionGrid from './_ui/ProductSelectionGrid';
 import db from '#/lib/db';
-import { getProductPriceSamples } from '#/lib/server/product-pricing';
+import {
+  getProductPriceSamples,
+  getArchitecturalPrices,
+} from '#/lib/server/product-pricing';
+import { architecturalMonuments } from '#/lib/architectural-monuments';
 import { getLanguagesData } from '#/lib/server/xml-data';
 
 const PRODUCT_DESCRIPTION_TAGS: Record<string, string> = {
@@ -81,15 +85,16 @@ export default async function Page() {
   const products = db.product
     .findMany({ limit: 100 })
     .filter(({ id }) => id !== '103'); // Polish Traditional Full Monument
-  const [priceMap, descriptionMap] = await Promise.all([
+  const [priceMap, descriptionMap, architecturalPrices] = await Promise.all([
     getProductPriceSamples(products.map((product) => product.id)),
     buildDescriptionMap(products.map((product) => product.id)),
+    getArchitecturalPrices(),
   ]);
 
   return (
     <ProductSelectionGrid
-      products={products}
-      priceMap={priceMap}
+      products={[...products, ...architecturalMonuments]}
+      priceMap={{ ...priceMap, ...architecturalPrices }}
       descriptionMap={descriptionMap}
     />
   );

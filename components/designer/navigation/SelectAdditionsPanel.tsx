@@ -3,6 +3,10 @@
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { SquaresPlusIcon } from '@heroicons/react/24/outline';
+import {
+  ItemActions,
+  ItemList,
+} from '#/components/designer/ui/DesignerItemControls';
 import DesignerRangeInput from '#/components/designer/ui/DesignerRangeInput';
 import { DesignerOptionButton } from '#/components/designer/ui/DesignerControl';
 import { data } from '#/app/_internal/_data';
@@ -112,15 +116,15 @@ export default function SelectAdditionsPanel({
   };
 
   const sectionCardClass =
-    'rounded-xl border border-white/10 bg-[#161412] p-3 shadow-sm day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)] md:p-3.5';
+    'border-y border-white/10 day:border-[#dfd7ca] px-1 py-3';
   const labelClass =
-    'font-serif text-sm font-normal text-white day:text-[#1a1714]';
+    'font-sans text-sm font-medium text-white day:text-[#1a1714]';
   const controlButtonClass =
-    'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f] day:shadow-sm';
+    'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f]';
   const numberInputClass =
-    'h-8 w-16 rounded-lg border border-white/10 bg-white/[0.04] px-2 text-center font-sans text-sm font-semibold tabular-nums text-white transition-colors focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:focus:border-[#9a742f] day:shadow-sm';
+    'h-8 w-16 rounded-lg border border-white/10 bg-white/[0.04] px-2 text-center font-sans text-sm font-semibold tabular-nums text-white transition-colors focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:focus:border-[#9a742f]';
   const rangeInputClass =
-    'fs-range h-1.5 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--designer-focus)] [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#161412] [&::-moz-range-thumb]:bg-[#c49a45] [&::-moz-range-thumb]:shadow-md [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#161412] [&::-webkit-slider-thumb]:bg-[#c49a45] [&::-webkit-slider-thumb]:shadow-md day:[&::-webkit-slider-thumb]:border-white day:[&::-webkit-slider-thumb]:bg-[#9a742f] day:[&::-moz-range-thumb]:border-white day:[&::-moz-range-thumb]:bg-[#9a742f]';
+    'md:h-1 md:[&::-moz-range-thumb]:size-4 md:[&::-webkit-slider-thumb]:size-4';
   const rangeBoundsClass =
     'mt-1.5 flex w-full justify-between font-sans text-[11px] font-medium tabular-nums text-white/50 day:text-[#786e61]';
 
@@ -133,7 +137,7 @@ export default function SelectAdditionsPanel({
       {hasActiveAddition && (
         <>
           <div className="flex items-center justify-between gap-2 px-1">
-            <p className="day:text-[#1a1714] min-w-0 flex-1 truncate font-serif text-base text-white">
+            <p className="day:text-[#1a1714] min-w-0 flex-1 truncate font-sans text-sm font-semibold text-white">
               {activeAdditionDisplayName}
             </p>
             <DesignerOptionButton
@@ -166,7 +170,7 @@ export default function SelectAdditionsPanel({
                         scale: 1,
                       });
                     }}
-                    className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] day:focus:border-[#9a742f] day:shadow-sm w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-sans text-xs font-semibold text-white transition-colors outline-none focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 [&>option]:bg-white [&>option]:text-gray-900"
+                    className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] day:focus:border-[#9a742f] w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-sans text-xs font-semibold text-white transition-colors outline-none focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 [&>option]:bg-white [&>option]:text-gray-900"
                   >
                     {additionSizes.map((size, index) => (
                       <option
@@ -347,25 +351,13 @@ export default function SelectAdditionsPanel({
               )}
             </section>
           )}
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              className="day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40"
-              onClick={() => duplicateAddition(selectedAdditionId)}
-            >
-              Duplicate
-            </button>
-            <button
-              type="button"
-              className="day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40"
-              onClick={() => {
-                removeAddition(selectedAdditionId);
-                browseAdditions();
-              }}
-            >
-              Delete
-            </button>
-          </div>
+          <ItemActions
+            onDuplicate={() => duplicateAddition(selectedAdditionId)}
+            onDelete={() => {
+              removeAddition(selectedAdditionId);
+              browseAdditions();
+            }}
+          />
           <div className={`${sectionCardClass} md:hidden`}>
             <p className={`${labelClass} mb-2`}>Position</p>
             <button
@@ -503,28 +495,11 @@ export default function SelectAdditionsPanel({
         </div>
       )}
       {selectedAdditions.length > 0 && (
-        <section
-          className={sectionCardClass}
-          aria-label="Additions on your design"
-        >
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <p className={labelClass}>
-              Additions on your design ({selectedAdditions.length})
-            </p>
-            {hasActiveAddition && (
-              <DesignerOptionButton
-                selected={false}
-                onClick={browseAdditions}
-                className="px-2.5 py-1.5 text-xs font-semibold"
-              >
-                <span aria-hidden="true">+ </span>New Addition
-              </DesignerOptionButton>
-            )}
-          </div>
+        <ItemList label="additions" count={selectedAdditions.length}>
           <div
             role="group"
             aria-label="Select an addition"
-            className="flex max-h-44 flex-col gap-1 overflow-y-auto"
+            className="flex flex-col gap-1"
           >
             {selectedAdditions.map((id, index) => {
               const addition = additionsList.find(
@@ -560,7 +535,7 @@ export default function SelectAdditionsPanel({
               );
             })}
           </div>
-        </section>
+        </ItemList>
       )}
     </div>
   );

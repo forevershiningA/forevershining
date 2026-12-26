@@ -43,7 +43,7 @@ export default function FixingSelector() {
             key={option.id}
             type="button"
             onClick={() => setFixingType(option.id)}
-            className={`group overflow-hidden rounded-xl border text-left transition-all ${
+            className={`group overflow-hidden rounded-lg border text-left transition-all ${
               selected
                 ? 'day:bg-[#f8f1df] border-[#D7B356] bg-[#D7B356]/10 ring-2 ring-[#D7B356]/40'
                 : 'day:border-gray-200 day:bg-white day:hover:border-[#D7B356]/60 day:hover:bg-[#faf7f0] border-white/10 bg-white/5 hover:border-[#D7B356]/60 hover:bg-white/10'

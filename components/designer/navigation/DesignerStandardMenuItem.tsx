@@ -11,7 +11,7 @@ interface DesignerStandardMenuItemProps {
   isDisabled: boolean;
   count: number | null | undefined;
   isExpanded: boolean;
-  onClick: (event: MouseEvent<HTMLAnchorElement>) => void | Promise<void>;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void | Promise<void>;
 }
 
 export default function DesignerStandardMenuItem({

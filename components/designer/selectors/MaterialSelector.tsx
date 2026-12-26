@@ -494,10 +494,10 @@ export default function MaterialSelector({
                   setEditingObject('headstone');
                   setTimeout(() => setIsMaterialChange(false), 100);
                 }}
-                className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border text-left transition-all duration-300 ${
                   isSelected
-                    ? 'day:border-[#9a742f] day:bg-white day:shadow-[0_8px_24px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] shadow-[0_8px_20px_rgba(196,154,69,0.25)] ring-2 ring-[#c49a45]'
-                    : 'day:border-[#dfd7ca] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
+                    ? 'day:border-[#9a742f] day:bg-white day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] ring-2 ring-[#c49a45]'
+                    : 'day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
                 }`}
                 title={label}
               >
@@ -509,7 +509,7 @@ export default function MaterialSelector({
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-105"
                   />
                   {isSelected && (
-                    <span className="day:bg-[#9a742f] day:text-white absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm">
+                    <span className="day:bg-[#9a742f] day:text-white absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110]">
                       <CheckIcon className="size-3.5 stroke-[2.5]" />
                     </span>
                   )}
@@ -799,7 +799,7 @@ export default function MaterialSelector({
       )}
 
       {showInsetContourColor && (
-        <section className="day:border-[#d8d1c6] day:bg-[#fbfaf7] rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3">
+        <section className="day:border-[#d8d1c6] day:bg-[#fbfaf7] rounded-lg border border-white/10 bg-white/[0.04] px-3 py-3">
           <div className="mb-2 flex items-center justify-between gap-3">
             <div>
               <h3 className="day:text-[#33291f] text-sm font-semibold text-slate-100">
@@ -921,7 +921,7 @@ export default function MaterialSelector({
           {selectedMaterialName ? (
             <>
               Selected:{' '}
-              <span className="day:text-[#9a742f] font-serif text-[#f0d89f]">
+              <span className="day:text-[#9a742f] font-sans text-[#f0d89f]">
                 {selectedMaterialName}
               </span>
             </>
@@ -966,12 +966,12 @@ export default function MaterialSelector({
                 );
                 setTimeout(() => setIsMaterialChange(false), 100);
               }}
-              className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+              className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border text-left transition-all duration-300 ${
                 currentHeadstoneMaterialUrl ===
                   '/textures/forever/l/brushed-ss-swatch.webp' ||
                 !currentHeadstoneMaterialUrl
-                  ? 'day:border-[#9a742f] day:bg-white day:shadow-[0_8px_24px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] shadow-[0_8px_20px_rgba(196,154,69,0.25)] ring-2 ring-[#c49a45]'
-                  : 'day:border-[#dfd7ca] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
+                  ? 'day:border-[#9a742f] day:bg-white day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] ring-2 ring-[#c49a45]'
+                  : 'day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
               }`}
               title="No Background"
             >
@@ -983,7 +983,7 @@ export default function MaterialSelector({
                 {(currentHeadstoneMaterialUrl ===
                   '/textures/forever/l/brushed-ss-swatch.webp' ||
                   !currentHeadstoneMaterialUrl) && (
-                  <span className="day:bg-[#9a742f] day:text-white absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm">
+                  <span className="day:bg-[#9a742f] day:text-white absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110]">
                     <CheckIcon className="size-3.5 stroke-[2.5]" />
                   </span>
                 )}
@@ -1000,7 +1000,7 @@ export default function MaterialSelector({
           {usesBackgrounds && bgTab === 'background' && (
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="group day:border-[#d6cebf] day:bg-white day:shadow-sm day:hover:border-[#9a742f] relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-dashed border-white/20 bg-[#161412] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl"
+              className="group day:border-[#d6cebf] day:bg-white day:hover:border-[#9a742f] relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border border-dashed border-white/20 bg-[#161412] text-left transition-all duration-300 hover:border-[#c49a45]/70"
               title="Upload Image"
             >
               <div className="day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8] relative flex aspect-square items-center justify-center overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]">
@@ -1030,10 +1030,10 @@ export default function MaterialSelector({
               <button
                 key={material.id}
                 onClick={() => textureUrl && handleMaterialSelect(material)}
-                className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 max-md:w-28 max-md:shrink-0 max-md:snap-start md:w-auto ${
+                className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border text-left transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60 max-md:w-28 max-md:shrink-0 max-md:snap-start md:w-auto ${
                   isSelected
-                    ? 'day:border-[#9a742f] day:bg-white day:shadow-[0_8px_24px_rgba(154,116,47,0.18)] day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] shadow-[0_8px_20px_rgba(196,154,69,0.25)] ring-2 ring-[#c49a45]'
-                    : 'day:border-[#dfd7ca] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_8px_24px_rgba(40,30,20,0.12)] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
+                    ? 'day:border-[#9a742f] day:bg-white day:ring-2 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] ring-2 ring-[#c49a45]'
+                    : 'day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] border-white/10 bg-[#161412] hover:border-[#c49a45]/70'
                 }`}
                 title={material.name}
                 disabled={!textureUrl}
@@ -1049,7 +1049,7 @@ export default function MaterialSelector({
                   />
                   {isSelected && (
                     <span
-                      className="day:bg-[#9a742f] day:text-white absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm"
+                      className="day:bg-[#9a742f] day:text-white absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110]"
                       aria-label="Selected material"
                     >
                       <CheckIcon className="size-3.5 stroke-[2.5]" />

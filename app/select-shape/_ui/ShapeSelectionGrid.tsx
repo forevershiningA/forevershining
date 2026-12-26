@@ -54,11 +54,6 @@ const shapeCategories: ShapeCategory[] = [
     description:
       'Memorial shapes honoring firefighters, police officers, and emergency medical responders',
   },
-  {
-    id: pediment.category,
-    name: 'Custom Projects',
-    description: 'Complete monuments with integrated stonework.',
-  },
   { id: 'custom', name: 'Custom', description: 'Upload your own SVG shape' },
 ];
 
@@ -157,8 +152,8 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
             shape.id === requestedShapeId &&
             !plaqueShapeImages.includes(shape.image),
         )
-      : supportsConstruction(presetProductId) && requestedShapeId === twin.id
-        ? twin
+      : supportsConstruction(presetProductId)
+        ? [twin, pediment].find((model) => model.id === requestedShapeId)
         : undefined;
   const fallbackProduct =
     data.products.find((p) => p.id === productId) ?? routeProduct;
@@ -204,9 +199,13 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     if (!presetShape || !presetProductId || readyProductId !== presetProductId)
       return;
 
-    if (presetShape === twin) {
-      if (selectConstruction(presetProductId, twin.id))
-        router.replace(getDesignerTemplateHref(presetProductId));
+    if (presetShape === twin || presetShape === pediment) {
+      if (selectConstruction(presetProductId, presetShape.id))
+        router.replace(
+          getDesignerTemplateHref(presetProductId) +
+            '?construction=' +
+            presetShape.id,
+        );
       return;
     }
     setShapeUrl(`/shapes/headstones/${presetShape.image}`);
@@ -276,11 +275,6 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
   };
 
   const handleShapeSelect = (shape: Shape) => {
-    if (shape.id === pediment.id || shape.id === twin.id) {
-      if (productId && selectConstruction(productId, shape.id))
-        continueWithSelectedShape();
-      return;
-    }
     setSelectedShapeId(shape.id);
     // Plaque shapes (ovals and circle) are in /shapes/masks/, others in /shapes/headstones/
     const plaqueShapes = [
@@ -554,16 +548,10 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     return acc;
   }, [] as Shape[]);
 
-  const showCustomProjects =
-    supportsConstruction(productId) &&
-    (!presetProductId || presetProductId === productId);
-  if (showCustomProjects) uniqueShapes.push(pediment, twin);
   const visibleShapeCategories = (
     isTraditionalShapesOnly ? petMiniHeadstoneShapeCategories : shapeCategories
   ).filter(
-    (category) =>
-      (category.id !== pediment.category || showCustomProjects) &&
-      (category.id !== 'custom' || canUseShapeCategoryFilters),
+    (category) => category.id !== 'custom' || canUseShapeCategoryFilters,
   );
   const normalizedShapeQuery = shapeQuery.trim().toLocaleLowerCase();
   const categoryShapeCounts = Object.fromEntries(
@@ -803,10 +791,6 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                   >
                     <button
                       type="button"
-                      disabled={
-                        (shape.id === pediment.id || shape.id === twin.id) &&
-                        readyProductId !== productId
-                      }
                       onClick={() => handleShapeSelect(shape)}
                       aria-pressed={isSelected}
                       className="flex w-full flex-1 cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9a742f]"

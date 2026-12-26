@@ -99,7 +99,7 @@ export default function FullscreenDesignerPanelContent({
           <PanelLoading label="borders" />
         ) : (
           <div className="space-y-6">
-            <div className="day:border-[#ddd2c2] day:bg-[#f4f1eb]/95 overflow-hidden rounded-2xl border border-[#3A3A3A] bg-[#1F1F1F]/95 p-3 shadow-xl backdrop-blur-sm md:h-[calc(100vh-220px)] md:p-4">
+            <div className="px-1 py-1">
               <div className="overflow-y-auto pr-1 md:h-full">
                 <BorderSelector
                   borders={borders}
@@ -112,7 +112,7 @@ export default function FullscreenDesignerPanelContent({
         ))}
       {activePanel === 'select-fastening' && (
         <div className="space-y-6">
-          <div className="day:border-[#ddd2c2] day:bg-[#f4f1eb]/95 overflow-hidden rounded-2xl border border-[#3A3A3A] bg-[#1F1F1F]/95 p-3 shadow-xl backdrop-blur-sm md:p-4">
+          <div className="px-1 py-1">
             <FixingSelector />
           </div>
         </div>
@@ -136,15 +136,7 @@ export default function FullscreenDesignerPanelContent({
           />
         ))}
       {activePanel === 'select-images' &&
-        (isLoading ? (
-          <PanelLoading label="images" />
-        ) : (
-          <div className="flex h-full flex-col">
-            <div className="flex-1">
-              <ImageSelector />
-            </div>
-          </div>
-        ))}
+        (isLoading ? <PanelLoading label="images" /> : <ImageSelector />)}
       {activePanel === 'select-motifs' &&
         (isLoading ? (
           <PanelLoading label="motifs" />

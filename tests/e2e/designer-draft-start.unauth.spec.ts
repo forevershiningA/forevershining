@@ -4,6 +4,33 @@ import type { HeadstoneState } from '#/lib/headstone-store.types';
 const route = '/traditional-engraved-headstone/inscriptions';
 const dedication = 'A previous locally saved design';
 
+test('fresh product picker starts with headstones and hides design actions', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/select-product');
+  await expect(page.getByRole('button', { name: '1 Setup' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(
+    'Headstones',
+  );
+  await expect(page.getByRole('group', { name: 'Design actions' })).toHaveCount(
+    0,
+  );
+  await page.getByRole('button', { name: /^Plaques/ }).click();
+  await expect(page.getByRole('group', { name: 'Design actions' })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole('button', { name: 'Select Bronze Plaque', exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('button', {
+      name: 'Select Traditional Engraved',
+      exact: true,
+    }),
+  ).toHaveCount(0);
+});
+
 test.beforeEach(async ({ page }) => {
   page.on('dialog', (dialog) => dialog.accept());
 });
@@ -107,7 +134,9 @@ test('choosing a product through Select Product starts without the previous phot
   page,
 }) => {
   await page.goto(route, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByTestId('designer-inscriptions-panel')).toBeVisible();
+  await expect(page.getByTestId('designer-inscriptions-panel')).toBeVisible({
+    timeout: 20_000,
+  });
   await page.evaluate(() => {
     const { __headstoneStore: store } = window as unknown as {
       __headstoneStore: { getState: () => HeadstoneState };
@@ -138,7 +167,13 @@ test('choosing a product through Select Product starts without the previous phot
     );
   expect(await imageIds()).toEqual(['previous-photo']);
 
+  await expect(page.getByTitle('Go to Save Design', { exact: true })).toBeVisible({
+    timeout: 30_000,
+  });
   await page.getByTitle('Go to Product', { exact: true }).click();
+  const actions = page.getByRole('group', { name: 'Design actions' });
+  await expect(page).toHaveURL(/\/select-product$/, { timeout: 30_000 });
+  await expect(actions).toHaveCount(0);
   await page
     .getByRole('button', { name: 'Select Traditional Engraved', exact: true })
     .click();
@@ -146,10 +181,13 @@ test('choosing a product through Select Product starts without the previous phot
     /\/traditional-engraved-headstone\/select-shape$/,
     { timeout: 15_000 },
   );
+  await expect(actions).toHaveCount(0);
   await page
     .getByRole('button', { name: /Serpentine/ })
     .first()
     .click();
+  await expect(page).toHaveURL(/\/select-template$/, { timeout: 30_000 });
+  await expect(actions).toHaveCount(0);
   await page
     .getByRole('button', { name: 'Use template: One Person', exact: true })
     .click();

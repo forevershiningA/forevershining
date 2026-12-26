@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import MemorialFlagshipCard from '#/components/MemorialFlagshipCard';
-import { featuredHeadstoneShapeHref } from '#/lib/home-headstone-shapes';
 import { getProductCardImage } from '#/lib/product-card-image';
 import { SparklesIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 import MemorialPublicHeader from '#/components/MemorialPublicHeader';
@@ -230,7 +229,7 @@ export default function MemorialsIndexPage() {
                 </div>
               </div>
               <MemorialFlagshipCard
-                href={featuredHeadstoneShapeHref('100', 'twin-gable')}
+                href="/twin-chapel"
                 name="Twin Chapel"
                 badge="Featured full monument"
                 src="/visuals/home-carousel/twin-gable.webp"

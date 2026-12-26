@@ -1,6 +1,7 @@
 'use client';
 
 import { Canvas, useThree } from '@react-three/fiber';
+import { useDesignerSceneVisible } from '#/lib/designer-scene-visible';
 import {
   Suspense,
   useEffect,
@@ -96,6 +97,7 @@ function CanvasStepContextMenu({
   y: number;
   onClose: () => void;
 }) {
+  const hasConstruction = useHeadstoneStore((s) => !!s.construction);
   const menuRef = useRef<HTMLDivElement>(null);
   const productId = useHeadstoneStore((state) => state.productId);
   const catalog = useHeadstoneStore((state) => state.catalog);
@@ -176,7 +178,9 @@ function CanvasStepContextMenu({
                 className="day:hover:bg-[#eee6d9] flex w-full cursor-pointer items-center px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-white/10"
                 onClick={() => selectStep(step.slug)}
               >
-                {step.label}
+                {hasConstruction && step.slug === 'select-shape'
+                  ? 'Select Finish'
+                  : step.label}
               </button>
             ))}
           </div>
@@ -550,7 +554,11 @@ function ProductNameHeader() {
   );
 }
 
-export default function ThreeScene() {
+export default function ThreeScene({
+  captureOnly = false,
+}: {
+  captureOnly?: boolean;
+}) {
   const is2DMode = useHeadstoneStore((s) => s.is2DMode);
   const loading = useHeadstoneStore((s) => s.loading);
   const isMaterialChange = useHeadstoneStore((s) => s.isMaterialChange);
@@ -574,6 +582,11 @@ export default function ThreeScene() {
   const [isVisible, setIsVisible] = useState(true);
   const [showLoader, setShowLoader] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => {
+    if (!sceneReady || !isVisible || captureOnly) return;
+    useDesignerSceneVisible.setState(true);
+    return () => useDesignerSceneVisible.setState(false);
+  }, [sceneReady, isVisible, captureOnly]);
   const [shouldAnimateFade, setShouldAnimateFade] = useState(true);
   const [targetRotation, setTargetRotation] = useState(0);
   const [isCompactDevice, setIsCompactDevice] = useState(false);
@@ -782,7 +795,7 @@ export default function ThreeScene() {
           )}
 
           <div
-            onContextMenu={openCanvasStepMenu}
+            onContextMenu={sceneReady && !captureOnly ? openCanvasStepMenu : undefined}
             className={`h-full w-full transition-opacity duration-500 ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
           >
             <Canvas

@@ -20,21 +20,17 @@ export const menuGroups = [
   {
     label: 'Setup',
     items: [
-      { slug: 'select-product', name: 'Select Product', icon: CubeIcon },
-      { slug: 'select-shape', name: 'Select Shape', icon: Squares2X2Icon },
-      {
-        slug: 'select-template',
-        name: 'Select Template',
-        icon: RectangleStackIcon,
-      },
+      { slug: 'select-product', name: 'Product', icon: CubeIcon },
+      { slug: 'select-shape', name: 'Shape', icon: Squares2X2Icon },
+      { slug: 'select-template', name: 'Template', icon: RectangleStackIcon },
       {
         slug: 'select-border',
-        name: 'Select Border',
+        name: 'Border',
         icon: RectangleStackIcon,
         requiresBorder: true,
       },
-      { slug: 'select-material', name: 'Select Material', icon: SwatchIcon },
-      { slug: 'select-size', name: 'Select Size', icon: ArrowsPointingOutIcon },
+      { slug: 'select-material', name: 'Material', icon: SwatchIcon },
+      { slug: 'select-size', name: 'Size', icon: ArrowsPointingOutIcon },
       {
         slug: 'select-fastening',
         name: 'Fastening Type',
@@ -58,27 +54,21 @@ export const menuGroups = [
   {
     label: 'Design',
     items: [
-      {
-        slug: 'inscriptions',
-        name: 'Add Your Inscriptions',
-        icon: DocumentTextIcon,
-      },
-      { slug: 'select-images', name: 'Add Your Image', icon: PhotoIcon },
+      { slug: 'inscriptions', name: 'Inscriptions', icon: DocumentTextIcon },
+      { slug: 'select-images', name: 'Images', icon: PhotoIcon },
       {
         slug: 'select-additions',
-        name: 'Select Additions',
+        name: 'Additions',
         icon: PlusCircleIcon,
         hiddenForPlaque: true,
       },
       {
         slug: 'select-emblems',
-        name: 'Select Emblems',
+        name: 'Emblems',
         icon: ShieldCheckIcon,
         requiresBronzePlaque: true,
       },
-      { slug: 'select-motifs', name: 'Select Motifs', icon: SparklesIcon },
-      { slug: 'check-price', name: 'Check Price', icon: CurrencyDollarIcon },
-      { slug: 'save-design', name: 'Save Design', icon: CloudArrowUpIcon },
+      { slug: 'select-motifs', name: 'Motifs', icon: SparklesIcon },
     ],
   },
   {
@@ -87,7 +77,21 @@ export const menuGroups = [
   },
 ];
 
-export const menuItems = menuGroups.flatMap((group) => group.items);
+export const saveDesignAction = {
+  slug: 'save-design',
+  name: 'Save Design',
+  icon: CloudArrowUpIcon,
+};
+export const checkPriceAction = {
+  slug: 'check-price',
+  name: 'Check Price',
+  icon: CurrencyDollarIcon,
+};
+export const menuItems = [
+  ...menuGroups.flatMap((group) => group.items),
+  saveDesignAction,
+  checkPriceAction,
+];
 
 export const expandableMenuSectionSlugs = new Set([
   'inscriptions',
@@ -167,16 +171,6 @@ export function isMenuItemVisible(
   return true;
 }
 
-export function getMenuItemDisplayName(
-  slug: string,
-  name: string,
-  productType: string | undefined,
-) {
-  return slug === 'select-size' && productType === 'headstone'
-    ? 'Select Size & Base'
-    : name;
-}
-
 export function getMaterialMenuLabel({
   canSelectStainlessGraniteBaseMaterial,
   productId,
@@ -188,9 +182,8 @@ export function getMaterialMenuLabel({
   isUrn: boolean;
   defaultLabel: string;
 }) {
-  if (canSelectStainlessGraniteBaseMaterial) return 'Select Material';
-  if (productId === '5' || productId === '32' || isUrn)
-    return 'Select Background';
+  if (canSelectStainlessGraniteBaseMaterial) return 'Material';
+  if (productId === '5' || productId === '32' || isUrn) return 'Background';
   return defaultLabel;
 }
 

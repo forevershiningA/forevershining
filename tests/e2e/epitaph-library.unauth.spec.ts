@@ -61,7 +61,7 @@ test('epitaphs fill an editable draft and preserve an existing inscription', asy
     .getByRole('button', { name: 'Add Inscription', exact: true })
     .click();
   await expect(
-    panel.getByRole('button', { name: 'New Inscription', exact: true }),
+    panel.getByRole('button', { name: 'Add New Inscription', exact: true }),
   ).toBeVisible();
   const original = await inscriptions(page);
   expect(original).toHaveLength(1);
@@ -94,6 +94,7 @@ test('epitaphs fill an editable draft and preserve an existing inscription', asy
     panel.getByRole('button', { name: 'Add Inscription', exact: true }),
   ).toBeEnabled();
 
+  await page.getByText(/^View all inscriptions/).click();
   await panel.getByRole('button', { name: /^Edit inscription 1:/ }).click();
   await expect(field).toHaveValue(edited);
   await browse.click();
@@ -159,6 +160,7 @@ test('epitaph library works in the mobile night theme', async ({ page }) => {
     name: 'Duplicate',
     exact: true,
   });
+  await page.getByText(/^View all inscriptions/).click();
   const inscriptionList = panel.getByRole('group', {
     name: 'Select an inscription',
   });

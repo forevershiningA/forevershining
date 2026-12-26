@@ -1,5 +1,9 @@
 'use client';
 
+import {
+  ItemActions,
+  ItemList,
+} from '#/components/designer/ui/DesignerItemControls';
 import DesignerRangeInput from '#/components/designer/ui/DesignerRangeInput';
 import { DesignerOptionButton } from '#/components/designer/ui/DesignerControl';
 
@@ -24,6 +28,12 @@ import { useImageCropState } from './useImageCropState';
 import { logger } from '#/lib/logger';
 import {
   ArrowUpTrayIcon,
+  ArrowPathIcon,
+  ArrowUturnLeftIcon,
+  ArrowUturnRightIcon,
+  CheckIcon,
+  MinusIcon,
+  PlusIcon,
   CheckCircleIcon,
   ChevronLeftIcon,
   SquaresPlusIcon,
@@ -171,11 +181,13 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
     activeSizeIndex,
     activeSize,
     resetCropState,
+    resetCropAdjustments,
     openUploadForImage,
     clearSelectedType,
   } = useImageCropState();
 
   const [isDragging, setIsDragging] = useState(false);
+  const [imagesOpen, setImagesOpen] = useState(false);
   const [dragHandle, setDragHandle] = useState<
     'move' | 'nw' | 'ne' | 'sw' | 'se' | null
   >(null);
@@ -218,23 +230,21 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
   }, [cropRotation, setCropRotation]);
 
   const sectionCardClass =
-    'rounded-xl border border-white/10 bg-[#161412] p-3 shadow-sm day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)] md:p-3.5';
+    'border-y border-white/10 day:border-[#dfd7ca] px-1 py-3';
   const labelClass =
-    'font-serif text-sm font-normal text-white day:text-[#1a1714]';
+    'font-sans text-sm font-medium text-white day:text-[#1a1714]';
   const controlButtonClass =
-    'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f] day:shadow-sm';
+    'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] disabled:cursor-not-allowed disabled:opacity-30 day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:hover:border-[#9a742f] day:hover:bg-[#9a742f]/10 day:hover:text-[#9a742f]';
   const numberInputBaseClass =
-    'h-8 rounded-lg border border-white/10 bg-white/[0.04] px-2 text-right font-sans text-sm font-semibold tabular-nums text-white transition-colors focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20 day:shadow-sm';
+    'h-8 rounded-lg border border-white/10 bg-white/[0.04] px-2 text-right font-sans text-sm font-semibold tabular-nums text-white transition-colors focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:border-[#dfd7ca] day:bg-white day:text-[#1a1714] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20';
   const rangeInputClass =
-    'fs-range h-1.5 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--designer-focus)] [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#161412] [&::-moz-range-thumb]:bg-[#c49a45] [&::-moz-range-thumb]:shadow-md [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#161412] [&::-webkit-slider-thumb]:bg-[#c49a45] [&::-webkit-slider-thumb]:shadow-md day:[&::-webkit-slider-thumb]:border-white day:[&::-webkit-slider-thumb]:bg-[#9a742f] day:[&::-moz-range-thumb]:border-white day:[&::-moz-range-thumb]:bg-[#9a742f]';
+    'md:h-1 md:[&::-moz-range-thumb]:size-4 md:[&::-webkit-slider-thumb]:size-4';
   const rangeBoundsClass =
     'mt-1.5 flex w-full justify-between font-sans text-[11px] font-medium tabular-nums text-white/50 day:text-[#786e61]';
   const cropSectionClass =
-    'rounded-xl border border-white/10 bg-[#161412] p-3.5 shadow-sm day:border-[#dfd7ca] day:bg-white day:shadow-[0_2px_8px_rgba(40,30,20,0.04)]';
-  const cropAdjustButtonClass =
-    'flex h-8 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 font-sans text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714] day:shadow-sm';
+    'rounded-lg border border-white/10 bg-[#161412] p-3.5 day:border-[#dfd7ca] day:bg-white';
   const cropToolButtonClass =
-    'flex h-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] px-2.5 font-sans text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714] day:shadow-sm';
+    'flex h-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] px-2.5 font-sans text-xs font-semibold text-white/80 transition-all hover:border-[#c49a45] hover:bg-[#c49a45]/15 hover:text-[#f0d89f] day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:bg-[#f7f4ee] day:hover:text-[#1a1714]';
 
   // Callback to update crop area from CropCanvas
   const updateCropAreaCallback = (newCropArea: typeof cropArea) => {
@@ -695,6 +705,21 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
     }
   };
 
+  function resizeCrop(height: number) {
+    setCropArea((prev) => {
+      const ratio =
+        hasFixedSizes && activeSize
+          ? activeSize.width / activeSize.height
+          : prev.width / prev.height;
+      const width = height * ratio;
+      return {
+        x: prev.x + (prev.width - width) / 2,
+        y: prev.y + (prev.height - height) / 2,
+        width,
+        height,
+      };
+    });
+  }
   const handleFlipX = () => setFlipX(!flipX);
   const handleFlipY = () => setFlipY(!flipY);
   const handleRotateLeft = () =>
@@ -833,25 +858,16 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
     ({ target }) => (target ?? 'headstone') !== firstImageTarget,
   );
   const imagesOnDesign = selectedImages.length > 0 && (
-    <section className={sectionCardClass} aria-label="Images on your design">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className={labelClass}>
-          Images on your design ({selectedImages.length})
-        </p>
-        {selectedImage && (
-          <DesignerOptionButton
-            selected={false}
-            onClick={browseImages}
-            className="px-2.5 py-1.5 text-xs font-semibold"
-          >
-            <span aria-hidden="true">+ </span>New Image
-          </DesignerOptionButton>
-        )}
-      </div>
+    <ItemList
+      label="images"
+      count={selectedImages.length}
+      open={imagesOpen}
+      onOpenChange={setImagesOpen}
+    >
       <div
         role="group"
         aria-label="Select an image"
-        className="flex max-h-44 flex-col gap-1 overflow-y-auto"
+        className="flex flex-col gap-1"
       >
         {selectedImages.map((image, index) => (
           <DesignerOptionButton
@@ -889,7 +905,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
           </DesignerOptionButton>
         ))}
       </div>
-    </section>
+    </ItemList>
   );
 
   // If an image is selected, show editing controls
@@ -983,7 +999,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
         />
 
         <div className="flex items-center justify-between gap-1.5 px-1">
-          <p className="day:text-[#1a1714] min-w-0 flex-1 truncate font-serif text-base text-white">
+          <p className="day:text-[#1a1714] min-w-0 flex-1 truncate font-sans text-sm font-semibold text-white">
             {selectedImage.typeName}
           </p>
           <DesignerOptionButton
@@ -1018,7 +1034,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
               <select
                 value={currentSizeVariant}
                 onChange={(e) => applyFixedSizeVariant(Number(e.target.value))}
-                className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] day:focus:border-[#9a742f] day:shadow-sm w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-sans text-xs font-semibold text-white transition-colors outline-none focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 [&>option]:bg-white [&>option]:text-gray-900"
+                className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#1a1714] day:focus:border-[#9a742f] w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-sans text-xs font-semibold text-white transition-colors outline-none focus:border-[#c49a45] focus:ring-2 focus:ring-[#c49a45]/20 [&>option]:bg-white [&>option]:text-gray-900"
               >
                 {sizeOptions.map((size, index) => (
                   <option key={size.label} value={index + 1}>
@@ -1242,22 +1258,10 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
           </div>
         </section>
 
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            className="day:border-[#9a742f] day:bg-white day:text-[#78541c] day:enabled:hover:bg-[#9a742f]/10 day:shadow-sm cursor-pointer rounded-lg border border-[#c49a45]/60 bg-[#161412] px-3 py-2 text-sm font-semibold text-[#f0d89f] transition-all enabled:hover:bg-[#c49a45]/15 disabled:cursor-not-allowed disabled:opacity-40"
-            onClick={() => duplicateImage(selectedImageId)}
-          >
-            Duplicate
-          </button>
-          <button
-            type="button"
-            className="day:border-red-300 day:bg-white day:text-red-700 day:enabled:hover:bg-red-50 day:shadow-sm cursor-pointer rounded-lg border border-red-500/50 bg-[#161412] px-3 py-2 text-sm font-semibold text-red-300 transition-all enabled:hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40"
-            onClick={() => removeImage(selectedImageId)}
-          >
-            Delete
-          </button>
-        </div>
+        <ItemActions
+          onDuplicate={() => duplicateImage(selectedImageId)}
+          onDelete={() => removeImage(selectedImageId)}
+        />
         {/* Position Nudge Controls (Available for fine tuning) */}
         <div className={`${sectionCardClass} md:hidden`}>
           <p className={`${labelClass} mb-2`}>Position</p>
@@ -1442,7 +1446,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
       {!selectedType ? (
         <>
           <div className="flex items-center justify-between pb-1">
-            <h3 className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
+            <h3 className="day:text-[#1a1714] font-sans text-sm font-medium text-white">
               Select image type
             </h3>
             <span className="day:text-[#6a6156] font-sans text-xs font-medium text-white/60">
@@ -1460,7 +1464,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     key={imageType.id}
                     type="button"
                     onClick={() => handleImageTypeSelect(imageType)}
-                    className="group day:border-[#dfd7ca] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_10px_26px_rgba(40,30,20,0.12)] relative flex min-h-[174px] cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl"
+                    className="group day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] relative flex min-h-[174px] cursor-pointer flex-col overflow-hidden rounded-lg border border-white/10 bg-[#161412] text-left transition-all duration-300 hover:border-[#c49a45]/70"
                   >
                     <div className="day:border-[#ebe4d8] day:bg-gradient-to-b day:from-[#f8f5ee] day:to-[#ede6d8] relative aspect-square w-full overflow-hidden border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]">
                       <Image
@@ -1500,14 +1504,10 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
             </div>
           )}
 
-          <div className="custom-scrollbar flex-1 overflow-y-auto pr-1">
-            <div
-              className={
-                showCropSection ? 'space-y-4 pb-24 md:pb-0' : 'space-y-4'
-              }
-            >
+          <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto pr-1">
+            <div className="space-y-4">
               {selectedType && !showCropSection && (
-                <div className="day:border-[#9a742f] day:bg-white day:shadow-[0_4px_16px_rgba(40,30,20,0.06)] flex items-center gap-3 rounded-xl border border-[#c49a45] bg-[#161412] p-3 shadow-md">
+                <div className="day:border-[#9a742f] day:bg-white flex items-center gap-3 rounded-lg border border-[#c49a45] bg-[#161412] p-3">
                   <div className="day:border-[#ebe4d8] relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white/[0.04]">
                     <Image
                       src={
@@ -1524,7 +1524,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     <div className="day:text-[#9a742f] font-sans text-[10px] font-semibold tracking-wider text-[#c49a45] uppercase">
                       Selected
                     </div>
-                    <div className="day:text-[#1a1714] font-serif text-sm leading-snug font-normal text-white">
+                    <div className="day:text-[#1a1714] font-sans text-sm leading-snug font-normal text-white">
                       {getImageTypeLabel(selectedType.name)}
                     </div>
                   </div>
@@ -1534,7 +1534,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
 
               {/* Upload Section */}
               {!showCropSection && (
-                <div className="day:border-[#d6cebf] day:bg-white day:shadow-sm day:hover:border-[#9a742f] rounded-xl border border-dashed border-white/20 bg-[#161412] p-6 text-center transition-all hover:border-[#c49a45]/60">
+                <div className="day:border-[#d6cebf] day:bg-white day:hover:border-[#9a742f] rounded-lg border border-dashed border-white/20 bg-[#161412] p-6 text-center transition-all hover:border-[#c49a45]/60">
                   <input
                     type="file"
                     accept="image/*"
@@ -1561,7 +1561,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                         />
                       </svg>
                     </div>
-                    <div className="day:text-[#1a1714] mb-1.5 font-serif text-base font-normal text-white">
+                    <div className="day:text-[#1a1714] mb-1.5 font-sans text-sm font-normal font-semibold text-white">
                       Click to upload photo
                     </div>
                     <div className="day:text-[#786e61] font-sans text-xs text-stone-400">
@@ -1574,11 +1574,10 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
               {/* Crop Section - Controls only in sidebar */}
               {showCropSection && uploadedImage && (
                 <div className="space-y-2.5">
-                  {/* Step 1: Select Mask — hidden for Full Color Plaque (printed directly) */}
                   {productId !== '32' && (
                     <div className={cropSectionClass}>
                       <div className="day:text-[#9a742f] mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
-                        Step 1 · Mask
+                        Photo Shape
                       </div>
                       <div
                         className={`grid gap-1.5 ${isGraniteImage ? 'grid-cols-5' : 'grid-cols-4'}`}
@@ -1596,11 +1595,12 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                           <button
                             key={mask.id}
                             onClick={() => setSelectedMask(mask.id)}
+                            aria-pressed={selectedMask === mask.id}
                             title={mask.label}
                             className={`h-12 rounded-lg border-2 transition-all ${
                               selectedMask === mask.id
-                                ? 'border-[#c49a45] bg-[#c49a45]/20 shadow-[0_0_0_2px_rgba(196,154,69,0.2)]'
-                                : 'day:border-[#dfd7ca] day:bg-white day:shadow-sm day:hover:border-[#9a742f] border-white/10 bg-white/[0.04] hover:border-[#c49a45]/50'
+                                ? 'border-[#c49a45] bg-[#c49a45]/20'
+                                : 'day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] border-white/10 bg-white/[0.04] hover:border-[#c49a45]/50'
                             }`}
                           >
                             <div className="flex h-full items-center justify-center p-1">
@@ -1619,16 +1619,15 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     </div>
                   )}
 
-                  {/* Step 2: Color Mode */}
                   <div className={cropSectionClass}>
                     <div className="day:text-[#9a742f] mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
-                      Step 2 · Photo finish
+                      Photo Finish
                     </div>
                     <div className="grid grid-cols-3 gap-2">
                       {(
                         [
-                          { id: 'full', label: 'Full Color' },
-                          { id: 'bw', label: 'B & W' },
+                          { id: 'full', label: 'Full Colour' },
+                          { id: 'bw', label: 'Black & White' },
                           { id: 'sepia', label: 'Sepia' },
                         ] as const
                       ).map((mode) => (
@@ -1636,10 +1635,11 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                           key={mode.id}
                           type="button"
                           onClick={() => setCropColorMode(mode.id)}
+                          aria-pressed={cropColorMode === mode.id}
                           disabled={isGraniteImage && mode.id !== 'bw'}
                           className={`flex h-9 items-center justify-center rounded-lg border text-xs font-medium transition-all ${
                             cropColorMode === mode.id
-                              ? 'day:border-[#9a742f] day:bg-[#9a742f]/15 day:text-[#9a742f] border-[#c49a45] bg-[#c49a45]/20 text-[#f0d89f] shadow-sm'
+                              ? 'day:border-[#9a742f] day:bg-[#9a742f]/15 day:text-[#9a742f] border-[#c49a45] bg-[#c49a45]/20 text-[#f0d89f]'
                               : 'day:border-[#dfd7ca] day:bg-white day:text-[#5a5248] day:hover:border-[#9a742f] day:hover:text-[#1a1714] border-white/10 bg-white/[0.04] text-white/70 hover:border-white/20 hover:text-white'
                           } ${isGraniteImage && mode.id !== 'bw' ? 'cursor-not-allowed opacity-40' : ''}`}
                         >
@@ -1655,162 +1655,61 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     )}
                   </div>
 
-                  {/* Step 3: Position and Resize */}
                   <div className={cropSectionClass}>
-                    <div className="day:text-[#9a742f] mb-2 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
-                      Step 3 · Crop area
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="day:text-[#9a742f] text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
+                        Size &amp; Rotation
+                      </span>
+                      <button
+                        type="button"
+                        className={cropToolButtonClass + ' gap-1'}
+                        onClick={resetCropAdjustments}
+                      >
+                        <ArrowPathIcon className="size-4" />
+                        Reset
+                      </button>
                     </div>
 
                     {/* Size Slider - controls mask height */}
                     <div className="pt-0.5">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
+                        <span className="day:text-[#1a1714] font-sans text-sm font-medium text-white">
                           Size
                         </span>
                         <span className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-sans text-xs font-semibold text-white/70 tabular-nums">
                           {Math.round(cropArea.height)}%
                         </span>
                       </div>
-                      <div className="relative mt-2.5">
-                        <DesignerRangeInput
-                          type="range"
-                          min="20"
-                          max="80"
-                          value={cropArea.height}
-                          onChange={(e) => {
-                            const newHeight = parseInt(e.target.value);
-                            setCropArea((prev) => {
-                              // Calculate center point (stays fixed during resize)
-                              const centerX = prev.x + prev.width / 2;
-                              const centerY = prev.y + prev.height / 2;
-
-                              // Maintain aspect ratio if fixed sizes
-                              if (hasFixedSizes && activeSize) {
-                                const aspectRatio =
-                                  activeSize.width / activeSize.height;
-                                const newWidth = newHeight * aspectRatio;
-                                return {
-                                  ...prev,
-                                  x: centerX - newWidth / 2,
-                                  y: centerY - newHeight / 2,
-                                  width: newWidth,
-                                  height: newHeight,
-                                };
-                              }
-                              // Free scaling - maintain current aspect ratio
-                              const currentAspectRatio =
-                                prev.width / prev.height;
-                              const newWidth = newHeight * currentAspectRatio;
-                              return {
-                                ...prev,
-                                x: centerX - newWidth / 2,
-                                y: centerY - newHeight / 2,
-                                width: newWidth,
-                                height: newHeight,
-                              };
-                            });
-                          }}
-                          className={rangeInputClass}
-                        />
-                      </div>
-                      <div className="mt-2.5 grid grid-cols-2 gap-2">
+                      <div className="mt-2 flex items-center gap-3">
                         <button
-                          onClick={() => {
-                            const newHeight = Math.max(20, cropArea.height - 5);
-                            setCropArea((prev) => {
-                              // Calculate center point (stays fixed during resize)
-                              const centerX = prev.x + prev.width / 2;
-                              const centerY = prev.y + prev.height / 2;
-
-                              if (hasFixedSizes && activeSize) {
-                                const aspectRatio =
-                                  activeSize.width / activeSize.height;
-                                const newWidth = newHeight * aspectRatio;
-                                return {
-                                  ...prev,
-                                  x: centerX - newWidth / 2,
-                                  y: centerY - newHeight / 2,
-                                  width: newWidth,
-                                  height: newHeight,
-                                };
-                              }
-                              const currentAspectRatio =
-                                prev.width / prev.height;
-                              const newWidth = newHeight * currentAspectRatio;
-                              return {
-                                ...prev,
-                                x: centerX - newWidth / 2,
-                                y: centerY - newHeight / 2,
-                                width: newWidth,
-                                height: newHeight,
-                              };
-                            });
-                          }}
-                          className={cropAdjustButtonClass}
+                          type="button"
+                          aria-label="Decrease crop size"
+                          className={cropToolButtonClass}
+                          disabled={cropArea.height <= 20}
+                          onClick={() =>
+                            resizeCrop(Math.max(20, cropArea.height - 5))
+                          }
                         >
-                          <svg
-                            className="h-4 w-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M20 12H4"
-                            />
-                          </svg>
-                          Smaller
+                          <MinusIcon className="size-4" />
                         </button>
+                        <DesignerRangeInput
+                          aria-label="Crop size"
+                          min={20}
+                          max={80}
+                          value={cropArea.height}
+                          onChange={(e) => resizeCrop(Number(e.target.value))}
+                          className={rangeInputClass + ' min-w-0 flex-1'}
+                        />
                         <button
-                          onClick={() => {
-                            const newHeight = Math.min(80, cropArea.height + 5);
-                            setCropArea((prev) => {
-                              // Calculate center point (stays fixed during resize)
-                              const centerX = prev.x + prev.width / 2;
-                              const centerY = prev.y + prev.height / 2;
-
-                              if (hasFixedSizes && activeSize) {
-                                const aspectRatio =
-                                  activeSize.width / activeSize.height;
-                                const newWidth = newHeight * aspectRatio;
-                                return {
-                                  ...prev,
-                                  x: centerX - newWidth / 2,
-                                  y: centerY - newHeight / 2,
-                                  width: newWidth,
-                                  height: newHeight,
-                                };
-                              }
-                              const currentAspectRatio =
-                                prev.width / prev.height;
-                              const newWidth = newHeight * currentAspectRatio;
-                              return {
-                                ...prev,
-                                x: centerX - newWidth / 2,
-                                y: centerY - newHeight / 2,
-                                width: newWidth,
-                                height: newHeight,
-                              };
-                            });
-                          }}
-                          className={cropAdjustButtonClass}
+                          type="button"
+                          aria-label="Increase crop size"
+                          className={cropToolButtonClass}
+                          disabled={cropArea.height >= 80}
+                          onClick={() =>
+                            resizeCrop(Math.min(80, cropArea.height + 5))
+                          }
                         >
-                          <svg
-                            className="h-4 w-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M12 4v16m8-8H4"
-                            />
-                          </svg>
-                          Larger
+                          <PlusIcon className="size-4" />
                         </button>
                       </div>
                     </div>
@@ -1818,7 +1717,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                     {/* Rotation (always available) */}
                     <div className="day:border-[#eee7da] mt-3 border-t border-white/10 pt-3">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="day:text-[#1a1714] font-serif text-sm font-normal text-white">
+                        <span className="day:text-[#1a1714] font-sans text-sm font-medium text-white">
                           Rotation
                         </span>
                         <span className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-sans text-xs font-semibold text-white/70 tabular-nums">
@@ -1827,7 +1726,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                       </div>
                       <div className="relative mt-2.5">
                         <DesignerRangeInput
-                          type="range"
+                          aria-label="Crop rotation"
                           min="-180"
                           max="180"
                           value={cropRotation}
@@ -1844,114 +1743,111 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
                       </div>
                     </div>
 
-                    {/* Action Buttons */}
-                    <div className="mt-2.5 grid grid-cols-4 gap-2">
+                    <div className="mt-3 grid grid-cols-4 gap-2">
                       <button
+                        type="button"
+                        className={
+                          cropToolButtonClass +
+                          ' aria-pressed:border-[#9a742f] aria-pressed:bg-[#c49a45]/20'
+                        }
+                        aria-label="Flip horizontally"
+                        title="Flip horizontally"
                         onClick={handleFlipX}
-                        className={cropToolButtonClass}
+                        aria-pressed={flipX}
                       >
-                        Flip X
+                        <svg
+                          aria-hidden="true"
+                          className="size-5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M12 2v20" strokeDasharray="3 2" />
+                          <path d="M8 5v14H2z" fill="currentColor" />
+                          <path d="M16 5v14h6z" />
+                        </svg>
                       </button>
                       <button
+                        type="button"
+                        className={
+                          cropToolButtonClass +
+                          ' aria-pressed:border-[#9a742f] aria-pressed:bg-[#c49a45]/20'
+                        }
+                        aria-label="Flip vertically"
+                        title="Flip vertically"
                         onClick={handleFlipY}
-                        className={cropToolButtonClass}
+                        aria-pressed={flipY}
                       >
-                        Flip Y
+                        <svg
+                          aria-hidden="true"
+                          className="size-5 rotate-90"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M12 2v20" strokeDasharray="3 2" />
+                          <path d="M8 5v14H2z" fill="currentColor" />
+                          <path d="M16 5v14h6z" />
+                        </svg>
                       </button>
                       <button
+                        type="button"
+                        className={
+                          cropToolButtonClass +
+                          ' aria-pressed:border-[#9a742f] aria-pressed:bg-[#c49a45]/20'
+                        }
+                        aria-label="Rotate left 90°"
+                        title="Rotate left 90°"
                         onClick={handleRotateLeft}
-                        className={cropToolButtonClass}
                       >
-                        90° L
+                        <ArrowUturnLeftIcon className="size-5" />
                       </button>
                       <button
+                        type="button"
+                        className={
+                          cropToolButtonClass +
+                          ' aria-pressed:border-[#9a742f] aria-pressed:bg-[#c49a45]/20'
+                        }
+                        aria-label="Rotate right 90°"
+                        title="Rotate right 90°"
                         onClick={handleRotateRight}
-                        className={cropToolButtonClass}
                       >
-                        90° R
+                        <ArrowUturnRightIcon className="size-5" />
                       </button>
                     </div>
-                  </div>
-
-                  <div className="day:border-[#dfd7ca] space-y-2 border-t border-white/10 pt-3">
-                    {/* Crop Button */}
-                    <button
-                      onClick={handleCropImage}
-                      disabled={isCropping}
-                      className="day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] flex w-full items-center justify-center gap-2 rounded-xl bg-[#c49a45] px-4 py-2.5 font-sans text-sm font-semibold text-[#121110] shadow-sm transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      {isCropping ? (
-                        <>
-                          <svg
-                            className="h-4 w-4 animate-spin"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                          >
-                            <circle
-                              className="opacity-25"
-                              cx="12"
-                              cy="12"
-                              r="10"
-                              stroke="currentColor"
-                              strokeWidth="4"
-                            />
-                            <path
-                              className="opacity-75"
-                              fill="currentColor"
-                              d="M4 12a8 8 0 018-8v8H4z"
-                            />
-                          </svg>
-                          Processing…
-                        </>
-                      ) : (
-                        <>
-                          <svg
-                            className="h-4 w-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                            />
-                          </svg>
-                          {updatingImageId
-                            ? 'Update Cropped Image'
-                            : 'Add Cropped Image to Headstone'}
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        resetCropState();
-                        setUpdatingImageId(null);
-                      }}
-                      className="day:border-red-200 day:bg-red-50 day:text-red-700 flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-950/20 px-3 py-2 font-sans text-sm font-medium text-red-300 transition-colors hover:bg-red-900/30"
-                    >
-                      <svg
-                        className="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                        />
-                      </svg>
-                      Cancel Crop
-                    </button>
                   </div>
                 </div>
               )}
             </div>
           </div>
+          {showCropSection && uploadedImage && (
+            <div className="day:border-[#dfd7ca] grid shrink-0 grid-cols-[2fr_1fr] gap-2 border-t border-white/10 pt-3 pb-[env(safe-area-inset-bottom)] lg:grid-cols-1">
+              <button
+                type="button"
+                onClick={handleCropImage}
+                disabled={isCropping}
+                className="day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] flex w-full items-center justify-center gap-2 rounded-lg bg-[#c49a45] px-4 py-2.5 font-sans text-sm font-semibold text-[#121110] transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <CheckIcon className="size-5" />
+                {isCropping ? 'Applying…' : 'Apply Crop'}
+              </button>
+              <button
+                type="button"
+                disabled={isCropping}
+                onClick={() => {
+                  resetCropState();
+                  setUpdatingImageId(null);
+                }}
+                className={cropToolButtonClass + ' min-h-10 w-full text-sm'}
+              >
+                Cancel
+              </button>
+            </div>
+          )}
         </>
       )}
       {!showCropSection && imagesOnDesign}

@@ -193,9 +193,9 @@ export default function MotifSelectorPanel({
 
   // Styling tokens for category cards
   const categoryCardClass =
-    'group flex flex-col overflow-hidden rounded-xl border text-left shadow-sm transition-all duration-200';
+    'group flex flex-col overflow-hidden rounded-lg border text-left transition-all duration-200';
   const inactiveCategoryCardClass =
-    'border-white/10 bg-[#161412] hover:-translate-y-0.5 hover:border-[#c49a45]/50 hover:bg-white/[0.03] day:border-[#dfd7ca] day:bg-white day:shadow-xs day:hover:border-[#9a742f]';
+    'border-white/10 bg-[#161412] hover:-translate-y-0.5 hover:border-[#c49a45]/50 hover:bg-white/[0.03] day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f]';
   const categoryPreviewClass =
     'relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-[#0c0b0a] day:border-[#dfd7ca] day:bg-[#f4efe6]';
   const categoryTitleClass =
@@ -203,11 +203,11 @@ export default function MotifSelectorPanel({
 
   // Styling tokens for individual motif cards
   const motifCardClass =
-    'group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border p-2.5 text-left shadow-xs transition-all duration-200';
+    'group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg border p-2.5 text-left transition-all duration-200';
   const inactiveMotifCardClass =
-    'border-white/10 bg-[#161412] hover:-translate-y-0.5 hover:border-[#c49a45]/60 hover:bg-[#1f1c18] hover:shadow-md day:border-[#dfd7ca] day:bg-white day:shadow-xs day:hover:border-[#9a742f] day:hover:bg-white day:hover:shadow-md';
+    'border-white/10 bg-[#161412] hover:-translate-y-0.5 hover:border-[#c49a45]/60 hover:bg-[#1f1c18] day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] day:hover:bg-white';
   const selectedMotifCardClass =
-    'border-[#c49a45] bg-[#c49a45]/15 shadow-[0_0_0_1px_rgba(196,154,69,0.4)] ring-1 ring-[#c49a45]/50 day:border-[#9a742f] day:bg-[#9a742f]/10 day:ring-[#9a742f]/50';
+    'border-[#c49a45] bg-[#c49a45]/15 ring-1 ring-[#c49a45]/50 day:border-[#9a742f] day:bg-[#9a742f]/10 day:ring-[#9a742f]/50';
 
   const handleCategorySelect = (categoryId: string) => {
     setSelectedCategoryId(categoryId);
@@ -254,7 +254,7 @@ export default function MotifSelectorPanel({
           </label>
           <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto pr-1">
             {visibleCategories.length === 0 ? (
-              <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-xl border border-dashed border-white/10 bg-[#161412] p-6 text-center text-xs text-white/50">
+              <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-lg border border-dashed border-white/10 bg-[#161412] p-6 text-center text-xs text-white/50">
                 No categories match “{categoryQuery.trim()}”.
               </div>
             ) : (
@@ -322,7 +322,7 @@ export default function MotifSelectorPanel({
       ) : (
         <>
           {/* Category drill-down sticky header */}
-          <div className="day:border-[#dfd7ca] day:bg-white/95 day:shadow-xs sticky top-0 z-10 flex shrink-0 items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#161412]/95 px-2 py-1.5 shadow-sm backdrop-blur-md">
+          <div className="day:border-[#dfd7ca] day:bg-white/95 sticky top-0 z-10 flex shrink-0 items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#161412]/95 px-2 py-1.5 backdrop-blur-md">
             <button
               type="button"
               onClick={handleBackToCategories}
@@ -332,7 +332,7 @@ export default function MotifSelectorPanel({
               Categories
             </button>
             <div className="flex items-center gap-2 pr-1">
-              <span className="day:text-[#1a1714] font-serif text-sm font-semibold text-white">
+              <span className="day:text-[#1a1714] font-sans text-sm font-semibold text-white">
                 {getMotifCategoryName(selectedCategory?.name ?? '')}
               </span>
               <span className="day:border-[#9a742f]/30 day:bg-[#9a742f]/10 day:text-[#9a742f] rounded-md border border-[#c49a45]/30 bg-[#c49a45]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#f0d89f] tabular-nums">
@@ -352,13 +352,13 @@ export default function MotifSelectorPanel({
                 )}
 
                 {lazyMotifsError && (
-                  <div className="day:border-red-200 day:bg-red-50 day:text-red-700 rounded-xl border border-red-500/30 bg-red-950/20 p-3 text-xs text-red-200">
+                  <div className="day:border-red-200 day:bg-red-50 day:text-red-700 rounded-lg border border-red-500/30 bg-red-950/20 p-3 text-xs text-red-200">
                     Error loading motifs: {lazyMotifsError.message}
                   </div>
                 )}
 
                 {lazyMotifFiles.length === 0 && lazyMotifsLoading ? (
-                  <div className="day:border-[#dfd7ca] day:bg-white flex min-h-48 items-center justify-center rounded-xl border border-dashed border-white/10 bg-[#161412]">
+                  <div className="day:border-[#dfd7ca] day:bg-white flex min-h-48 items-center justify-center rounded-lg border border-dashed border-white/10 bg-[#161412]">
                     <div
                       role="status"
                       aria-label="Loading motif thumbnails"
@@ -366,7 +366,7 @@ export default function MotifSelectorPanel({
                     />
                   </div>
                 ) : lazyMotifFiles.length === 0 ? (
-                  <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-xl border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50">
+                  <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] rounded-lg border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50">
                     No motifs available in this category yet.
                   </div>
                 ) : (
@@ -428,7 +428,7 @@ export default function MotifSelectorPanel({
                             )}
                           </div>
                           {isSelected && (
-                            <div className="day:bg-[#9a742f] day:text-white absolute top-1.5 right-1.5 rounded-full bg-[#c49a45] px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-wider text-[#121110] uppercase shadow-sm">
+                            <div className="day:bg-[#9a742f] day:text-white absolute top-1.5 right-1.5 rounded-full bg-[#c49a45] px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-wider text-[#121110] uppercase">
                               Added
                             </div>
                           )}
@@ -443,7 +443,7 @@ export default function MotifSelectorPanel({
                     type="button"
                     onClick={loadMoreLazyMotifs}
                     disabled={lazyMotifsLoading}
-                    className="day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] w-full rounded-xl bg-[#c49a45] px-4 py-2.5 font-sans text-xs font-semibold tracking-wider text-[#121110] uppercase shadow-sm transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="day:bg-[#9a742f] day:text-white day:hover:bg-[#856325] w-full rounded-lg bg-[#c49a45] px-4 py-2.5 font-sans text-xs font-semibold tracking-wider text-[#121110] uppercase transition-all hover:bg-[#d5ad55] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {lazyMotifsLoading
                       ? 'Loading...'
@@ -452,7 +452,7 @@ export default function MotifSelectorPanel({
                 )}
               </div>
             ) : individualMotifs.length === 0 ? (
-              <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] col-span-3 rounded-xl border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50">
+              <div className="day:border-[#dfd7ca] day:bg-white day:text-[#6a6156] col-span-3 rounded-lg border border-dashed border-white/10 bg-[#161412] p-8 text-center text-xs text-white/50">
                 No motifs available in this category yet.
               </div>
             ) : (
@@ -503,7 +503,7 @@ export default function MotifSelectorPanel({
                         ) : null}
                       </div>
                       {isSelected && (
-                        <div className="day:bg-[#9a742f] day:text-white absolute top-1.5 right-1.5 rounded-full bg-[#c49a45] px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-wider text-[#121110] uppercase shadow-sm">
+                        <div className="day:bg-[#9a742f] day:text-white absolute top-1.5 right-1.5 rounded-full bg-[#c49a45] px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-wider text-[#121110] uppercase">
                           Added
                         </div>
                       )}

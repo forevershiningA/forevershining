@@ -22,13 +22,40 @@ for (const [style, label, width] of [
     ],
   ] as const)
     test(
-      'Custom Projects full monument · ' + label + ' · ' + name,
+      'Architectural monument · ' + label + ' · ' + name,
       async ({ page }) => {
         test.setTimeout(180000);
         await page.setViewportSize({ width, height: 900 });
-        await page.goto('/' + style + '-full-monument/select-shape');
-        await page.getByRole('button', { name: /Custom Projects/ }).click();
-        await page.getByRole('button', { name: new RegExp(name) }).click();
+        await page.goto('/select-product');
+        await page
+          .getByRole('button', { name: /^Architectural Monuments/ })
+          .click();
+        const title = folder === 'twin-gable' ? 'Twin Chapel' : name;
+        await page
+          .getByRole('button', { name: 'Select ' + title, exact: true })
+          .click();
+        await expect(
+          page.getByRole('heading', { name: 'Select Finish' }),
+        ).toBeVisible({ timeout: 30000 });
+        await page
+          .getByRole('button', {
+            name:
+              'Select ' +
+              (style === 'traditional-engraved'
+                ? 'Traditional Engraved'
+                : 'Laser-Etched Black Granite'),
+            exact: true,
+          })
+          .click();
+        await expect(page).toHaveURL(
+          new RegExp(
+            '/' +
+              style +
+              '-full-monument/select-template\\?construction=' +
+              folder,
+          ),
+          { timeout: 60000 },
+        );
         const previews = page.locator('article img[src*="/' + folder + '/"]');
         await expect(previews).toHaveCount(12, { timeout: 60000 });
         await expect

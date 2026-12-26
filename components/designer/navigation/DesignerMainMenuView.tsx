@@ -1,5 +1,13 @@
 'use client';
 
+import DesignerCheckPriceMenuItem from './DesignerCheckPriceMenuItem';
+import { useDesignerSceneVisible } from '#/lib/designer-scene-visible';
+import DesignerSaveDesignMenuItem from './DesignerSaveDesignMenuItem';
+import {
+  checkPriceAction,
+  saveDesignAction,
+} from './designer-navigation-config';
+import { useDesignerNavigationRoute } from './useDesignerNavigationRoute';
 import UnitCurrencySelects from './UnitCurrencySelects';
 import DesignerBrandHeader from '#/components/designer/navigation/DesignerBrandHeader';
 import DesignerMenuGroups from '#/components/designer/navigation/DesignerMenuGroups';
@@ -41,6 +49,9 @@ export default function DesignerMainMenuView({
   isDayTheme,
   toggleTheme,
 }: DesignerMainMenuViewProps) {
+  const { designerHref } = useDesignerNavigationRoute();
+  const showActions =
+    useDesignerSceneVisible() && canvasVisibility.isCanvasVisible;
   const {
     isOpen: showConvertPanel,
     toggle: handleToggleConvertPanel,
@@ -52,7 +63,7 @@ export default function DesignerMainMenuView({
   return (
     <>
       <DesignerBrandHeader isDayTheme={isDayTheme} toggleTheme={toggleTheme} />
-      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-3 md:space-y-0">
+      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-2 md:space-y-0">
         <div className="md:hidden">
           <UnitCurrencySelects />
         </div>
@@ -76,6 +87,25 @@ export default function DesignerMainMenuView({
           handleNewDesign={workflowActions.handleNewDesign}
         />
       </div>
+      {showActions && (
+        <div
+          role="group"
+          aria-label="Design actions"
+          className="day:border-[#dfd7ca] grid shrink-0 gap-2 border-t border-white/10 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]"
+        >
+          <DesignerSaveDesignMenuItem
+            icon={saveDesignAction.icon}
+            label={saveDesignAction.name}
+            onClick={(event) => handleMenuClick(saveDesignAction.slug, event)}
+          />
+          <DesignerCheckPriceMenuItem
+            icon={checkPriceAction.icon}
+            label={checkPriceAction.name}
+            href={designerHref(checkPriceAction.slug)}
+            onClick={(event) => handleMenuClick(checkPriceAction.slug, event)}
+          />
+        </div>
+      )}
     </>
   );
 }

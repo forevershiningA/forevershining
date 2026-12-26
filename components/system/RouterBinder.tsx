@@ -108,7 +108,14 @@ export default function RouterBinder() {
       return;
     }
 
-    if (!currentPath) {
+    // Only editing steps need an implicit product. Browsing the site or
+    // opening the picker must not select a headstone on the user's behalf.
+    if (
+      !currentPath ||
+      currentPath === '/select-product' ||
+      (!getDesignerStepSlug(currentPath) &&
+        !currentPath.startsWith('/select-product/'))
+    ) {
       return;
     }
 

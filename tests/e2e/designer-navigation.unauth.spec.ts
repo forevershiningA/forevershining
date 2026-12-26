@@ -33,6 +33,7 @@ test('selected addition editor matches the image editor layout', async ({
   const position = panel.getByText('Position', { exact: true });
   await expect(position).toBeVisible();
 
+  await panel.getByText(/^View all additions/).click();
   const additions = panel.getByRole('group', { name: 'Select an addition' });
   await panel.getByRole('button', { name: 'Duplicate', exact: true }).click();
   await expect(
@@ -107,6 +108,7 @@ test('selected image editor keeps sizing, actions and image selection together',
     name: 'Duplicate',
     exact: true,
   });
+  await panel.getByText(/^View all images/).click();
   const images = panel.getByRole('group', { name: 'Select an image' });
   const sizeBox = await sizeAndRotation.boundingBox();
   const duplicateBox = await duplicate.boundingBox();
@@ -151,11 +153,10 @@ test('mobile motif editor groups size and rotation above the actions and motif l
   const design = page.getByRole('button', { name: /^\d+ Design$/ });
   if ((await design.getAttribute('aria-expanded')) === 'false')
     await design.click();
-  await page
-    .getByRole('button', { name: 'Select Motifs', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Motifs', exact: true }).click();
 
   const panel = page.getByTestId('designer-motifs-panel');
+  await panel.getByText(/^View all motifs/).click();
   const motifs = panel.getByRole('group', { name: 'Select a motif' });
   await motifs.getByRole('button', { name: 'Edit motif 1' }).click();
   const dimensions = panel.getByRole('region', { name: 'Size & Rotation' });
@@ -195,6 +196,45 @@ test('mobile motif editor groups size and rotation above the actions and motif l
 });
 
 for (const viewport of ['desktop', 'mobile'] as const) {
+  test(`main menu keeps price and save visible on ${viewport}`, async ({
+    page,
+  }) => {
+    const mobile = viewport === 'mobile';
+    await page.setViewportSize(
+      mobile ? { width: 375, height: 667 } : { width: 1440, height: 765 },
+    );
+    await page.route('**/api/auth/session', (route) =>
+      route.fulfill({ json: {} }),
+    );
+    await page.goto('/laser-etched-black-granite-headstone/design-menu');
+    if (mobile)
+      await page.getByRole('button', { name: 'Open navigation' }).click();
+    const actions = page.getByRole('group', { name: 'Design actions' });
+    const price = actions.getByRole('link', {
+      name: 'Check Price',
+      exact: true,
+    });
+    const save = actions.getByRole('button', {
+      name: 'Save Design',
+      exact: true,
+    });
+    await expect(price).toBeInViewport({ ratio: 1, timeout: 15000 });
+    for (const name of ['Design', 'Account', 'Setup']) {
+      await page
+        .getByRole('button', { name: new RegExp(`^\\d+ ${name}$`) })
+        .click();
+      await expect(save).toBeInViewport({ ratio: 1 });
+      await expect(price).toBeInViewport({ ratio: 1 });
+    }
+    await price.click();
+    const quote = page.getByRole('dialog', { name: 'Price Summary' });
+    await expect(quote).toBeVisible();
+    await quote.getByRole('button', { name: 'Save Design' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Save Design', exact: true }),
+    ).toBeVisible();
+  });
+
   test(`price and save shortcuts work on ${viewport}`, async ({ page }) => {
     const isMobile = viewport === 'mobile';
     if (isMobile) await page.setViewportSize({ width: 390, height: 844 });
@@ -223,7 +263,7 @@ for (const viewport of ['desktop', 'mobile'] as const) {
       await expect(shortcut).toBeVisible();
     }
     await price.click();
-    const quote = page.getByRole('dialog', { name: 'Check Price Quote' });
+    const quote = page.getByRole('dialog', { name: 'Price Summary' });
     await expect(quote).toBeVisible();
     await quote.getByRole('button', { name: 'Close dialog' }).click();
 
@@ -295,7 +335,7 @@ test('selecting a material updates the preview before opening Size', async ({
 }) => {
   await page.goto('/traditional-engraved-headstone/select-material');
   await expect(
-    page.getByRole('heading', { name: 'Select Material', exact: true }),
+    page.getByRole('heading', { name: 'Material', exact: true }),
   ).toBeVisible({ timeout: 45_000 });
   const material = page.getByRole('button', { name: /African Red/i });
   await material.click();
@@ -333,7 +373,7 @@ test('desktop Shape shortcut replaces the canvas with the gallery and opens temp
   await page.getByRole('button', { name: 'Material', exact: true }).click();
   await expect(page).toHaveURL(/\/select-material$/, { timeout: 15_000 });
   await expect(
-    page.getByRole('heading', { name: 'Select Material', exact: true }),
+    page.getByRole('heading', { name: 'Material', exact: true }),
   ).toBeVisible();
   await expect(page.getByText(/Showing \d+ options?/)).toBeVisible();
 
@@ -352,7 +392,7 @@ test('desktop Shape shortcut replaces the canvas with the gallery and opens temp
   await expect(page.getByRole('navigation').getByLabel('Complete')).toHaveCount(
     0,
   );
-  await page.getByRole('button', { name: 'Select Size & Base' }).click();
+  await page.getByRole('button', { name: 'Size' }).click();
   await expect(page).toHaveURL(/\/select-size$/);
   await expect(page.getByTestId('designer-size-panel')).toBeVisible();
   expect(errors).toEqual([]);

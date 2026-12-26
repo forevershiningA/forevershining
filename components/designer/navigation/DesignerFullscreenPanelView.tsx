@@ -58,9 +58,7 @@ export default function DesignerFullscreenPanelView({
             : title;
 
   const quickNavSlugs = navigation.isImageCropActive
-    ? navigation.guidedQuickNavSlugs.filter(
-        (slug) => slug !== 'select-template',
-      )
+    ? []
     : navigation.guidedQuickNavSlugs;
 
   return (
@@ -68,7 +66,7 @@ export default function DesignerFullscreenPanelView({
       <GuidedDesktopHeader
         isDayTheme={isDayTheme}
         toggleTheme={toggleTheme}
-        title={title}
+        title={navigation.isImageCropActive ? 'Crop Image' : title}
         activeFullscreenPanel={activeFullscreenPanel}
         currentSlugFromPathname={navigation.currentSlugFromPathname}
         guidedQuickNavSlugs={quickNavSlugs}
@@ -81,7 +79,7 @@ export default function DesignerFullscreenPanelView({
       <MobileDesignerNavigationOverlays
         currentPanelIndex={navigation.currentPanelIndex}
         panelCount={navigation.navigablePanelSlugs.length}
-        title={mobileTitle}
+        title={navigation.isImageCropActive ? 'Crop Image' : mobileTitle}
         activeFullscreenPanel={activeFullscreenPanel}
         guidedQuickNavSlugs={quickNavSlugs}
         productId={productId}
@@ -98,7 +96,7 @@ export default function DesignerFullscreenPanelView({
       />
       <div
         className={`min-h-0 flex-1 overflow-y-auto p-3 ${
-          isSizeAdjustmentCompact
+          isSizeAdjustmentCompact || navigation.isImageCropActive
             ? 'pb-3'
             : 'pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-4'
         }`}

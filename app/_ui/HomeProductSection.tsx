@@ -1,6 +1,5 @@
 import MemorialPrice from '#/components/MemorialPrice';
-import Image from 'next/image';
-import { getProductCardImage } from '#/lib/product-card-image';
+import StudioProductImage from '#/components/StudioProductImage';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { HOME_PRODUCT_OPTIONS } from '#/app/_internal/home-products';
@@ -42,12 +41,11 @@ export default async function HomeProductSection() {
                   aria-label={`Design your custom ${product.name}`}
                   className="day:border-[#e8e2d7] day:bg-[#f6f3ed] relative block aspect-[4/3] overflow-hidden border-b border-white/10 bg-[#0e0d0c] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#cfac6c] max-sm:max-h-56"
                 >
-                  <Image
-                    src={getProductCardImage(product.id) ?? product.image}
+                  <StudioProductImage
+                    id={product.id}
+                    fallback={product.image}
                     alt={product.name}
-                    fill
                     sizes="(min-width: 1280px) 387px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 640px) calc(50vw - 32px), calc(100vw - 32px)"
-                    className="object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </Link>
 

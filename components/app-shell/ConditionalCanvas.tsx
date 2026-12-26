@@ -76,6 +76,12 @@ export default function ConditionalCanvas() {
 
   // Hide canvas on select-product page
   const isSelectProductPage = designerStepSlug === 'select-product';
+  const showPickerQuote = useHeadstoneStore(
+    (state) =>
+      isSelectProductPage &&
+      !!state.productId &&
+      state.activePanel === 'checkprice',
+  );
 
   // Hide canvas on full-page selection galleries.
   const isSelectionGallery =
@@ -195,6 +201,9 @@ export default function ConditionalCanvas() {
     hideOverlay,
   ]);
 
+  // An existing design can be quoted from the picker without mounting WebGL.
+  if (showPickerQuote && !captureRequested) return <CheckPricePanel />;
+
   // Also hide when pathname is null (e.g. SSR edge case before router context is ready)
   if (
     !captureRequested &&
@@ -254,7 +263,7 @@ export default function ConditionalCanvas() {
           {cropCanvasData && !captureRequested ? (
             <CropCanvas />
           ) : (
-            <ThreeScene />
+            <ThreeScene captureOnly={captureRequested} />
           )}
         </ErrorBoundary>
       </Suspense>

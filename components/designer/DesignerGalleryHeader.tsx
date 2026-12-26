@@ -4,11 +4,13 @@ import ProductGalleryThumbnail from '#/components/designer/ProductGalleryThumbna
 
 export default function DesignerGalleryHeader({
   title,
+  reserveMenuSpace = false,
   productName,
   fallbackProduct,
   description,
 }: {
   title: string;
+  reserveMenuSpace?: boolean;
   productName?: string;
   fallbackProduct?: { name: string; image: string; category: string };
   description: ReactNode;
@@ -18,7 +20,9 @@ export default function DesignerGalleryHeader({
       <div className="relative mx-auto w-full max-w-7xl px-4 py-4 md:px-6 md:py-5 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="text-left">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <div
+              className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${reserveMenuSpace ? 'pl-12 lg:pl-0' : ''}`}
+            >
               <h1 className="day:text-[#1a1714] font-serif text-2xl font-normal tracking-tight text-white sm:text-3xl lg:text-[34px] lg:leading-tight">
                 {title}
               </h1>

@@ -1,4 +1,14 @@
 import 'server-only';
+import {
+  calculateCheckPriceProductPrices,
+  constructionTotals,
+} from '#/lib/check-price-calculations';
+import {
+  createTwin,
+  createPediment,
+  resolveConstruction,
+} from '#/lib/monument-construction';
+import { monumentFinishes } from '#/lib/architectural-monuments';
 
 import { cache } from 'react';
 import {
@@ -15,6 +25,39 @@ import type { ProductPriceSample } from '#/lib/types/pricing';
 
 const DEFAULT_HEADSTONE_DIMS = { width: 600, height: 600, depth: 120 };
 const DEFAULT_BASE_DIMS = { width: 600, height: 150, depth: 120 };
+
+export const getArchitecturalPrices = cache(async () => {
+  await ensureServerDomParser();
+  const samples: Record<string, ProductPriceSample> = {};
+  for (const { id } of monumentFinishes) {
+    const xml = await getCatalogData(id);
+    const catalog = xml && (await parseCatalog(xml, id));
+    if (!catalog) continue;
+    for (const construction of [createPediment(), createTwin()]) {
+      try {
+        const { patch } = resolveConstruction(id, construction);
+        const parts = calculateCheckPriceProductPrices({
+          ...patch,
+          productId: id,
+          catalog,
+          headstoneMaterialUrl: null,
+          fixedSizes: [],
+        });
+        const price = constructionTotals(
+          Object.values(parts).reduce((sum, value) => sum + value, 0),
+        ).subtotal;
+        const { width, height } = construction.dimensionsMm;
+        const sample = { price, width, height, currency: 'AUD' };
+        samples[`${construction.id}:${id}`] = sample;
+        if (!samples[construction.id] || samples[construction.id].price > price)
+          samples[construction.id] = sample;
+      } catch (error) {
+        console.error('Cannot price monument', construction.id, id, error);
+      }
+    }
+  }
+  return samples;
+});
 
 export const getProductPriceSample = cache(
   async (productId: string): Promise<ProductPriceSample | null> => {

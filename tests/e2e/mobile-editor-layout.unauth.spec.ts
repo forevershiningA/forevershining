@@ -96,7 +96,7 @@ test('phone editor expands, collapses and keeps controls accessible', async ({
   await add.scrollIntoViewIfNeeded();
   await add.click();
   await expect(
-    page.getByRole('button', { name: 'New Inscription', exact: true }),
+    page.getByRole('button', { name: 'Add New Inscription', exact: true }),
   ).toBeVisible();
   await handle.click();
   const expand = page.getByRole('button', {

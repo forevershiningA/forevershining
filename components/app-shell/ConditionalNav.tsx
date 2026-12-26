@@ -96,7 +96,7 @@ export default function ConditionalNav() {
   };
   const mobileSheetTitle =
     designerStepSlug === 'select-images' && isImageCropActive
-      ? 'Image Crop Section'
+      ? 'Crop controls'
       : designerStepSlug === 'select-material' && productId === '5'
         ? 'Select Background'
         : designerStepSlug != null
@@ -315,13 +315,15 @@ function renderDesignerSidebar(
         : useBottomSheet
           ? isFixedSizeSheet
             ? 'h-[44dvh] max-h-[44dvh] md:h-[44dvh] md:max-h-[44dvh]'
-            : isInscriptionSheet
-              ? 'h-[60dvh] max-h-[60dvh] md:h-[44dvh] md:max-h-[44dvh]'
-              : (mobileSheetTitle === 'Select Material' ||
-                    mobileSheetTitle === 'Select Background') &&
-                  !isImageCropActive
-                ? 'h-[48dvh] max-h-[48dvh] md:h-[44dvh] md:max-h-[44dvh]'
-                : 'h-[75dvh] max-h-[75dvh] md:h-[44dvh] md:max-h-[44dvh]'
+            : isImageCropActive
+              ? 'h-[56dvh] max-h-[56dvh] md:h-[44dvh] md:max-h-[44dvh]'
+              : isInscriptionSheet
+                ? 'h-[60dvh] max-h-[60dvh] md:h-[44dvh] md:max-h-[44dvh]'
+                : (mobileSheetTitle === 'Select Material' ||
+                      mobileSheetTitle === 'Select Background') &&
+                    !isImageCropActive
+                  ? 'h-[48dvh] max-h-[48dvh] md:h-[44dvh] md:max-h-[44dvh]'
+                  : 'h-[75dvh] max-h-[75dvh] md:h-[44dvh] md:max-h-[44dvh]'
           : 'h-[100dvh]';
   return (
     <>

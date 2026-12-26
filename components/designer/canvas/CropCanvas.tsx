@@ -534,12 +534,15 @@ function CropCanvasContent({
 
   return (
     <div
-      className={`absolute inset-x-0 top-[112px] ${isBottomSheetCollapsed ? 'bottom-[52px]' : 'bottom-[75dvh]'} day:bg-[#ece7de] flex items-center justify-center bg-[#0c0b0a] md:top-0 md:bottom-0`}
+      className={`absolute inset-x-0 top-[66px] ${isBottomSheetCollapsed ? 'bottom-[52px]' : 'bottom-[56dvh] md:bottom-[44dvh]'} day:bg-[#ece7de] flex items-center justify-center bg-[#0c0b0a] md:top-0 lg:bottom-0`}
     >
-      <div className="h-full w-full max-w-6xl p-3 md:max-h-[90vh] md:p-8">
+      <div className="flex h-full w-full max-w-6xl flex-col p-3 md:max-h-[90vh] md:p-8">
+        <p className="day:text-[#5a5248] mb-2 shrink-0 text-center text-xs text-stone-300 md:text-sm">
+          Drag to reposition · Resize using the corner handles
+        </p>
         {/* Interactive Crop Preview */}
         <div
-          className="day:bg-[#1e1b18] day:border-[#dfd7ca] relative h-full w-full overflow-hidden rounded-2xl border border-white/10 bg-[#161412] shadow-2xl"
+          className="day:bg-[#1e1b18] day:border-[#dfd7ca] relative min-h-0 w-full flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#161412] shadow-2xl"
           ref={previewRef}
         >
           {/* Uploaded Image */}

@@ -236,7 +236,7 @@ test('@journey personalise, check quote and reach sign-in to save', async ({
     }
   };
   await shortcut('Go to Check Price');
-  const dialog = page.getByRole('dialog', { name: 'Check Price Quote' });
+  const dialog = page.getByRole('dialog', { name: 'Price Summary' });
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText(/\$\s*[1-9]/);
   await dialog.getByRole('button', { name: 'Close dialog' }).click();

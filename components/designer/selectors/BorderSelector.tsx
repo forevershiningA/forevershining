@@ -102,7 +102,7 @@ export default function BorderSelector({
   if (!isPlaque) {
     return (
       <div className="space-y-4">
-        <div className="rounded-xl border border-white/10 bg-[#0f0a07] p-4">
+        <div className="rounded-lg border border-white/10 bg-[#0f0a07] p-4">
           <div className="flex items-center justify-between">
             <div className="space-y-1">
               <div className="text-sm font-medium text-slate-200">
@@ -153,7 +153,7 @@ export default function BorderSelector({
               key={border.id}
               type="button"
               onClick={() => handleBorderSelect(border)}
-              className={`day:bg-[#fbf9f5] day:hover:bg-[#f1eadf] relative overflow-hidden rounded-xl bg-[#0f0a07] transition-all duration-150 hover:bg-[#1a110b] focus-visible:outline-none ${baseCardClasses} cursor-pointer`}
+              className={`day:bg-[#fbf9f5] day:hover:bg-[#f1eadf] relative overflow-hidden rounded-lg bg-[#0f0a07] transition-all duration-150 hover:bg-[#1a110b] focus-visible:outline-none ${baseCardClasses} cursor-pointer`}
               style={
                 isSelected
                   ? ({ '--tw-ring-color': accentHex } as React.CSSProperties)

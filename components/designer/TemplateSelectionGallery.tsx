@@ -1,8 +1,14 @@
 'use client';
-import { constructionName } from '#/lib/monument-construction';
+import { architecturalMonument } from '#/lib/architectural-monuments';
+import { getDesignerProductBySlug } from '#/lib/designer-product-routes';
+import {
+  createPediment,
+  createTwin,
+  supportsConstruction,
+} from '#/lib/monument-construction';
 
-import { useState, useTransition } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useTransition, useEffect } from 'react';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import UnitCurrencySelects from './navigation/UnitCurrencySelects';
@@ -18,7 +24,12 @@ import { selectTwinSide, useHeadstoneStore } from '#/lib/headstone-store';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 import { clearLocalDesignDraft } from '#/lib/use-local-design-draft';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
-import { ArrowLeftIcon } from '@heroicons/react/24/outline';
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  PlusIcon,
+} from '@heroicons/react/24/outline';
+import { useCanvasHistory } from './navigation/useDesignerCanvasVisibility';
 import Image from 'next/image';
 import {
   applyDesignerTemplate,
@@ -85,12 +96,12 @@ function Artwork({
       '/' +
       template.id;
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#d7c6ae]">
+    <div className="relative aspect-[4/3] overflow-hidden bg-[#d7c6ae]">
       <Image
         alt=""
         fill
         unoptimized
-        className="object-cover"
+        className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
         src={getPreviewSrc(path)}
       />
     </div>
@@ -118,14 +129,42 @@ export default function TemplateSelectionGallery() {
   );
   const [isPending, startTransition] = useTransition();
   const [filter, setFilter] = useState('All');
+  const hasCanvasBeenShown = useCanvasHistory();
   const [captureIndex, setCaptureIndex] = useState(0);
   const [confirmClear, setConfirmClear] = useState(false);
   const studioGallery =
     productId === '4' || productId === '124' || productId === '22';
   const catalogShape = productId ? studioShape(productId, shapeUrl) : undefined;
   const construction = useHeadstoneStore((s) => s.construction);
-  const shapeName = construction
-    ? constructionName(construction)
+  const routeProduct = getDesignerProductBySlug(usePathname().split('/')[1]);
+  const requestedModel = supportsConstruction(routeProduct?.id)
+    ? architecturalMonument(params.get('construction'))
+    : undefined;
+  const model = architecturalMonument(construction?.id);
+  useEffect(() => {
+    if (
+      !requestedModel ||
+      construction ||
+      productId !== routeProduct?.id ||
+      ready !== productId ||
+      !catalog
+    )
+      return;
+    useHeadstoneStore
+      .getState()
+      .setConstruction(
+        requestedModel.id === 'twin-gable' ? createTwin() : createPediment(),
+      );
+  }, [
+    requestedModel,
+    construction,
+    productId,
+    routeProduct?.id,
+    ready,
+    catalog,
+  ]);
+  const shapeName = model
+    ? model.name
     : studioGallery
       ? laserShapeName(shapeUrl, productId === '22')
       : catalogShape === 'pet_bowl_outline'
@@ -150,7 +189,11 @@ export default function TemplateSelectionGallery() {
     .map((line) => /^template:([^:]+):/.exec(line.id)?.[1])
     .find(Boolean);
   const designHref = getDesignerProductStepHref('design-menu', productId);
-  const readyToEdit = !!catalog && !!productId && ready === productId;
+  const readyToEdit =
+    !!catalog &&
+    !!productId &&
+    ready === productId &&
+    (!requestedModel || !!model);
   const availableFilters = Object.entries(filters).filter(([, matches]) =>
     templates.some(matches),
   );
@@ -213,10 +256,9 @@ export default function TemplateSelectionGallery() {
       new CustomEvent('designer:open-menu-group', { detail: 1 }),
     );
     useMobileNavStore.getState().setOpen(false);
-    const nextHref =
-      construction && template
-        ? getDesignerProductStepHref('select-size', productId)
-        : designHref;
+    const nextHref = construction
+      ? getDesignerProductStepHref('select-size', productId)
+      : designHref;
     startTransition(() => router.push(nextHref));
   }
 
@@ -224,43 +266,79 @@ export default function TemplateSelectionGallery() {
     <main className="day:bg-[#f7f4ee] day:text-[#1a1714] min-h-dvh bg-[#0c0b0a] text-white">
       <header className="day:border-[#dfd7ca] day:bg-[#f1ece2] border-b border-white/10 bg-[#161412]">
         <div className="mx-auto max-w-7xl px-4 py-4 md:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2 pl-12 lg:pl-0">
-            <h1 className="font-serif text-xl sm:text-3xl lg:text-[34px]">
-              {isNewDesign ? 'New Design' : 'Select Template'}
-            </h1>
+          <div className="flex items-start justify-between gap-2 pl-12 lg:pl-0">
+            <div>
+              <p className="day:text-[#78541c] text-xs font-semibold tracking-widest text-[#ecd39b] uppercase">
+                {catalog?.product.name}
+                {shapeName ? ' · ' + shapeName : ''}
+              </p>
+              <h1 className="mt-1 font-serif text-2xl sm:text-3xl lg:text-[34px]">
+                {isNewDesign ? 'New Design' : 'Select Template'}
+              </h1>
+            </div>
             <UnitCurrencySelects className="max-sm:[&_label_span]:sr-only" />
           </div>
-          <p className="day:text-[#74551d] mt-3 text-sm font-medium text-[#ecd39b]">
-            {catalog?.product.name}
-            {shapeName ? ' · ' + shapeName : ''}
-          </p>
           <p className="day:text-neutral-700 mt-1 text-sm text-stone-300">
             {isNewDesign
               ? 'Starting a new design clears your unsaved changes.'
-              : 'Choose a layout, then personalize the text and details.'}
+              : 'Choose a layout and personalize every detail.'}
           </p>
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-4 pb-10 md:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 py-3">
+        {(model || hasContent || hasCanvasBeenShown || isNewDesign) && (
           <Link
-            href={designHref}
-            className="day:text-[#78541c] inline-flex min-h-10 items-center gap-1 text-sm text-[#f0d89f] hover:underline"
+            href={model?.href ?? designHref}
+            className="day:text-[#78541c] mt-2 inline-flex min-h-10 items-center gap-1 text-sm text-[#f0d89f] hover:underline"
           >
             <ArrowLeftIcon className="size-4" />
-            Back to Design
+            {model ? 'Back to Finish' : 'Back to Design'}
           </Link>
-          {readyToEdit && (
+        )}
+        {readyToEdit && (
+          <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+            {templates.length > 1 && (
+              <div
+                role="group"
+                aria-label="Filter templates"
+                className="flex flex-wrap gap-2"
+              >
+                {availableFilters.map(([name, matches]) => (
+                  <button
+                    type="button"
+                    key={name}
+                    onClick={() => setFilter(name)}
+                    aria-pressed={currentFilter === name}
+                    className={`min-h-9 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors md:text-sm ${currentFilter === name ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm' : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50'}`}
+                  >
+                    {isPet(productId) && name === 'One person'
+                      ? 'One pet'
+                      : isPet(productId) && name === 'Two people'
+                        ? 'Two pets'
+                        : name}
+                    <span
+                      className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] ${currentFilter === name ? 'day:bg-white/20 bg-black/20' : 'day:bg-[#dfd7ca] bg-white/10'}`}
+                    >
+                      {templates.filter(matches).length}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
             <button
               type="button"
               disabled={isPending}
-              className={outline}
+              className={
+                outline +
+                ' ml-auto inline-flex items-center gap-1.5 font-semibold'
+              }
               onClick={() => (hasContent ? setConfirmClear(true) : finish())}
             >
-              + Start from scratch
+              <PlusIcon aria-hidden="true" className="size-4" /> Start from
+              scratch
             </button>
-          )}
-        </div>
+          </div>
+        )}
         {confirmClear && (
           <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border p-3">
             <p role="alert">
@@ -290,30 +368,6 @@ export default function TemplateSelectionGallery() {
           <p role="status">Loading templates…</p>
         ) : (
           <>
-            {templates.length > 1 && (
-              <div
-                role="group"
-                aria-label="Filter templates"
-                className="mb-4 flex flex-wrap gap-1.5"
-              >
-                {availableFilters.map(([name]) => (
-                  <button
-                    type="button"
-                    key={name}
-                    onClick={() => setFilter(name)}
-                    aria-pressed={currentFilter === name}
-                    className="day:border-[#d3c7b5] day:aria-pressed:bg-[#79571f] day:aria-pressed:text-white min-h-9 rounded-full border border-white/25 px-3 text-xs font-medium aria-pressed:bg-[#ecd39b] aria-pressed:text-neutral-950 sm:text-sm"
-                  >
-                    {isPet(productId) && name === 'One person'
-                      ? 'One pet'
-                      : isPet(productId) && name === 'Two people'
-                        ? 'Two pets'
-                        : name}
-                    {name === 'All' ? ' (' + templates.length + ')' : ''}
-                  </button>
-                ))}
-              </div>
-            )}
             {!shapeName && (
               <p className="mb-3 text-sm">
                 Cards show a sample shape. Your chosen shape will appear in the
@@ -325,13 +379,13 @@ export default function TemplateSelectionGallery() {
                 <article
                   key={t.id}
                   className={
-                    'day:bg-white group relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-[#1a1815] shadow-sm ' +
+                    'day:bg-white group day:hover:border-[#ac8034] relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-[#1a1815] shadow-sm transition-colors hover:border-[#ac8034] ' +
                     (active === t.id && !isNewDesign
                       ? 'border-[#ac8034] ring-1 ring-[#ac8034]'
                       : 'day:border-[#dfd7ca] border-white/15')
                   }
                 >
-                  <div className="p-1.5">
+                  <div className="relative">
                     <Artwork
                       template={t}
                       productId={productId}
@@ -340,12 +394,17 @@ export default function TemplateSelectionGallery() {
                     />
 
                     {active === t.id && !isNewDesign && (
-                      <span className="absolute top-3 left-3 rounded bg-[#74551d] px-2 py-1 text-xs text-white">
-                        Current
+                      <span className="day:bg-[#9a742f] day:text-white absolute top-2.5 right-2.5 flex size-6 items-center justify-center rounded-full bg-[#c49a45] text-[#121110] shadow-sm">
+                        <CheckIcon
+                          aria-hidden="true"
+                          className="size-4"
+                          strokeWidth={2.5}
+                        />
+                        <span className="sr-only">Current</span>
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col px-3 pt-1 pb-2 sm:px-4">
+                  <div className="flex flex-1 flex-col p-3 sm:p-4">
                     <h2 className="font-serif text-base leading-tight sm:text-xl">
                       {t.name}
                     </h2>
@@ -357,10 +416,9 @@ export default function TemplateSelectionGallery() {
                       disabled={isPending}
                       onClick={() => finish(t)}
                       aria-label={'Use template: ' + t.name}
-                      className="day:text-[#74551d] mt-auto min-h-10 cursor-pointer text-left text-xs font-semibold text-[#ecd39b] group-hover:underline after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset sm:text-sm"
-                    >
-                      Use template →
-                    </button>
+                      aria-pressed={active === t.id && !isNewDesign}
+                      className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ac8034] disabled:cursor-wait"
+                    />
                   </div>
                 </article>
               ))}

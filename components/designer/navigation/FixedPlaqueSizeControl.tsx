@@ -86,11 +86,11 @@ export function FixedPlaqueSizeControl({
   return (
     <div className="space-y-4">
       {!isCompact && (
-        <div className="day:border-[#dfd7ca] day:bg-white day:shadow-sm rounded-xl border border-white/10 bg-white/[0.04] p-4">
+        <div className="day:border-[#dfd7ca] day:bg-white rounded-lg border border-white/10 bg-white/[0.04] p-4">
           <div className="day:text-[#9a742f] mb-1 font-sans text-xs font-semibold tracking-wider text-[#c49a45] uppercase">
             Plaque Price
           </div>
-          <div className="day:text-[#1a1714] font-serif text-2xl font-normal text-white">
+          <div className="day:text-[#1a1714] font-sans text-2xl font-normal text-white">
             {formatAudPrice(activeSize.price, currency, rates)}
           </div>
         </div>

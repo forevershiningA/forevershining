@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { AdditionData } from '#/lib/xml-parser';
 import type { MaskMetrics } from '#/lib/mask-metrics';
 import { fetchMaskMetrics } from '#/lib/mask-metrics';
@@ -97,7 +97,7 @@ export function useImageCropState() {
     };
   }, [selectedMask]);
 
-  useEffect(() => {
+  const centerCurrentCrop = useCallback(() => {
     const maskAspect = maskMetrics?.aspect ?? getMaskAspectRatio(selectedMask);
 
     const centerCrop = (width: number, height: number) => {
@@ -151,6 +151,7 @@ export function useImageCropState() {
     maskMetrics,
     isGraniteImage,
   ]);
+  useEffect(centerCurrentCrop, [centerCurrentCrop]);
 
   useEffect(() => {
     if (!hasFixedSizes || !availableSizes?.length) {
@@ -171,16 +172,19 @@ export function useImageCropState() {
       ? availableSizes[activeSizeIndex]
       : null;
 
-  const resetCropState = () => {
-    setUploadedImage(null);
-    setShowCropSection(false);
+  const resetCropAdjustments = () => {
     setCropScale(100);
     setCropRotation(0);
     setSelectedMask('oval');
-    setCropColorMode('full');
+    setCropColorMode(isGraniteImage ? 'bw' : 'full');
     setFlipX(false);
     setFlipY(false);
-    setCropArea(DEFAULT_CROP_AREA);
+    centerCurrentCrop();
+  };
+  const resetCropState = () => {
+    setUploadedImage(null);
+    setShowCropSection(false);
+    resetCropAdjustments();
   };
 
   const openUploadForImage = (
@@ -233,6 +237,7 @@ export function useImageCropState() {
     activeSizeIndex,
     activeSize,
     resetCropState,
+    resetCropAdjustments,
     openUploadForImage,
     clearSelectedType,
     flexibleBoundsForSelected: selectedType

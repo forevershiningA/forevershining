@@ -14,7 +14,7 @@ test('homepage loads one memorial at a time and keeps the slide controls usable'
   await expect(heading).toHaveText('Twin Chapel');
   await expect(carousel.getByRole('link').first()).toHaveAttribute(
     'href',
-    /shapeId=twin-gable/,
+    '/twin-chapel',
   );
   await previous.click();
   await expect(heading).toHaveText('Stainless Steel Cremation Urn');

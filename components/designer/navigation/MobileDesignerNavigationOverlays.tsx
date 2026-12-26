@@ -231,7 +231,9 @@ export default function MobileDesignerNavigationOverlays({
               </button>
             </div>
             <div className="min-w-0">
-              {activeDimension.widthMm > 0 && activeDimension.heightMm > 0 ? (
+              {!isImageCropActive &&
+              activeDimension.widthMm > 0 &&
+              activeDimension.heightMm > 0 ? (
                 <button
                   type="button"
                   onClick={() => chipState.setActivePanel('checkprice')}
@@ -257,19 +259,21 @@ export default function MobileDesignerNavigationOverlays({
               )}
             </div>
             <div className="flex items-center justify-end gap-1.5">
-              <button
-                type="button"
-                onClick={() => setIsQuickNavOpen((open) => !open)}
-                aria-label="Show design sections"
-                aria-expanded={isQuickNavOpen}
-                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border transition-colors hover:border-[#D7B356]/45 hover:bg-[#24170f] ${
-                  isQuickNavOpen
-                    ? 'day:bg-[#D7B356] day:text-slate-950 border-[#D7B356] bg-[#D7B356] text-slate-950'
-                    : 'day:border-[#ddd2c2] day:bg-[#fbf9f5] day:text-[#302719] day:hover:bg-[#eee6d9] border-[#3a2a1c] bg-[#1b120c]/80 text-white'
-                }`}
-              >
-                <Squares2X2Icon className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+              {!isImageCropActive && (
+                <button
+                  type="button"
+                  onClick={() => setIsQuickNavOpen((open) => !open)}
+                  aria-label="Show design sections"
+                  aria-expanded={isQuickNavOpen}
+                  className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border transition-colors hover:border-[#D7B356]/45 hover:bg-[#24170f] ${
+                    isQuickNavOpen
+                      ? 'day:bg-[#D7B356] day:text-slate-950 border-[#D7B356] bg-[#D7B356] text-slate-950'
+                      : 'day:border-[#ddd2c2] day:bg-[#fbf9f5] day:text-[#302719] day:hover:bg-[#eee6d9] border-[#3a2a1c] bg-[#1b120c]/80 text-white'
+                  }`}
+                >
+                  <Squares2X2Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -297,7 +301,7 @@ export default function MobileDesignerNavigationOverlays({
               />
             </div>
           )}
-          {isQuickNavOpen && (
+          {!isImageCropActive && isQuickNavOpen && (
             <div
               className="day:border-[#ddd2c2] mt-2 grid grid-cols-4 gap-1.5 border-t border-white/10 pt-2"
               aria-label="Design sections"

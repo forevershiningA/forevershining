@@ -90,13 +90,13 @@ export default async function HomeSplash() {
     sample: prices['2350'],
   });
   slides.unshift({
-    href: featuredHeadstoneShapeHref('100', 'twin-gable'),
+    href: '/twin-chapel',
     name: 'Twin Chapel',
     description:
       'A chapel-style companion monument in black granite. Each person has a separate upright tablet and a granite slab covering the grave.',
     src: '/visuals/home-carousel/twin-gable.webp',
     title: 'Twin Chapel',
-    actionLabel: 'View Twin Chapel Designs',
+    actionLabel: 'Choose a Twin Chapel Finish',
   });
   return (
     <section
