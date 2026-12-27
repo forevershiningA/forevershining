@@ -1,8 +1,8 @@
 # Forever Shining | 2027 engineering handoff
 
-Updated 26 December 2026. **Local changes are uncommitted.** The last verified production release was on 25 December. [forevershining.org](https://forevershining.org/) was serving [commit 2e1e04b1f5](https://github.com/forevershiningA/forevershining/commit/2e1e04b1f57eaa58ddebfa5b3ea6e28a264978d2) from `upgrade/nextjs-16`. Vercel reported **Ready**. The homepage features eight of the eleven [video guides](https://forevershining.org/memorials/video-guides). The .com migration remains pending.
+Updated 27 December 2026. **The Warm Stone homepage carousel is a local checkpoint on `upgrade/nextjs-16`.** The previous designer and catalogue changes are in `fe1362a82b`. Video work and local captures remain separate. Verify the current production revision before comparing [forevershining.org](https://forevershining.org/) with the local homepage. The .com migration remains pending.
 
-**Next session.** Run the [release checks](#release-checks-and-outstanding-work) and [production build checklist](#production-build-checklist) locally before starting My Account. Fix any failures and review the diff before making a local checkpoint commit. Then redesign My Account and rebuild. Keep deployment separate. A push to `upgrade/nextjs-16` can trigger production.
+**Next session.** Run the [release checks](#release-checks-and-outstanding-work) and [production build checklist](#production-build-checklist) locally before starting My Account. Review remaining changes separately and fix any failures. Then redesign My Account and rebuild. Keep deployment separate. A push to `upgrade/nextjs-16` can trigger production.
 
 **Outstanding live checks for the 25 December release.** Verify the deployment with `vercel inspect https://forevershining.org`. Check the live video carousel, playback, filters, transcripts and designer links on mobile and desktop. Confirm that MP4 downloads begin only after play. Run three clean mobile Lighthouse audits on the public homepage and compare median performance and total blocking time with the 24 December baselines (public before release 76/100, 1,190 ms and local production build 93/100, 300 ms). Check layout shifts, font loading and the Twin Chapel crop.
 
@@ -109,6 +109,12 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 ## 2027 status log
 
 Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
+
+### 27 December 2026 · Warm Stone homepage and catalogue monitoring
+
+- **Homepage.** The selected B design is now the default at `/`. The preview query switch was removed. No traffic split or conversion experiment ran. `app/_ui/HomeSplash.tsx` and `HomeMemorialCarousel.module.css` use the Warm Stone backdrop. The first slide uses `public/visuals/home-carousel/twin-chapel.webp` with transparency. The other ten use SVG outlines from `app/_ui/memorial-masks.ts`. Recheck those outlines if replacing or recropping a 4:3 source.
+- **Layout.** The price wrapped below the Engraved Stone Memorial Plaque title, adding 32 px at 1440 px. `HomeMemorialCarousel.tsx` stacks captions in one grid cell and loads only the active image. All 11 slides held the same hero height at each tested width (320, 390, 1024 and 1440 px). Both mobile interaction tests passed after the fix, including the new height regression in `tests/e2e/home-interactions.visual.spec.ts`. Day and dark accessibility checks passed before the final caption change. Repeat on a production build. No homepage push or deployment.
+- **Monitoring.** [9e6c928232](https://github.com/forevershiningA/forevershining/commit/9e6c928232732a2e9e4b09a04b2988de7494c32c) was pushed to `main` for scheduled Business health checks. This branch carries the same catalogue assertion in `tests/health/public.spec.ts` for 16 standard products plus Pediment & Twin Pillars and Twin Chapel. All eight hourly checks passed locally against .org. Verify the subsequent scheduled runs and the quote dialog name on `main` before the next full run.
 
 ### 26 December 2026 · Local designer and catalogue changes
 

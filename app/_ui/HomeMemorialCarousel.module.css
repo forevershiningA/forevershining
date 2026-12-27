@@ -1,0 +1,28 @@
+.hero {
+  background:
+    linear-gradient(90deg, #fff9efbb, transparent 75%),
+    #ead8c1 url('/visuals/designer-studio-cyclorama-warm-stone.webp') center /
+      100% 100% no-repeat;
+}
+.product {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  filter: drop-shadow(3px 9px 5px #35241547);
+}
+.product img {
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+@media (width < 64rem) {
+  .hero {
+    background-image:
+      linear-gradient(#fff9efad, transparent 65%),
+      url('/visuals/designer-studio-cyclorama-warm-stone.webp');
+  }
+}
+@media (width < 36rem) {
+  .product img {
+    transform: scale(0.9);
+  }
+}

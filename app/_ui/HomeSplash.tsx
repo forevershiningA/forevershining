@@ -1,3 +1,4 @@
+import styles from './HomeMemorialCarousel.module.css';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
@@ -94,25 +95,22 @@ export default async function HomeSplash() {
     name: 'Twin Chapel',
     description:
       'A chapel-style companion monument in black granite. Each person has a separate upright tablet and a granite slab covering the grave.',
-    src: '/visuals/home-carousel/twin-gable.webp',
+    src: '/visuals/home-carousel/twin-chapel.webp',
     title: 'Twin Chapel',
     actionLabel: 'Choose a Twin Chapel Finish',
   });
   return (
-    <section
-      aria-labelledby="home-heading"
-      className="day:border-[#bdb4a6] day:bg-none day:bg-[#f1ede3] relative flex flex-col overflow-hidden border-b border-[#cfac6c]/20 bg-[#100d09]"
-    >
+    <section aria-labelledby="home-heading" className={styles.hero}>
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
           <div className="flex max-w-xl flex-col items-start text-left">
             <h1
               id="home-heading"
-              className="day:text-[#1d1a17] !mb-0 scroll-mt-24 !pb-0 font-serif text-[2.25rem] leading-[1.10] tracking-[-0.025em] text-[#f4eee4] sm:text-[2.85rem] lg:text-5xl lg:leading-[1.08]"
+              className="!mb-0 scroll-mt-24 !pb-0 font-serif text-[2.25rem] leading-[1.10] tracking-[-0.025em] text-[#241d17] sm:text-[2.85rem] lg:text-5xl lg:leading-[1.08]"
             >
               Design a Memorial That Tells Their Story
             </h1>
-            <p className="day:text-[#5c544a] mt-4 max-w-lg text-base leading-relaxed text-pretty text-[#d3cabb] sm:text-lg">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-pretty text-[#392e24] sm:text-lg">
               Personalize a headstone, plaque or monument in 3D. Add photos and
               inscriptions, see the price change as you design, and share your
               design with family.
@@ -122,7 +120,7 @@ export default async function HomeSplash() {
               <Link
                 href="/select-product"
                 prefetch={false}
-                className="day:bg-[#1d1a17] day:text-white day:hover:bg-[#342e26] inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#cfac6c] px-6 py-3 text-center text-sm font-semibold tracking-[0.015em] text-[#1d1a17] shadow-sm transition-all hover:bg-[#e0c48c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6f511c]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#241d17] px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#443527]"
               >
                 <span>Design a Memorial</span>
                 <ArrowRightIcon className="size-4" aria-hidden="true" />
@@ -130,7 +128,7 @@ export default async function HomeSplash() {
               <Link
                 href="/designs"
                 prefetch={false}
-                className="day:border-[#b8ad9e] day:bg-white day:text-[#1d1a17] day:hover:bg-[#f1ede3] day:focus-visible:outline-[#6f511c] inline-flex min-h-12 items-center justify-center rounded-sm border border-white/35 bg-white/5 px-5 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cfac6c]"
+                className="inline-flex min-h-12 items-center justify-center rounded-sm border border-[#705e49] bg-[#fffaf1cc] px-5 py-3 text-center text-sm font-medium text-[#241d17] hover:bg-white"
               >
                 Browse Memorial Designs
               </Link>

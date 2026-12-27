@@ -149,7 +149,13 @@ test('@hourly contact validation', async ({ page }) => {
 test('@hourly catalogue', async ({ page }) => {
   expect((await page.goto('/select-product'))?.ok()).toBe(true);
   const cards = page.locator('button[aria-label^="Select "][aria-pressed]');
-  await expect(cards).toHaveCount(ids.length);
+  const monuments = ['Pediment & Twin Pillars', 'Twin Chapel'];
+  await expect(cards).toHaveCount(ids.length + monuments.length);
+  for (const name of monuments) {
+    await expect(
+      page.getByRole('button', { name: `Select ${name}`, exact: true }),
+    ).toBeVisible();
+  }
   for (const card of await cards.all()) {
     const img = card.locator('img').first();
     await img.scrollIntoViewIfNeeded();
