@@ -2,7 +2,8 @@ const role = (name) => ({ by: 'role', role: 'button', name, first: true });
 
 export const foreverShiningGranitePoll3Scenario = Object.freeze({
   id: 'forever-shining-granite-poll-3',
-  title: 'Rare Granite Finishes: Balmoral Green, Glory Gold or Sapphire Brown? (Forever Shining)',
+  title:
+    'Rare Granite Finishes: Balmoral Green, Glory Gold or Sapphire Brown? (Forever Shining)',
   route: '/traditional-engraved-headstone/select-material?capture=social',
   outputBaseName: 'social-forever-shining-granite-poll-3',
   defaultFormats: ['vertical'],

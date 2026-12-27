@@ -19,6 +19,7 @@ module.exports = [
       '.next*/**',
       '.tmp/**',
       'tmp/**',
+      'private/dwg/**',
       'output/**',
       'database-exports/**',
       'logs/**',

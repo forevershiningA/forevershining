@@ -167,9 +167,9 @@ test('choosing a product through Select Product starts without the previous phot
     );
   expect(await imageIds()).toEqual(['previous-photo']);
 
-  await expect(page.getByTitle('Go to Save Design', { exact: true })).toBeVisible({
-    timeout: 30_000,
-  });
+  await expect(
+    page.getByTitle('Go to Save Design', { exact: true }),
+  ).toBeVisible({ timeout: 30_000 });
   await page.getByTitle('Go to Product', { exact: true }).click();
   const actions = page.getByRole('group', { name: 'Design actions' });
   await expect(page).toHaveURL(/\/select-product$/, { timeout: 30_000 });

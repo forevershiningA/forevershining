@@ -32,11 +32,7 @@ export const peterHiggsMemorialScenario = Object.freeze({
       target: { by: 'css', selector: '#image-upload' },
       file: 'assets/video-sources/peter-higgs.jpg',
     },
-    {
-      action: 'waitForVisible',
-      target: role('Apply Crop'),
-      timeout: 20_000,
-    },
+    { action: 'waitForVisible', target: role('Apply Crop'), timeout: 20_000 },
     {
       action: 'caption',
       eyebrow: 'Step 2',
@@ -52,11 +48,7 @@ export const peterHiggsMemorialScenario = Object.freeze({
       fraction: 0.72,
       afterMs: 500,
     },
-    {
-      action: 'click',
-      target: role('Apply Crop'),
-      afterMs: 1400,
-    },
+    { action: 'click', target: role('Apply Crop'), afterMs: 1400 },
     {
       action: 'fill',
       target: {
@@ -102,7 +94,12 @@ export const peterHiggsMemorialScenario = Object.freeze({
     },
     {
       action: 'click',
-      target: { by: 'role', role: 'button', name: 'Add Inscription', exact: true },
+      target: {
+        by: 'role',
+        role: 'button',
+        name: 'Add Inscription',
+        exact: true,
+      },
       afterMs: 900,
     },
     {
@@ -120,11 +117,7 @@ export const peterHiggsMemorialScenario = Object.freeze({
       fraction: 0.07,
       afterMs: 700,
     },
-    {
-      action: 'click',
-      target: role(/^Change movement step,/i),
-      afterMs: 350,
-    },
+    { action: 'click', target: role(/^Change movement step,/i), afterMs: 350 },
     {
       action: 'repeatClick',
       target: role(/^Move inscription down /i),

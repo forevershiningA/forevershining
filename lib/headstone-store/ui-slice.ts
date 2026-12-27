@@ -74,7 +74,9 @@ export const createUISlice: StateCreator<HeadstoneState, [], [], UISlice> = (
   activePanel: null,
   setActivePanel: (activePanel) =>
     set((state) =>
-      state.activePanel === activePanel ? state : { activePanel, overviewRequest: 0 },
+      state.activePanel === activePanel
+        ? state
+        : { activePanel, overviewRequest: 0 },
     ),
 
   loading: true,

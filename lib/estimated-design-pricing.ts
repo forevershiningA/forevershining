@@ -31,7 +31,8 @@ export type EstimatedDesignPricingInput = Pick<
   | 'inscriptions'
   | 'selectedImages'
   | 'imageCost'
-> & Partial<Pick<HeadstoneState, 'construction'>>;
+> &
+  Partial<Pick<HeadstoneState, 'construction'>>;
 
 export type EstimatedDesignPricing = DesignQuote<'estimate'>;
 

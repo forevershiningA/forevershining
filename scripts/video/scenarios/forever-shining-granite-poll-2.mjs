@@ -2,7 +2,8 @@ const role = (name) => ({ by: 'role', role: 'button', name, first: true });
 
 export const foreverShiningGranitePoll2Scenario = Object.freeze({
   id: 'forever-shining-granite-poll-2',
-  title: 'Stone Comparison: African Black, Paradiso or Imperial Red? (Forever Shining)',
+  title:
+    'Stone Comparison: African Black, Paradiso or Imperial Red? (Forever Shining)',
   route: '/traditional-engraved-headstone/select-material?capture=social',
   outputBaseName: 'social-forever-shining-granite-poll-2',
   defaultFormats: ['vertical'],

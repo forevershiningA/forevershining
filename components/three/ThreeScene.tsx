@@ -795,7 +795,9 @@ export default function ThreeScene({
           )}
 
           <div
-            onContextMenu={sceneReady && !captureOnly ? openCanvasStepMenu : undefined}
+            onContextMenu={
+              sceneReady && !captureOnly ? openCanvasStepMenu : undefined
+            }
             className={`h-full w-full transition-opacity duration-500 ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
           >
             <Canvas

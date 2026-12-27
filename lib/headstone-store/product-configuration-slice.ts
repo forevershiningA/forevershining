@@ -225,7 +225,8 @@ export const createProductConfigurationSlice: StateCreator<
   },
 
   editingObject: 'headstone',
-  setEditingObject: (editingObject) => set({ editingObject, overviewRequest: 0 }),
+  setEditingObject: (editingObject) =>
+    set({ editingObject, overviewRequest: 0 }),
 
   widthMm: 900,
   setWidthMm: (value) => {
