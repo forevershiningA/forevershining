@@ -77,7 +77,8 @@ async function installCaptureUi(page) {
     const style = document.createElement('style');
     style.textContent = `
       html[data-video-capture='true'], html[data-video-capture='true'] * { cursor: none !important; }
-      html[data-video-capture='true'] [aria-label='Loading material preview'] { display: none !important; }
+      html[data-video-capture='true'] [aria-label='Loading material preview'],
+      html[data-video-capture='true'] nextjs-portal { display: none !important; }
       #video-capture-cursor {
         position: fixed; top: 0; left: 0; z-index: 2147483647;
         width: 24px; height: 24px; border: 2px solid rgba(255,255,255,.95);

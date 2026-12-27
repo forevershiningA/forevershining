@@ -7,7 +7,7 @@ export const peterHiggsMemorialScenario = Object.freeze({
   outputBaseName: 'social-peter-higgs-memorial',
   defaultFormats: ['vertical'],
   maxDurationSeconds: 50,
-  posterTimeSeconds: 1.4,
+  posterTimeSeconds: -1.5,
   steps: [
     { action: 'pause', ms: 900 },
     {
@@ -34,7 +34,7 @@ export const peterHiggsMemorialScenario = Object.freeze({
     },
     {
       action: 'waitForVisible',
-      target: role('Add Cropped Image to Headstone'),
+      target: role('Apply Crop'),
       timeout: 20_000,
     },
     {
@@ -54,7 +54,7 @@ export const peterHiggsMemorialScenario = Object.freeze({
     },
     {
       action: 'click',
-      target: role('Add Cropped Image to Headstone'),
+      target: role('Apply Crop'),
       afterMs: 1400,
     },
     {
@@ -64,7 +64,7 @@ export const peterHiggsMemorialScenario = Object.freeze({
         selector: 'input[inputmode="decimal"]',
         first: true,
       },
-      value: '240',
+      value: '9.5',
       afterMs: 900,
     },
     {
@@ -81,7 +81,13 @@ export const peterHiggsMemorialScenario = Object.freeze({
       afterMs: 1200,
     },
     { action: 'hideCaption', afterMs: 300 },
-    { action: 'click', target: role(/^Previous$/i) },
+    {
+      action: 'click',
+      target: role('Show design sections'),
+      fast: true,
+      afterMs: 350,
+    },
+    { action: 'click', target: role('Go to Inscriptions') },
     { action: 'waitForUrl', url: /\/inscriptions(?:\?|$)/ },
     {
       action: 'waitForVisible',
@@ -94,7 +100,20 @@ export const peterHiggsMemorialScenario = Object.freeze({
         'Peter Higgs\n1929 – 2024\nA life devoted to\nunderstanding the universe',
       afterMs: 700,
     },
-    { action: 'click', target: role('Add Inscription'), afterMs: 900 },
+    {
+      action: 'click',
+      target: { by: 'role', role: 'button', name: 'Add Inscription', exact: true },
+      afterMs: 900,
+    },
+    {
+      action: 'waitForVisible',
+      target: {
+        by: 'role',
+        role: 'button',
+        name: 'Center horizontally',
+        exact: true,
+      },
+    },
     {
       action: 'dragRange',
       target: { by: 'css', selector: 'input[type="range"]', first: true },
@@ -103,13 +122,13 @@ export const peterHiggsMemorialScenario = Object.freeze({
     },
     {
       action: 'click',
-      target: role(/^Change movement step, currently 5 mm$/i),
+      target: role(/^Change movement step,/i),
       afterMs: 350,
     },
     {
       action: 'repeatClick',
-      target: role(/^Move inscription down 10 mm$/i),
-      count: 10,
+      target: role(/^Move inscription down /i),
+      count: 6,
       intervalMs: 90,
       afterMs: 700,
     },
@@ -121,9 +140,31 @@ export const peterHiggsMemorialScenario = Object.freeze({
       afterMs: 1800,
     },
     { action: 'hideCaption', afterMs: 400 },
-    { action: 'click', target: role('Rotate right'), fast: true, afterMs: 700 },
-    { action: 'click', target: role('Rotate right'), fast: true, afterMs: 700 },
-    { action: 'click', target: role('Rotate left'), fast: true, afterMs: 700 },
-    { action: 'clickCanvas', at: { x: 0.92, y: 0.18 }, afterMs: 2600 },
+    { action: 'clickCanvas', at: { x: 0.85, y: 0.25 }, afterMs: 400 },
+    {
+      action: 'click',
+      target: {
+        by: 'role',
+        role: 'button',
+        name: 'Collapse Add inscription panel',
+        exact: true,
+      },
+      fast: true,
+      afterMs: 900,
+    },
+    {
+      action: 'dragCanvas',
+      from: { x: 0.78, y: 0.58 },
+      delta: { x: -160, y: 0 },
+      steps: 24,
+      afterMs: 700,
+    },
+    {
+      action: 'dragCanvas',
+      from: { x: 0.22, y: 0.58 },
+      delta: { x: 180, y: 0 },
+      steps: 24,
+      afterMs: 1400,
+    },
   ],
 });
