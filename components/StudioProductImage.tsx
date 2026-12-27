@@ -37,23 +37,27 @@ export default function StudioProductImage({
   fallback,
   alt,
   sizes,
+  priority,
 }: {
   id: string;
   fallback: string;
   alt: string;
   sizes: string;
+  priority?: boolean;
 }) {
   const src = getProductCardImage(id);
   const mask = productMask(id);
   const motion =
     'transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100';
-  if (!mask)
+  const transparent = id === 'twin-chapel';
+  if (!mask && !transparent)
     return (
       <Image
         src={src ?? fallback}
         alt={alt}
         fill
         sizes={sizes}
+        priority={priority}
         className={`${src || fallback.startsWith('/images/template-previews/') || fallback.startsWith('/visuals/') ? 'object-cover' : 'object-contain p-4'} ${motion}`}
       />
     );
@@ -72,7 +76,8 @@ export default function StudioProductImage({
             alt={alt}
             fill
             sizes={sizes}
-            className="object-contain"
+            priority={priority}
+            className={transparent ? 'object-contain p-4' : 'object-contain'}
             style={{ mask }}
           />
         </div>

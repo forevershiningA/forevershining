@@ -252,7 +252,7 @@ export default function Page() {
         Skip to main content
       </a>
       <MemorialPublicHeader
-        compact
+        compactContacts
         className="[--public-header-background:#fafafa]"
       />
       <main

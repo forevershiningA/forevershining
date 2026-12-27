@@ -29,11 +29,13 @@ test('homepage loads one memorial at a time and keeps the slide controls usable'
   ).toHaveCount(1);
   const hero = page.locator('section[aria-labelledby="home-heading"]');
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  const height = await hero.evaluate((section) => section.offsetHeight);
+  const heroHeight = () =>
+    hero.evaluate((section) => section.getBoundingClientRect().height);
+  const height = await heroHeight();
   await next.click();
   await next.click();
   await expect(heading).toHaveText('Engraved Stone Memorial Plaque');
-  expect(await hero.evaluate((section) => section.offsetHeight)).toBe(height);
+  expect(await heroHeight()).toBe(height);
   await expect(carousel.locator('img')).toHaveCount(1);
   expect(errors).toEqual([]);
 });

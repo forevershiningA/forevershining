@@ -260,8 +260,6 @@ export default async function MemorialTypePage({ params }: PageProps) {
   const flagshipId = categoryDetails.flagshipProductId || page.products[0]?.id;
   const flagshipProduct =
     page.products.find((p) => p.id === flagshipId) || page.products[0];
-  const flagshipImage =
-    flagshipProduct && getProductCardImage(flagshipProduct.id);
   const flagshipPrice = priceSamples[flagshipId];
   const flagshipBadge =
     categoryDetails.flagshipBadge ||
@@ -425,10 +423,8 @@ export default async function MemorialTypePage({ params }: PageProps) {
                 <MemorialFlagshipCard
                   href={productDesignerUrl(flagshipProduct.id)}
                   name={flagshipProduct.displayName}
-                  src={
-                    flagshipImage ?? `/webp/products/${flagshipProduct.image}`
-                  }
-                  imageFillsFrame={Boolean(flagshipImage)}
+                  productId={flagshipProduct.id}
+                  src={`/webp/products/${flagshipProduct.image}`}
                   badge={flagshipBadge}
                   description={
                     PRODUCT_BADGES[flagshipProduct.id]?.highlight ||

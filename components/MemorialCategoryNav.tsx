@@ -32,6 +32,7 @@ export default function MemorialCategoryNav({
           <Link
             key={link.href}
             href={link.href}
+            scroll={!link.href.startsWith('/memorials/')}
             prefetch={pathname === '/' ? false : undefined}
             aria-current={
               pathname === link.href ||

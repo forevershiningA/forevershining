@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import StudioProductImage from './StudioProductImage';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
@@ -16,7 +16,7 @@ type Props = {
   actionVariant?: 'filled' | 'outline';
   priority?: boolean;
   prefetch?: boolean;
-  imageFillsFrame?: boolean;
+  productId: string;
 };
 
 export default function MemorialFlagshipCard({
@@ -34,7 +34,7 @@ export default function MemorialFlagshipCard({
     : 'Customize this Style in 3D',
   priority,
   prefetch,
-  imageFillsFrame,
+  productId,
 }: Props) {
   return (
     <div className="day:border-[#e2dad0] day:bg-white day:shadow-xl relative flex h-full flex-col overflow-hidden rounded-sm border border-white/12 bg-[#161513] p-5 shadow-2xl">
@@ -42,14 +42,13 @@ export default function MemorialFlagshipCard({
         href={href}
         prefetch={prefetch}
         aria-label={`${actionLabel}: ${name}`}
-        className="day:border-[#ece5d9] day:bg-[#f6f3ed] relative block aspect-[4/3] w-full shrink-0 overflow-hidden rounded-sm border border-white/10 bg-[#0e0d0c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cfac6c]"
+        className="day:border-[#ece5d9] day:bg-[#f6f3ed] group relative block aspect-[4/3] w-full shrink-0 overflow-hidden rounded-sm border border-white/10 bg-[#0e0d0c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cfac6c]"
       >
-        <Image
-          src={src}
+        <StudioProductImage
+          id={productId}
+          fallback={src}
           alt={name}
-          fill
           priority={priority}
-          className={`transition-transform duration-700 hover:scale-105 ${imageFillsFrame ? 'object-cover' : 'object-contain p-4'}`}
           sizes="(max-width: 1024px) 100vw, 500px"
         />
       </Link>

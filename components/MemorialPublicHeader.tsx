@@ -28,10 +28,12 @@ const headerMemorialLinks: MemorialTypeSlug[] = [
 
 export default function MemorialPublicHeader({
   compact = false,
+  compactContacts = compact,
   activeType,
   className = '',
 }: {
   compact?: boolean;
+  compactContacts?: boolean;
   activeType?:
     | MemorialTypeSlug
     | 'gallery'
@@ -70,7 +72,7 @@ export default function MemorialPublicHeader({
         </Link>
 
         <div
-          className={`order-last basis-full lg:order-none lg:block lg:flex-1 lg:basis-auto ${showOfficeContacts && !compact ? '' : 'hidden'}`}
+          className={`order-last basis-full lg:order-none lg:block lg:flex-1 lg:basis-auto ${showOfficeContacts && !compactContacts ? '' : 'hidden'}`}
         >
           <div className="day:text-[#74551d] hidden items-center justify-center gap-3 text-[#e6cb8b] lg:flex 2xl:gap-6">
             <span className="flex items-center gap-2 text-sm font-semibold">
@@ -176,6 +178,7 @@ export default function MemorialPublicHeader({
                 <Link
                   key={slug}
                   href={`/memorials/${slug}`}
+                  scroll={false}
                   aria-current={isActive ? 'page' : undefined}
                   className={`rounded-sm px-3 py-2 text-sm transition-colors ${
                     isActive

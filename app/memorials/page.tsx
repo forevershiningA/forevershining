@@ -232,11 +232,11 @@ export default function MemorialsIndexPage() {
                 href="/twin-chapel"
                 name="Twin Chapel"
                 badge="Featured full monument"
-                src="/visuals/home-carousel/twin-gable.webp"
+                productId="twin-chapel"
+                src="/visuals/home-carousel/twin-chapel.webp"
                 description="Two upright tablets with individual ledger slabs."
                 actionLabel="Customize in 3D"
                 priority
-                imageFillsFrame
               />
             </div>
           </div>
