@@ -943,7 +943,7 @@ export default function Scene({
 
       {/* --- LIGHTING — tinted per scenery variant --- */}
       {isStudio && !is2DMode ? (
-        <StudioLighting />
+        <StudioLighting architectural={Boolean(construction)} />
       ) : (
         <>
           <ambientLight

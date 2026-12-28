@@ -25,7 +25,7 @@ import {
   POLISHED_GRANITE_FINISH,
   POLISHED_GRANITE_TINT,
 } from '#/lib/granite-material';
-import { useStudioGranite } from '../useStudioGranite';
+import { graniteDetailUrl, surfaceRepeat } from '#/lib/granite-slabs';
 import { applyPlanarCapProjection } from '#/lib/planar-cap-projection';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
 
@@ -673,20 +673,16 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
     const safeFaceTexture = isBlobFace ? DEFAULT_FACE_FALLBACK : faceTexture;
     const safeSideTexture = isBlobFace ? DEFAULT_FACE_FALLBACK : sideTextureSrc;
 
+    const detailUrl = graniteDetailUrl(safeFaceTexture);
     const textures = useTexture({
+      ...(detailUrl ? { detail: detailUrl } : {}),
       face: safeFaceTexture,
       ...(hasSideTexture ? { side: safeSideTexture } : {}),
     });
 
     // 2. Clone Textures (FIX: Enable Mipmaps and correct Filtering)
-    const activeFace = useStudioGranite(
-      safeFaceTexture,
-      blobFaceTexture ?? textures.face,
-    );
-    const activeSide = useStudioGranite(
-      safeSideTexture,
-      textures.side ?? textures.face,
-    );
+    const activeFace = blobFaceTexture ?? textures.face;
+    const activeSide = textures.side ?? textures.face;
     const [
       clonedFaceMap,
       clonedSideMap,
@@ -700,8 +696,10 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       // The back is a cap (width × height), not part of the side perimeter.
       // It needs independent repeat values from the continuous side strip.
       const b = s?.clone() ?? null;
-      const fd = activeFace.clone();
-      const sd = hasSideTexture ? activeSide.clone() : null;
+      const fd = (textures.detail ?? activeFace).clone();
+      const sd = hasSideTexture
+        ? (textures.detail ?? activeSide).clone()
+        : null;
       const bd = sd?.clone() ?? null;
 
       [f, s, b, fd, sd, bd].forEach((t) => {
@@ -726,7 +724,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       });
 
       return [f, s, b, fd, sd, bd] as const;
-    }, [activeFace, activeSide, hasSideTexture]);
+    }, [activeFace, activeSide, hasSideTexture, textures.detail]);
 
     // 2a. Dispose cloned textures on cleanup
     React.useEffect(() => {
@@ -1831,18 +1829,18 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       const faceUvRepeatX = stretchFace
         ? 1
         : usePhysicalCapRepeat
-          ? Math.max(1, worldW / faceTileSize)
+          ? surfaceRepeat(worldW, faceTileSize)
           : (faceRepeatX ?? 6);
       const faceUvRepeatY = stretchFace
         ? 1
         : usePhysicalCapRepeat
-          ? Math.max(1, worldH / faceTileSize)
+          ? surfaceRepeat(worldH, faceTileSize)
           : (faceRepeatY ?? 6);
       const backUvRepeatX = usePhysicalCapRepeat
-        ? Math.max(1, worldW / backTileSize)
+        ? surfaceRepeat(worldW, backTileSize)
         : (sideRepeatX ?? 8);
       const backUvRepeatY = usePhysicalCapRepeat
-        ? Math.max(1, worldH / backTileSize)
+        ? surfaceRepeat(worldH, backTileSize)
         : (sideRepeatY ?? 1);
 
       for (let i = 0; i < pos.count; i += 3) {
@@ -1874,7 +1872,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
             Math.abs(edgeX) + Math.abs(alternateEdgeX) >=
             Math.abs(edgeY) + Math.abs(alternateEdgeY);
           const sideDepthRepeat = usePhysicalCapRepeat
-            ? Math.max(1, worldZDepth / backTileSize)
+            ? surfaceRepeat(worldZDepth, backTileSize)
             : (sideRepeatY ?? 1);
 
           for (let j = 0; j < 3; j++) {
@@ -1978,7 +1976,7 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       const wallUvs: number[] = [];
       const wallIndices: number[] = [];
       const wallDepthRepeat = usePhysicalCapRepeat
-        ? Math.max(1, worldZDepth / backTileSize)
+        ? surfaceRepeat(worldZDepth, backTileSize)
         : (sideRepeatY ?? 1);
       const wallPointLimit = 320;
       const wallOutlines = [
@@ -2133,14 +2131,13 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       const sideTile = Math.max(0.001, sideTileSize ?? tileSize ?? 0.1);
 
       const repSideX = usePhysical
-        ? Math.max(
-            1,
-            (headstoneStyle === 'slant' ? dims.worldW : dims.worldPerim) /
-              sideTile,
+        ? surfaceRepeat(
+            headstoneStyle === 'slant' ? dims.worldW : dims.worldPerim,
+            sideTile,
           )
         : (sideRepeatX ?? 8);
       const repSideY = usePhysical
-        ? Math.max(1, dims.worldDepth / sideTile)
+        ? surfaceRepeat(dims.worldDepth, sideTile)
         : (sideRepeatY ?? 1);
 
       // Cap repeats are baked into geometry UVs. Keeping these maps at 1:1
@@ -2458,18 +2455,18 @@ const SvgHeadstone = React.forwardRef<THREE.Group, Props>(
       const faceCapRepeatX = stretchFace
         ? 1
         : usePhysicalCapRepeat
-          ? Math.max(1, capWorldWidth / faceTileSize)
+          ? surfaceRepeat(capWorldWidth, faceTileSize)
           : (faceRepeatX ?? 6);
       const faceCapRepeatY = stretchFace
         ? 1
         : usePhysicalCapRepeat
-          ? Math.max(1, capWorldHeight / faceTileSize)
+          ? surfaceRepeat(capWorldHeight, faceTileSize)
           : (faceRepeatY ?? 6);
       const backCapRepeatX = usePhysicalCapRepeat
-        ? Math.max(1, capWorldWidth / backTileSize)
+        ? surfaceRepeat(capWorldWidth, backTileSize)
         : (sideRepeatX ?? 8);
       const backCapRepeatY = usePhysicalCapRepeat
-        ? Math.max(1, capWorldHeight / backTileSize)
+        ? surfaceRepeat(capWorldHeight, backTileSize)
         : (sideRepeatY ?? 1);
 
       if (!capBounds) return;

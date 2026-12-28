@@ -70,8 +70,8 @@ export default function HomeMemorialCarousel({
             style={{ visibility: index === active ? 'visible' : 'hidden' }}
           >
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-              <h2 className="font-serif text-lg font-medium">
-                {slide.title ?? slide.name}
+              <h2 className="font-serif text-lg">
+                <strong>{slide.title ?? slide.name}</strong>
               </h2>
               {slide.sample && <MemorialPrice sample={slide.sample} />}
             </div>

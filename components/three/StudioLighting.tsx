@@ -29,12 +29,28 @@ const studioFragment = `
   }
 `;
 
-export default memo(function StudioLighting() {
+export default memo(function StudioLighting({
+  architectural = false,
+}: {
+  architectural?: boolean;
+}) {
   return (
     <>
       <hemisphereLight args={['#fff8ed', '#dfc7af', 0.65]} />
       <directionalLight position={[-4, 6, 5]} color="#fff4e5" intensity={1.1} />
-      <directionalLight position={[4, 3, -4]} color="#e2ecff" intensity={1.6} />
+      {/* A diffuse rear fill keeps polished ledgers legible while orbiting. */}
+      {architectural ? (
+        <hemisphereLight
+          position={[4, 3, -4]}
+          args={['#e2ecff', '#252832', 1.15]}
+        />
+      ) : (
+        <directionalLight
+          position={[4, 3, -4]}
+          color="#e2ecff"
+          intensity={1.6}
+        />
+      )}
       <Environment frames={1} resolution={128} environmentIntensity={0.55}>
         <mesh>
           <sphereGeometry args={[10, 24, 16]} />

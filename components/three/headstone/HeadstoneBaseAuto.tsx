@@ -10,8 +10,9 @@ import React, {
   Suspense,
 } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { useGraniteRenderUrl } from '../useStudioGranite';
 import { useTexture } from '@react-three/drei';
-import { useStudioGranite } from '../useStudioGranite';
+import { graniteDetailUrl, graniteRepeat } from '#/lib/granite-slabs';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { useHeadstoneStore, Line } from '#/lib/headstone-store';
 import HeadstoneInscription from './HeadstoneInscription';
@@ -40,7 +41,6 @@ import {
 } from '#/lib/headstone-constants';
 import {
   createPolishedGraniteMaterial,
-  GRANITE_TILE_SIZE_M,
   POLISHED_GRANITE_TINT,
 } from '#/lib/granite-material';
 
@@ -104,6 +104,7 @@ function fixRoundedBoxUVs(geometry: THREE.BufferGeometry) {
 function BaseMesh({
   baseRef,
   baseTexture,
+  textureUrl,
   onClick,
   name,
   dimensions,
@@ -113,6 +114,7 @@ function BaseMesh({
 }: {
   baseRef: React.RefObject<THREE.Mesh | null>;
   baseTexture: THREE.Texture;
+  textureUrl: string;
   onClick?: (e: any) => void;
   name?: string;
   dimensions: { width: number; height: number; depth: number };
@@ -225,21 +227,24 @@ function BaseMesh({
     () => materialTexture.clone(),
     [materialTexture],
   );
+  const detailUrl = graniteDetailUrl(textureUrl);
+  const loadedDetail = useTexture(detailUrl ?? textureUrl);
+  const detailSource = detailUrl ? loadedDetail : materialTexture;
   const faceDetailTexture = useMemo(() => {
-    const texture = materialTexture.clone();
+    const texture = detailSource.clone();
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.anisotropy = 16;
     texture.colorSpace = THREE.NoColorSpace;
     return texture;
-  }, [materialTexture]);
-  const sideDetailTexture = useMemo(() => {
-    const texture = sideMaterialTexture.clone();
-    texture.colorSpace = THREE.NoColorSpace;
-    return texture;
-  }, [sideMaterialTexture]);
-  const topDetailTexture = useMemo(() => {
-    const texture = topMaterialTexture.clone();
-    texture.colorSpace = THREE.NoColorSpace;
-    return texture;
-  }, [topMaterialTexture]);
+  }, [detailSource]);
+  const sideDetailTexture = useMemo(
+    () => faceDetailTexture.clone(),
+    [faceDetailTexture],
+  );
+  const topDetailTexture = useMemo(
+    () => faceDetailTexture.clone(),
+    [faceDetailTexture],
+  );
 
   useEffect(() => {
     return () => {
@@ -264,16 +269,16 @@ function BaseMesh({
   useLayoutEffect(() => {
     if (materialTexture) {
       materialTexture.repeat.set(
-        Math.max(1, dimensions.width / GRANITE_TILE_SIZE_M),
-        Math.max(1, dimensions.height / GRANITE_TILE_SIZE_M),
+        graniteRepeat(textureUrl, dimensions.width),
+        graniteRepeat(textureUrl, dimensions.height),
       );
       sideMaterialTexture.repeat.set(
-        Math.max(1, dimensions.depth / GRANITE_TILE_SIZE_M),
-        Math.max(1, dimensions.height / GRANITE_TILE_SIZE_M),
+        graniteRepeat(textureUrl, dimensions.depth),
+        graniteRepeat(textureUrl, dimensions.height),
       );
       topMaterialTexture.repeat.set(
-        Math.max(1, dimensions.width / GRANITE_TILE_SIZE_M),
-        Math.max(1, dimensions.depth / GRANITE_TILE_SIZE_M),
+        graniteRepeat(textureUrl, dimensions.width),
+        graniteRepeat(textureUrl, dimensions.depth),
       );
       faceDetailTexture.repeat.copy(materialTexture.repeat);
       sideDetailTexture.repeat.copy(sideMaterialTexture.repeat);
@@ -286,6 +291,7 @@ function BaseMesh({
     faceDetailTexture,
     sideDetailTexture,
     topDetailTexture,
+    textureUrl,
     dimensions.width,
     dimensions.height,
     dimensions.depth,
@@ -567,7 +573,7 @@ const HeadstoneBaseAuto = forwardRef<THREE.Mesh, HeadstoneBaseAutoProps>(
       return () => setBaseMeshRef(null);
     }, [setBaseMeshRef]);
 
-    const requestedBaseTex = useMemo(() => {
+    const baseSwatch = useMemo(() => {
       if (!baseMaterialUrl) {
         return `${TEX_BASE}${DEFAULT_TEX}`;
       }
@@ -579,6 +585,7 @@ const HeadstoneBaseAuto = forwardRef<THREE.Mesh, HeadstoneBaseAutoProps>(
       }
       return `/${baseMaterialUrl.replace(/^\/+/, '')}`;
     }, [baseMaterialUrl]);
+    const requestedBaseTex = useGraniteRenderUrl(baseSwatch);
 
     const [visibleBaseTex, setVisibleBaseTex] =
       React.useState(requestedBaseTex);
@@ -589,10 +596,7 @@ const HeadstoneBaseAuto = forwardRef<THREE.Mesh, HeadstoneBaseAutoProps>(
       setBaseSwapping(baseSwapping);
     }, [baseSwapping, setBaseSwapping]);
 
-    const baseTexture = useStudioGranite(
-      visibleBaseTex,
-      useTexture(visibleBaseTex),
-    );
+    const baseTexture = useTexture(visibleBaseTex);
     const isStainlessSteelBase = requestedBaseTex.includes('ss-swatch');
     const stainlessBaseFinish: 'brushed' | 'polished' =
       requestedBaseTex.includes('high-polished-ss-swatch')
@@ -674,6 +678,7 @@ const HeadstoneBaseAuto = forwardRef<THREE.Mesh, HeadstoneBaseAutoProps>(
             <BaseMesh
               baseRef={baseRef}
               baseTexture={baseTexture}
+              textureUrl={visibleBaseTex}
               onClick={(e) => {
                 // Prevent click from interfering with drag
                 e.stopPropagation();

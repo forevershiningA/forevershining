@@ -14,9 +14,40 @@ export const twin = {
   category: pediment.category,
   image: 'twin-gable.svg',
 } as const;
+export const pedimentUrl = '/shapes/headstones/' + pediment.image;
 export const twinUrl = '/shapes/headstones/' + twin.image;
+function buildTwinParts(size: typeof original): Part[] {
+  return buildTwin(size).map((p) => {
+    const side = p.name.startsWith(tablets[1]) ? 'right' : 'left';
+    const ledger = p.name.endsWith(' Ledger');
+    return {
+      ...p,
+      shape: 'box',
+      name: p.face ? (side === 'left' ? 'Tablet' : 'Right tablet') : p.name,
+      side: p.face || ledger ? side : undefined,
+      section: ledger ? 'Ledger' : p.z < 500 ? 'Kerbs' : 'Upright',
+    };
+  });
+}
+
+export const constructionModels = {
+  [pediment.id]: {
+    ...pediment,
+    url: pedimentUrl,
+    limits,
+    build: (size: typeof original) =>
+      buildLP(size).filter((part) => part.section !== 'Accessories'),
+  },
+  [twin.id]: {
+    ...twin,
+    url: twinUrl,
+    limits: twinLimits,
+    build: buildTwinParts,
+  },
+} as const;
+
 export const constructionName = (value: Construction) =>
-  value.id === twin.id ? twin.name : pediment.name;
+  constructionModels[value.id].name;
 export function createTwin(): Construction {
   return {
     id: twin.id,
@@ -26,12 +57,11 @@ export function createTwin(): Construction {
     rightItems: [],
   };
 }
-export const pedimentUrl = '/shapes/headstones/' + pediment.image;
 export const supportsConstruction = (id?: string | null) =>
   id === '100' || id === '101';
 
 export type Construction = {
-  id: typeof pediment.id | typeof twin.id;
+  id: keyof typeof constructionModels;
   activeSide?: 'left' | 'right';
   rightItems?: string[];
   revision: 1;
@@ -56,8 +86,9 @@ export function isConstructionDesign(snapshot: {
 }) {
   return (
     snapshot.construction != null ||
-    snapshot.shapeUrl === pedimentUrl ||
-    snapshot.shapeUrl === twinUrl
+    Object.values(constructionModels).some(
+      (model) => model.url === snapshot.shapeUrl,
+    )
   );
 }
 
@@ -69,12 +100,14 @@ export function resolveConstruction(
 ) {
   if (
     !supportsConstruction(productId) ||
-    (value?.id !== pediment.id && value?.id !== twin.id) ||
+    typeof value?.id !== 'string' ||
+    !Object.prototype.hasOwnProperty.call(constructionModels, value.id) ||
     value.revision !== 1
   )
     throw new Error('Unsupported monument construction or revision');
   const paired = value.id === twin.id;
-  const ranges = paired ? twinLimits : limits;
+  const model = constructionModels[value.id];
+  const ranges = model.limits;
   if (
     paired &&
     ((value.activeSide !== 'left' && value.activeSide !== 'right') ||
@@ -88,19 +121,7 @@ export function resolveConstruction(
     if (!Number.isInteger(n) || n < ranges[key][0] || n > ranges[key][1])
       throw new Error('Invalid monument ' + key);
   }
-  const parts: Part[] = paired
-    ? buildTwin(size).map((p) => {
-        const side = p.name.startsWith(tablets[1]) ? 'right' : 'left';
-        const ledger = p.name.endsWith(' Ledger');
-        return {
-          ...p,
-          shape: 'box',
-          name: p.face ? (side === 'left' ? 'Tablet' : 'Right tablet') : p.name,
-          side: p.face || ledger ? side : undefined,
-          section: ledger ? 'Ledger' : p.z < 500 ? 'Kerbs' : 'Upright',
-        };
-      })
-    : buildLP(size).filter((p) => p.section !== 'Accessories');
+  const parts = model.build(size);
   const tablet = parts.find((p) => p.name === 'Tablet')!;
   const ledger = parts.find((p) => p.section === 'Ledger')!;
   const base = parts.find((p) => p.name === 'Plinth')!;
@@ -144,7 +165,7 @@ export function resolveConstruction(
           rightItems: [...value.rightItems!],
         }
       : createPediment(size),
-    shapeUrl: paired ? twinUrl : pedimentUrl,
+    shapeUrl: model.url,
     widthMm: tablet.w,
     heightMm: tablet.h,
     uprightThickness: tablet.d,

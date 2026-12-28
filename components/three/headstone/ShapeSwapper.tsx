@@ -4,6 +4,7 @@ import { useSideFilter, type TwinSide } from '#/lib/headstone-store';
 import * as React from 'react';
 import * as THREE from 'three';
 import { useThree, useLoader } from '@react-three/fiber';
+import { useGraniteRenderUrl } from '../useStudioGranite';
 import { useTexture } from '@react-three/drei';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 
@@ -31,7 +32,7 @@ import { logger } from '#/lib/logger';
 import { getThreeTextFontUrl } from '#/lib/font-utils';
 import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
 import { getDesignerStepSlug } from '#/lib/designer-route-state';
-import { GRANITE_TILE_SIZE_M } from '#/lib/granite-material';
+import { graniteTileSize } from '#/lib/granite-slabs';
 
 /* --------------------------------- constants -------------------------------- */
 const TEX_BASE = '/textures/forever/l/';
@@ -552,7 +553,7 @@ export default function ShapeSwapper({
     : isDogBowlShape
       ? '/shapes/headstones/pet_bowl_a.svg'
       : null;
-  const requestedTex = React.useMemo(() => {
+  const swatchTex = React.useMemo(() => {
     if (!headstoneMaterialUrl) {
       return `${TEX_BASE}${DEFAULT_TEX}`;
     }
@@ -568,6 +569,7 @@ export default function ShapeSwapper({
     }
     return `/${headstoneMaterialUrl.replace(/^\/+/, '')}`;
   }, [headstoneMaterialUrl]);
+  const requestedTex = useGraniteRenderUrl(swatchTex);
 
   const isBlobOrDataTex =
     requestedTex.startsWith('blob:') || requestedTex.startsWith('data:');
@@ -827,9 +829,9 @@ export default function ShapeSwapper({
               cornerRadius={
                 isStainlessSteel && ssCorners === 'rounded' ? 25 : 0
               }
-              tileSize={GRANITE_TILE_SIZE_M}
-              sideTileSize={GRANITE_TILE_SIZE_M}
-              topTileSize={0.35}
+              tileSize={graniteTileSize(resolvedTex)}
+              sideTileSize={graniteTileSize(resolvedTex)}
+              topTileSize={graniteTileSize(resolvedTex)}
               targetHeight={targetHeightForShape}
               targetWidth={targetWidthForShape}
               // Uploaded SVGs are converted into the physical stone geometry by

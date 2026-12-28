@@ -1,3 +1,4 @@
+import { graniteRenderUrl } from '#/lib/granite-slabs';
 import {
   DataTexture,
   LinearFilter,
@@ -33,10 +34,20 @@ function makeBlackGrain() {
 // Only clones are uploaded. Share the immutable pixel source across surfaces.
 let blackGrain: DataTexture | undefined;
 
-export function useStudioGranite(path: string, original: Texture) {
-  const enabled = useHeadstoneStore(
+function useStudioMode() {
+  return useHeadstoneStore(
     (s) => s.hideScenery && !s.screenshotMode && !s.is2DMode,
   );
+}
+
+// The small template preview keeps its lightweight procedural texture.
+export function useStudioGranite(path: string, original: Texture) {
+  const enabled = useStudioMode();
   if (!enabled || path !== LASER_ETCHED_BLACK_GRANITE_TEXTURE) return original;
   return (blackGrain ??= makeBlackGrain());
+}
+
+export function useGraniteRenderUrl(path: string) {
+  const studio = useStudioMode();
+  return graniteRenderUrl(path, undefined, studio);
 }

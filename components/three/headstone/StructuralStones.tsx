@@ -1,7 +1,8 @@
 'use client';
 
-import { useStudioGranite } from '../useStudioGranite';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
+import { graniteRepeat } from '#/lib/granite-slabs';
+import { useGraniteRenderUrl } from '../useStudioGranite';
 import { useTexture } from '@react-three/drei';
 import type { ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -10,7 +11,6 @@ import { DEFAULT_TEX, TEX_BASE } from '#/lib/headstone-constants';
 import {
   configureGraniteTexture,
   createPolishedGraniteMaterial,
-  GRANITE_TILE_SIZE_M,
 } from '#/lib/granite-material';
 import type { Part } from '#/lib/monument-lp';
 import { selectTwinSide } from '#/lib/headstone-store';
@@ -22,15 +22,16 @@ function useStone(url: string | null) {
       ? url
       : '/' + url
     : TEX_BASE + DEFAULT_TEX;
-  const source = useStudioGranite(path, useTexture(path));
+  const renderUrl = useGraniteRenderUrl(path);
+  const source = useTexture(renderUrl);
   const material = useMemo(() => {
     const texture = source.clone();
     configureGraniteTexture(texture, {
-      repeatX: 1 / GRANITE_TILE_SIZE_M,
-      repeatY: 1 / GRANITE_TILE_SIZE_M,
+      repeatX: graniteRepeat(renderUrl, 1),
+      repeatY: graniteRepeat(renderUrl, 1),
     });
     return createPolishedGraniteMaterial({ texture });
-  }, [source]);
+  }, [source, renderUrl]);
   useEffect(
     () => () => {
       material.map?.dispose();
@@ -42,7 +43,19 @@ function useStone(url: string | null) {
 }
 
 function stoneGeometry(w: number, h: number, d: number, part: Part) {
-  if (part.round) return new THREE.CylinderGeometry(w / 2, w / 2, h, 48);
+  if (part.round) {
+    const cylinder = new THREE.CylinderGeometry(w / 2, w / 2, h, 48);
+    const { uv, normal } = cylinder.attributes;
+    for (let i = 0; i < uv.count; i++) {
+      const cap = Math.abs(normal.getY(i)) > 0.5;
+      uv.setXY(
+        i,
+        uv.getX(i) * (cap ? w : Math.PI * w),
+        uv.getY(i) * (cap ? w : h),
+      );
+    }
+    return cylinder;
+  }
   if (part.profile?.length) {
     const path = new THREE.Shape();
     for (let i = 0; i < part.profile.length; i += 2) {
@@ -96,7 +109,15 @@ function Stone({
   const w = part.w / 1000,
     h = part.h / 1000,
     d = part.d / 1000;
-  const geo = useMemo(() => stoneGeometry(w, h, d, part), [w, h, d, part]);
+  const geo = useMemo(() => {
+    const geometry = stoneGeometry(w, h, d, part);
+    // Sample different areas of the slab for adjacent posts and tablets.
+    const uv = geometry.attributes.uv;
+    for (let i = 0; i < uv.count; i++) {
+      uv.setXY(i, uv.getX(i) + part.x / 1000, uv.getY(i) + part.y / 1000);
+    }
+    return geometry;
+  }, [w, h, d, part]);
   useEffect(() => () => geo.dispose(), [geo]);
   const group = useRef<THREE.Group>(null!);
   const api = useMemo(

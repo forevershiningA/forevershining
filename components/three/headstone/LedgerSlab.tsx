@@ -11,20 +11,20 @@ import React, {
 } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
+import { graniteRepeat } from '#/lib/granite-slabs';
+import { useGraniteRenderUrl } from '../useStudioGranite';
 import { useTexture } from '@react-three/drei';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { TEX_BASE, DEFAULT_TEX, EPSILON } from '#/lib/headstone-constants';
-import {
-  createPolishedGraniteMaterial,
-  GRANITE_TILE_SIZE_M,
-} from '#/lib/granite-material';
+import { createPolishedGraniteMaterial } from '#/lib/granite-material';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
 
 type LedgerSlabProps = { onClick?: (e: any) => void };
 
 function createLedgerMaterials(
   texture: THREE.Texture,
+  url: string,
   width: number,
   height: number,
   depth: number,
@@ -33,24 +33,15 @@ function createLedgerMaterials(
     const next = texture.clone();
     next.colorSpace = THREE.SRGBColorSpace;
     next.wrapS = next.wrapT = THREE.RepeatWrapping;
-    next.repeat.set(Math.max(1, repeatX), Math.max(1, repeatY));
+    next.repeat.set(graniteRepeat(url, repeatX), graniteRepeat(url, repeatY));
     next.anisotropy = 16;
     next.needsUpdate = true;
     return next;
   };
 
-  const sideTexture = createTexture(
-    depth / GRANITE_TILE_SIZE_M,
-    height / GRANITE_TILE_SIZE_M,
-  );
-  const topTexture = createTexture(
-    width / GRANITE_TILE_SIZE_M,
-    depth / GRANITE_TILE_SIZE_M,
-  );
-  const faceTexture = createTexture(
-    width / GRANITE_TILE_SIZE_M,
-    height / GRANITE_TILE_SIZE_M,
-  );
+  const sideTexture = createTexture(depth, height);
+  const topTexture = createTexture(width, depth);
+  const faceTexture = createTexture(width, height);
 
   const horizontal = createPolishedGraniteMaterial({ texture: topTexture });
   const side = createPolishedGraniteMaterial({ texture: sideTexture });
@@ -142,11 +133,12 @@ function LedgerMesh({
     () =>
       createLedgerMaterials(
         texture,
+        texUrl,
         materialDimensions.widthMm / 1000,
         materialDimensions.heightMm / 1000,
         materialDimensions.depthMm / 1000,
       ),
-    [texture, materialDimensions],
+    [texture, texUrl, materialDimensions],
   );
   const isDimensionPreviewActive =
     materialDimensions.widthMm !== ledgerWidthMm ||
@@ -248,11 +240,12 @@ const LedgerSlab = forwardRef<THREE.Mesh, LedgerSlabProps>(function LedgerSlab(
   const baseThickness = useHeadstoneStore((s) => s.baseThickness);
   const ledgerMaterialUrl = useHeadstoneStore((s) => s.ledgerMaterialUrl);
 
-  const texUrl = ledgerMaterialUrl
+  const swatchUrl = ledgerMaterialUrl
     ? ledgerMaterialUrl.startsWith('/')
       ? ledgerMaterialUrl
       : `/${ledgerMaterialUrl}`
     : `${TEX_BASE}${DEFAULT_TEX}`;
+  const texUrl = useGraniteRenderUrl(swatchUrl);
   const [visibleTexUrl, setVisibleTexUrl] = React.useState(texUrl);
   const pendingTextureSwap = useRef<ReturnType<typeof setTimeout> | null>(null);
 
