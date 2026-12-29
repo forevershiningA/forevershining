@@ -1,8 +1,14 @@
+import { laserDimensions, type LaserLayer } from './laser-etching';
 import { isPet, studioShape, studioProducts } from './studio-products';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import {
   extraLaserTemplates,
   fitLaserTemplate,
+  laserShapeName,
+  roseGardenHeart,
+  stillWaters,
+  wingsOfPeace,
+  roseGardenPremium,
 } from './laser-template-layouts';
 import type { HeadstoneState, Line } from '#/lib/headstone-store.types';
 import {
@@ -66,6 +72,7 @@ export type DesignTemplate = {
   name: string;
   lines: Placement[];
   photos: Point[];
+  laserLayers?: LaserLayer[];
   motif: Point;
   artwork?: {
     path: string;
@@ -99,10 +106,10 @@ const portrait: Pick<DesignTemplate, 'lines' | 'photos' | 'motif'> = {
 };
 
 const memorialTemplates: DesignTemplate[] = [
-  { id: 'one-person', name: 'One Person', ...portrait },
+  { id: 'one-person', name: 'Portrait & Rose', ...portrait },
   {
     id: 'two-people',
-    name: 'Two People',
+    name: 'Paired Portraits',
     lines: [
       ['tribute', 0, 0.3, 0.055],
       ['name', -0.23, -0.09, 0.065],
@@ -139,7 +146,7 @@ const memorialTemplates: DesignTemplate[] = [
 const traditionalTemplates: DesignTemplate[] = [
   {
     id: 'one-person',
-    name: 'One Person',
+    name: 'Classic Cross',
     detail: 'Centered lettering and a cross',
     preview: 'traditional-one-person',
     lines: [
@@ -166,7 +173,7 @@ const traditionalTemplates: DesignTemplate[] = [
   },
   {
     id: 'two-people',
-    name: 'Two People',
+    name: 'Companion Tribute',
     detail: 'Paired inscriptions for a wide front',
     preview: 'traditional-two-people',
     lines: [
@@ -316,7 +323,7 @@ function getStainlessTemplates(
 const traditionalHeadstoneTemplates: DesignTemplate[] = [
   {
     id: 'one-person',
-    name: 'One Person',
+    name: 'Classic Cross',
     detail: 'Gilded classic tribute with ornate cross',
     preview: 'traditional-one-person',
     lines: [
@@ -358,7 +365,7 @@ const traditionalHeadstoneTemplates: DesignTemplate[] = [
   },
   {
     id: 'two-people',
-    name: 'Two People',
+    name: 'Companion Rose',
     detail: 'Companion layout with gold filigree & rose',
     preview: 'traditional-two-people',
     lines: [
@@ -541,7 +548,7 @@ const traditionalHeadstoneTemplates: DesignTemplate[] = [
 const laserHeadstoneTemplates: DesignTemplate[] = [
   {
     id: 'one-person',
-    name: 'One Person',
+    name: 'Classic Cross',
     detail: 'Classic tribute with etched cross & filigree',
     preview: 'laser-one-person',
     lines: [
@@ -583,7 +590,7 @@ const laserHeadstoneTemplates: DesignTemplate[] = [
   },
   {
     id: 'two-people',
-    name: 'Two People',
+    name: 'Botanical Companions',
     detail: 'Companion layout with shared surname',
     preview: 'laser-two-people',
     lines: [
@@ -1261,8 +1268,15 @@ function productTemplates(
   switch (id) {
     case '22':
       return laserLayouts;
-    case '4':
-      return laserLayouts.map((t) => fitLaserTemplate(t, shapeUrl));
+    case '4': {
+      const layouts = laserLayouts.map((t) => fitLaserTemplate(t, shapeUrl));
+      const shape = laserShapeName(shapeUrl);
+      if (shape === 'Heart')
+        return [roseGardenPremium, roseGardenHeart, ...layouts];
+      if (shape === 'Serpentine')
+        return [stillWaters, wingsOfPeace, ...layouts];
+      return layouts;
+    }
     case '124':
       return [...traditionalHeadstoneTemplates, ...gildedTemplates].map((t) =>
         fitLaserTemplate(t, shapeUrl),
@@ -1436,7 +1450,7 @@ export function applyDesignerTemplate(template: DesignTemplate) {
         traditionalHeadstoneTemplates.find(
           ({ id }) => id === templateLine(line.id)?.templateId,
         )?.sampleText?.[field],
-        [...laserHeadstoneTemplates, ...extraLaserTemplates].find(
+        [roseGardenHeart, stillWaters, wingsOfPeace, ...laserLayouts].find(
           ({ id }) => id === templateLine(line.id)?.templateId,
         )?.sampleText?.[field],
         bronzePlaqueTemplates.find(
@@ -1475,14 +1489,42 @@ export function applyDesignerTemplate(template: DesignTemplate) {
   });
 
   // Keep uploaded images and move only photos explicitly assigned to template slots.
-  const selectedImages = state.selectedImages.map((image) => {
-    if ((image.target ?? 'headstone') !== 'headstone') return image;
-    const slot = photoSlotIndex(image.id);
-    const point = slot === null ? undefined : template.photos[slot];
-    return point
-      ? { ...image, xPos: point[0] * widthMm, yPos: point[1] * heightMm }
-      : image;
-  });
+  const selectedImages = state.selectedImages
+    .filter(
+      (image) =>
+        !(
+          image.id.startsWith('template-etching-') &&
+          (image.imageUrl.startsWith('/jpg/backgrounds/forever/') ||
+            image.imageUrl.startsWith('/additions/'))
+        ),
+    )
+    .map((image) => {
+      if ((image.target ?? 'headstone') !== 'headstone') return image;
+      const slot = photoSlotIndex(image.id);
+      const point = slot === null ? undefined : template.photos[slot];
+      return point
+        ? { ...image, xPos: point[0] * widthMm, yPos: point[1] * heightMm }
+        : image;
+    });
+
+  for (const [index, item] of (template.laserLayers ?? []).entries()) {
+    const dimensions = laserDimensions(item, widthMm, heightMm);
+    selectedImages.push({
+      id: 'template-etching-' + crypto.randomUUID(),
+      typeId: 21,
+      typeName: item.name,
+      imageUrl: item.src,
+      ...dimensions,
+      croppedAspectRatio: dimensions.widthMm / dimensions.heightMm,
+      laserEffect: item.effect,
+      laserIntensity: item.intensity,
+      colorMode: 'bw',
+      rotationZ: 0,
+      target: 'headstone',
+      coordinateSpace: 'mm-center',
+      layer: layer + lines.length + index,
+    });
+  }
 
   const generatedMotifs = template.artwork?.map(
     ({ path, point, size, color, flipX, rotationZ }, index) => ({
@@ -1503,7 +1545,8 @@ export function applyDesignerTemplate(template: DesignTemplate) {
         flipY: false,
         baseWidthMm: widthMm,
         baseHeightMm: heightMm,
-        layer: layer + lines.length + index,
+        layer:
+          layer + lines.length + (template.laserLayers?.length ?? 0) + index,
       },
     }),
   );
@@ -1539,6 +1582,11 @@ export function applyDesignerTemplate(template: DesignTemplate) {
     editingObject: 'headstone',
     selected: null,
   });
+  if (
+    template.laserLayers ||
+    state.selectedImages.length !== selectedImages.length
+  )
+    void state.calculateImageCost();
   state.calculateInscriptionCost();
 
   if (generatedMotifs) state.calculateMotifCost();

@@ -11,6 +11,7 @@ import { useState, useTransition, useEffect } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { useDesignerProductCapabilities } from './navigation/useDesignerProductCapabilities';
 import UnitCurrencySelects from './navigation/UnitCurrencySelects';
 import {
   studioShape,
@@ -56,6 +57,7 @@ const filters: Record<string, (t: DesignTemplate) => boolean> = {
   'One person': (t) => !t.lines.some(([key]) => key === 'secondName'),
   'Two people': (t) => t.lines.some(([key]) => key === 'secondName'),
   'With photo': (t) => t.photos.length > 0,
+  'Laser art': (t) => !!t.laserLayers,
   Floral: (t) => !!t.artwork?.some((a) => /rose|flower|botanical/.test(a.path)),
   Faith: (t) => !!t.artwork?.some((a) => /cross|angel/.test(a.path)),
 };
@@ -175,7 +177,9 @@ export default function TemplateSelectionGallery() {
             .split('_')
             .map((word) => word[0].toUpperCase() + word.slice(1))
             .join(' ');
-  const isPlaque = catalog?.product.type === 'plaque';
+  const { isPlaque, shouldHideMaterialStep } = useDesignerProductCapabilities({
+    productId,
+  });
   const supportsPhotos = Boolean(
     catalog?.product.additions?.some(({ type }) => type === 'image'),
   );
@@ -194,12 +198,12 @@ export default function TemplateSelectionGallery() {
     !!productId &&
     ready === productId &&
     (!requestedModel || !!model);
-  const availableFilters = Object.entries(filters).filter(([, matches]) =>
-    templates.some(matches),
-  );
-  const currentFilter = availableFilters.some(([name]) => name === filter)
-    ? filter
-    : 'All';
+  const filterGroups = [
+    ['All', 'One person', 'Two people'],
+    ['With photo', 'Floral', 'Faith', 'Laser art'],
+  ].map((names) => names.filter((name) => templates.some(filters[name])));
+  const availableFilters = filterGroups.flat();
+  const currentFilter = availableFilters.includes(filter) ? filter : 'All';
   const filtered = templates.filter(filters[currentFilter]);
   const category = galleryPaths[productId ?? ''];
   // Local thumbnail generation only.
@@ -252,13 +256,11 @@ export default function TemplateSelectionGallery() {
     if (template && construction?.id === 'twin-gable') selectTwinSide('left');
     if (template) applyDesignerTemplate(template);
     sessionStorage.removeItem('designer:return-from-menu');
-    window.dispatchEvent(
-      new CustomEvent('designer:open-menu-group', { detail: 1 }),
-    );
     useMobileNavStore.getState().setOpen(false);
-    const nextHref = construction
-      ? getDesignerProductStepHref('select-size', productId)
-      : designHref;
+    const nextHref = getDesignerProductStepHref(
+      shouldHideMaterialStep ? 'select-size' : 'select-material',
+      productId,
+    );
     startTransition(() => router.push(nextHref));
   }
 
@@ -296,33 +298,47 @@ export default function TemplateSelectionGallery() {
           </Link>
         )}
         {readyToEdit && (
-          <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+          <div className="@container/toolbar flex flex-wrap items-center justify-between gap-3 py-4">
             {templates.length > 1 && (
               <div
                 role="group"
                 aria-label="Filter templates"
-                className="flex flex-wrap gap-2"
+                className="flex max-w-full flex-col gap-2 @min-[46rem]/toolbar:flex-row @min-[46rem]/toolbar:items-center @min-[46rem]/toolbar:gap-4"
               >
-                {availableFilters.map(([name, matches]) => (
-                  <button
-                    type="button"
-                    key={name}
-                    onClick={() => setFilter(name)}
-                    aria-pressed={currentFilter === name}
-                    className={`min-h-9 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors md:text-sm ${currentFilter === name ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm' : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50'}`}
-                  >
-                    {isPet(productId) && name === 'One person'
-                      ? 'One pet'
-                      : isPet(productId) && name === 'Two people'
-                        ? 'Two pets'
-                        : name}
-                    <span
-                      className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] ${currentFilter === name ? 'day:bg-white/20 bg-black/20' : 'day:bg-[#dfd7ca] bg-white/10'}`}
-                    >
-                      {templates.filter(matches).length}
-                    </span>
-                  </button>
-                ))}
+                {filterGroups.map(
+                  (names, index) =>
+                    names.length > 0 && (
+                      <div
+                        key={names[0]}
+                        className={
+                          index === 0
+                            ? 'flex flex-wrap gap-2'
+                            : 'day:before:bg-[#cbbb9d] relative flex flex-wrap gap-2 before:absolute before:inset-y-1.5 before:left-0 before:bg-white/25 @min-[46rem]/toolbar:pl-4 @min-[46rem]/toolbar:before:w-px'
+                        }
+                      >
+                        {names.map((name) => (
+                          <button
+                            type="button"
+                            key={name}
+                            onClick={() => setFilter(name)}
+                            aria-pressed={currentFilter === name}
+                            className={`min-h-9 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors md:text-sm ${currentFilter === name ? 'day:border-[#9a742f] day:bg-[#9a742f] day:text-white border-[#c49a45] bg-[#c49a45] text-[#121110] shadow-sm' : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50'}`}
+                          >
+                            {isPet(productId) && name === 'One person'
+                              ? 'One pet'
+                              : isPet(productId) && name === 'Two people'
+                                ? 'Two pets'
+                                : name}
+                            <span
+                              className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] ${currentFilter === name ? 'day:bg-white/20 bg-black/20' : 'day:bg-[#dfd7ca] bg-white/10'}`}
+                            >
+                              {templates.filter(filters[name]).length}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    ),
+                )}
               </div>
             )}
             <button

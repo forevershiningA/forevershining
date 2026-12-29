@@ -1,4 +1,10 @@
 'use client';
+import LaserEtchingMaterial from '../three/LaserEtchingMaterial';
+import {
+  laserDimensions,
+  portraitSample,
+  type LaserLayer,
+} from '#/lib/laser-etching';
 import { Canvas } from '@react-three/fiber';
 import {
   OrbitControls,
@@ -33,6 +39,7 @@ function Etching({
   return (
     <mesh
       position={[item.point[0] * width, item.point[1] * 0.6, 0]}
+      rotation-z={item.rotationZ ?? 0}
       scale-x={item.flipX ? -1 : 1}
     >
       <planeGeometry args={[artWidth, height]} />
@@ -45,6 +52,29 @@ function Etching({
         }}
         vertexShader={`varying vec2 vUV; void main(){vUV=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`}
         fragmentShader={`uniform vec3 ink; uniform sampler2D art; varying vec2 vUV; void main(){vec4 c=texture2D(art,vUV); gl_FragColor=vec4(ink, c.a*(1.-c.r));}`}
+      />
+    </mesh>
+  );
+}
+
+function LaserSample({ item }: { item: LaserLayer }) {
+  const source = useTexture(item.src);
+  const map = useMemo(() => {
+    const texture = source.clone();
+    texture.colorSpace = SRGBColorSpace;
+    texture.needsUpdate = true;
+    return texture;
+  }, [source]);
+  useEffect(() => () => map.dispose(), [map]);
+  const { widthMm, heightMm, xPos, yPos } = laserDimensions(item, 0.6, 0.6);
+  return (
+    <mesh position={[xPos, yPos, 0]}>
+      <planeGeometry args={[widthMm, heightMm]} />
+      <LaserEtchingMaterial
+        map={map}
+        effect={item.effect}
+        intensity={item.intensity}
+        aspect={widthMm / heightMm}
       />
     </mesh>
   );
@@ -113,22 +143,29 @@ function Sample({ template, shape, mini }: Props) {
               {template.artwork?.map((item, i) => (
                 <Etching width={width} item={item} key={item.path + i} />
               ))}
-              {template.photos.map(([x, y], i) => (
-                <group
-                  scale={
-                    (template.lines.find((l) => l[0] === 'name')?.[3] ?? 0.09) *
-                    9
-                  }
-                  position={[x * width, y * 0.6, 0]}
-                  key={i}
-                >
-                  <mesh scale-x={0.83}>
-                    <ringGeometry args={[0.047, 0.049, 48]} />
-                    <meshBasicMaterial color="#d4c4a4" />
-                  </mesh>
-                  <Portrait index={i} />
-                </group>
+              {template.laserLayers?.map((item) => (
+                <LaserSample key={item.src} item={item} />
               ))}
+              {template.id === 'still-waters' ? (
+                <LaserSample item={portraitSample} />
+              ) : (
+                template.photos.map(([x, y], i) => (
+                  <group
+                    scale={
+                      (template.lines.find((l) => l[0] === 'name')?.[3] ??
+                        0.09) * 9
+                    }
+                    position={[x * width, y * 0.6, 0]}
+                    key={i}
+                  >
+                    <mesh scale-x={0.83}>
+                      <ringGeometry args={[0.047, 0.049, 48]} />
+                      <meshBasicMaterial color="#d4c4a4" />
+                    </mesh>
+                    <Portrait index={i} />
+                  </group>
+                ))
+              )}
             </group>
           </group>
         )}

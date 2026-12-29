@@ -90,6 +90,7 @@ test('headstone presets keep the model centred and framed after resizing', async
   await page.goto('/traditional-engraved-headstone/select-size');
   const panel = page.getByTestId('designer-size-panel');
   await expect(panel).toBeVisible();
+  await page.getByRole('button', { name: 'Steps', exact: true }).click();
   await page.getByRole('button', { name: 'Shape', exact: true }).click();
   await page.getByTitle('Half Round', { exact: true }).click();
   await page.getByRole('button', { name: 'Menu', exact: true }).click();

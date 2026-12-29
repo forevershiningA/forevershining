@@ -4,6 +4,35 @@ import { getDesignTemplates } from '#/lib/designer-templates';
 import { studioProducts, studioPath, studioShape } from '#/lib/studio-products';
 
 describe('product template galleries', () => {
+  it('offers Rose Garden Heart only on the laser-etched heart', () => {
+    const heart = '/shapes/headstones/headstone_27.svg';
+    const id = 'rose-garden-heart';
+    const sample = getDesignTemplates(false, true, '4', heart).find(
+      (t) => t.id === id,
+    )!;
+    expect(sample.id).toBe(id);
+    expect(sample.lines.map(([field]) => field)).toEqual([
+      'tribute',
+      'name',
+      'dates',
+      'epitaph',
+    ]);
+    expect(
+      existsSync(
+        'public/images/template-previews/studio/heart/' + id + '.webp',
+      ),
+    ).toBe(true);
+    for (const item of sample.artwork ?? [])
+      expect(existsSync('public' + item.path), item.path).toBe(true);
+    for (const templates of [
+      getDesignTemplates(false, true, '4', '/shapes/headstones/serpentine.svg'),
+      getDesignTemplates(false, true, '124', heart),
+      getDesignTemplates(false, true, '22', heart),
+    ]) {
+      expect(templates.some((t) => t.id === id)).toBe(false);
+    }
+  });
+
   for (const [id, { prefix, shapes }] of Object.entries(studioProducts)) {
     it(
       prefix + ' has twelve usable layouts and previews per supported shape',

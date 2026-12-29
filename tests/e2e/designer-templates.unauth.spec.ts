@@ -2,6 +2,11 @@ import { expect as baseExpect, test, type Page } from '@playwright/test';
 
 const expect = baseExpect.configure({ timeout: 15_000 });
 
+async function returnToDesignMenu(page: Page) {
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await expect(page).toHaveURL(/\/design-menu$/);
+}
+
 test('shows twelve YAG steel plaque renders and applies the dedication template', async ({
   page,
 }) => {
@@ -36,7 +41,7 @@ test('shows twelve YAG steel plaque renders and applies the dedication template'
     })
     .click();
   await expect(page).toHaveURL(
-    /\/yag-lasered-stainless-steel-plaque\/design-menu$/,
+    /\/yag-lasered-stainless-steel-plaque\/select-material$/,
   );
   await expect(page.getByRole('button', { name: /Add Photo/ })).toHaveCount(0);
 });
@@ -79,9 +84,10 @@ test('applies a template, opens its photo slot and starts a blank design', async
   await templates.getByRole('button', { name: 'With photo' }).click();
   await expect(templates.locator('article')).toHaveCount(4);
   await templates
-    .getByRole('button', { name: 'Use template: Two People', exact: true })
+    .getByRole('button', { name: 'Use template: Companion Rose', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/design-menu$/);
+  await expect(page).toHaveURL(/\/select-material$/);
+  await returnToDesignMenu(page);
 
   await page.getByRole('button', { name: 'Add Photo 2', exact: true }).click();
   await expect(page.getByTestId('designer-images-panel')).toBeVisible();
@@ -111,7 +117,8 @@ test('applies a template, opens its photo slot and starts a blank design', async
   await templates
     .getByRole('button', { name: 'Use template: Family Memorial', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/design-menu$/);
+  await expect(page).toHaveURL(/\/select-material$/);
+  await returnToDesignMenu(page);
   await openSection(page, 'Design');
   await page.getByRole('button', { name: 'Inscriptions', exact: true }).click();
   await page.getByText(/^View all inscriptions/).click();
@@ -131,7 +138,8 @@ test('applies a template, opens its photo slot and starts a blank design', async
     .getByRole('button', { name: /Start from scratch/ })
     .click();
   await page.getByRole('button', { name: 'Clear and continue' }).click();
-  await expect(page).toHaveURL(/\/design-menu$/);
+  await expect(page).toHaveURL(/\/select-material$/);
+  await returnToDesignMenu(page);
 
   await expect(page.getByRole('button', { name: /Add Photo/ })).toHaveCount(0);
 });
@@ -144,7 +152,7 @@ for (const [product, previewName] of [
   ['stainless-steel-light-transmitting-headstone', /light-transmitting-/],
   ['stainless-steel-light-reflective-headstone', /light-reflective-/],
 ] as const) {
-  test(`shows ${product} renders and applies the One Person template`, async ({
+  test(`shows ${product} renders and applies the Classic Cross template`, async ({
     page,
   }) => {
     await page.goto(`/${product}/select-template`, {
@@ -154,10 +162,18 @@ for (const [product, previewName] of [
     const gallery = page.getByRole('main');
     const cards = gallery.locator('article');
     const isLaser = product.startsWith('laser-');
-    await expect(cards).toHaveCount(12);
-    await expect(gallery.locator('article:nth-child(-n+5) h2')).toHaveText([
-      /One Person/,
-      /Two People/,
+    const isLaserHeadstone = product === 'laser-etched-black-granite-headstone';
+    await expect(cards).toHaveCount(isLaserHeadstone ? 14 : 12);
+    await expect(
+      gallery.locator(
+        isLaserHeadstone
+          ? 'article:nth-child(-n+7) h2'
+          : 'article:nth-child(-n+5) h2',
+      ),
+    ).toHaveText([
+      ...(isLaserHeadstone ? [/Still Waters/, /Wings of Peace/] : []),
+      /Classic Cross/,
+      isLaser ? /Botanical Companions/ : /Companion Rose/,
       /Family Memorial/,
       /Photo Tribute/,
       isLaser ? /Dove & Botanical/ : /Dove & Roses/,
@@ -174,9 +190,14 @@ for (const [product, previewName] of [
     }
 
     await gallery
-      .getByRole('button', { name: 'Use template: One Person', exact: true })
+      .getByRole('button', { name: 'Use template: Classic Cross', exact: true })
       .click();
-    await expect(page).toHaveURL(new RegExp(`/${product}/design-menu$`));
+    await expect(page).toHaveURL(
+      product === 'traditional-engraved-full-monument'
+        ? /\/select-material$/
+        : /\/select-size$/,
+    );
+    await returnToDesignMenu(page);
     await openSection(page, 'Design');
     await page
       .getByRole('button', { name: 'Inscriptions', exact: true })
@@ -236,7 +257,12 @@ for (const [product, previewPrefix] of [
       .toBeGreaterThan(0);
     await photoPlaque.click();
 
-    await expect(page).toHaveURL(/\/design-menu$/);
+    await expect(page).toHaveURL(
+      product === 'laser-etched-black-granite-plaque'
+        ? /\/select-size$/
+        : /\/select-material$/,
+    );
+    await returnToDesignMenu(page);
     await page
       .getByRole('button', { name: 'Add Photo 1', exact: true })
       .click();
@@ -259,21 +285,21 @@ test('heart gallery applies on image click and lets the user cancel clearing', a
   );
   const main = page.getByRole('main');
   await expect(main.locator('article img[src*="/studio/heart/"]')).toHaveCount(
-    12,
+    14,
     { timeout: 20000 },
   );
   await main.getByRole('button', { name: 'With photo' }).click();
   await expect(main.locator('article')).toHaveCount(4);
   await main
     .locator('article')
-    .filter({ hasText: 'Two People' })
+    .filter({ hasText: 'Botanical Companions' })
     .click({ position: { x: 60, y: 50 } });
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page).toHaveURL(/\/design-menu$/);
+  await expect(page).toHaveURL(/\/select-size$/);
   await page.goBack();
   await expect(
     main.getByRole('button', {
-      name: 'Use template: Two People',
+      name: 'Use template: Botanical Companions',
       pressed: true,
     }),
   ).toBeVisible();
@@ -281,7 +307,7 @@ test('heart gallery applies on image click and lets the user cancel clearing', a
   await main.getByRole('button', { name: 'Cancel' }).click();
   await expect(
     main.getByRole('button', {
-      name: 'Use template: Two People',
+      name: 'Use template: Botanical Companions',
       pressed: true,
     }),
   ).toBeVisible();
@@ -301,7 +327,10 @@ test('traditional heart applies Portrait & Doves directly with one photo slot', 
     .locator('article')
     .filter({ hasText: 'Portrait & Doves' })
     .click({ position: { x: 60, y: 50 } });
-  await expect(page).toHaveURL(/traditional-engraved-headstone\/design-menu$/);
+  await expect(page).toHaveURL(
+    /traditional-engraved-headstone\/select-material$/,
+  );
+  await returnToDesignMenu(page);
   await expect(page.getByRole('button', { name: /Add Photo/ })).toHaveCount(1);
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
@@ -325,7 +354,8 @@ test('mini gallery follows the selected shape and applies the portrait directly'
   await main
     .getByRole('button', { name: 'Use template: Guardian Angel' })
     .click();
-  await expect(page).toHaveURL(/mini-headstone\/design-menu$/);
+  await expect(page).toHaveURL(/mini-headstone\/select-size$/);
+  await returnToDesignMenu(page);
   await expect(page.getByRole('button', { name: /Add Photo/ })).toHaveCount(1);
 });
 
@@ -359,7 +389,10 @@ for (const [product, folder] of [
       await main
         .getByRole('button', { name: 'Use template: Guardian Angel' })
         .click();
-      await expect(page).toHaveURL(new RegExp('/' + product + '/design-menu$'));
+      await expect(page).toHaveURL(
+        product.startsWith('laser-') ? /\/select-size$/ : /\/select-material$/,
+      );
+      await returnToDesignMenu(page);
       await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(page.getByRole('button', { name: /Add Photo/ })).toHaveCount(
         1,

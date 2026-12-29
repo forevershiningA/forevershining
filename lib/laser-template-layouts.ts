@@ -1,3 +1,4 @@
+import { landscape, portraitSample, relief } from './laser-etching';
 import type { DesignTemplate } from './designer-templates';
 
 export const laserShapes = {
@@ -86,6 +87,83 @@ function tribute(
     },
   };
 }
+
+// The lower rose spray sits on the plinth drawn into the Heart silhouette.
+// These positions are already in full-face coordinates.
+export const roseGardenHeart: DesignTemplate = {
+  ...tribute(
+    'rose-garden-heart',
+    'Rose Garden Heart',
+    'Etched roses, a dove and a floral garland',
+    [
+      motif('rose_001', -0.284, 0.359, 0.178),
+      motif('rose_001', -0.384, 0.233, 0.153, true),
+      motif('hero-dove-outline', 0.29, 0.351, 0.168, true),
+      motif('1_011_01', 0, 0.172, 0.039),
+      {
+        ...motif('flowerrose_01', -0.207, -0.381, 0.302, true),
+        rotationZ: 1.31,
+      },
+      motif('rose_001', 0, -0.408, 0.144),
+      { ...motif('flowerrose_01', 0.207, -0.381, 0.302), rotationZ: -1.31 },
+    ],
+  ),
+  lines: [
+    ['tribute', 0.025, 0.245, 0.056],
+    ['name', 0, 0.066, 0.119],
+    ['dates', 0, -0.048, 0.069],
+    ['epitaph', 0, -0.134, 0.047],
+  ],
+  sampleText: {
+    tribute: 'In Loving Memory',
+    name: 'Evelyn Hart',
+    dates: '1936 – 2021',
+    epitaph: 'Forever in our hearts',
+  },
+};
+
+const landscapeTribute = tribute(
+  'still-waters',
+  'Still Waters',
+  'Your portrait above a quiet lake',
+  [],
+);
+export const stillWaters: DesignTemplate = {
+  ...landscapeTribute,
+  photos: [[portraitSample.x, portraitSample.y]],
+  laserLayers: [landscape(15)],
+  lines: [
+    ['tribute', 0, 0.126, 0.046],
+    ['name', 0, 0.032, 0.102],
+    ['dates', 0, -0.062, 0.056],
+    ['epitaph', 0, -0.144, 0.043],
+  ],
+  sampleText: {
+    ...landscapeTribute.sampleText,
+    name: 'Robert Hart',
+    dates: '1936 – 2021',
+    epitaph: 'Forever in our hearts',
+  },
+};
+export const wingsOfPeace: DesignTemplate = {
+  ...stillWaters,
+  id: 'wings-of-peace',
+  name: 'Wings of Peace',
+  detail: 'A shaded dove above the ocean at sunset',
+  photos: [],
+  laserLayers: [landscape(7), relief(2225, 'Etched dove', 0, 0.294, 0.24)],
+};
+export const roseGardenPremium: DesignTemplate = {
+  ...roseGardenHeart,
+  id: 'rose-garden-premium',
+  name: 'Rose Garden Heart Premium',
+  detail: 'Shaded roses and a dove above a floral garland',
+  artwork: roseGardenHeart.artwork?.slice(3),
+  laserLayers: [
+    relief(1648, 'Etched rose', -0.321, 0.287, 0.265),
+    relief(2225, 'Etched dove', 0.284, 0.363, 0.153),
+  ],
+};
 
 export const extraLaserTemplates: DesignTemplate[] = [
   tribute('eternal-roses', 'Eternal Roses', 'A pair of etched roses', [

@@ -268,6 +268,7 @@ test('@journey material and size', async ({ page, isMobile }) => {
   await expect(material.getByLabel('Selected material')).toBeVisible();
   if (isMobile)
     await page.getByRole('button', { name: 'Show design sections' }).click();
+  else await page.getByRole('button', { name: 'Steps', exact: true }).click();
   await page
     .getByRole('button', {
       name: isMobile ? 'Go to Size' : 'Size',
@@ -306,18 +307,23 @@ test('@journey shape, template and motif editor', async ({
     .click();
   await expect(page).toHaveURL(/\/select-template$/);
   await page
-    .getByRole('button', { name: 'Use template: One Person', exact: true })
+    .getByRole('button', { name: 'Use template: Classic Cross', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/design-menu$/);
-  if (isMobile)
-    await page.getByRole('button', { name: 'Open navigation' }).click();
-  const design = page.getByRole('button', { name: /^\d+ Design$/ });
-  if ((await design.getAttribute('aria-expanded')) === 'false')
-    await design.click();
+  await expect(page).toHaveURL(/\/select-material$/, { timeout: 15_000 });
   await page
-    .getByRole('button', { name: 'Select Motifs', exact: true })
+    .getByRole('button', {
+      name: isMobile ? 'Show design sections' : 'Steps',
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole('button', {
+      name: isMobile ? 'Go to Motifs' : 'Motifs',
+      exact: true,
+    })
     .click();
   const panel = page.getByTestId('designer-motifs-panel');
+  await panel.getByText(/^View all motifs/).click();
   const motifs = panel.getByRole('group', { name: 'Select a motif' });
   await motifs
     .getByRole('button', { name: 'Edit motif 1', exact: true })

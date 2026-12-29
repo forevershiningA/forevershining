@@ -370,6 +370,12 @@ try {
             );
           }, slug);
         } else {
+          const steps = page.getByRole('button', {
+            name: 'Steps',
+            exact: true,
+          });
+          if ((await steps.getAttribute('aria-expanded')) === 'false')
+            await steps.click();
           await page.locator(`[data-quick-nav-slug="${slug}"]`).first().click();
         }
         await page

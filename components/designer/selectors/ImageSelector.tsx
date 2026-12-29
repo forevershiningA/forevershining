@@ -14,6 +14,7 @@ import React, {
   useEffect,
   useCallback,
 } from 'react';
+import { landscapes, landscapePath, portraitSample } from '#/lib/laser-etching';
 import { getAvailableTemplatePhotoSlots } from '#/lib/designer-templates';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import type { AdditionData } from '#/lib/xml-parser';
@@ -138,6 +139,10 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
     preferredSlot === null
       ? undefined
       : availableSlots.find(({ index }) => index === preferredSlot);
+  const isWaterPortrait =
+    !!photoSlot &&
+    templateCatalog?.product.id === '4' &&
+    inscriptions.some((line) => line.id.startsWith('template:still-waters:'));
   const activePanel = useHeadstoneStore((s) => s.activePanel);
   const updateImagePosition = useHeadstoneStore((s) => s.updateImagePosition);
   const updateImageTarget = useHeadstoneStore((s) => s.updateImageTarget);
@@ -294,6 +299,13 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
       (addition) => addition.type === 'image',
     );
   }, [catalog]);
+
+  useEffect(() => {
+    if (isWaterPortrait && !selectedType) {
+      const granite = imageTypes.find((t) => t.id === '21');
+      if (granite) setSelectedType(granite);
+    }
+  }, [isWaterPortrait, selectedType, imageTypes, setSelectedType]);
 
   // Full Color Plaque (product 32): auto-select "Free Image" (id 137) to skip type selection
   useEffect(() => {
@@ -640,6 +652,16 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
         }
       }
 
+      const blendPortrait = isWaterPortrait && selectedType.id === '21';
+      if (blendPortrait) {
+        const { heightMm, widthMm } = useHeadstoneStore.getState();
+        const scale = Math.min(heightMm, widthMm);
+        targetHeightMm = Math.min(
+          scale * portraitSample.height,
+          (scale * portraitSample.width) / trimmedAspectRatio,
+        );
+        targetWidthMm = targetHeightMm * trimmedAspectRatio;
+      }
       const sizeVariantValue = activeSize ? activeSizeIndex + 1 : undefined;
       const canonicalAspectRatio = targetWidthMm / targetHeightMm;
 
@@ -684,6 +706,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
           sizeVariant: sizeVariantValue ?? 1,
           croppedAspectRatio: canonicalAspectRatio,
           maskShape: maskShapeFilename,
+          ...(blendPortrait && { laserEffect: 'portrait' as const }),
           colorMode: cropColorMode,
           coordinateSpace: 'mm-center',
         });
@@ -819,6 +842,7 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
 
   const handleBackToImageTypes = () => {
     setFeedbackMessage(null);
+    if (isWaterPortrait) setPreferredSlot(null);
     clearSelectedType();
     setSelectedImageId(null);
     setUpdatingImageId(null);
@@ -1007,6 +1031,8 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
             aria-label="Update image"
             title="Update image"
             onClick={() => {
+              if (selectedImage.laserEffect === 'landscape')
+                setSelectedMask('rectangle');
               setUpdatingImageId(selectedImageId);
               updateFileInputRef.current?.click();
             }}
@@ -1027,6 +1053,62 @@ export default function ImageSelector({ onImageSelect }: ImageSelectorProps) {
           </DesignerOptionButton>
         </div>
 
+        {selectedImage.laserEffect && (
+          <section className={sectionCardClass} aria-label="Laser engraving">
+            {selectedImage.laserEffect === 'landscape' && (
+              <label className="mb-3 flex items-center justify-between gap-2 text-sm">
+                Landscape
+                <select
+                  aria-label="Landscape"
+                  className="rounded border border-neutral-400 bg-transparent p-1.5"
+                  value={selectedImage.imageUrl}
+                  onChange={(event) =>
+                    updateImageData(
+                      selectedImageId,
+                      event.target.value,
+                      aspectRatio,
+                      'bw',
+                    )
+                  }
+                >
+                  {!landscapes.some(
+                    ([id]) => landscapePath(id) === selectedImage.imageUrl,
+                  ) && <option value={selectedImage.imageUrl}>Custom</option>}
+                  {landscapes.map(([id, name]) => (
+                    <option
+                      className="bg-white text-black"
+                      key={id}
+                      value={landscapePath(id)}
+                    >
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label className="block text-sm">
+              Engraving intensity ·{' '}
+              {Math.round((selectedImage.laserIntensity ?? 1) * 100)}%
+              <input
+                className="mt-2 block w-full"
+                type="range"
+                min="10"
+                max="100"
+                value={Math.round((selectedImage.laserIntensity ?? 1) * 100)}
+                onChange={(event) => {
+                  const laserIntensity = Number(event.target.value) / 100;
+                  useHeadstoneStore.setState((s) => ({
+                    selectedImages: s.selectedImages.map((img) =>
+                      img.id === selectedImageId
+                        ? { ...img, laserIntensity }
+                        : img,
+                    ),
+                  }));
+                }}
+              />
+            </label>
+          </section>
+        )}
         <section className={sectionCardClass} aria-label="Size & Rotation">
           <div className="mb-2">
             <p className={labelClass}>Size</p>

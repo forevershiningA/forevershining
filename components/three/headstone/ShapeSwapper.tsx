@@ -1277,7 +1277,11 @@ export function TabletDesign({
   return (
     <>
       {(!side || activeSide === side) &&
-        getDesignerStepSlug(pathname) === 'design-menu' && (
+        (getDesignerStepSlug(pathname) === 'design-menu' ||
+          (getDesignerStepSlug(pathname) === 'select-size' &&
+            headstoneInscriptions.some((line) =>
+              line.id.startsWith('template:still-waters:'),
+            ))) && (
           <TemplatePhotoSlots
             headstone={api}
             onSelect={(index) => {

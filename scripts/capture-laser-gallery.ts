@@ -28,7 +28,6 @@ async function main() {
     );
     const scene = page.locator('[data-template-scene]');
     await scene.waitFor();
-    const count = Number(await scene.getAttribute('data-count'));
     for (const [file, name] of Object.entries(
       mini ? miniShapes : laserShapes,
     )) {
@@ -55,6 +54,7 @@ async function main() {
         .first()
         .waitFor();
       await scene.locator('canvas').waitFor();
+      const count = Number(await scene.getAttribute('data-count'));
       const seen = new Set<string>();
       for (let i = 0; i < count; i++) {
         const id = await scene.getAttribute('data-template-scene');

@@ -60,6 +60,8 @@ export type SavedImage = {
   sizeVariant?: number;
   croppedAspectRatio?: number;
   maskShape?: string;
+  laserEffect?: import('./laser-etching').LaserEffect;
+  laserIntensity?: number;
   colorMode?: 'full' | 'bw' | 'sepia';
   target?: 'headstone' | 'base' | 'ledger';
 };

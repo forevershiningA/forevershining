@@ -57,7 +57,7 @@ export default function StandardSizePresets({
     <div
       role="group"
       aria-label={`Standard ${target} sizes`}
-      className="space-y-2.5 px-1 py-1"
+      className="space-y-2.5 px-1 py-1 md:[@media(max-height:740px)]:space-y-1"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
         <span className="day:text-[#51493f] font-sans text-xs font-semibold text-white/80">

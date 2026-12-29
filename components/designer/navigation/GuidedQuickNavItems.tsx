@@ -30,6 +30,7 @@ export function GuidedQuickNavItems({
 
     const Icon = item.icon;
     const iconColour = slug === 'select-shape' ? 'day:stroke-[#000000]' : '';
+    const isAction = slug === 'check-price' || slug === 'save-design';
     const isCurrent = activeSlug === slug;
     const label =
       hasConstruction && slug === 'select-shape'
@@ -77,14 +78,17 @@ export function GuidedQuickNavItems({
         data-quick-nav-slug={slug}
         aria-current={isCurrent ? 'step' : undefined}
         title={`Go to ${label}`}
-        className={`group flex h-12 snap-start flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[11px] font-semibold transition-all ${
+        className={`flex min-w-0 items-center justify-center rounded-lg text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[var(--designer-focus)] ${isAction ? 'day:border-[#dfd7ca] day:bg-white h-8 gap-2 border border-white/15 bg-white/5' : 'h-12 flex-col gap-1'} ${
           isCurrent
-            ? 'day:bg-[#9a742f] day:text-white bg-[#c49a45] text-[#121110] shadow-sm'
+            ? 'day:bg-[#906922] day:text-white bg-[#c49a45] text-[#121110] shadow-sm'
             : 'day:text-[#6a6156] day:hover:bg-white day:hover:text-[#1a1714] text-white/60 hover:bg-white/10 hover:text-white'
         }`}
       >
-        <Icon className={`size-[21px] ${iconColour}`} aria-hidden="true" />
-        <span className="truncate">{label}</span>
+        <Icon
+          className={isAction ? 'size-4' : 'size-[18px]'}
+          aria-hidden="true"
+        />
+        <span className="leading-tight">{label}</span>
       </button>
     );
   });

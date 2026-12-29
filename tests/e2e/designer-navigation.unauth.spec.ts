@@ -146,15 +146,11 @@ test('mobile motif editor groups size and rotation above the actions and motif l
     waitUntil: 'domcontentloaded',
   });
   await page
-    .getByRole('button', { name: 'Use template: One Person', exact: true })
+    .getByRole('button', { name: 'Use template: Classic Cross', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/design-menu$/, { timeout: 15_000 });
-  await page.getByRole('button', { name: 'Open navigation' }).click();
-  const design = page.getByRole('button', { name: /^\d+ Design$/ });
-  if ((await design.getAttribute('aria-expanded')) === 'false')
-    await design.click();
-  await page.getByRole('button', { name: 'Motifs', exact: true }).click();
-
+  await expect(page).toHaveURL(/\/select-material$/, { timeout: 15_000 });
+  await page.getByRole('button', { name: 'Show design sections' }).click();
+  await page.getByRole('button', { name: 'Go to Motifs', exact: true }).click();
   const panel = page.getByTestId('designer-motifs-panel');
   await panel.getByText(/^View all motifs/).click();
   const motifs = panel.getByRole('group', { name: 'Select a motif' });
@@ -256,6 +252,12 @@ for (const viewport of ['desktop', 'mobile'] as const) {
       : page.getByTitle('Go to Save Design', { exact: true });
 
     if (isMobile) await openShortcuts.click();
+    else {
+      await expect(price).toBeVisible();
+      await expect(save).toBeVisible();
+      await expect(page.getByTitle('Go to Size')).toBeHidden();
+      await page.getByRole('button', { name: 'Steps', exact: true }).click();
+    }
     for (const label of ['Size', 'Inscriptions', 'Motifs', 'Images']) {
       const shortcut = isMobile
         ? page.getByRole('button', { name: `Go to ${label}`, exact: true })
@@ -340,6 +342,7 @@ test('selecting a material updates the preview before opening Size', async ({
   const material = page.getByRole('button', { name: /African Red/i });
   await material.click();
   await expect(material.getByLabel('Selected material')).toBeVisible();
+  await page.getByRole('button', { name: 'Steps', exact: true }).click();
   await page.getByRole('button', { name: 'Size', exact: true }).click();
   await expect(page).toHaveURL(
     /\/traditional-engraved-headstone\/select-size$/,
@@ -356,6 +359,7 @@ test('desktop Shape shortcut replaces the canvas with the gallery and opens temp
   await page.goto('/traditional-engraved-headstone/select-size');
   await expect(page.getByTestId('designer-size-panel')).toBeVisible();
 
+  await page.getByRole('button', { name: 'Steps', exact: true }).click();
   const shape = page.getByRole('button', { name: 'Shape', exact: true });
   await shape.click();
   await expect(page).toHaveURL(
@@ -370,6 +374,7 @@ test('desktop Shape shortcut replaces the canvas with the gallery and opens temp
   await page.goBack();
   await expect(page.getByTestId('designer-size-panel')).toBeVisible();
 
+  await page.getByRole('button', { name: 'Steps', exact: true }).click();
   await page.getByRole('button', { name: 'Material', exact: true }).click();
   await expect(page).toHaveURL(/\/select-material$/, { timeout: 15_000 });
   await expect(
@@ -377,6 +382,7 @@ test('desktop Shape shortcut replaces the canvas with the gallery and opens temp
   ).toBeVisible();
   await expect(page.getByText(/Showing \d+ options?/)).toBeVisible();
 
+  await page.getByRole('button', { name: 'Steps', exact: true }).click();
   await shape.click();
   await page
     .getByRole('button', { name: /Serpentine/ })

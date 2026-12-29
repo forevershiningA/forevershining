@@ -69,6 +69,15 @@ for (const [style, label, width] of [
           .getByRole('button', { name: /Use template:/ })
           .first()
           .click();
+        if (style === 'traditional-engraved') {
+          await expect(page).toHaveURL(/\/select-material$/, {
+            timeout: 60000,
+          });
+          await page
+            .getByRole('button', { name: 'Steps', exact: true })
+            .click();
+          await page.getByRole('button', { name: 'Size', exact: true }).click();
+        }
         await expect(page).toHaveURL(/\/select-size$/, { timeout: 60000 });
         await expect(page.getByText('Overall monument dimensions')).toBeVisible(
           { timeout: 60000 },

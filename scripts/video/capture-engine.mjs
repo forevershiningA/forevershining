@@ -140,7 +140,7 @@ async function installCaptureUi(page) {
   });
 }
 
-function locatorFromSpec(page, spec) {
+async function locatorFromSpec(page, spec) {
   let locator;
   switch (spec.by) {
     case 'role':
@@ -156,6 +156,11 @@ function locatorFromSpec(page, spec) {
       locator = page.getByText(spec.text, { exact: spec.exact });
       break;
     case 'quickNav':
+      if (!['check-price', 'save-design'].includes(spec.slug)) {
+        const steps = page.getByRole('button', { name: 'Steps', exact: true });
+        if ((await steps.getAttribute('aria-expanded')) === 'false')
+          await clickWithCursor(page, steps);
+      }
       locator = page.locator(`[data-quick-nav-slug="${spec.slug}"]`);
       break;
     case 'css':
@@ -243,7 +248,7 @@ async function waitForDesigner(page) {
 }
 
 async function runStep(page, step, baseUrl, rootDir) {
-  const locator = step.target ? locatorFromSpec(page, step.target) : null;
+  const locator = step.target ? await locatorFromSpec(page, step.target) : null;
   switch (step.action) {
     case 'pause':
       await pause(page, step.ms);
@@ -329,7 +334,10 @@ async function runStep(page, step, baseUrl, rootDir) {
       return;
     case 'clickIfHidden':
       if (!(await locator.isVisible()))
-        await clickWithCursor(page, locatorFromSpec(page, step.fallbackTarget));
+        await clickWithCursor(
+          page,
+          await locatorFromSpec(page, step.fallbackTarget),
+        );
       break;
     case 'dragRange': {
       await locator.scrollIntoViewIfNeeded();

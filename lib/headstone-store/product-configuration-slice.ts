@@ -76,6 +76,40 @@ export type ProductConfigurationSlice = Pick<
   | 'setSlantThickness'
 >;
 
+// Photographic etchings scale with the tablet. Keep physical photos unchanged.
+function resizedEtchings(state: HeadstoneState, width: number, height: number) {
+  if (
+    state.productId !== '4' ||
+    !state.selectedImages.some((image) => image.laserEffect)
+  )
+    return {};
+  const sx = width / state.widthMm;
+  const sy = height / state.heightMm;
+  const scale =
+    Math.min(width, height) / Math.min(state.widthMm, state.heightMm);
+  return {
+    selectedImages: state.selectedImages.map((image) => {
+      if (
+        !image.laserEffect ||
+        image.coordinateSpace !== 'mm-center' ||
+        image.target !== 'headstone'
+      )
+        return image;
+      const landscape = image.laserEffect === 'landscape';
+      const widthMm = image.widthMm * (landscape ? sx : scale);
+      const heightMm = image.heightMm * (landscape ? sy : scale);
+      return {
+        ...image,
+        xPos: image.xPos * sx,
+        yPos: image.yPos * sy,
+        widthMm,
+        heightMm,
+        croppedAspectRatio: widthMm / heightMm,
+      };
+    }),
+  };
+}
+
 export const createProductConfigurationSlice: StateCreator<
   HeadstoneState,
   [],
@@ -232,7 +266,10 @@ export const createProductConfigurationSlice: StateCreator<
   setWidthMm: (value) => {
     const { minWidthMm, maxWidthMm } = get();
     const widthMm = clampRoundedFinite(value, minWidthMm, maxWidthMm);
-    set({ widthMm });
+    set((state) => ({
+      widthMm,
+      ...resizedEtchings(state, widthMm, state.heightMm),
+    }));
 
     const state = get();
     if (state.baseWidthMm < widthMm) {
@@ -248,7 +285,11 @@ export const createProductConfigurationSlice: StateCreator<
   heightMm: 900,
   setHeightMm: (value) => {
     const { minHeightMm, maxHeightMm } = get();
-    set({ heightMm: clampRoundedFinite(value, minHeightMm, maxHeightMm) });
+    const heightMm = clampRoundedFinite(value, minHeightMm, maxHeightMm);
+    set((state) => ({
+      heightMm,
+      ...resizedEtchings(state, state.widthMm, heightMm),
+    }));
   },
 
   baseWidthMm: 1260,

@@ -1,0 +1,41 @@
+@media (min-width: 48rem) and (max-height: 840px) {
+  .panel {
+    gap: clamp(4px, 5vh - 30px, 12px);
+  }
+
+  .panel .dimension {
+    padding-block: clamp(4px, 5vh - 30px, 12px);
+  }
+
+  .panel .emptyCemetery {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+
+  .emptyCemetery > div {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 740px) {
+  .panel .range {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .range > input {
+    grid-area: 1 / 2;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .range > div {
+    display: contents;
+  }
+}

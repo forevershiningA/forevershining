@@ -1,5 +1,6 @@
 'use client';
 
+import styles from './SelectSizePanel.module.css';
 import { useEffect, useRef, useState } from 'react';
 import CemeteryDialog, { cemeteryProducts } from './CemeteryDialog';
 import {
@@ -173,7 +174,7 @@ export default function CemeterySizeReference({
   return (
     <section
       aria-label="Cemetery requirements"
-      className="day:border-[#dfd6c6] day:bg-white day:text-neutral-900 shrink-0 rounded-lg border border-white/15 bg-white/5 px-3 py-2 font-sans text-xs text-white antialiased md:p-3"
+      className={`${cemetery ? '' : styles.emptyCemetery} day:border-[#dfd6c6] day:bg-white day:text-neutral-900 shrink-0 rounded-lg border border-white/15 bg-white/5 px-3 py-2 font-sans text-xs text-white antialiased md:p-3`}
     >
       <div className="flex items-center gap-2">
         <svg
@@ -217,7 +218,9 @@ export default function CemeterySizeReference({
       </div>
       {!cemetery ? (
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-          <p className={muted}>Check size requirements for your cemetery.</p>
+          <p className={`${muted} md:[@media(max-height:840px)]:sr-only`}>
+            Check size requirements for your cemetery.
+          </p>
           <button
             type="button"
             aria-haspopup="dialog"

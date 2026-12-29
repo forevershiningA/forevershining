@@ -1,6 +1,6 @@
 # Forever Shining | 2027 engineering handoff
 
-Updated 28 December 2026. **Granite and architectural lighting release.** Vercel confirmed `upgrade/nextjs-16` as the production branch. Check the deployment for this commit and verify [forevershining.org](https://forevershining.org/) before treating the new materials as live. The last confirmed release was [bc52a46b2c](https://github.com/forevershiningA/forevershining/commit/bc52a46b2c4c2da1f38daa38a03db87eb128a627). The .com migration remains pending.
+Updated 29 December 2026. **Laser-etched templates and designer navigation.** The production branch is `upgrade/nextjs-16`. Confirm the deployment for this commit and verify [forevershining.org](https://forevershining.org/) before treating it as live. The .com migration remains pending.
 
 **Next session — My Account.** Start at `app/my-account/page.tsx`. Review the existing signed-in and guest flows for saved designs, quotes, orders and account details. Prioritise reopening a saved design with its preview, personalisation and price intact. Check ownership and sign-in redirects on desktop and mobile. Run the [release checks](#release-checks-and-outstanding-work) after changes. Keep deployment separate.
 
@@ -50,7 +50,7 @@ Open [Select Product](http://localhost:3000/select-product). For browser checks,
 
 ## Architectural Monuments
 
-In the local working tree, open **Select Product → Architectural Monuments**. Choose **Pediment & Twin Pillars** (`/pediment-twin-pillars`) or **Twin Chapel** (`/twin-chapel`), then **Finish → Template → Size**. Both use Laser-Etched Black Granite (`100`) or Traditional Engraved (`101`). The standard Full Monuments shape gallery retains custom SVG uploads. Legacy `?shapeId=` links for these assemblies redirect to the template gallery with `?construction=`. Keep the Twin Gable assembly ID `twin-gable` for existing designs. The hidden Polish demonstrator (`103`) remains independent.
+In the local working tree, open **Select Product → Architectural Monuments**. Choose **Pediment & Twin Pillars** (`/pediment-twin-pillars`) or **Twin Chapel** (`/twin-chapel`), then **Finish → Template → Material (when available) → Size**. Both use Laser-Etched Black Granite (`100`) or Traditional Engraved (`101`). The standard Full Monuments shape gallery retains custom SVG uploads. Legacy `?shapeId=` links for these assemblies redirect to the template gallery with `?construction=`. Keep the Twin Gable assembly ID `twin-gable` for existing designs. The hidden Polish demonstrator (`103`) remains independent.
 
 **Geometry and persistence.** `lib/monument-construction.ts` resolves both revision 1 assemblies from `construction.dimensionsMm`. Derive the editable surfaces from the overall dimensions. Preserve legacy SVG saves and clear `construction` when switching to a standard shape. Keep drawings and identifying details in ignored `private/dwg/`.
 
@@ -107,6 +107,14 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 **Carry forward.** Review slow 3D preview timings before changing warning thresholds. Reconcile older backlog items with December evidence. Track outstanding gallery approvals, Terms review and mailbox consolidation in the backlog. Historical checkboxes are context.
 
 ## 2027 status log
+
+### 29 December 2026 · Photographic laser templates and desktop Steps
+
+- **Gallery.** Product 4 offers Still Waters and Wings of Peace on Serpentine (shape 10), plus Rose Garden Heart and Rose Garden Heart Premium on Heart (38). Both galleries now have 14 cards. The Laser art filter selects the photographic layouts. See `lib/laser-template-layouts.ts`, `lib/designer-templates.ts`, `lib/laser-etching.ts` and `scripts/capture-laser-gallery.ts`.
+- **Editing.** Add Photo on Still Waters opens the granite portrait workflow. The sample portrait appears only in the gallery. Select the landscape in Images to change its scene or intensity. `LaserEtchingMaterial.tsx` renders monochrome coverage from catalogue photos and existing Additions renders. These layers use Granite Image (21) with the existing zero charge. Confirm physical engraving quality and commercial terms before promising a finished result.
+- **Navigation.** Desktop Steps expands Design and Personalisation. Price and save stay accessible when the scene is ready. Select Template now opens Material when supported and Size otherwise, including blank layouts. Back to Design still goes to the menu. The Size panel adapts to laptop heights.
+- **Verification.** TypeScript, 18 focused unit tests and two gallery Playwright tests passed locally. Chromium checks included 1366×768 and 1440×900, mobile navigation, a mocked portrait upload, WebGL landscape replacement and intensity controls. Snapshot round trips were tested in memory. Targeted ESLint reported warnings only. Check authenticated save/reopen, real uploads, pricing and the production build. Deployment status pending at commit time.
+- **Local work.** Separate product and shape picker edits, main menu summaries, scene tools, dimension guides and granite loading changes remain in the working tree. Local checks included these edits. Review them separately before publishing.
 
 Add the newest dated entry directly below this heading. Record the decision, affected paths, checks run, deployment status and unresolved risks. Link detailed investigations separately.
 

@@ -3,12 +3,14 @@
 import { twinLimits } from '#/lib/monument-twin';
 import { limits as singleLimits } from '#/lib/monument-lp';
 import React from 'react';
+import styles from './SelectSizePanel.module.css';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
 import { useUnitSystem } from '#/lib/use-unit-system';
 import { useCurrency } from '#/lib/use-currency';
 import {
   displayLengthValueFromMm,
+  formatLengthFromMm,
   getLengthUnitLabel,
   lengthValueToMm,
 } from '#/lib/unit-system';
@@ -263,7 +265,7 @@ export default function SelectSizePanel({
     }
   };
 
-  const dimensionCardClass = 'px-1 py-3 transition-colors md:min-h-0';
+  const dimensionCardClass = `${styles.dimension} px-1 py-3 transition-colors md:min-h-0`;
   const dimensionHeaderClass =
     'flex min-h-8 items-center justify-between gap-2';
   const dimensionLabelClass =
@@ -274,7 +276,7 @@ export default function SelectSizePanel({
     'h-8 w-18 rounded-lg border bg-white/[0.04] px-2 text-right font-sans text-sm font-semibold tabular-nums text-white transition-colors focus:ring-2 focus:ring-[#c49a45]/20 focus:outline-none day:bg-white day:text-[#1a1714] day:border-[#dfd7ca] day:focus:border-[#9a742f] day:focus:ring-[#9a742f]/20';
   const rangeInputClass =
     'block md:h-1 md:[&::-moz-range-thumb]:size-4 md:[&::-webkit-slider-thumb]:size-4';
-  const rangeBlockClass = 'relative mt-3';
+  const rangeBlockClass = `${styles.range} relative mt-3`;
   const rangeBoundsClass =
     'mt-3 flex w-full justify-between pb-1 font-sans text-xs leading-4 font-medium tabular-nums antialiased text-white/70 day:text-[#655c50]';
   // Which dimension controls exist for the current editing target. Width and
@@ -359,7 +361,7 @@ export default function SelectSizePanel({
   return (
     <div
       data-testid="designer-size-panel"
-      className={`fs-size-panel flex flex-col px-1 py-1 md:gap-3 ${isSizeAdjustmentCompact ? 'gap-1.5' : 'gap-2'} ${extraClassName}`}
+      className={`${styles.panel} fs-size-panel flex flex-col px-1 py-1 md:gap-3 ${isSizeAdjustmentCompact ? 'gap-1.5' : 'gap-2'} ${extraClassName}`}
     >
       <SizeTargetSelector
         isFullMonument={isFullMonument}
@@ -576,6 +578,16 @@ export default function SelectSizePanel({
           </div>
         </div>
       )}
+      {catalog?.product.type === 'headstone' &&
+        showBase &&
+        baseHeightMm > 0 && (
+          <p className="flex items-center justify-between gap-2 text-sm">
+            Total height including base
+            <strong>
+              {formatLengthFromMm(heightMm + baseHeightMm, unitSystem)}
+            </strong>
+          </p>
+        )}
       {!isSizeAdjustmentCompact && (
         <CemeterySizeReference
           canApply={canApplyCemeteryDimensions}

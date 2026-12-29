@@ -1,5 +1,6 @@
 'use client';
 
+import LaserEtchingMaterial from './LaserEtchingMaterial';
 import * as React from 'react';
 import * as THREE from 'three';
 import { Line } from '@react-three/drei';
@@ -207,6 +208,7 @@ export default function ImageModel({
     selectedImage?.croppedAspectRatio ||
     (widthMm > 0 && heightMm > 0 ? widthMm / heightMm : 1);
 
+  const etched = typeId === 21 && !!selectedImage?.laserEffect;
   // Load image texture
   React.useEffect(() => {
     let disposed = false;
@@ -239,6 +241,7 @@ export default function ImageModel({
         for (const candidate of candidates) {
           try {
             const texture = await loader.loadAsync(candidate);
+            if (etched) texture.colorSpace = THREE.SRGBColorSpace;
             loaded = texture;
             break;
           } catch {
@@ -271,7 +274,7 @@ export default function ImageModel({
         activeTexture.dispose();
       }
     };
-  }, [imageUrl]);
+  }, [imageUrl, etched]);
 
   // Load SVG mask shape for ceramic base with high-quality extrusion
   React.useEffect(() => {
@@ -965,14 +968,23 @@ export default function ImageModel({
         renderOrder={elementRenderOrder}
         visible={true}
       >
-        <meshBasicMaterial
-          map={texture}
-          transparent={true}
-          side={THREE.FrontSide}
-          opacity={1.0}
-          depthTest
-          depthWrite={false}
-        />
+        {!isPlaceholder && typeId === 21 && selectedImage?.laserEffect ? (
+          <LaserEtchingMaterial
+            map={texture}
+            effect={selectedImage.laserEffect}
+            intensity={selectedImage.laserIntensity ?? 1}
+            aspect={widthMm / heightMm}
+          />
+        ) : (
+          <meshBasicMaterial
+            map={texture}
+            transparent={true}
+            side={THREE.FrontSide}
+            opacity={1.0}
+            depthTest
+            depthWrite={false}
+          />
+        )}
       </mesh>
 
       {selected && (

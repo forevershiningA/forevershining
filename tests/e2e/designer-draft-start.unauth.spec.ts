@@ -170,6 +170,7 @@ test('choosing a product through Select Product starts without the previous phot
   await expect(
     page.getByTitle('Go to Save Design', { exact: true }),
   ).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Steps', exact: true }).click();
   await page.getByTitle('Go to Product', { exact: true }).click();
   const actions = page.getByRole('group', { name: 'Design actions' });
   await expect(page).toHaveURL(/\/select-product$/, { timeout: 30_000 });
@@ -189,9 +190,9 @@ test('choosing a product through Select Product starts without the previous phot
   await expect(page).toHaveURL(/\/select-template$/, { timeout: 30_000 });
   await expect(actions).toHaveCount(0);
   await page
-    .getByRole('button', { name: 'Use template: One Person', exact: true })
+    .getByRole('button', { name: 'Use template: Classic Cross', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/design-menu$/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/select-material$/, { timeout: 15_000 });
   expect(await imageIds()).toEqual([]);
   await expect.poll(() => currentTexts(page)).toContain('Alex Morgan');
 });
