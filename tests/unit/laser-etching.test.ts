@@ -150,3 +150,24 @@ it('round trips the engraving, keeps uploads and removes only generated layers o
     useHeadstoneStore.setState(initial, true);
   }
 });
+
+it('offers every compatible laser layout once before choosing a shape', () => {
+  const expected = new Set([...layouts, ...heart].map((t) => t.id));
+  for (const shape of [
+    null,
+    'serpentine.svg',
+    'headstone_27.svg',
+    'headstone_46.svg',
+    'square.svg',
+  ]) {
+    const ids = getDesignTemplates(
+      false,
+      true,
+      '4',
+      shape && '/shapes/headstones/' + shape,
+      true,
+    ).map((t) => t.id);
+    expect(new Set(ids)).toEqual(expected);
+    expect(ids).toHaveLength(expected.size);
+  }
+});

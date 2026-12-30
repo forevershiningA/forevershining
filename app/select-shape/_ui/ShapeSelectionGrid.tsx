@@ -10,9 +10,9 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { laserShapeName } from '#/lib/laser-template-layouts';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  ArrowRightIcon,
   ArrowUpTrayIcon,
   CheckIcon,
   InformationCircleIcon,
@@ -29,9 +29,19 @@ import {
 } from '#/lib/headstone-constants';
 import {
   getDesignerProductBySlug,
+  getDesignerSetupHref,
   getDesignerTemplateHref,
 } from '#/lib/designer-product-routes';
-import DesignerGalleryHeader from '#/components/designer/DesignerGalleryHeader';
+import DesignerGalleryHeader, {
+  galleryGrid,
+  galleryCard,
+} from '#/components/designer/DesignerGalleryHeader';
+import { useDesignerProductCapabilities } from '#/components/designer/navigation/useDesignerProductCapabilities';
+import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
+import {
+  getDesignTemplates,
+  applyDesignerTemplate,
+} from '#/lib/designer-templates';
 import { selectCatalogShape } from '#/lib/select-catalog-shape';
 
 type ShapeCategory = { id: string; name: string; description: string };
@@ -54,7 +64,7 @@ const shapeCategories: ShapeCategory[] = [
     description:
       'Memorial shapes honoring firefighters, police officers, and emergency medical responders',
   },
-  { id: 'custom', name: 'Custom', description: 'Upload your own SVG shape' },
+  { id: 'custom', name: 'Custom', description: 'Upload your own shape' },
 ];
 
 const petMiniHeadstoneShapeCategories = shapeCategories.filter(
@@ -159,6 +169,13 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     data.products.find((p) => p.id === productId) ?? routeProduct;
   const productName =
     routeProduct?.name ?? catalog?.product?.name ?? fallbackProduct?.name ?? '';
+  const templateId = useSearchParams().get('template');
+  const { shouldHideMaterialStep } = useDesignerProductCapabilities({
+    productId,
+  });
+  const supportsPhotos = Boolean(
+    catalog?.product.additions?.some(({ type }) => type === 'image'),
+  );
   const isPetPlaqueProduct = productId === '9' || productId === '135';
   const isPetRock = productId === '135';
   const isPetMiniHeadstone = productId === '8';
@@ -232,6 +249,14 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     }
   }, [canUseShapeCategoryFilters, selectedCategory]);
 
+  if (templateId && (!catalog || readyProductId !== productId))
+    return (
+      <p role="status">
+        {failedProductId && failedProductId === productId
+          ? 'Could not load shapes.'
+          : 'Loading shapes...'}
+      </p>
+    );
   if (presetShape && presetProductId) {
     return (
       <div className="day:bg-[#f7f4ee] day:text-[#1a1714] grid min-h-dvh place-items-center bg-[#0c0b0a] px-4 text-white">
@@ -297,7 +322,34 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
   };
 
   function continueWithSelectedShape() {
-    router.push(getDesignerTemplateHref(productId));
+    if (!templateId) {
+      router.push(getDesignerTemplateHref(productId));
+      return;
+    }
+    const state = useHeadstoneStore.getState();
+    if (templateId === 'blank')
+      state.resetDesign({ preserveSetupAndProject: true });
+    else {
+      const template = getDesignTemplates(
+        isPlaque,
+        supportsPhotos,
+        productId,
+        state.shapeUrl,
+        true,
+      ).find((t) => t.id === templateId);
+      if (!template) {
+        router.push(getDesignerSetupHref(productId));
+        return;
+      }
+      applyDesignerTemplate(template);
+    }
+    sessionStorage.removeItem('designer:return-from-menu');
+    router.push(
+      getDesignerProductStepHref(
+        shouldHideMaterialStep ? 'select-size' : 'select-material',
+        productId,
+      ),
+    );
   }
 
   // Pet rock shapes come from catalog XML. They are fixed-size plaque shapes,
@@ -311,9 +363,8 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     return (
       <div className="day:bg-[#f7f4ee] min-h-screen bg-[#0c0b0a]">
         <DesignerGalleryHeader
-          title="Select Your Shape"
+          title="Select Shape"
           productName={productName}
-          fallbackProduct={fallbackProduct}
           description="Choose from the fixed pet rock shapes available for this laser etched black granite plaque."
         />
 
@@ -349,7 +400,7 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                   </p>
                 </div>
               </div>
-              <div className="grid grid-cols-2 items-stretch gap-3.5 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 xl:grid-cols-5">
+              <div className={galleryGrid}>
                 {catalogShapes.map((catalogShape) => {
                   const previewSrc = getPetRockPreviewSrc(catalogShape);
                   const usesOriginalPreviewColors =
@@ -358,10 +409,12 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                     <button
                       key={catalogShape.code ?? catalogShape.name}
                       onClick={() => handlePetRockShapeSelect(catalogShape)}
-                      className="group day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)] relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl"
+                      className={
+                        galleryCard(false) + ' cursor-pointer text-left'
+                      }
                     >
                       <div
-                        className={`relative aspect-[4/3] w-full overflow-hidden p-4 md:aspect-square md:p-6 ${
+                        className={`relative aspect-[4/3] w-full overflow-hidden p-4 md:p-6 ${
                           useBlackShapePreview
                             ? 'day:border-[#ebe4d8] border-b border-[#ded7ca] bg-gradient-to-b from-[#f5f1e8] to-[#e8e2d5]'
                             : 'day:border-[#ebe4d8] day:from-[#f8f5ee] day:to-[#ede6d8] border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]'
@@ -382,19 +435,13 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                         />
                       </div>
                       <div className="flex flex-1 flex-col gap-2 p-3.5 md:p-4">
-                        <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] line-clamp-2 text-center font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] md:text-lg">
+                        <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] font-serif text-base leading-tight font-normal text-white sm:text-xl">
                           {catalogShape.name}
                         </h3>
                         <p className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#786e61] rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-center text-xs text-white/60">
                           {catalogShape.table.initWidth} ×{' '}
                           {catalogShape.table.initHeight} mm
                         </p>
-                        <div className="mt-auto pt-2">
-                          <span className="day:border-[#9a742f]/40 day:bg-[#f7f4ee] day:text-[#78541c] day:group-hover:border-[#9a742f] day:group-hover:bg-[#9a742f] day:group-hover:text-white inline-flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border border-[#c49a45]/50 bg-transparent px-3 py-1.5 text-xs font-semibold text-[#f0d89f] transition-all duration-200 group-hover:border-[#c49a45] group-hover:bg-[#c49a45] group-hover:text-[#121110]">
-                            <span>Select Shape</span>
-                            <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                          </span>
-                        </div>
                       </div>
                     </button>
                   );
@@ -433,9 +480,8 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     return (
       <div className="day:bg-[#f7f4ee] min-h-screen bg-[#0c0b0a]">
         <DesignerGalleryHeader
-          title="Select Your Shape"
+          title="Select Shape"
           productName={productName}
-          fallbackProduct={fallbackProduct}
           description="Choose the shape for your urn. Each shape has its own dimensions and unique character."
         />
 
@@ -471,17 +517,19 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                   </p>
                 </div>
               </div>
-              <div className="grid grid-cols-2 items-stretch gap-3.5 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 xl:grid-cols-5">
+              <div className={galleryGrid}>
                 {catalogShapes.map((catalogShape) => {
                   const svgPath = `/shapes/urns/${(catalogShape.code ?? catalogShape.name).toLowerCase()}.svg`;
                   return (
                     <button
                       key={catalogShape.code ?? catalogShape.name}
                       onClick={() => handleUrnShapeSelect(catalogShape)}
-                      className="group day:border-[#dfd7ca] day:bg-white day:shadow-[0_8px_24px_rgba(40,30,20,0.06)] day:hover:border-[#9a742f] day:hover:shadow-[0_14px_34px_rgba(40,30,20,0.12)] relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-[#161412] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a45]/70 hover:shadow-xl"
+                      className={
+                        galleryCard(false) + ' cursor-pointer text-left'
+                      }
                     >
                       <div
-                        className={`relative aspect-[4/3] w-full overflow-hidden p-4 md:aspect-square md:p-6 ${
+                        className={`relative aspect-[4/3] w-full overflow-hidden p-4 md:p-6 ${
                           useBlackShapePreview
                             ? 'day:border-[#ebe4d8] border-b border-[#ded7ca] bg-gradient-to-b from-[#f5f1e8] to-[#e8e2d5]'
                             : 'day:border-[#ebe4d8] day:from-[#f8f5ee] day:to-[#ede6d8] border-b border-white/8 bg-gradient-to-b from-[#1c1a17] to-[#141210]'
@@ -496,19 +544,13 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                         />
                       </div>
                       <div className="flex flex-1 flex-col gap-2 p-3.5 md:p-4">
-                        <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] line-clamp-2 text-center font-serif text-base leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] md:text-lg">
+                        <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] font-serif text-base leading-tight font-normal text-white sm:text-xl">
                           {catalogShape.name}
                         </h3>
                         <p className="day:border-[#dfd7ca] day:bg-[#f7f4ee] day:text-[#786e61] rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-center text-xs text-white/60">
                           {catalogShape.table.initWidth} ×{' '}
                           {catalogShape.table.initHeight} mm
                         </p>
-                        <div className="mt-auto pt-2">
-                          <span className="day:border-[#9a742f]/40 day:bg-[#f7f4ee] day:text-[#78541c] day:group-hover:border-[#9a742f] day:group-hover:bg-[#9a742f] day:group-hover:text-white inline-flex min-h-9 w-full items-center justify-between gap-2 rounded-lg border border-[#c49a45]/50 bg-transparent px-3 py-1.5 text-xs font-semibold text-[#f0d89f] transition-all duration-200 group-hover:border-[#c49a45] group-hover:bg-[#c49a45] group-hover:text-[#121110]">
-                            <span>Select Shape</span>
-                            <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                          </span>
-                        </div>
                       </div>
                     </button>
                   );
@@ -525,6 +567,16 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
   // For full-colour plaques (product 32): ONLY landscape and portrait rectangles
   // For other plaques: landscape, portrait, ovals, circle
   // For headstones: EXCLUDE plaque shapes, show all others
+  const pendingLayout =
+    templateId && templateId !== 'blank'
+      ? getDesignTemplates(
+          isPlaque,
+          supportsPhotos,
+          productId,
+          null,
+          true,
+        ).find((t) => t.id === templateId)
+      : undefined;
   const uniqueShapes = shapes.reduce((acc, shape) => {
     const rectangleShapes = ['landscape.svg', 'portrait.svg'];
     const isDuplicate = acc.some((s) => s.image === shape.image);
@@ -566,7 +618,12 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
         selectedCategory === 'all' || shape.category === selectedCategory;
       const matchesQuery =
         normalizedShapeQuery.length === 0 ||
-        shape.name.toLocaleLowerCase().includes(normalizedShapeQuery);
+        shape.name.toLocaleLowerCase().includes(normalizedShapeQuery) ||
+        Boolean(
+          laserShapeName('/shapes/headstones/' + shape.image)
+            ?.toLowerCase()
+            .includes(normalizedShapeQuery),
+        );
       return matchesCategory && matchesQuery;
     }),
   );
@@ -584,26 +641,30 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
     <div className="day:bg-[#f7f4ee] min-h-screen bg-[#0c0b0a]">
       {/* Studio Header Section */}
       <DesignerGalleryHeader
-        title="Select Your Shape"
-        productName={productName}
+        title="Select Shape"
+        productName={[productName, pendingLayout?.name]
+          .filter(Boolean)
+          .join(' \u00b7 ')}
         description={
-          isTraditionalShapesOnly
-            ? `Choose from the first 11 traditional shapes available for this${
-                isPetMiniHeadstone
-                  ? ' pet mini'
-                  : isMiniHeadstone
-                    ? ' mini'
-                    : ' stainless steel'
-              } headstone.`
-            : 'Choose the outline for your memorial. You can adjust its dimensions and base next, or upload a custom SVG.'
+          isPlaque
+            ? 'Choose a shape for your plaque.'
+            : isTraditionalShapesOnly
+              ? `Choose from the first 11 traditional shapes available for this${
+                  isPetMiniHeadstone
+                    ? ' pet mini'
+                    : isMiniHeadstone
+                      ? ' mini'
+                      : ' stainless steel'
+                } headstone.`
+              : 'Choose a shape or upload your own. You can adjust the size and base later.'
         }
       />
 
       {/* Category Filter Bar */}
       {canUseShapeCategoryFilters && (
-        <div className="day:border-[#dfd7ca] day:bg-[#f7f4ee]/95 sticky top-0 z-20 border-b border-white/10 bg-[#121110]/95 backdrop-blur-md">
-          <div className="relative mx-auto max-w-7xl px-4 py-2 md:px-6 md:py-2.5 lg:px-8">
-            <div className="-mx-4 flex snap-x items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <div className="pt-4">
+          <div className="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setSelectedCategory('all')}
                 aria-pressed={selectedCategory === 'all'}
@@ -638,6 +699,12 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                         : 'day:border-[#d6cebf] day:bg-[#eee8dc]/70 day:text-[#5a5248] day:hover:border-[#9a742f]/50 day:hover:bg-[#e7e0d2] day:hover:text-[#1a1714] border-white/15 bg-white/[0.04] text-white/75 hover:border-[#c49a45]/50 hover:bg-white/[0.08] hover:text-white'
                     }`}
                   >
+                    {category.id === 'custom' && (
+                      <ArrowUpTrayIcon
+                        aria-hidden="true"
+                        className="mr-1.5 inline-block size-4 align-text-bottom"
+                      />
+                    )}
                     <span>{category.name}</span>
                     {category.id !== 'custom' && (
                       <span
@@ -659,7 +726,7 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
       )}
 
       {/* Shapes Grid Section */}
-      <div className="mx-auto max-w-7xl px-4 pt-4 pb-20 md:px-6 md:pt-5 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-4 pb-20 md:px-6 lg:px-8">
         {selectedCategory !== 'custom' && (
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-5">
             <h2 className="day:text-[#1a1714] font-serif text-xl font-normal tracking-tight text-white md:text-2xl">
@@ -763,11 +830,12 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 items-stretch gap-3.5 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            <div className={galleryGrid}>
               {filteredShapes.map((shape) => {
                 const isSelected =
                   selectedShapeId === shape.id ||
-                  (!selectedShapeId &&
+                  (!templateId &&
+                    !selectedShapeId &&
                     currentShapeUrl != null &&
                     currentShapeUrl.endsWith(`/${shape.image}`));
                 // Plaque shapes (ovals and circle) are in /shapes/masks/, others in /shapes/headstones/
@@ -780,15 +848,12 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                 const shapeUrl = isPlaqueShape
                   ? `/shapes/masks/${shape.image}`
                   : `/shapes/headstones/${shape.image}`;
+                const previewName =
+                  productId === '4' || productId === '124' || productId === '22'
+                    ? laserShapeName(shapeUrl, productId === '22')
+                    : undefined;
                 return (
-                  <article
-                    key={shape.id}
-                    className={`group relative flex h-full flex-col overflow-hidden rounded-xl border transition-all duration-250 hover:-translate-y-0.5 motion-reduce:transform-none ${
-                      isSelected
-                        ? 'day:border-[#9a742f] day:bg-white day:shadow-[0_8px_20px_rgba(154,116,47,0.14)] day:ring-1 day:ring-[#9a742f] border-[#c49a45] bg-[#161412] ring-1 ring-[#c49a45]'
-                        : 'day:border-[#dfd7ca] day:bg-white day:hover:border-[#9a742f] day:hover:shadow-[0_10px_24px_rgba(40,30,20,0.09)] border-white/10 bg-[#161412] hover:border-[#c49a45]/70 hover:shadow-lg'
-                    }`}
-                  >
+                  <article key={shape.id} className={galleryCard(isSelected)}>
                     <button
                       type="button"
                       onClick={() => handleShapeSelect(shape)}
@@ -815,7 +880,7 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                         )}
                         <Image
                           src={shapeUrl}
-                          alt={shape.name}
+                          alt=""
                           fill
                           className={`object-contain p-5 brightness-0 transition-transform duration-500 ease-out will-change-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:p-6 ${
                             useBlackShapePreview
@@ -826,9 +891,9 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
                         />
                       </div>
 
-                      <div className="flex flex-1 flex-col justify-center px-3 py-2.5 md:py-3">
-                        <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] text-center font-serif text-sm leading-snug font-normal text-white transition-colors group-hover:text-[#f0d89f] md:text-base">
-                          {shape.name}
+                      <div className="flex flex-1 flex-col justify-center p-3 sm:p-4">
+                        <h3 className="day:text-[#1a1714] day:group-hover:text-[#9a742f] font-serif text-base leading-tight font-normal text-white sm:text-xl">
+                          {previewName ?? shape.name}
                         </h3>
                       </div>
                     </button>
@@ -883,7 +948,7 @@ export default function ShapeSelectionGrid({ shapes }: { shapes: Shape[] }) {
               onClick={() => setSelectedCategory('custom')}
               className="day:border-[#d6cebf] day:bg-[#f7f4ee] day:text-[#5a5248] day:hover:bg-[#eee8dc] day:hover:text-[#1a1714] inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/[0.08] md:text-sm"
             >
-              Upload Custom SVG
+              Upload Your Own Shape
             </button>
           </div>
         </div>

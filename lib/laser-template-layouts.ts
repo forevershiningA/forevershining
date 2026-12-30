@@ -250,6 +250,13 @@ export function fitLaserTemplate(
       size * scale,
     ]),
     photos: template.photos.map(point),
+    laserLayers: template.laserLayers?.map((layer) => ({
+      ...layer,
+      x: layer.x * sx,
+      y: layer.y * sy + offset,
+      width: layer.width * (layer.effect === 'landscape' ? sx : scale),
+      height: layer.height * scale,
+    })),
     motif: point(template.motif),
     artwork: template.artwork?.map((item) => ({
       ...item,

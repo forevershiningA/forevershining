@@ -1,5 +1,8 @@
 import fs from 'fs';
-import { getDesignerProductSlug } from '#/lib/designer-product-routes';
+import {
+  getDesignerProductSlug,
+  getDesignerSetupHref,
+} from '#/lib/designer-product-routes';
 import path from 'path';
 import { DOMParser } from '@xmldom/xmldom';
 import { data, type Product } from '#/app/_internal/_data';
@@ -392,6 +395,6 @@ export function isMemorialTypeSlug(slug: string): slug is MemorialTypeSlug {
 export function productDesignerUrl(productId: string) {
   const slug = getDesignerProductSlug(productId);
   return slug
-    ? `/${slug}/select-shape`
+    ? getDesignerSetupHref(productId)
     : `/select-shape?productId=${productId}`;
 }

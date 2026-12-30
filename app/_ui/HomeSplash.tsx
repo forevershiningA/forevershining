@@ -1,7 +1,7 @@
 import styles from './HomeMemorialCarousel.module.css';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import { getDesignerProductStepHref } from '#/lib/designer-product-routes';
+import { getDesignerSetupHref } from '#/lib/designer-product-routes';
 import { getProductPriceSamples } from '#/lib/server/product-pricing';
 import {
   featuredHeadstoneShapeHref,
@@ -41,7 +41,7 @@ export default async function HomeSplash() {
     }),
   );
   slides.splice(1, 0, {
-    href: getDesignerProductStepHref('select-shape', '5'),
+    href: getDesignerSetupHref('5'),
     name: 'Bronze Plaque',
     description:
       'Choose a border and background color to frame raised bronze lettering and emblems.',
@@ -51,7 +51,7 @@ export default async function HomeSplash() {
     sample: prices['5'],
   });
   slides.splice(3, 0, {
-    href: getDesignerProductStepHref('select-shape', '34'),
+    href: getDesignerSetupHref('34'),
     name: 'Traditional Engraved Plaque',
     description:
       'Choose a natural stone color and personalize the inscription with a name, dates, and a short verse.',
@@ -61,7 +61,7 @@ export default async function HomeSplash() {
     sample: prices['34'],
   });
   slides.splice(5, 0, {
-    href: getDesignerProductStepHref('select-shape', '30'),
+    href: getDesignerSetupHref('30'),
     name: 'Laser-Etched Black Granite Plaque',
     description:
       'Add a laser-etched portrait and inscription to polished black granite.',
@@ -71,7 +71,7 @@ export default async function HomeSplash() {
     sample: prices['30'],
   });
   slides.splice(7, 0, {
-    href: getDesignerProductStepHref('select-shape', '32'),
+    href: getDesignerSetupHref('32'),
     name: 'Full-color Plaque',
     description:
       'Pair a favorite photograph with a personal message on a kiln-fired porcelain memorial plaque.',
@@ -81,7 +81,7 @@ export default async function HomeSplash() {
     sample: prices['32'],
   });
   slides.push({
-    href: getDesignerProductStepHref('select-shape', '2350'),
+    href: getDesignerSetupHref('2350'),
     name: 'Stainless Steel Inlaid Urn',
     description:
       'Personalize the enamel inlay with a photograph, a name, and a short dedication.',

@@ -308,6 +308,7 @@ test('@journey shape, template and motif editor', async ({
   await expect(page).toHaveURL(/\/select-template$/);
   await page
     .getByRole('button', { name: 'Use template: Classic Cross', exact: true })
+    .first()
     .click();
   await expect(page).toHaveURL(/\/select-material$/, { timeout: 15_000 });
   await page

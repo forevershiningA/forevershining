@@ -10,9 +10,9 @@ test('fresh product picker starts with headstones and hides design actions', asy
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/select-product');
   await expect(page.getByRole('button', { name: '1 Setup' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(
-    'Headstones',
-  );
+  await expect(
+    page.locator('button[aria-describedby^="product-price-"]').first(),
+  ).toHaveAccessibleName('Select Laser-etched Granite');
   await expect(page.getByRole('group', { name: 'Design actions' })).toHaveCount(
     0,
   );
@@ -179,18 +179,21 @@ test('choosing a product through Select Product starts without the previous phot
     .getByRole('button', { name: 'Select Traditional Engraved', exact: true })
     .click();
   await expect(page).toHaveURL(
-    /\/traditional-engraved-headstone\/select-shape$/,
+    /\/traditional-engraved-headstone\/select-template\?setup=1$/,
     { timeout: 15_000 },
   );
   await expect(actions).toHaveCount(0);
   await page
-    .getByRole('button', { name: /Serpentine/ })
-    .first()
+    .getByRole('region', { name: 'One person templates' })
+    .getByRole('button', { name: 'Use template: Classic Cross', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/select-template$/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/select-shape\?template=/, {
+    timeout: 30_000,
+  });
   await expect(actions).toHaveCount(0);
   await page
-    .getByRole('button', { name: 'Use template: Classic Cross', exact: true })
+    .getByRole('button', { name: /Serpentine/ })
+    .first()
     .click();
   await expect(page).toHaveURL(/\/select-material$/, { timeout: 15_000 });
   expect(await imageIds()).toEqual([]);

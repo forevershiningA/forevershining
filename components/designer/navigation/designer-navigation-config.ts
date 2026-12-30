@@ -21,8 +21,8 @@ export const menuGroups = [
     label: 'Setup',
     items: [
       { slug: 'select-product', name: 'Product', icon: CubeIcon },
-      { slug: 'select-shape', name: 'Shape', icon: Squares2X2Icon },
       { slug: 'select-template', name: 'Template', icon: RectangleStackIcon },
+      { slug: 'select-shape', name: 'Shape', icon: Squares2X2Icon },
       {
         slug: 'select-border',
         name: 'Border',
@@ -188,7 +188,7 @@ export function getMaterialMenuLabel({
 }
 
 export function getGuidedStepSlugs(shouldHideMaterialStep: boolean) {
-  const steps = ['select-product', 'select-shape', 'select-template'];
+  const steps = ['select-product', 'select-template', 'select-shape'];
   if (!shouldHideMaterialStep) steps.push('select-material');
   return steps;
 }

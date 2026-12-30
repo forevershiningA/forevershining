@@ -146,6 +146,7 @@ test('mobile motif editor groups size and rotation above the actions and motif l
     waitUntil: 'domcontentloaded',
   });
   await page
+    .getByRole('region', { name: 'One person templates' })
     .getByRole('button', { name: 'Use template: Classic Cross', exact: true })
     .click();
   await expect(page).toHaveURL(/\/select-material$/, { timeout: 15_000 });
@@ -321,7 +322,7 @@ test('Bronze Plaque uses black shape outlines and previews in day mode', async (
     timeout: 15_000,
   });
   await expect(
-    page.getByRole('heading', { name: 'Select Your Shape' }),
+    page.getByRole('heading', { name: 'Select Shape' }),
   ).toBeVisible();
   await expect(page.locator('canvas')).toHaveCount(0);
   const previews = page.locator('button img[src*="/shapes/"]');
@@ -367,7 +368,7 @@ test('desktop Shape shortcut replaces the canvas with the gallery and opens temp
     { timeout: 15_000 },
   );
   await expect(
-    page.getByRole('heading', { name: 'Select Your Shape' }),
+    page.getByRole('heading', { name: 'Select Shape' }),
   ).toBeVisible();
   await expect(page.locator('canvas')).toHaveCount(0);
 

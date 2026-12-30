@@ -196,3 +196,7 @@ export function getDesignerTemplateHref(
   const href = getDesignerProductStepHref('select-template', productId);
   return newDesign ? `${href}?new=1` : href;
 }
+
+export function getDesignerSetupHref(productId: string | null) {
+  return getDesignerTemplateHref(productId) + '?setup=1';
+}

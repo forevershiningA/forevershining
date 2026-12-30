@@ -2,10 +2,55 @@ import { expect as baseExpect, test, type Page } from '@playwright/test';
 
 const expect = baseExpect.configure({ timeout: 15_000 });
 
+// Each template occurs once across the people rows, plus any matching themes.
+function peopleRows(page: Page) {
+  return page.getByRole('region', {
+    name: /^(One person|Two people) templates$/,
+  });
+}
+
 async function returnToDesignMenu(page: Page) {
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page).toHaveURL(/\/design-menu$/);
 }
+
+test('template carousels scroll independently and respect the category filter', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(
+    '/laser-etched-black-granite-headstone/select-template?setup=1',
+  );
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText([
+    'One person',
+    'Two people',
+    'With photo',
+    'Floral',
+    'Faith',
+    'Laser art',
+    'Looking for more inspiration?',
+  ]);
+  const row = main.getByRole('region', { name: 'One person templates' });
+  await main
+    .getByRole('button', { name: 'Next templates in One person' })
+    .click();
+  await expect
+    .poll(() => row.evaluate((el) => el.scrollLeft))
+    .toBeGreaterThan(100);
+  expect(
+    await main
+      .getByRole('region', { name: 'Floral templates' })
+      .evaluate((el) => el.scrollLeft),
+  ).toBe(0);
+  await main.getByRole('button', { name: /^Floral/ }).click();
+  await expect(main.getByRole('region')).toHaveCount(1);
+  await expect(
+    main.getByRole('region', { name: 'Floral templates' }),
+  ).toBeVisible();
+  await main.getByRole('button', { name: /^All/ }).click();
+  await expect(peopleRows(page)).toHaveCount(2);
+});
 
 test('shows twelve YAG steel plaque renders and applies the dedication template', async ({
   page,
@@ -13,18 +58,16 @@ test('shows twelve YAG steel plaque renders and applies the dedication template'
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/yag-lasered-stainless-steel-plaque/select-template');
 
-  const gallery = page.getByRole('main');
-  await expect(gallery.locator('article:nth-child(-n+4) h2')).toHaveText([
+  const gallery = peopleRows(page);
+  await expect(gallery.locator('article:nth-child(-n+3) h3')).toHaveText([
     /Memorial Plaque/,
     /Dedication Plaque/,
-    /Companion Plaque/,
     /Dove & Floral/,
+    /Companion Plaque/,
   ]);
   const previews = gallery.locator('img[src*="yag-plaque-"]');
   await expect(previews).toHaveCount(12);
-  await expect(gallery.getByRole('button', { name: 'With photo' })).toHaveCount(
-    0,
-  );
+  await expect(page.getByRole('button', { name: 'With photo' })).toHaveCount(0);
   for (const preview of await previews.all()) {
     await preview.scrollIntoViewIfNeeded();
     await expect
@@ -73,7 +116,7 @@ test('applies a template, opens its photo slot and starts a blank design', async
   await expect(
     templates.getByRole('button', { name: 'With photo' }),
   ).toContainText('4');
-  const previews = templates.locator('img[src*="/studio/traditional/"]');
+  const previews = peopleRows(page).locator('img[src*="/studio/traditional/"]');
   await expect(previews).toHaveCount(12);
   for (const image of await previews.all()) {
     await image.scrollIntoViewIfNeeded();
@@ -114,7 +157,7 @@ test('applies a template, opens its photo slot and starts a blank design', async
 
   await openSection(page, 'Setup');
   await page.getByRole('link', { name: 'Template', exact: true }).click();
-  await templates
+  await peopleRows(page)
     .getByRole('button', { name: 'Use template: Family Memorial', exact: true })
     .click();
   await expect(page).toHaveURL(/\/select-material$/);
@@ -159,7 +202,7 @@ for (const [product, previewName] of [
       waitUntil: 'domcontentloaded',
     });
 
-    const gallery = page.getByRole('main');
+    const gallery = peopleRows(page);
     const cards = gallery.locator('article');
     const isLaser = product.startsWith('laser-');
     const isLaserHeadstone = product === 'laser-etched-black-granite-headstone';
@@ -167,16 +210,16 @@ for (const [product, previewName] of [
     await expect(
       gallery.locator(
         isLaserHeadstone
-          ? 'article:nth-child(-n+7) h2'
-          : 'article:nth-child(-n+5) h2',
+          ? 'article:nth-child(-n+5) h3'
+          : 'article:nth-child(-n+3) h3',
       ),
     ).toHaveText([
       ...(isLaserHeadstone ? [/Still Waters/, /Wings of Peace/] : []),
       /Classic Cross/,
-      isLaser ? /Botanical Companions/ : /Companion Rose/,
-      /Family Memorial/,
       /Photo Tribute/,
       isLaser ? /Dove & Botanical/ : /Dove & Roses/,
+      isLaser ? /Botanical Companions/ : /Companion Rose/,
+      /Family Memorial/,
     ]);
     for (const card of await cards.all()) {
       const preview = card.locator('img');
@@ -230,13 +273,13 @@ for (const [product, previewPrefix] of [
     await expect(
       page.getByRole('heading', { name: 'Select Template' }),
     ).toBeVisible();
-    const gallery = page.getByRole('main');
-    await expect(gallery.locator('article:nth-child(-n+5) h2')).toHaveText([
+    const gallery = peopleRows(page);
+    await expect(gallery.locator('article:nth-child(-n+4) h3')).toHaveText([
       /Memorial Plaque/,
       /Dedication Plaque/,
       /Photo Plaque/,
-      /Companion Plaque/,
       /Dove & Floral/,
+      /Companion Plaque/,
     ]);
     await expect(gallery.locator(`img[src*="${previewPrefix}"]`)).toHaveCount(
       12,
@@ -284,10 +327,9 @@ test('heart gallery applies on image click and lets the user cancel clearing', a
     '/laser-etched-black-granite-headstone/select-shape?shapeId=38',
   );
   const main = page.getByRole('main');
-  await expect(main.locator('article img[src*="/studio/heart/"]')).toHaveCount(
-    14,
-    { timeout: 20000 },
-  );
+  await expect(
+    peopleRows(page).locator('article img[src*="/studio/heart/"]'),
+  ).toHaveCount(14, { timeout: 20000 });
   await main.getByRole('button', { name: 'With photo' }).click();
   await expect(main.locator('article')).toHaveCount(4);
   await main
@@ -298,7 +340,7 @@ test('heart gallery applies on image click and lets the user cancel clearing', a
   await expect(page).toHaveURL(/\/select-size$/);
   await page.goBack();
   await expect(
-    main.getByRole('button', {
+    peopleRows(page).getByRole('button', {
       name: 'Use template: Botanical Companions',
       pressed: true,
     }),
@@ -306,7 +348,7 @@ test('heart gallery applies on image click and lets the user cancel clearing', a
   await main.getByRole('button', { name: /Start from scratch/ }).click();
   await main.getByRole('button', { name: 'Cancel' }).click();
   await expect(
-    main.getByRole('button', {
+    peopleRows(page).getByRole('button', {
       name: 'Use template: Botanical Companions',
       pressed: true,
     }),
@@ -320,7 +362,7 @@ test('traditional heart applies Portrait & Doves directly with one photo slot', 
   await page.goto('/traditional-engraved-headstone/select-shape?shapeId=38');
   const main = page.getByRole('main');
   await expect(
-    main.locator('article img[src*="/studio/traditional/heart/"]'),
+    peopleRows(page).locator('article img[src*="/studio/traditional/heart/"]'),
   ).toHaveCount(12, { timeout: 20000 });
   await main.getByRole('button', { name: 'With photo' }).click();
   await main
@@ -347,7 +389,7 @@ test('mini gallery follows the selected shape and applies the portrait directly'
     .click();
   const main = page.getByRole('main');
   await expect(
-    main.locator('article img[src*="/studio/mini/half-round/"]'),
+    peopleRows(page).locator('article img[src*="/studio/mini/half-round/"]'),
   ).toHaveCount(12);
   await main.getByRole('button', { name: 'With photo' }).click();
   await expect(main.locator('article')).toHaveCount(4);
@@ -375,7 +417,7 @@ for (const [product, folder] of [
       });
       const main = page.getByRole('main');
       await expect(
-        main.locator('article img[src*="/studio/' + folder + '/"]'),
+        peopleRows(page).locator('article img[src*="/studio/' + folder + '/"]'),
       ).toHaveCount(12);
       await main.getByRole('button', { name: 'With photo' }).click();
       const cards = main.locator('article');

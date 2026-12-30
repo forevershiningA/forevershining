@@ -8,6 +8,7 @@ import { data } from '#/app/_internal/_data';
 import {
   getDesignerProductBySlug,
   getDesignerProductStepHref,
+  getDesignerSetupHref,
 } from '#/lib/designer-product-routes';
 import {
   getDesignerStepSlug,
@@ -84,15 +85,11 @@ export default function RouterBinder() {
         void (async () => {
           await setProductId(queryProductId);
           if (currentPath === '/select-product') {
-            router.replace(
-              getDesignerProductStepHref('select-shape', queryProductId),
-            );
+            router.replace(getDesignerSetupHref(queryProductId));
           }
         })();
       } else if (currentPath === '/select-product') {
-        router.replace(
-          getDesignerProductStepHref('select-shape', queryProductId),
-        );
+        router.replace(getDesignerSetupHref(queryProductId));
       }
       return;
     }

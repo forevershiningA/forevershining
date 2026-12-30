@@ -100,6 +100,7 @@ test('headstone presets keep the model centred and framed after resizing', async
     name: 'Standard headstone sizes',
   });
 
+  await presets.getByRole('button', { name: /Standard sizes/ }).click();
   for (const label of [
     '500 × 800 mm',
     '800 × 900 mm',

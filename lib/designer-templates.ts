@@ -1309,8 +1309,23 @@ export function getDesignTemplates(
   supportsPhotos: boolean,
   productId?: string | null,
   shapeUrl?: string | null,
+  includeAllLayouts = false,
 ) {
-  const templates = productTemplates(isPlaque, productId, shapeUrl);
+  const layouts = productTemplates(isPlaque, productId, shapeUrl);
+  // The gallery only has renders for the original silhouettes. The editor
+  // can fit any of these layouts to the shape selected after the template.
+  const templates =
+    includeAllLayouts && productId === '4'
+      ? [
+          ...[roseGardenPremium, roseGardenHeart, stillWaters, wingsOfPeace]
+            .filter(
+              (candidate) =>
+                !layouts.some((layout) => layout.id === candidate.id),
+            )
+            .map((layout) => fitLaserTemplate(layout, shapeUrl)),
+          ...layouts,
+        ]
+      : layouts;
   const shape = productId ? studioShape(productId, shapeUrl) : undefined;
   const fitted = shape ? templates.map((t) => fitStudio(t, shape)) : templates;
   if (shape === 'twin-gable')
@@ -1388,6 +1403,7 @@ export function getAvailableTemplatePhotoSlots(
     true,
     catalog.product.id,
     shapeUrl,
+    true,
   ).find((item) => item.id === id);
   return (template?.photos ?? [])
     .map((point, index) => ({ point, index }))

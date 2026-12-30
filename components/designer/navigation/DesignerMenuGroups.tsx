@@ -1,16 +1,30 @@
 'use client';
 import React from 'react';
+import { getDesignTemplates } from '#/lib/designer-templates';
+import { useSearchParams } from 'next/navigation';
+import { getDesignerSetupHref } from '#/lib/designer-product-routes';
 import {
   CircleStackIcon,
   ViewfinderCircleIcon,
 } from '@heroicons/react/24/outline';
 import { useHeadstoneStore } from '#/lib/headstone-store';
+import { data } from '#/app/_internal/_data';
+import {
+  getDesignerProductById,
+  getDesignerProductBySlug,
+} from '#/lib/designer-product-routes';
+import {
+  architecturalMonument,
+  monumentFinishes,
+} from '#/lib/architectural-monuments';
 import SelectSizePanel from '#/components/designer/navigation/SelectSizePanel';
 import DesignerBaseOptionMenuItem from '#/components/designer/navigation/DesignerBaseOptionMenuItem';
 import DesignerAdvancedMenuActions from '#/components/designer/navigation/DesignerAdvancedMenuActions';
 import DesignerMobilePurchaseAction from '#/components/designer/navigation/DesignerMobilePurchaseAction';
 import DesignerNewDesignAction from '#/components/designer/navigation/DesignerNewDesignAction';
-import DesignerStandardMenuItem from '#/components/designer/navigation/DesignerStandardMenuItem';
+import DesignerStandardMenuItem, {
+  DesignerStepLabel,
+} from '#/components/designer/navigation/DesignerStandardMenuItem';
 import StainlessSteelOptionMenuItem from '#/components/designer/navigation/StainlessSteelOptionMenuItem';
 import DesignerMenuGroupHeader from '#/components/designer/navigation/DesignerMenuGroupHeader';
 import { useDesignerNavigationItemStatus } from '#/components/designer/navigation/useDesignerNavigationItemStatus';
@@ -69,7 +83,43 @@ export default function DesignerMenuGroups({
   const { activeGroupIndex, openGroup, toggleGroup, expandedSections } =
     useMenuAccordionState(designerStepSlug, pathname);
   const { getItemCount } = useDesignerNavigationItemStatus();
-  const hasConstruction = useHeadstoneStore((s) => !!s.construction);
+  const construction = useHeadstoneStore((s) => s.construction);
+  const hasConstruction = !!construction;
+  const shapeName = useHeadstoneStore(({ shapeUrl, shapes }) => {
+    if (!shapeUrl) return;
+    if (/^(data|blob):/.test(shapeUrl)) return 'Custom shape';
+    const file = shapeUrl.split(/[?#]/)[0].split('/').pop();
+    return (
+      shapes.find((shape) => shape.image?.split('/').pop() === file)?.name ??
+      data.shapes.find((shape) => shape.image === file)?.name
+    );
+  });
+  const params = useSearchParams();
+  const pendingTemplate =
+    designerStepSlug === 'select-shape' ? params.get('template') : null;
+  const choosingTemplate =
+    designerStepSlug === 'select-template' && params.get('setup') === '1';
+  const selectionId = React.useId();
+  const selections: Partial<Record<string, string>> = {};
+  if (designerStepSlug !== 'select-product') {
+    selections['select-product'] =
+      architecturalMonument(construction?.id)?.name ??
+      getDesignerProductById(productId)?.name ??
+      getDesignerProductBySlug(pathname?.split('/')[1])?.name;
+  }
+  if (productId && designerStepSlug !== 'select-product') {
+    if (pendingTemplate)
+      selections['select-template'] =
+        pendingTemplate === 'blank'
+          ? 'Start from scratch'
+          : getDesignTemplates(isPlaque, true, productId, null, true).find(
+              (t) => t.id === pendingTemplate,
+            )?.name;
+    else if (!choosingTemplate)
+      selections['select-shape'] = construction
+        ? monumentFinishes.find((finish) => finish.id === productId)?.name
+        : shapeName;
+  }
   const hasCustomizations = useHasDesignerCustomizations();
   return (
     <div className="day:divide-[#dfd7ca] day:border-[#dfd7ca] flex flex-col divide-y divide-white/10 border-y border-white/10">
@@ -132,6 +182,7 @@ export default function DesignerMenuGroups({
                       slug={item.slug}
                       href={designerHref(item.slug)}
                       label="Finish"
+                      selection={selections[item.slug]}
                       isActive={false}
                       isDisabled={false}
                       count={null}
@@ -189,6 +240,12 @@ export default function DesignerMenuGroups({
                       <button
                         type="button"
                         data-section={item.slug}
+                        aria-label={
+                          selections[item.slug] ? item.name : undefined
+                        }
+                        aria-describedby={
+                          selections[item.slug] ? selectionId : undefined
+                        }
                         onClick={(e) => handleMenuClick(item.slug, e)}
                         onMouseDown={(e) => e.preventDefault()}
                         style={{
@@ -202,12 +259,12 @@ export default function DesignerMenuGroups({
                         }`}
                       >
                         <Icon className="h-5 w-5 flex-shrink-0" />
-                        <span
-                          className="select-none"
-                          style={{ caretColor: 'transparent' }}
-                        >
-                          {item.name}
-                        </span>
+                        <DesignerStepLabel
+                          label={item.name}
+                          selection={selections[item.slug]}
+                          selectionId={selectionId}
+                          isActive={isActive}
+                        />
                       </button>
 
                       {shouldRenderInlinePanel && (
@@ -261,7 +318,9 @@ export default function DesignerMenuGroups({
                 }
 
                 const needsProduct = index >= 2;
-                const isDisabled = needsProduct && !catalog;
+                const isDisabled =
+                  (needsProduct && !catalog) ||
+                  (choosingTemplate && item.slug === 'select-shape');
 
                 return (
                   <React.Fragment key={item.slug}>
@@ -270,12 +329,15 @@ export default function DesignerMenuGroups({
                       slug={item.slug}
                       href={
                         item.slug === 'select-template'
-                          ? designerHref(item.slug)
+                          ? pendingTemplate
+                            ? getDesignerSetupHref(productId)
+                            : designerHref(item.slug)
                           : undefined
                       }
                       label={item.name}
                       isActive={isActive}
                       isDisabled={isDisabled}
+                      selection={selections[item.slug]}
                       count={itemCount}
                       isExpanded={Boolean(expandedSections[item.slug])}
                       onClick={(event) => handleMenuClick(item.slug, event)}

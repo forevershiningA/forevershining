@@ -1,6 +1,6 @@
 # Forever Shining | 2027 engineering handoff
 
-Updated 29 December 2026. **Laser-etched templates and designer navigation.** The production branch is `upgrade/nextjs-16`. Confirm the deployment for this commit and verify [forevershining.org](https://forevershining.org/) before treating it as live. The .com migration remains pending.
+Updated 30 December 2026. **Product and template carousels, shape selection and size controls.** The production branch is `upgrade/nextjs-16`. Confirm the deployment for this commit and verify [forevershining.org](https://forevershining.org/) before treating it as live. The .com migration remains pending.
 
 **Next session — My Account.** Start at `app/my-account/page.tsx`. Review the existing signed-in and guest flows for saved designs, quotes, orders and account details. Prioritise reopening a saved design with its preview, personalisation and price intact. Check ownership and sign-in redirects on desktop and mobile. Run the [release checks](#release-checks-and-outstanding-work) after changes. Keep deployment separate.
 
@@ -40,7 +40,7 @@ Open [Select Product](http://localhost:3000/select-product). For browser checks,
 
 ## Designer contracts
 
-**Product flow.** Select Product starts a fresh design and clears the previous local draft. Shape and template galleries lead into the editable scene. Changing a template within a project preserves the selected product and shape. Test both a fresh start and reopening an existing design.
+**Product flow.** Select Product clears the previous local draft. Standard products open Select Template (`?setup=1`) → Select Shape (`?template=<id>` or `?template=blank`) → Material when supported → Size. Apply the layout after choosing the outline. Direct shape links, architectural models and template changes within an existing project retain their separate flows. Test both a fresh start and reopening an existing design.
 
 **Catalogue.** The 2026 public picker exposed 16 products. Headstones use IDs `1, 4, 22, 23, 124`, plaques `5, 30, 32, 34, 52`, full monuments `100, 101`, pet memorials `8, 9, 135` and urns `2350`. Product `103` is an additional routed Polish double-monument demonstrator, excluded from the public picker. Its multi-tablet personalisation and ordering remain incomplete.
 
@@ -107,6 +107,12 @@ For designer changes, check desktop and mobile, both themes, a rendered WebGL fr
 **Carry forward.** Review slow 3D preview timings before changing warning thresholds. Reconcile older backlog items with December evidence. Track outstanding gallery approvals, Terms review and mailbox consolidation in the backlog. Historical checkboxes are context.
 
 ## 2027 status log
+
+### 30 December 2026 · Catalogue galleries and size controls
+
+- **Galleries.** Product and template pickers share `components/designer/GalleryCarousel.tsx` with three desktop cards per row. Templates can appear in several categories. Count unique layouts across the one and two person rows. Select Shape uses plain outlines, including the shape shown on the template card. All 71 laser headstone shapes remain available. See `lib/designer-templates.ts` and `lib/laser-template-layouts.ts` for layout fitting.
+- **Size.** `StandardSizePresets.tsx` starts collapsed. Expand Standard sizes before selecting a headstone or base preset. The scene summary shows the shape and dimensions in bold.
+- **Checks.** TypeScript, 19 focused unit tests and targeted Playwright checks passed locally during development. Chromium checks covered desktop and mobile carousels, filters, blank designs, Rose Garden Heart on Serpentine and market presets. These checks included separate local scene changes. Verify the production build, authenticated save/reopen and visual fit on unusual outlines. Deployment pending at commit time.
 
 ### 29 December 2026 · Photographic laser templates and desktop Steps
 

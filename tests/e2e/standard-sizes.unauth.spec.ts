@@ -24,6 +24,16 @@ test('market presets update headstone and base dimensions without resizing on cu
   const width = panel.getByRole('spinbutton', { name: 'Width', exact: true });
   const height = panel.getByRole('spinbutton', { name: 'Height', exact: true });
 
+  await expect(headstones).toBeVisible({ timeout: 30_000 });
+  const toggle = headstones.getByRole('button', { name: /Standard sizes/ });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(headstones.getByRole('button')).toHaveCount(1);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await toggle.click();
+  await expect(headstones.getByRole('button')).toHaveCount(1);
+  await toggle.click();
+
   for (const market of [
     {
       currency: 'AUD',

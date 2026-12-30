@@ -527,7 +527,7 @@ function ProductNameHeader() {
             className="day:border-[#d8cfc2] day:bg-[#fbf9f5]/95 day:text-[#2a2118] day:shadow-[#49392b]/15 day:hover:bg-[#f3eee6] flex h-9 w-full cursor-pointer items-center justify-between gap-1.5 rounded-xl border border-white/10 bg-black/80 px-3 py-1.5 font-sans text-base text-white shadow-xl backdrop-blur-md transition-colors hover:bg-black/90 sm:gap-4 md:h-12 md:rounded-full md:px-4 md:px-5 md:py-3"
           >
             <span className="day:text-[#62584d] flex min-w-0 flex-1 items-center gap-1 text-sm leading-none text-white/80 md:gap-1.5">
-              <span className="truncate">{sizeLabel}</span>
+              <span className="truncate font-bold">{sizeLabel}</span>
               <svg
                 className="day:text-[#9a8e80] h-3.5 w-3.5 shrink-0 text-white/45"
                 fill="none"

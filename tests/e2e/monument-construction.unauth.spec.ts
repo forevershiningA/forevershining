@@ -56,7 +56,9 @@ for (const [style, label, width] of [
           ),
           { timeout: 60000 },
         );
-        const previews = page.locator('article img[src*="/' + folder + '/"]');
+        const previews = page
+          .getByRole('region', { name: /^(One person|Two people) templates$/ })
+          .locator('article img[src*="/' + folder + '/"]');
         await expect(previews).toHaveCount(12, { timeout: 60000 });
         await expect
           .poll(() =>
