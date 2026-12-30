@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import DesignerCheckPriceMenuItem from './DesignerCheckPriceMenuItem';
 import { useDesignerSceneVisible } from '#/lib/designer-scene-visible';
 import DesignerSaveDesignMenuItem from './DesignerSaveDesignMenuItem';
@@ -74,18 +75,20 @@ export default function DesignerMainMenuView({
           onClose={closeConvertPanel}
           onSelectProduct={handleConvertProductSelect}
         />
-        <DesignerMenuGroups
-          activeFullscreenPanel={panelState.activeFullscreenPanel}
-          handleMenuClick={handleMenuClick}
-          hasCanvasBeenShown={canvasVisibility.hasCanvasBeenShown}
-          isCanvasVisible={canvasVisibility.isCanvasVisible}
-          setActiveFullscreenPanel={panelState.setActiveFullscreenPanel}
-          showConvertPanel={showConvertPanel}
-          closeConvertPanel={closeConvertPanel}
-          handleToggleConvertPanel={handleToggleConvertPanel}
-          handleProceedToPurchase={workflowActions.handleProceedToPurchase}
-          handleNewDesign={workflowActions.handleNewDesign}
-        />
+        <Suspense fallback={null}>
+          <DesignerMenuGroups
+            activeFullscreenPanel={panelState.activeFullscreenPanel}
+            handleMenuClick={handleMenuClick}
+            hasCanvasBeenShown={canvasVisibility.hasCanvasBeenShown}
+            isCanvasVisible={canvasVisibility.isCanvasVisible}
+            setActiveFullscreenPanel={panelState.setActiveFullscreenPanel}
+            showConvertPanel={showConvertPanel}
+            closeConvertPanel={closeConvertPanel}
+            handleToggleConvertPanel={handleToggleConvertPanel}
+            handleProceedToPurchase={workflowActions.handleProceedToPurchase}
+            handleNewDesign={workflowActions.handleNewDesign}
+          />
+        </Suspense>
       </div>
       {showActions && (
         <div
