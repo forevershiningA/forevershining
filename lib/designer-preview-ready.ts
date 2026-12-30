@@ -57,6 +57,22 @@ function hasVisibleMesh(
   return found;
 }
 
+export function hasVisibleHeadstone(scene: Object3D, shapeUrl: string | null) {
+  let found = false;
+  scene.traverseVisible((group) => {
+    const data = group.userData;
+    if (
+      data.previewHeadstone &&
+      data.previewShapeUrl === shapeUrl &&
+      data.previewShapeReady &&
+      data.previewHeadstoneMaterialReady
+    ) {
+      found ||= hasVisibleMesh(group, 'headstone', false);
+    }
+  });
+  return found;
+}
+
 /** Readiness is currently verified only for the traditional engraved headstone. */
 export function getTraditionalHeadstoneReadiness(
   scene: Object3D,

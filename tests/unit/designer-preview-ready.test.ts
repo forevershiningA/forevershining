@@ -7,7 +7,30 @@ import {
   areDesignerMotifsReady,
   areInscriptionGlyphsReady,
   getTraditionalHeadstoneReadiness,
+  hasVisibleHeadstone,
 } from '#/lib/designer-preview-ready';
+
+it('waits for the selected tablet even when the studio and base have rendered', () => {
+  const scene = new Object3D();
+  const group = new Object3D();
+  scene.add(group);
+  group.userData = {
+    previewHeadstone: true,
+    previewShapeUrl: 'serpentine.svg',
+    previewShapeReady: true,
+    previewHeadstoneMaterialReady: true,
+  };
+  const mesh = new Mesh(new BoxGeometry(), new MeshBasicMaterial());
+  group.add(mesh);
+  mesh.name = 'base';
+  expect(hasVisibleHeadstone(scene, 'serpentine.svg')).toBe(false);
+  mesh.name = 'headstone';
+  expect(hasVisibleHeadstone(scene, 'heart.svg')).toBe(false);
+  group.visible = false;
+  expect(hasVisibleHeadstone(scene, 'serpentine.svg')).toBe(false);
+  group.visible = true;
+  expect(hasVisibleHeadstone(scene, 'serpentine.svg')).toBe(true);
+});
 
 describe('traditional headstone structural readiness', () => {
   it('waits for the requested shape, texture and visible base, and rejects stale assets', () => {

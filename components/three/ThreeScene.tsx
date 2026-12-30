@@ -575,19 +575,17 @@ export default function ThreeScene({
     ? 'border-white/30 border-t-white'
     : 'border-black/30 border-t-black';
   const pathname = usePathname();
-  const isSelectSizeStep = getDesignerStepSlug(pathname) === 'select-size';
   const isMaterialStep = getDesignerStepSlug(pathname) === 'select-material';
   const isDesignsPage = pathname?.startsWith('/designs/');
 
   const [isVisible, setIsVisible] = useState(true);
-  const [showLoader, setShowLoader] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  const showLoader = !captureOnly && isVisible && (!sceneReady || loading);
   useEffect(() => {
     if (!sceneReady || !isVisible || captureOnly) return;
     useDesignerSceneVisible.setState(true);
     return () => useDesignerSceneVisible.setState(false);
   }, [sceneReady, isVisible, captureOnly]);
-  const [shouldAnimateFade, setShouldAnimateFade] = useState(true);
   const [targetRotation, setTargetRotation] = useState(0);
   const [isCompactDevice, setIsCompactDevice] = useState(false);
   const [contextMenuPosition, setContextMenuPosition] = useState<{
@@ -596,46 +594,10 @@ export default function ThreeScene({
   } | null>(null);
   const currentRotation = useRef(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const hasInitiallyLoaded = useRef(false);
   const glRef = useRef<any>(null);
-  // Track whether the scene has ever rendered (so we don't re-trigger the
-  // select-size fade when the user navigates there from an already-visible scene).
-  const sceneHasEverBeenReadyRef = useRef(false);
-  const handleSceneReady = useCallback(() => {
-    sceneHasEverBeenReadyRef.current = true;
-    setSceneReady(true);
-    setShouldAnimateFade(false);
-  }, []);
+  const handleSceneReady = useCallback(() => setSceneReady(true), []);
   const contextLostHandler = useRef<any>(null);
   const contextRestoredHandler = useRef<any>(null);
-  const previousPathRef = useRef<string | null>(null);
-  const hasPlayedSelectSizeFade = useRef(false);
-
-  // Fade in/out on /select-size page
-  useEffect(() => {
-    if (isSelectSizeStep) {
-      if (
-        !hasPlayedSelectSizeFade.current &&
-        !sceneHasEverBeenReadyRef.current
-      ) {
-        // True first page load arriving at /select-size before the scene has rendered.
-        hasPlayedSelectSizeFade.current = true;
-        setShouldAnimateFade(true);
-        setSceneReady(false);
-      } else {
-        // Scene was already rendered (or we're returning to this route) — show immediately.
-        hasPlayedSelectSizeFade.current = true;
-        setShouldAnimateFade(false);
-        setSceneReady(true);
-      }
-    } else {
-      // When navigating away from select-size, just stop animating.
-      setShouldAnimateFade(false);
-    }
-
-    previousPathRef.current = pathname ?? null;
-  }, [pathname, isSelectSizeStep]);
-
   const rotateLeft = () => {
     setTargetRotation((prev) => prev - Math.PI / 6); // -30 degrees
   };
@@ -702,21 +664,6 @@ export default function ThreeScene({
     };
   }, []);
 
-  // Only show loader after initial load (prevents double loader on page load)
-  useEffect(() => {
-    if (!hasInitiallyLoaded.current && !loading) {
-      // Mark as initially loaded once loading completes
-      hasInitiallyLoaded.current = true;
-    }
-
-    if (hasInitiallyLoaded.current && loading) {
-      // Only show loader for subsequent loads
-      setShowLoader(true);
-    } else if (!loading) {
-      setShowLoader(false);
-    }
-  }, [loading]);
-
   // Detect if canvas is in viewport
   useEffect(() => {
     if (!containerRef.current) return;
@@ -743,7 +690,11 @@ export default function ThreeScene({
   return (
     <>
       {showLoader && !isMaterialStep && (
-        <div className="absolute inset-0 z-50 grid place-items-center bg-transparent">
+        <div
+          role="status"
+          aria-label="Loading headstone"
+          className="pointer-events-none absolute inset-0 z-50 grid place-items-center"
+        >
           <div
             className={`flex flex-col items-center gap-4 ${loadingTextClass}`}
           >
@@ -798,7 +749,7 @@ export default function ThreeScene({
             onContextMenu={
               sceneReady && !captureOnly ? openCanvasStepMenu : undefined
             }
-            className={`h-full w-full transition-opacity duration-500 ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
+            className={`h-full w-full transition-opacity duration-500 ease-out motion-reduce:transition-none ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
           >
             <Canvas
               key="main-canvas"

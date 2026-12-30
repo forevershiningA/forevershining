@@ -17,10 +17,12 @@ import {
   FoundationContactShadow,
   lcg,
 } from './MemorialFoundation';
+import { InitialFitPending } from './AutoFit';
 import HeadstoneAssembly from './headstone/HeadstoneAssembly';
 import StudioLighting from './StudioLighting';
 import SunRays from './SunRays';
 import AtmosphericSky from './AtmosphericSky';
+import { hasVisibleHeadstone } from '#/lib/designer-preview-ready';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { data } from '#/app/_internal/_data';
 
@@ -540,6 +542,7 @@ export default function Scene({
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const readySignaledRef = useRef(false);
+  const initialFitPending = useRef(false);
   const { scene, gl, camera } = useThree();
   const is2DMode = useHeadstoneStore((s) => s.is2DMode);
   const screenshotMode = useHeadstoneStore((s) => s.screenshotMode);
@@ -705,24 +708,39 @@ export default function Scene({
         ? { near: 7, far: 22 }
         : { near: 7, far: 38 };
 
-  // Call onReady after the scene finishes loading/swapping
+  // The headstone has its own Suspense boundary. The studio can render
+  // several frames before the requested SVG and its material are mounted.
+  const firstFrame = useRef<number | null>(null);
+  const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {
-    if (loading || baseSwapping) {
-      readySignaledRef.current = false;
-      return;
-    }
+    if (!readySignaledRef.current && !loading && !baseSwapping) invalidate();
+    return () => {
+      if (firstFrame.current !== null) cancelAnimationFrame(firstFrame.current);
+      firstFrame.current = null;
+    };
+  }, [loading, baseSwapping, shapeUrl, productId, invalidate]);
 
-    if (readySignaledRef.current) {
+  useFrame(() => {
+    if (
+      readySignaledRef.current ||
+      initialFitPending.current ||
+      firstFrame.current !== null ||
+      loading ||
+      baseSwapping
+    )
       return;
-    }
-
-    const timer = setTimeout(() => {
+    if (
+      (productType === 'headstone' || productId === '4') &&
+      !hasVisibleHeadstone(scene, shapeUrl)
+    )
+      return;
+    // useFrame runs before WebGL draws. Reveal the canvas on the next frame.
+    firstFrame.current = requestAnimationFrame(() => {
+      firstFrame.current = null;
       readySignaledRef.current = true;
       onReady?.();
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, [loading, baseSwapping, onReady]);
+    });
+  });
 
   // Smooth rotation animation — for full monument, rotate around the orbit target's Z pivot
   // so the monument spins around its visual centre rather than world origin.
@@ -888,7 +906,9 @@ export default function Scene({
           )}
 
         {/* Headstone content manages its own suspense boundaries internally */}
-        <HeadstoneAssembly />
+        <InitialFitPending.Provider value={initialFitPending}>
+          <HeadstoneAssembly />
+        </InitialFitPending.Provider>
 
         {/* TEXTURED FLOOR — hidden in no-scenery modes via visible prop */}
         <group visible={!noScenery} onClick={handleSceneryClick}>

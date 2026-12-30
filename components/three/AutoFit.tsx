@@ -3,13 +3,18 @@
 
 import * as React from 'react';
 import * as THREE from 'three';
-import { useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { usePathname } from 'next/navigation';
 import { useHeadstoneStore } from '#/lib/headstone-store';
 import { useMobileNavStore } from '#/lib/mobile-nav-store';
 import { getDesignerStepSlug } from '#/lib/designer-route-state';
 import { HEADSTONE_DEFAULT_ZOOM } from '#/lib/headstone-constants';
 import { fitMobilePreview } from './mobile-preview-framing';
+
+// Shared only within one canvas. Scene keeps the first frame hidden until
+// the size camera has measured the complete model.
+export const InitialFitPending =
+  React.createContext<React.RefObject<boolean> | null>(null);
 
 type Props = {
   target: React.RefObject<THREE.Object3D>; // tablet/upright ONLY (no base/ground)
@@ -83,7 +88,11 @@ export default function AutoFit({
   const easeInOutCubic = (x: number) =>
     x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
+  const fitOnMount =
+    designerStepSlug === 'select-size' && productType === 'headstone';
   const fitCamera = React.useCallback(() => {
+    // A base can appear before the SVG. Keep the instant first fit for the tablet.
+    if (fitOnMount && !didFirst.current && !anchor?.current) return false;
     const obj = target.current;
     if (!obj) return false;
 
@@ -307,6 +316,7 @@ export default function AutoFit({
     return true;
   }, [
     target,
+    fitOnMount,
     anchor,
     camera,
     size.width,
@@ -329,11 +339,21 @@ export default function AutoFit({
     plaqueZoom,
   ]);
 
+  const pending = React.useContext(InitialFitPending);
+  const startInitialFit = React.useRef<(() => void) | null>(null);
+  useFrame(({ scene }) => {
+    if (!startInitialFit.current || !anchor?.current) return;
+    if (showBase && !scene.getObjectByName('base')) return;
+    startInitialFit.current();
+    startInitialFit.current = null;
+  });
+
   /** Compute a deterministic pose given current camera view direction. */
   React.useLayoutEffect(() => {
     // Keep the camera stable while a dimension slider is being dragged. The
     // model supplies the live visual feedback; one final fit runs on release.
-    if (isSizeAdjustmentActive) return;
+    const initial = fitOnMount && !didFirst.current;
+    if (isSizeAdjustmentActive && !initial) return;
 
     // SVG and base meshes ease to their new dimensions in useFrame. Measuring
     // in this layout effect captures the previous/intermediate geometry and
@@ -344,7 +364,7 @@ export default function AutoFit({
     const previousBox = new THREE.Box3();
     const currentBox = new THREE.Box3();
     let stableFrames = 0;
-    const startedAt = performance.now();
+    let startedAt = 0;
     const maxWaitMs = Math.max(1500, readyTimeoutMs);
 
     const fitWhenSettled = (now: number) => {
@@ -364,7 +384,7 @@ export default function AutoFit({
             (stableFrames >= 3 && now - startedAt >= readyTimeoutMs) ||
             now - startedAt >= maxWaitMs
           ) {
-            fitCamera();
+            if (fitCamera() && initial && pending) pending.current = false;
             return;
           }
         }
@@ -373,10 +393,20 @@ export default function AutoFit({
       invalidate();
       fitFrame = requestAnimationFrame(fitWhenSettled);
     };
+    const start = () => {
+      startedAt = performance.now();
+      fitFrame = requestAnimationFrame(fitWhenSettled);
+    };
+    // A slow SVG or base must not consume the settling timeout.
+    if (initial) {
+      if (pending) pending.current = true;
+      startInitialFit.current = start;
+    } else start();
     invalidate();
-    fitFrame = requestAnimationFrame(fitWhenSettled);
 
     return () => {
+      startInitialFit.current = null;
+      if (initial && pending) pending.current = false;
       if (fitFrame !== null) cancelAnimationFrame(fitFrame);
       if (animId.current !== null) {
         cancelAnimationFrame(animId.current);
@@ -385,6 +415,8 @@ export default function AutoFit({
     };
   }, [
     fitCamera,
+    pending,
+    fitOnMount,
     overviewRequest,
     trigger,
     heightMm,

@@ -14,7 +14,7 @@ import { useHeadstoneStore } from '#/lib/headstone-store';
 import { installDesignerAgentBridge } from '#/lib/designer-agent-bridge';
 
 const CanvasLoadingFallback = (
-  <div className="flex min-h-[400px] items-center justify-center">
+  <div role="status" className="absolute inset-0 grid place-items-center">
     <div className="flex flex-col items-center gap-4">
       <div className="day:border-black/30 day:border-t-black h-12 w-12 animate-spin rounded-full border-4 border-white/30 border-t-white" />
       <p className="day:text-black text-sm text-white">Loading scene...</p>
